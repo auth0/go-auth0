@@ -314,7 +314,7 @@ func (w *WorkloadIdentityIssuer) String() string {
 type WorkloadIdentityIssuerClaim = string
 
 // Human-readable name for the issuer. Rejects control characters (C0, DEL, C1).
-type WorkloadIdentityIssuerDisplayName = ≤≤string
+type WorkloadIdentityIssuerDisplayName = string
 
 type WorkloadIdentityIssuerDisplayNameNullable = *WorkloadIdentityIssuerDisplayName
 
