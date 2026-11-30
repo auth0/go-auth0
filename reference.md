@@ -2128,6 +2128,9 @@ request := &management.ListClientsRequestParameters{
     AgentID: management.String(
         "agent_id",
     ),
+    WorkloadIdentityIssuerID: management.String(
+        "workload_identity_issuer_id",
+    ),
     Q: management.String(
         "q",
     ),
@@ -2223,6 +2226,14 @@ client.Clients.List(
 <dd>
 
 **agentID:** `*string` — Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**workloadIdentityIssuerID:** `*string` — Optional filter by the workload identity issuer associated with the client.
     
 </dd>
 </dl>
@@ -17183,6 +17194,370 @@ client.Users.RevokeAccess(
 <dd>
 
 **preserveRefreshTokens:** `*bool` — Whether to preserve the refresh tokens associated with the session.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## WorkloadIdentityIssuers
+<details><summary><code>client.WorkloadIdentityIssuers.List() -> *management.ListWorkloadIdentityIssuersPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.ListWorkloadIdentityIssuersRequestParameters{
+    From: management.String(
+        "from",
+    ),
+    Take: management.Int(
+        1,
+    ),
+}
+client.WorkloadIdentityIssuers.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `*string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `*int` — Number of results per page. Defaults to 50; values that are not a positive integer fall back to 50 and values above 100 are capped at 100.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Create(request) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workload identity issuer for the tenant. A tenant may hold at most 10 issuers, and the <code>issuer</code> URL is unique per tenant, so a duplicate returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.CreateWorkloadIdentityIssuerRequestContent{
+    Issuer: "issuer",
+    JwksURI: "jwks_uri",
+}
+client.WorkloadIdentityIssuers.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**displayName:** `*management.WorkloadIdentityIssuerDisplayName` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `management.WorkloadIdentityIssuerURL` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**jwksURI:** `management.WorkloadIdentityIssuerJwksURI` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mappings:** `*management.WorkloadIdentityIssuerRequestMappings` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Get(IssuerID) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single workload identity issuer by its identifier. Returns <code>404</code> if no issuer with the given ID exists for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.WorkloadIdentityIssuers.Get(
+    context.TODO(),
+    "issuer_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Delete(IssuerID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a workload identity issuer. Idempotent: returns <code>204 No Content</code> whether or not an issuer with the given ID existed. Deleting an issuer that a client is still associated with returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.WorkloadIdentityIssuers.Delete(
+    context.TODO(),
+    "issuer_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Update(IssuerID, request) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a workload identity issuer. Omitted top-level fields remain unchanged, and a supplied <code>mappings</code> replaces the stored array. <code>issuer</code> and <code>jwks_uri</code> cannot be cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.UpdateWorkloadIdentityIssuerRequestContent{}
+client.WorkloadIdentityIssuers.Update(
+    context.TODO(),
+    "issuer_id",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**displayName:** `*management.WorkloadIdentityIssuerDisplayNameNullable` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `*management.WorkloadIdentityIssuerURL` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**jwksURI:** `*management.WorkloadIdentityIssuerJwksURI` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mappings:** `*management.WorkloadIdentityIssuerRequestMappingsNullable` 
     
 </dd>
 </dl>

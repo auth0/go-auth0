@@ -97,18 +97,19 @@ func (l *ListPortalsResponseContent) String() string {
 }
 
 type PageComponent struct {
-	Type                                             string
-	PageComponentAuth0Form                           *PageComponentAuth0Form
-	PageComponentAuth0TypographyHeading              *PageComponentAuth0TypographyHeading
-	PageComponentAuth0MediaImage                     *PageComponentAuth0MediaImage
-	PageComponentAuth0TypographyRichText             *PageComponentAuth0TypographyRichText
-	PageComponentAuth0StructureSection               *PageComponentAuth0StructureSection
-	PageComponentAuth0StructureSeparator             *PageComponentAuth0StructureSeparator
-	PageComponentAuth0MyOrganizationDomainTable      *PageComponentAuth0MyOrganizationDomainTable
-	PageComponentAuth0MyOrganizationMemberManagement *PageComponentAuth0MyOrganizationMemberManagement
-	PageComponentAuth0MyOrganizationDetailsEdit      *PageComponentAuth0MyOrganizationDetailsEdit
-	PageComponentAuth0MyAccountPasskeyManagement     *PageComponentAuth0MyAccountPasskeyManagement
-	PageComponentAuth0MyAccountMfaManagement         *PageComponentAuth0MyAccountMfaManagement
+	Type                                                  string
+	PageComponentAuth0Form                                *PageComponentAuth0Form
+	PageComponentAuth0TypographyHeading                   *PageComponentAuth0TypographyHeading
+	PageComponentAuth0MediaImage                          *PageComponentAuth0MediaImage
+	PageComponentAuth0TypographyRichText                  *PageComponentAuth0TypographyRichText
+	PageComponentAuth0StructureSection                    *PageComponentAuth0StructureSection
+	PageComponentAuth0StructureSeparator                  *PageComponentAuth0StructureSeparator
+	PageComponentAuth0MyOrganizationDomainTable           *PageComponentAuth0MyOrganizationDomainTable
+	PageComponentAuth0MyOrganizationMemberManagement      *PageComponentAuth0MyOrganizationMemberManagement
+	PageComponentAuth0MyOrganizationDetailsEdit           *PageComponentAuth0MyOrganizationDetailsEdit
+	PageComponentAuth0MyOrganizationSSOProviderManagement *PageComponentAuth0MyOrganizationSSOProviderManagement
+	PageComponentAuth0MyAccountPasskeyManagement          *PageComponentAuth0MyAccountPasskeyManagement
+	PageComponentAuth0MyAccountMfaManagement              *PageComponentAuth0MyAccountMfaManagement
 
 	rawJSON json.RawMessage
 }
@@ -181,6 +182,13 @@ func (p *PageComponent) GetPageComponentAuth0MyOrganizationDetailsEdit() *PageCo
 		return nil
 	}
 	return p.PageComponentAuth0MyOrganizationDetailsEdit
+}
+
+func (p *PageComponent) GetPageComponentAuth0MyOrganizationSSOProviderManagement() *PageComponentAuth0MyOrganizationSSOProviderManagement {
+	if p == nil {
+		return nil
+	}
+	return p.PageComponentAuth0MyOrganizationSSOProviderManagement
 }
 
 func (p *PageComponent) GetPageComponentAuth0MyAccountPasskeyManagement() *PageComponentAuth0MyAccountPasskeyManagement {
@@ -263,6 +271,12 @@ func (p *PageComponent) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		p.PageComponentAuth0MyOrganizationDetailsEdit = value
+	case "page:component:auth0:my_organization:sso_provider_management":
+		value := new(PageComponentAuth0MyOrganizationSSOProviderManagement)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.PageComponentAuth0MyOrganizationSSOProviderManagement = value
 	case "page:component:auth0:my_account:passkey_management":
 		value := new(PageComponentAuth0MyAccountPasskeyManagement)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -311,6 +325,9 @@ func (p PageComponent) MarshalJSON() ([]byte, error) {
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyOrganizationDetailsEdit, "type", "page:component:auth0:my_organization:details_edit")
 	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyOrganizationSSOProviderManagement, "type", "page:component:auth0:my_organization:sso_provider_management")
+	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyAccountPasskeyManagement, "type", "page:component:auth0:my_account:passkey_management")
 	}
@@ -333,6 +350,7 @@ type PageComponentVisitor interface {
 	VisitPageComponentAuth0MyOrganizationDomainTable(*PageComponentAuth0MyOrganizationDomainTable) error
 	VisitPageComponentAuth0MyOrganizationMemberManagement(*PageComponentAuth0MyOrganizationMemberManagement) error
 	VisitPageComponentAuth0MyOrganizationDetailsEdit(*PageComponentAuth0MyOrganizationDetailsEdit) error
+	VisitPageComponentAuth0MyOrganizationSSOProviderManagement(*PageComponentAuth0MyOrganizationSSOProviderManagement) error
 	VisitPageComponentAuth0MyAccountPasskeyManagement(*PageComponentAuth0MyAccountPasskeyManagement) error
 	VisitPageComponentAuth0MyAccountMfaManagement(*PageComponentAuth0MyAccountMfaManagement) error
 }
@@ -364,6 +382,9 @@ func (p *PageComponent) Accept(visitor PageComponentVisitor) error {
 	}
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		return visitor.VisitPageComponentAuth0MyOrganizationDetailsEdit(p.PageComponentAuth0MyOrganizationDetailsEdit)
+	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		return visitor.VisitPageComponentAuth0MyOrganizationSSOProviderManagement(p.PageComponentAuth0MyOrganizationSSOProviderManagement)
 	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		return visitor.VisitPageComponentAuth0MyAccountPasskeyManagement(p.PageComponentAuth0MyAccountPasskeyManagement)
@@ -405,6 +426,9 @@ func (p *PageComponent) validate() error {
 	}
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		fields = append(fields, "page:component:auth0:my_organization:details_edit")
+	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		fields = append(fields, "page:component:auth0:my_organization:sso_provider_management")
 	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		fields = append(fields, "page:component:auth0:my_account:passkey_management")
@@ -1600,6 +1624,159 @@ func (p *PageComponentAuth0MyOrganizationMemberManagementConfig) String() string
 }
 
 var (
+	pageComponentAuth0MyOrganizationSSOProviderManagementFieldConfig = big.NewInt(1 << 0)
+)
+
+type PageComponentAuth0MyOrganizationSSOProviderManagement struct {
+	Config *PageComponentAuth0MyOrganizationSSOProviderManagementConfig `json:"config,omitempty" url:"config,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) GetConfig() PageComponentAuth0MyOrganizationSSOProviderManagementConfig {
+	if p == nil || p.Config == nil {
+		return PageComponentAuth0MyOrganizationSSOProviderManagementConfig{}
+	}
+	return *p.Config
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetConfig sets the Config field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) SetConfig(config *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) {
+	p.Config = config
+	p.require(pageComponentAuth0MyOrganizationSSOProviderManagementFieldConfig)
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) UnmarshalJSON(data []byte) error {
+	type unmarshaler PageComponentAuth0MyOrganizationSSOProviderManagement
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PageComponentAuth0MyOrganizationSSOProviderManagement(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) MarshalJSON() ([]byte, error) {
+	type embed PageComponentAuth0MyOrganizationSSOProviderManagement
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagement) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+type PageComponentAuth0MyOrganizationSSOProviderManagementConfig struct {
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PageComponentAuth0MyOrganizationSSOProviderManagementConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) MarshalJSON() ([]byte, error) {
+	type embed PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PageComponentAuth0MyOrganizationSSOProviderManagementConfig) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
 	pageComponentAuth0StructureSectionFieldConfig = big.NewInt(1 << 0)
 )
 
@@ -2424,17 +2601,18 @@ func (p *PageComponentAuth0TypographyRichTextConfig) String() string {
 }
 
 type PageComponentNoChildren struct {
-	Type                                             string
-	PageComponentAuth0Form                           *PageComponentAuth0Form
-	PageComponentAuth0TypographyHeading              *PageComponentAuth0TypographyHeading
-	PageComponentAuth0MediaImage                     *PageComponentAuth0MediaImage
-	PageComponentAuth0TypographyRichText             *PageComponentAuth0TypographyRichText
-	PageComponentAuth0StructureSeparator             *PageComponentAuth0StructureSeparator
-	PageComponentAuth0MyOrganizationDomainTable      *PageComponentAuth0MyOrganizationDomainTable
-	PageComponentAuth0MyOrganizationMemberManagement *PageComponentAuth0MyOrganizationMemberManagement
-	PageComponentAuth0MyOrganizationDetailsEdit      *PageComponentAuth0MyOrganizationDetailsEdit
-	PageComponentAuth0MyAccountPasskeyManagement     *PageComponentAuth0MyAccountPasskeyManagement
-	PageComponentAuth0MyAccountMfaManagement         *PageComponentAuth0MyAccountMfaManagement
+	Type                                                  string
+	PageComponentAuth0Form                                *PageComponentAuth0Form
+	PageComponentAuth0TypographyHeading                   *PageComponentAuth0TypographyHeading
+	PageComponentAuth0MediaImage                          *PageComponentAuth0MediaImage
+	PageComponentAuth0TypographyRichText                  *PageComponentAuth0TypographyRichText
+	PageComponentAuth0StructureSeparator                  *PageComponentAuth0StructureSeparator
+	PageComponentAuth0MyOrganizationDomainTable           *PageComponentAuth0MyOrganizationDomainTable
+	PageComponentAuth0MyOrganizationMemberManagement      *PageComponentAuth0MyOrganizationMemberManagement
+	PageComponentAuth0MyOrganizationDetailsEdit           *PageComponentAuth0MyOrganizationDetailsEdit
+	PageComponentAuth0MyOrganizationSSOProviderManagement *PageComponentAuth0MyOrganizationSSOProviderManagement
+	PageComponentAuth0MyAccountPasskeyManagement          *PageComponentAuth0MyAccountPasskeyManagement
+	PageComponentAuth0MyAccountMfaManagement              *PageComponentAuth0MyAccountMfaManagement
 
 	rawJSON json.RawMessage
 }
@@ -2500,6 +2678,13 @@ func (p *PageComponentNoChildren) GetPageComponentAuth0MyOrganizationDetailsEdit
 		return nil
 	}
 	return p.PageComponentAuth0MyOrganizationDetailsEdit
+}
+
+func (p *PageComponentNoChildren) GetPageComponentAuth0MyOrganizationSSOProviderManagement() *PageComponentAuth0MyOrganizationSSOProviderManagement {
+	if p == nil {
+		return nil
+	}
+	return p.PageComponentAuth0MyOrganizationSSOProviderManagement
 }
 
 func (p *PageComponentNoChildren) GetPageComponentAuth0MyAccountPasskeyManagement() *PageComponentAuth0MyAccountPasskeyManagement {
@@ -2576,6 +2761,12 @@ func (p *PageComponentNoChildren) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		p.PageComponentAuth0MyOrganizationDetailsEdit = value
+	case "page:component:auth0:my_organization:sso_provider_management":
+		value := new(PageComponentAuth0MyOrganizationSSOProviderManagement)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.PageComponentAuth0MyOrganizationSSOProviderManagement = value
 	case "page:component:auth0:my_account:passkey_management":
 		value := new(PageComponentAuth0MyAccountPasskeyManagement)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -2621,6 +2812,9 @@ func (p PageComponentNoChildren) MarshalJSON() ([]byte, error) {
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyOrganizationDetailsEdit, "type", "page:component:auth0:my_organization:details_edit")
 	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyOrganizationSSOProviderManagement, "type", "page:component:auth0:my_organization:sso_provider_management")
+	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		return internal.MarshalJSONWithExtraProperty(p.PageComponentAuth0MyAccountPasskeyManagement, "type", "page:component:auth0:my_account:passkey_management")
 	}
@@ -2642,6 +2836,7 @@ type PageComponentNoChildrenVisitor interface {
 	VisitPageComponentAuth0MyOrganizationDomainTable(*PageComponentAuth0MyOrganizationDomainTable) error
 	VisitPageComponentAuth0MyOrganizationMemberManagement(*PageComponentAuth0MyOrganizationMemberManagement) error
 	VisitPageComponentAuth0MyOrganizationDetailsEdit(*PageComponentAuth0MyOrganizationDetailsEdit) error
+	VisitPageComponentAuth0MyOrganizationSSOProviderManagement(*PageComponentAuth0MyOrganizationSSOProviderManagement) error
 	VisitPageComponentAuth0MyAccountPasskeyManagement(*PageComponentAuth0MyAccountPasskeyManagement) error
 	VisitPageComponentAuth0MyAccountMfaManagement(*PageComponentAuth0MyAccountMfaManagement) error
 }
@@ -2670,6 +2865,9 @@ func (p *PageComponentNoChildren) Accept(visitor PageComponentNoChildrenVisitor)
 	}
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		return visitor.VisitPageComponentAuth0MyOrganizationDetailsEdit(p.PageComponentAuth0MyOrganizationDetailsEdit)
+	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		return visitor.VisitPageComponentAuth0MyOrganizationSSOProviderManagement(p.PageComponentAuth0MyOrganizationSSOProviderManagement)
 	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		return visitor.VisitPageComponentAuth0MyAccountPasskeyManagement(p.PageComponentAuth0MyAccountPasskeyManagement)
@@ -2708,6 +2906,9 @@ func (p *PageComponentNoChildren) validate() error {
 	}
 	if p.PageComponentAuth0MyOrganizationDetailsEdit != nil {
 		fields = append(fields, "page:component:auth0:my_organization:details_edit")
+	}
+	if p.PageComponentAuth0MyOrganizationSSOProviderManagement != nil {
+		fields = append(fields, "page:component:auth0:my_organization:sso_provider_management")
 	}
 	if p.PageComponentAuth0MyAccountPasskeyManagement != nil {
 		fields = append(fields, "page:component:auth0:my_account:passkey_management")
