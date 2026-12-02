@@ -165,7 +165,7 @@ func redactSensitiveJSONValue(value interface{}) bool {
 
 			switch {
 			case sensitiveJSONKeys[key]:
-				if s, ok := child.(string); ok && s != "" && s != "[REDACTED]" {
+				if s, ok := child.(string); ok && s != "" && s != "[REDACTED]" && s != "[ROTATED-REDACTED]" {
 					node[key] = "[REDACTED]"
 					redacted = true
 				}

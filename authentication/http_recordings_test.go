@@ -310,7 +310,6 @@ func redactCIBALoginHint(i *cassette.Interaction) {
 			i.Request.Body = strings.ReplaceAll(i.Request.Body, real, placeholder)
 		}
 
-		i.Request.URL = strings.ReplaceAll(i.Request.URL, real, placeholder)
 		i.Response.Body = strings.ReplaceAll(i.Response.Body, real, placeholder)
 	}
 }

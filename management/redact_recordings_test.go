@@ -28,6 +28,11 @@ func TestRedactSensitiveJSONBody(t *testing.T) {
 			expected: `{"barcode_uri":"otpauth://totp/Tenant:user?secret=[REDACTED]&issuer=Tenant"}`,
 		},
 		{
+			name:     "keeps the rotated secret marker",
+			body:     `{"client_secret":"[ROTATED-REDACTED]"}`,
+			expected: `{"client_secret":"[ROTATED-REDACTED]"}`,
+		},
+		{
 			name:     "keeps connection options untouched",
 			body:     `{"options":{"client_secret":"fixture"}}`,
 			expected: `{"options":{"client_secret":"fixture"}}`,
