@@ -308,6 +308,9 @@ type Client struct {
 	// FedCMLogin holds the Federated Credential Management login configuration.
 	FedCMLogin *FedCMLogin `json:"fedcm_login,omitempty"`
 
+	// GoogleAccountLinking configures Google streamlined account linking for the client.
+	GoogleAccountLinking *ClientGoogleAccountLinking `json:"google_account_linking,omitempty"`
+
 	// IdentityAssertionAuthorizationGrant enables the Identity Assertion Authorization Grant (ID-JAG) exchange for the client, used for Cross-App Access.
 	IdentityAssertionAuthorizationGrant *IdentityAssertionAuthorizationGrant `json:"identity_assertion_authorization_grant,omitempty"`
 
@@ -422,6 +425,8 @@ type ExpressConfiguration struct {
 	OktaOINClientID *string `json:"okta_oin_client_id,omitempty"`
 	// AdminLoginDomain is the domain that admins are expected to log in via for authenticating for express configuration.
 	AdminLoginDomain *string `json:"admin_login_domain,omitempty"`
+	// OktaOINListingURL is the application's listing URL in the Okta Integration Network catalog.
+	OktaOINListingURL *string `json:"okta_oin_listing_url,omitempty"`
 	// OINSubmissionID is the identifier of the published application in the OKTA OIN.
 	OINSubmissionID *string `json:"oin_submission_id,omitempty"`
 }
@@ -826,6 +831,12 @@ type FedCMLogin struct {
 type FedCMLoginGoogle struct {
 	// IsEnabled shows the Google FedCM prompt on New Universal Login when true.
 	IsEnabled *bool `json:"is_enabled,omitempty"`
+}
+
+// ClientGoogleAccountLinking defines the Google account linking configuration.
+type ClientGoogleAccountLinking struct {
+	// AllowStreamlinedLinking enables Google streamlined account linking for the client.
+	AllowStreamlinedLinking *bool `json:"allow_streamlined_linking,omitempty"`
 }
 
 // ClientAddons defines the `addons` settings for a Client.
