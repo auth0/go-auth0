@@ -361,32 +361,6 @@ func (c ClientGrantSortFieldEnum) Ptr() *ClientGrantSortFieldEnum {
 	return &c
 }
 
-// The type of application access the client grant allows.
-type ClientGrantSubjectTypeEnum string
-
-const (
-	ClientGrantSubjectTypeEnumClient        ClientGrantSubjectTypeEnum = "client"
-	ClientGrantSubjectTypeEnumUser          ClientGrantSubjectTypeEnum = "user"
-	ClientGrantSubjectTypeEnumAnonymousUser ClientGrantSubjectTypeEnum = "anonymous_user"
-)
-
-func NewClientGrantSubjectTypeEnumFromString(s string) (ClientGrantSubjectTypeEnum, error) {
-	switch s {
-	case "client":
-		return ClientGrantSubjectTypeEnumClient, nil
-	case "user":
-		return ClientGrantSubjectTypeEnumUser, nil
-	case "anonymous_user":
-		return ClientGrantSubjectTypeEnumAnonymousUser, nil
-	}
-	var t ClientGrantSubjectTypeEnum
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (c ClientGrantSubjectTypeEnum) Ptr() *ClientGrantSubjectTypeEnum {
-	return &c
-}
-
 var (
 	createClientGrantResponseContentFieldID                        = big.NewInt(1 << 0)
 	createClientGrantResponseContentFieldClientID                  = big.NewInt(1 << 1)

@@ -1994,6 +1994,9 @@ const (
 	EventStreamTestEventTypeEnumGroupRoleAssigned              EventStreamTestEventTypeEnum = "group.role.assigned"
 	EventStreamTestEventTypeEnumGroupRoleDeleted               EventStreamTestEventTypeEnum = "group.role.deleted"
 	EventStreamTestEventTypeEnumGroupUpdated                   EventStreamTestEventTypeEnum = "group.updated"
+	EventStreamTestEventTypeEnumOrganizationClientAdded        EventStreamTestEventTypeEnum = "organization.client.added"
+	EventStreamTestEventTypeEnumOrganizationClientRemoved      EventStreamTestEventTypeEnum = "organization.client.removed"
+	EventStreamTestEventTypeEnumOrganizationClientUpdated      EventStreamTestEventTypeEnum = "organization.client.updated"
 	EventStreamTestEventTypeEnumOrganizationConnectionAdded    EventStreamTestEventTypeEnum = "organization.connection.added"
 	EventStreamTestEventTypeEnumOrganizationConnectionRemoved  EventStreamTestEventTypeEnum = "organization.connection.removed"
 	EventStreamTestEventTypeEnumOrganizationConnectionUpdated  EventStreamTestEventTypeEnum = "organization.connection.updated"
@@ -2006,8 +2009,13 @@ const (
 	EventStreamTestEventTypeEnumOrganizationMemberRoleAssigned EventStreamTestEventTypeEnum = "organization.member.role.assigned"
 	EventStreamTestEventTypeEnumOrganizationMemberRoleDeleted  EventStreamTestEventTypeEnum = "organization.member.role.deleted"
 	EventStreamTestEventTypeEnumOrganizationUpdated            EventStreamTestEventTypeEnum = "organization.updated"
+	EventStreamTestEventTypeEnumRoleCreated                    EventStreamTestEventTypeEnum = "role.created"
+	EventStreamTestEventTypeEnumRoleDeleted                    EventStreamTestEventTypeEnum = "role.deleted"
+	EventStreamTestEventTypeEnumRoleUpdated                    EventStreamTestEventTypeEnum = "role.updated"
 	EventStreamTestEventTypeEnumUserCreated                    EventStreamTestEventTypeEnum = "user.created"
 	EventStreamTestEventTypeEnumUserDeleted                    EventStreamTestEventTypeEnum = "user.deleted"
+	EventStreamTestEventTypeEnumUserRoleAssigned               EventStreamTestEventTypeEnum = "user.role.assigned"
+	EventStreamTestEventTypeEnumUserRoleDeleted                EventStreamTestEventTypeEnum = "user.role.deleted"
 	EventStreamTestEventTypeEnumUserUpdated                    EventStreamTestEventTypeEnum = "user.updated"
 )
 
@@ -2033,6 +2041,12 @@ func NewEventStreamTestEventTypeEnumFromString(s string) (EventStreamTestEventTy
 		return EventStreamTestEventTypeEnumGroupRoleDeleted, nil
 	case "group.updated":
 		return EventStreamTestEventTypeEnumGroupUpdated, nil
+	case "organization.client.added":
+		return EventStreamTestEventTypeEnumOrganizationClientAdded, nil
+	case "organization.client.removed":
+		return EventStreamTestEventTypeEnumOrganizationClientRemoved, nil
+	case "organization.client.updated":
+		return EventStreamTestEventTypeEnumOrganizationClientUpdated, nil
 	case "organization.connection.added":
 		return EventStreamTestEventTypeEnumOrganizationConnectionAdded, nil
 	case "organization.connection.removed":
@@ -2057,10 +2071,20 @@ func NewEventStreamTestEventTypeEnumFromString(s string) (EventStreamTestEventTy
 		return EventStreamTestEventTypeEnumOrganizationMemberRoleDeleted, nil
 	case "organization.updated":
 		return EventStreamTestEventTypeEnumOrganizationUpdated, nil
+	case "role.created":
+		return EventStreamTestEventTypeEnumRoleCreated, nil
+	case "role.deleted":
+		return EventStreamTestEventTypeEnumRoleDeleted, nil
+	case "role.updated":
+		return EventStreamTestEventTypeEnumRoleUpdated, nil
 	case "user.created":
 		return EventStreamTestEventTypeEnumUserCreated, nil
 	case "user.deleted":
 		return EventStreamTestEventTypeEnumUserDeleted, nil
+	case "user.role.assigned":
+		return EventStreamTestEventTypeEnumUserRoleAssigned, nil
+	case "user.role.deleted":
+		return EventStreamTestEventTypeEnumUserRoleDeleted, nil
 	case "user.updated":
 		return EventStreamTestEventTypeEnumUserUpdated, nil
 	}
