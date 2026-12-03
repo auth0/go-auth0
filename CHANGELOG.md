@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [v1.55.0](https://github.com/auth0/go-auth0/tree/v1.55.0) (2026-12-02)
+[Full Changelog](https://github.com/auth0/go-auth0/compare/v1.54.0...v1.55.0)
+
+**Added**
+- feat: add `GoogleAccountLinking` to `Client`, backed by `ClientGoogleAccountLinking`, to configure Google streamlined account linking [\#947](https://github.com/auth0/go-auth0/pull/947) ([bkiran6398](https://github.com/bkiran6398))
+- feat: add `OktaOINListingURL` to `ExpressConfiguration` to set the application's listing URL in the Okta Integration Network catalog [\#948](https://github.com/auth0/go-auth0/pull/948) ([bkiran6398](https://github.com/bkiran6398))
+
 ## [v1.54.0](https://github.com/auth0/go-auth0/tree/v1.54.0) (2026-11-19)
 [Full Changelog](https://github.com/auth0/go-auth0/compare/v1.53.0...v1.54.0)
 
