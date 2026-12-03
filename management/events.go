@@ -97091,6 +97091,3263 @@ func (e *EventStreamCloudEventOffsetOnlyMessage) String() string {
 }
 
 var (
+	eventStreamCloudEventOrgClientAddedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for organization.client.added.
+type EventStreamCloudEventOrgClientAdded struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                         `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventOrgClientAddedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) GetEvent() *EventStreamCloudEventOrgClientAddedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAdded) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventOrgClientAddedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAdded) SetEvent(event *EventStreamCloudEventOrgClientAddedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventOrgClientAddedFieldEvent)
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAdded
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAdded(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAdded
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAdded) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventOrgClientAddedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a client is added to an organization.
+type EventStreamCloudEventOrgClientAddedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum                  `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventOrgClientAddedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                                `json:"time" url:"time"`
+	Data *EventStreamCloudEventOrgClientAddedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetType() EventStreamCloudEventOrgClientAddedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetData() *EventStreamCloudEventOrgClientAddedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetType(type_ EventStreamCloudEventOrgClientAddedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetData(data *EventStreamCloudEventOrgClientAddedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventOrgClientAddedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventOrgClientAddedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventOrgClientAddedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientAddedCloudEventTypeEnumOrganizationClientAdded EventStreamCloudEventOrgClientAddedCloudEventTypeEnum = "organization.client.added"
+)
+
+func NewEventStreamCloudEventOrgClientAddedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventOrgClientAddedCloudEventTypeEnum, error) {
+	switch s {
+	case "organization.client.added":
+		return EventStreamCloudEventOrgClientAddedCloudEventTypeEnumOrganizationClientAdded, nil
+	}
+	var t EventStreamCloudEventOrgClientAddedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientAddedCloudEventTypeEnum) Ptr() *EventStreamCloudEventOrgClientAddedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientAddedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventOrgClientAddedData struct {
+	Object         *EventStreamCloudEventOrgClientAddedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventOrgClientAddedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                      `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) GetObject() *EventStreamCloudEventOrgClientAddedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) GetPreviousObject() EventStreamCloudEventOrgClientAddedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventOrgClientAddedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedData) SetObject(object *EventStreamCloudEventOrgClientAddedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventOrgClientAddedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedData) SetPreviousObject(previousObject *EventStreamCloudEventOrgClientAddedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventOrgClientAddedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventOrgClientAddedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedObjectFieldOrganization       = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedObjectFieldClient             = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientAddedObjectFieldUseForMemberAccess = big.NewInt(1 << 2)
+)
+
+// The event content.
+type EventStreamCloudEventOrgClientAddedObject struct {
+	Organization *EventStreamCloudEventOrgClientAddedObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientAddedObjectClient       `json:"client" url:"client"`
+	// When true, this client is used for member access to the organization.
+	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"use_for_member_access,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) GetOrganization() *EventStreamCloudEventOrgClientAddedObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) GetClient() *EventStreamCloudEventOrgClientAddedObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) GetUseForMemberAccess() bool {
+	if e == nil || e.UseForMemberAccess == nil {
+		return false
+	}
+	return *e.UseForMemberAccess
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObject) SetOrganization(organization *EventStreamCloudEventOrgClientAddedObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientAddedObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObject) SetClient(client *EventStreamCloudEventOrgClientAddedObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientAddedObjectFieldClient)
+}
+
+// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObject) SetUseForMemberAccess(useForMemberAccess *bool) {
+	e.UseForMemberAccess = useForMemberAccess
+	e.require(eventStreamCloudEventOrgClientAddedObjectFieldUseForMemberAccess)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientAddedObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientAddedObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientAddedObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientAddedObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientAddedObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedPreviousObjectFieldOrganization       = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedPreviousObjectFieldClient             = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientAddedPreviousObjectFieldUseForMemberAccess = big.NewInt(1 << 2)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventOrgClientAddedPreviousObject struct {
+	Organization *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientAddedPreviousObjectClient       `json:"client" url:"client"`
+	// When true, this client is used for member access to the organization.
+	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"use_for_member_access,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) GetOrganization() *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) GetClient() *EventStreamCloudEventOrgClientAddedPreviousObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) GetUseForMemberAccess() bool {
+	if e == nil || e.UseForMemberAccess == nil {
+		return false
+	}
+	return *e.UseForMemberAccess
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) SetOrganization(organization *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) SetClient(client *EventStreamCloudEventOrgClientAddedPreviousObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectFieldClient)
+}
+
+// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) SetUseForMemberAccess(useForMemberAccess *bool) {
+	e.UseForMemberAccess = useForMemberAccess
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectFieldUseForMemberAccess)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedPreviousObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientAddedPreviousObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedPreviousObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedPreviousObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedPreviousObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientAddedPreviousObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientAddedPreviousObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientAddedPreviousObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientAddedPreviousObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientAddedPreviousObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientAddedPreviousObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientAddedPreviousObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientAddedPreviousObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for organization.client.removed.
+type EventStreamCloudEventOrgClientRemoved struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                           `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventOrgClientRemovedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) GetEvent() *EventStreamCloudEventOrgClientRemovedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemoved) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventOrgClientRemovedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemoved) SetEvent(event *EventStreamCloudEventOrgClientRemovedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventOrgClientRemovedFieldEvent)
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemoved
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemoved(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemoved
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemoved) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a client is removed from an organization.
+type EventStreamCloudEventOrgClientRemovedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum                    `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                                  `json:"time" url:"time"`
+	Data *EventStreamCloudEventOrgClientRemovedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetType() EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetData() *EventStreamCloudEventOrgClientRemovedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetType(type_ EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetData(data *EventStreamCloudEventOrgClientRemovedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventOrgClientRemovedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventOrgClientRemovedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientRemovedCloudEventTypeEnumOrganizationClientRemoved EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum = "organization.client.removed"
+)
+
+func NewEventStreamCloudEventOrgClientRemovedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum, error) {
+	switch s {
+	case "organization.client.removed":
+		return EventStreamCloudEventOrgClientRemovedCloudEventTypeEnumOrganizationClientRemoved, nil
+	}
+	var t EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum) Ptr() *EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientRemovedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventOrgClientRemovedData struct {
+	Object         *EventStreamCloudEventOrgClientRemovedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventOrgClientRemovedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                        `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) GetObject() *EventStreamCloudEventOrgClientRemovedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) GetPreviousObject() EventStreamCloudEventOrgClientRemovedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventOrgClientRemovedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedData) SetObject(object *EventStreamCloudEventOrgClientRemovedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventOrgClientRemovedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedData) SetPreviousObject(previousObject *EventStreamCloudEventOrgClientRemovedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventOrgClientRemovedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventOrgClientRemovedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedObjectFieldOrganization = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedObjectFieldClient       = big.NewInt(1 << 1)
+)
+
+// The event content.
+type EventStreamCloudEventOrgClientRemovedObject struct {
+	Organization *EventStreamCloudEventOrgClientRemovedObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientRemovedObjectClient       `json:"client" url:"client"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) GetOrganization() *EventStreamCloudEventOrgClientRemovedObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) GetClient() *EventStreamCloudEventOrgClientRemovedObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedObject) SetOrganization(organization *EventStreamCloudEventOrgClientRemovedObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientRemovedObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedObject) SetClient(client *EventStreamCloudEventOrgClientRemovedObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientRemovedObjectFieldClient)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientRemovedObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientRemovedObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientRemovedObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientRemovedObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientRemovedObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedPreviousObjectFieldOrganization = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedPreviousObjectFieldClient       = big.NewInt(1 << 1)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventOrgClientRemovedPreviousObject struct {
+	Organization *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientRemovedPreviousObjectClient       `json:"client" url:"client"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) GetOrganization() *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) GetClient() *EventStreamCloudEventOrgClientRemovedPreviousObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) SetOrganization(organization *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientRemovedPreviousObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) SetClient(client *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientRemovedPreviousObjectFieldClient)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedPreviousObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientRemovedPreviousObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientRemovedPreviousObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedPreviousObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedPreviousObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedPreviousObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientRemovedPreviousObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientRemovedPreviousObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientRemovedPreviousObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientRemovedPreviousObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for organization.client.updated.
+type EventStreamCloudEventOrgClientUpdated struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                           `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventOrgClientUpdatedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) GetEvent() *EventStreamCloudEventOrgClientUpdatedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdated) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventOrgClientUpdatedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdated) SetEvent(event *EventStreamCloudEventOrgClientUpdatedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventOrgClientUpdatedFieldEvent)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdated
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdated(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdated
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdated) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when an organization client is updated.
+type EventStreamCloudEventOrgClientUpdatedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum                    `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                                  `json:"time" url:"time"`
+	Data *EventStreamCloudEventOrgClientUpdatedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetType() EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetData() *EventStreamCloudEventOrgClientUpdatedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetType(type_ EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetData(data *EventStreamCloudEventOrgClientUpdatedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventOrgClientUpdatedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventOrgClientUpdatedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnumOrganizationClientUpdated EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum = "organization.client.updated"
+)
+
+func NewEventStreamCloudEventOrgClientUpdatedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum, error) {
+	switch s {
+	case "organization.client.updated":
+		return EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnumOrganizationClientUpdated, nil
+	}
+	var t EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum) Ptr() *EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientUpdatedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventOrgClientUpdatedData struct {
+	Object         *EventStreamCloudEventOrgClientUpdatedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventOrgClientUpdatedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                        `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) GetObject() *EventStreamCloudEventOrgClientUpdatedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) GetPreviousObject() EventStreamCloudEventOrgClientUpdatedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventOrgClientUpdatedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedData) SetObject(object *EventStreamCloudEventOrgClientUpdatedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventOrgClientUpdatedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedData) SetPreviousObject(previousObject *EventStreamCloudEventOrgClientUpdatedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventOrgClientUpdatedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventOrgClientUpdatedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedObjectFieldOrganization       = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedObjectFieldClient             = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientUpdatedObjectFieldUseForMemberAccess = big.NewInt(1 << 2)
+)
+
+// The event content.
+type EventStreamCloudEventOrgClientUpdatedObject struct {
+	Organization *EventStreamCloudEventOrgClientUpdatedObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientUpdatedObjectClient       `json:"client" url:"client"`
+	// When true, this client is used for member access to the organization.
+	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"use_for_member_access,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) GetOrganization() *EventStreamCloudEventOrgClientUpdatedObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) GetClient() *EventStreamCloudEventOrgClientUpdatedObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) GetUseForMemberAccess() bool {
+	if e == nil || e.UseForMemberAccess == nil {
+		return false
+	}
+	return *e.UseForMemberAccess
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObject) SetOrganization(organization *EventStreamCloudEventOrgClientUpdatedObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObject) SetClient(client *EventStreamCloudEventOrgClientUpdatedObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectFieldClient)
+}
+
+// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObject) SetUseForMemberAccess(useForMemberAccess *bool) {
+	e.UseForMemberAccess = useForMemberAccess
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectFieldUseForMemberAccess)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientUpdatedObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientUpdatedObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientUpdatedObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldOrganization       = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldClient             = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldUseForMemberAccess = big.NewInt(1 << 2)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventOrgClientUpdatedPreviousObject struct {
+	Organization *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization `json:"organization" url:"organization"`
+	Client       *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient       `json:"client" url:"client"`
+	// When true, this client is used for member access to the organization.
+	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"use_for_member_access,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) GetOrganization() *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization {
+	if e == nil {
+		return nil
+	}
+	return e.Organization
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) GetClient() *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient {
+	if e == nil {
+		return nil
+	}
+	return e.Client
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) GetUseForMemberAccess() bool {
+	if e == nil || e.UseForMemberAccess == nil {
+		return false
+	}
+	return *e.UseForMemberAccess
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) SetOrganization(organization *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) {
+	e.Organization = organization
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldOrganization)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) SetClient(client *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) {
+	e.Client = client
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldClient)
+}
+
+// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) SetUseForMemberAccess(useForMemberAccess *bool) {
+	e.UseForMemberAccess = useForMemberAccess
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectFieldUseForMemberAccess)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectClientFieldID = big.NewInt(1 << 0)
+)
+
+type EventStreamCloudEventOrgClientUpdatedPreviousObjectClient struct {
+	// The ID of the client.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectClientFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedPreviousObjectClient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedPreviousObjectClient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedPreviousObjectClient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectClient) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectOrganizationFieldName = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgClientUpdatedPreviousObjectOrganizationFieldID   = big.NewInt(1 << 1)
+)
+
+// Information about an Auth0 Organization.
+type EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization struct {
+	// The human-readable identifier for the organization that will be used by end-users to direct them to their organization in your application..
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// ID of the organization.
+	ID string `json:"id" url:"id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) GetName() string {
+	if e == nil || e.Name == nil {
+		return ""
+	}
+	return *e.Name
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) SetName(name *string) {
+	e.Name = name
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectOrganizationFieldName)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventOrgClientUpdatedPreviousObjectOrganizationFieldID)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
 	eventStreamCloudEventOrgConnectionAddedFieldOffset = big.NewInt(1 << 0)
 	eventStreamCloudEventOrgConnectionAddedFieldEvent  = big.NewInt(1 << 1)
 )
@@ -102617,11 +105874,12 @@ func (e *EventStreamCloudEventOrgCreatedData) String() string {
 }
 
 var (
-	eventStreamCloudEventOrgCreatedObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgCreatedObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgCreatedObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgCreatedObjectFieldMetadata    = big.NewInt(1 << 3)
-	eventStreamCloudEventOrgCreatedObjectFieldBranding    = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgCreatedObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgCreatedObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgCreatedObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgCreatedObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgCreatedObjectFieldBranding               = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgCreatedObjectFieldIsAppEntitlementActive = big.NewInt(1 << 5)
 )
 
 // The event content.
@@ -102634,6 +105892,8 @@ type EventStreamCloudEventOrgCreatedObject struct {
 	DisplayName *string                                        `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgCreatedObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Branding    *EventStreamCloudEventOrgCreatedObjectBranding `json:"branding,omitempty" url:"branding,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -102675,6 +105935,13 @@ func (e *EventStreamCloudEventOrgCreatedObject) GetBranding() EventStreamCloudEv
 		return EventStreamCloudEventOrgCreatedObjectBranding{}
 	}
 	return *e.Branding
+}
+
+func (e *EventStreamCloudEventOrgCreatedObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgCreatedObject) GetExtraProperties() map[string]interface{} {
@@ -102726,6 +105993,13 @@ func (e *EventStreamCloudEventOrgCreatedObject) SetMetadata(metadata *EventStrea
 func (e *EventStreamCloudEventOrgCreatedObject) SetBranding(branding *EventStreamCloudEventOrgCreatedObjectBranding) {
 	e.Branding = branding
 	e.require(eventStreamCloudEventOrgCreatedObjectFieldBranding)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgCreatedObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgCreatedObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgCreatedObject) UnmarshalJSON(data []byte) error {
@@ -102983,11 +106257,12 @@ func (e *EventStreamCloudEventOrgCreatedObjectBrandingColors) String() string {
 type EventStreamCloudEventOrgCreatedObjectMetadata = map[string]any
 
 var (
-	eventStreamCloudEventOrgCreatedPreviousObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgCreatedPreviousObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgCreatedPreviousObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgCreatedPreviousObjectFieldMetadata    = big.NewInt(1 << 3)
-	eventStreamCloudEventOrgCreatedPreviousObjectFieldBranding    = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldBranding               = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgCreatedPreviousObjectFieldIsAppEntitlementActive = big.NewInt(1 << 5)
 )
 
 // The event content as it was prior to the change described by this event, when applicable.
@@ -103000,6 +106275,8 @@ type EventStreamCloudEventOrgCreatedPreviousObject struct {
 	DisplayName *string                                                `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgCreatedPreviousObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Branding    *EventStreamCloudEventOrgCreatedPreviousObjectBranding `json:"branding,omitempty" url:"branding,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -103041,6 +106318,13 @@ func (e *EventStreamCloudEventOrgCreatedPreviousObject) GetBranding() EventStrea
 		return EventStreamCloudEventOrgCreatedPreviousObjectBranding{}
 	}
 	return *e.Branding
+}
+
+func (e *EventStreamCloudEventOrgCreatedPreviousObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgCreatedPreviousObject) GetExtraProperties() map[string]interface{} {
@@ -103092,6 +106376,13 @@ func (e *EventStreamCloudEventOrgCreatedPreviousObject) SetMetadata(metadata *Ev
 func (e *EventStreamCloudEventOrgCreatedPreviousObject) SetBranding(branding *EventStreamCloudEventOrgCreatedPreviousObjectBranding) {
 	e.Branding = branding
 	e.require(eventStreamCloudEventOrgCreatedPreviousObjectFieldBranding)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgCreatedPreviousObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgCreatedPreviousObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgCreatedPreviousObject) UnmarshalJSON(data []byte) error {
@@ -103822,10 +107113,11 @@ func (e *EventStreamCloudEventOrgDeletedData) String() string {
 }
 
 var (
-	eventStreamCloudEventOrgDeletedObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgDeletedObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgDeletedObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgDeletedObjectFieldMetadata    = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgDeletedObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgDeletedObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgDeletedObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgDeletedObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgDeletedObjectFieldIsAppEntitlementActive = big.NewInt(1 << 4)
 )
 
 // The event content.
@@ -103837,6 +107129,8 @@ type EventStreamCloudEventOrgDeletedObject struct {
 	// If set, the name that will be displayed to end-users for this organization in any interaction with them.
 	DisplayName *string                                        `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgDeletedObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -103871,6 +107165,13 @@ func (e *EventStreamCloudEventOrgDeletedObject) GetMetadata() EventStreamCloudEv
 		return nil
 	}
 	return *e.Metadata
+}
+
+func (e *EventStreamCloudEventOrgDeletedObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgDeletedObject) GetExtraProperties() map[string]interface{} {
@@ -103915,6 +107216,13 @@ func (e *EventStreamCloudEventOrgDeletedObject) SetDisplayName(displayName *stri
 func (e *EventStreamCloudEventOrgDeletedObject) SetMetadata(metadata *EventStreamCloudEventOrgDeletedObjectMetadata) {
 	e.Metadata = metadata
 	e.require(eventStreamCloudEventOrgDeletedObjectFieldMetadata)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgDeletedObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgDeletedObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgDeletedObject) UnmarshalJSON(data []byte) error {
@@ -103963,10 +107271,11 @@ func (e *EventStreamCloudEventOrgDeletedObject) String() string {
 type EventStreamCloudEventOrgDeletedObjectMetadata = map[string]any
 
 var (
-	eventStreamCloudEventOrgDeletedPreviousObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgDeletedPreviousObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgDeletedPreviousObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgDeletedPreviousObjectFieldMetadata    = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgDeletedPreviousObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgDeletedPreviousObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgDeletedPreviousObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgDeletedPreviousObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgDeletedPreviousObjectFieldIsAppEntitlementActive = big.NewInt(1 << 4)
 )
 
 // The event content as it was prior to the change described by this event, when applicable.
@@ -103978,6 +107287,8 @@ type EventStreamCloudEventOrgDeletedPreviousObject struct {
 	// If set, the name that will be displayed to end-users for this organization in any interaction with them.
 	DisplayName *string                                                `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgDeletedPreviousObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -104012,6 +107323,13 @@ func (e *EventStreamCloudEventOrgDeletedPreviousObject) GetMetadata() EventStrea
 		return nil
 	}
 	return *e.Metadata
+}
+
+func (e *EventStreamCloudEventOrgDeletedPreviousObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgDeletedPreviousObject) GetExtraProperties() map[string]interface{} {
@@ -104056,6 +107374,13 @@ func (e *EventStreamCloudEventOrgDeletedPreviousObject) SetDisplayName(displayNa
 func (e *EventStreamCloudEventOrgDeletedPreviousObject) SetMetadata(metadata *EventStreamCloudEventOrgDeletedPreviousObjectMetadata) {
 	e.Metadata = metadata
 	e.require(eventStreamCloudEventOrgDeletedPreviousObjectFieldMetadata)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgDeletedPreviousObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgDeletedPreviousObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgDeletedPreviousObject) UnmarshalJSON(data []byte) error {
@@ -113926,11 +117251,12 @@ func (e *EventStreamCloudEventOrgUpdatedData) String() string {
 }
 
 var (
-	eventStreamCloudEventOrgUpdatedObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgUpdatedObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgUpdatedObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgUpdatedObjectFieldMetadata    = big.NewInt(1 << 3)
-	eventStreamCloudEventOrgUpdatedObjectFieldBranding    = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgUpdatedObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgUpdatedObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgUpdatedObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgUpdatedObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgUpdatedObjectFieldBranding               = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgUpdatedObjectFieldIsAppEntitlementActive = big.NewInt(1 << 5)
 )
 
 // The event content.
@@ -113943,6 +117269,8 @@ type EventStreamCloudEventOrgUpdatedObject struct {
 	DisplayName *string                                        `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgUpdatedObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Branding    *EventStreamCloudEventOrgUpdatedObjectBranding `json:"branding,omitempty" url:"branding,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -113984,6 +117312,13 @@ func (e *EventStreamCloudEventOrgUpdatedObject) GetBranding() EventStreamCloudEv
 		return EventStreamCloudEventOrgUpdatedObjectBranding{}
 	}
 	return *e.Branding
+}
+
+func (e *EventStreamCloudEventOrgUpdatedObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgUpdatedObject) GetExtraProperties() map[string]interface{} {
@@ -114035,6 +117370,13 @@ func (e *EventStreamCloudEventOrgUpdatedObject) SetMetadata(metadata *EventStrea
 func (e *EventStreamCloudEventOrgUpdatedObject) SetBranding(branding *EventStreamCloudEventOrgUpdatedObjectBranding) {
 	e.Branding = branding
 	e.require(eventStreamCloudEventOrgUpdatedObjectFieldBranding)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgUpdatedObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgUpdatedObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgUpdatedObject) UnmarshalJSON(data []byte) error {
@@ -114292,11 +117634,12 @@ func (e *EventStreamCloudEventOrgUpdatedObjectBrandingColors) String() string {
 type EventStreamCloudEventOrgUpdatedObjectMetadata = map[string]any
 
 var (
-	eventStreamCloudEventOrgUpdatedPreviousObjectFieldName        = big.NewInt(1 << 0)
-	eventStreamCloudEventOrgUpdatedPreviousObjectFieldID          = big.NewInt(1 << 1)
-	eventStreamCloudEventOrgUpdatedPreviousObjectFieldDisplayName = big.NewInt(1 << 2)
-	eventStreamCloudEventOrgUpdatedPreviousObjectFieldMetadata    = big.NewInt(1 << 3)
-	eventStreamCloudEventOrgUpdatedPreviousObjectFieldBranding    = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldName                   = big.NewInt(1 << 0)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldID                     = big.NewInt(1 << 1)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldDisplayName            = big.NewInt(1 << 2)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldMetadata               = big.NewInt(1 << 3)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldBranding               = big.NewInt(1 << 4)
+	eventStreamCloudEventOrgUpdatedPreviousObjectFieldIsAppEntitlementActive = big.NewInt(1 << 5)
 )
 
 // The event content as it was prior to the change described by this event, when applicable.
@@ -114309,6 +117652,8 @@ type EventStreamCloudEventOrgUpdatedPreviousObject struct {
 	DisplayName *string                                                `json:"display_name,omitempty" url:"display_name,omitempty"`
 	Metadata    *EventStreamCloudEventOrgUpdatedPreviousObjectMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Branding    *EventStreamCloudEventOrgUpdatedPreviousObjectBranding `json:"branding,omitempty" url:"branding,omitempty"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"is_app_entitlement_active,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -114350,6 +117695,13 @@ func (e *EventStreamCloudEventOrgUpdatedPreviousObject) GetBranding() EventStrea
 		return EventStreamCloudEventOrgUpdatedPreviousObjectBranding{}
 	}
 	return *e.Branding
+}
+
+func (e *EventStreamCloudEventOrgUpdatedPreviousObject) GetIsAppEntitlementActive() bool {
+	if e == nil || e.IsAppEntitlementActive == nil {
+		return false
+	}
+	return *e.IsAppEntitlementActive
 }
 
 func (e *EventStreamCloudEventOrgUpdatedPreviousObject) GetExtraProperties() map[string]interface{} {
@@ -114401,6 +117753,13 @@ func (e *EventStreamCloudEventOrgUpdatedPreviousObject) SetMetadata(metadata *Ev
 func (e *EventStreamCloudEventOrgUpdatedPreviousObject) SetBranding(branding *EventStreamCloudEventOrgUpdatedPreviousObjectBranding) {
 	e.Branding = branding
 	e.require(eventStreamCloudEventOrgUpdatedPreviousObjectFieldBranding)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventOrgUpdatedPreviousObject) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	e.IsAppEntitlementActive = isAppEntitlementActive
+	e.require(eventStreamCloudEventOrgUpdatedPreviousObjectFieldIsAppEntitlementActive)
 }
 
 func (e *EventStreamCloudEventOrgUpdatedPreviousObject) UnmarshalJSON(data []byte) error {
@@ -114656,6 +118015,3459 @@ func (e *EventStreamCloudEventOrgUpdatedPreviousObjectBrandingColors) String() s
 
 // The metadata associated with the organization.
 type EventStreamCloudEventOrgUpdatedPreviousObjectMetadata = map[string]any
+
+var (
+	eventStreamCloudEventRoleCreatedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleCreatedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for role.created.
+type EventStreamCloudEventRoleCreated struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                      `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventRoleCreatedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleCreated) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventRoleCreated) GetEvent() *EventStreamCloudEventRoleCreatedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventRoleCreated) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleCreated) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreated) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventRoleCreatedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreated) SetEvent(event *EventStreamCloudEventRoleCreatedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventRoleCreatedFieldEvent)
+}
+
+func (e *EventStreamCloudEventRoleCreated) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleCreated
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleCreated(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleCreated) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleCreated
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleCreated) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleCreatedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleCreatedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleCreatedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleCreatedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleCreatedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventRoleCreatedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventRoleCreatedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventRoleCreatedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventRoleCreatedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a role is created.
+type EventStreamCloudEventRoleCreatedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum               `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventRoleCreatedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                             `json:"time" url:"time"`
+	Data *EventStreamCloudEventRoleCreatedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetType() EventStreamCloudEventRoleCreatedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetData() *EventStreamCloudEventRoleCreatedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetType(type_ EventStreamCloudEventRoleCreatedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetData(data *EventStreamCloudEventRoleCreatedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventRoleCreatedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventRoleCreatedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleCreatedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleCreatedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleCreatedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventRoleCreatedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventRoleCreatedCloudEventTypeEnumRoleCreated EventStreamCloudEventRoleCreatedCloudEventTypeEnum = "role.created"
+)
+
+func NewEventStreamCloudEventRoleCreatedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventRoleCreatedCloudEventTypeEnum, error) {
+	switch s {
+	case "role.created":
+		return EventStreamCloudEventRoleCreatedCloudEventTypeEnumRoleCreated, nil
+	}
+	var t EventStreamCloudEventRoleCreatedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedCloudEventTypeEnum) Ptr() *EventStreamCloudEventRoleCreatedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleCreatedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleCreatedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleCreatedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventRoleCreatedData struct {
+	Object         *EventStreamCloudEventRoleCreatedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventRoleCreatedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                   `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) GetObject() *EventStreamCloudEventRoleCreatedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) GetPreviousObject() EventStreamCloudEventRoleCreatedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventRoleCreatedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedData) SetObject(object *EventStreamCloudEventRoleCreatedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventRoleCreatedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedData) SetPreviousObject(previousObject *EventStreamCloudEventRoleCreatedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventRoleCreatedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventRoleCreatedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleCreatedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleCreatedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleCreatedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleCreatedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleCreatedObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleCreatedObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleCreatedObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleCreatedObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleCreatedObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content.
+type EventStreamCloudEventRoleCreatedObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                        `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleCreatedObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleCreatedObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetType() *EventStreamCloudEventRoleCreatedObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetOwnerID() EventStreamCloudEventRoleCreatedObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleCreatedObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleCreatedObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleCreatedObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleCreatedObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedObject) SetType(type_ *EventStreamCloudEventRoleCreatedObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleCreatedObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedObject) SetOwnerID(ownerID *EventStreamCloudEventRoleCreatedObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleCreatedObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleCreatedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleCreatedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleCreatedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleCreatedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleCreatedObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                             string
+	EventStreamCloudEventRoleCreatedObjectOwnerID1Enum EventStreamCloudEventRoleCreatedObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectOwnerID) GetEventStreamCloudEventRoleCreatedObjectOwnerID1Enum() EventStreamCloudEventRoleCreatedObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleCreatedObjectOwnerID1Enum EventStreamCloudEventRoleCreatedObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum = valueEventStreamCloudEventRoleCreatedObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleCreatedObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleCreatedObjectOwnerID1Enum(EventStreamCloudEventRoleCreatedObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectOwnerID) Accept(visitor EventStreamCloudEventRoleCreatedObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedObjectOwnerID1Enum(e.EventStreamCloudEventRoleCreatedObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleCreatedObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleCreatedObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleCreatedObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleCreatedObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleCreatedObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleCreatedObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleCreatedObjectType struct {
+	EventStreamCloudEventRoleCreatedObjectType0Enum EventStreamCloudEventRoleCreatedObjectType0Enum
+	EventStreamCloudEventRoleCreatedObjectType1Enum EventStreamCloudEventRoleCreatedObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectType) GetEventStreamCloudEventRoleCreatedObjectType0Enum() EventStreamCloudEventRoleCreatedObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectType) GetEventStreamCloudEventRoleCreatedObjectType1Enum() EventStreamCloudEventRoleCreatedObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleCreatedObjectType0Enum EventStreamCloudEventRoleCreatedObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedObjectType0Enum"
+		e.EventStreamCloudEventRoleCreatedObjectType0Enum = valueEventStreamCloudEventRoleCreatedObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleCreatedObjectType1Enum EventStreamCloudEventRoleCreatedObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedObjectType1Enum"
+		e.EventStreamCloudEventRoleCreatedObjectType1Enum = valueEventStreamCloudEventRoleCreatedObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleCreatedObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectType0Enum" || e.EventStreamCloudEventRoleCreatedObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectType1Enum" || e.EventStreamCloudEventRoleCreatedObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleCreatedObjectType0Enum(EventStreamCloudEventRoleCreatedObjectType0Enum) error
+	VisitEventStreamCloudEventRoleCreatedObjectType1Enum(EventStreamCloudEventRoleCreatedObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleCreatedObjectType) Accept(visitor EventStreamCloudEventRoleCreatedObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectType0Enum" || e.EventStreamCloudEventRoleCreatedObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedObjectType0Enum(e.EventStreamCloudEventRoleCreatedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedObjectType1Enum" || e.EventStreamCloudEventRoleCreatedObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedObjectType1Enum(e.EventStreamCloudEventRoleCreatedObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedObjectType0EnumTenant EventStreamCloudEventRoleCreatedObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleCreatedObjectType0EnumFromString(s string) (EventStreamCloudEventRoleCreatedObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleCreatedObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleCreatedObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedObjectType0Enum) Ptr() *EventStreamCloudEventRoleCreatedObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleCreatedObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedObjectType1EnumOrganization EventStreamCloudEventRoleCreatedObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleCreatedObjectType1EnumFromString(s string) (EventStreamCloudEventRoleCreatedObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleCreatedObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleCreatedObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedObjectType1Enum) Ptr() *EventStreamCloudEventRoleCreatedObjectType1Enum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleCreatedPreviousObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleCreatedPreviousObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleCreatedPreviousObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleCreatedPreviousObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleCreatedPreviousObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventRoleCreatedPreviousObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                                `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleCreatedPreviousObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetType() *EventStreamCloudEventRoleCreatedPreviousObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetOwnerID() EventStreamCloudEventRoleCreatedPreviousObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleCreatedPreviousObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleCreatedPreviousObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleCreatedPreviousObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleCreatedPreviousObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) SetType(type_ *EventStreamCloudEventRoleCreatedPreviousObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleCreatedPreviousObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) SetOwnerID(ownerID *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleCreatedPreviousObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleCreatedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleCreatedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleCreatedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleCreatedPreviousObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                                     string
+	EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) GetEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum() EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum = valueEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedPreviousObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum(EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID) Accept(visitor EventStreamCloudEventRoleCreatedPreviousObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum(e.EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleCreatedPreviousObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleCreatedPreviousObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleCreatedPreviousObjectType struct {
+	EventStreamCloudEventRoleCreatedPreviousObjectType0Enum EventStreamCloudEventRoleCreatedPreviousObjectType0Enum
+	EventStreamCloudEventRoleCreatedPreviousObjectType1Enum EventStreamCloudEventRoleCreatedPreviousObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectType) GetEventStreamCloudEventRoleCreatedPreviousObjectType0Enum() EventStreamCloudEventRoleCreatedPreviousObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectType) GetEventStreamCloudEventRoleCreatedPreviousObjectType1Enum() EventStreamCloudEventRoleCreatedPreviousObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleCreatedPreviousObjectType0Enum EventStreamCloudEventRoleCreatedPreviousObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedPreviousObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedPreviousObjectType0Enum"
+		e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum = valueEventStreamCloudEventRoleCreatedPreviousObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleCreatedPreviousObjectType1Enum EventStreamCloudEventRoleCreatedPreviousObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleCreatedPreviousObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleCreatedPreviousObjectType1Enum"
+		e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum = valueEventStreamCloudEventRoleCreatedPreviousObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleCreatedPreviousObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedPreviousObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleCreatedPreviousObjectType0Enum(EventStreamCloudEventRoleCreatedPreviousObjectType0Enum) error
+	VisitEventStreamCloudEventRoleCreatedPreviousObjectType1Enum(EventStreamCloudEventRoleCreatedPreviousObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleCreatedPreviousObjectType) Accept(visitor EventStreamCloudEventRoleCreatedPreviousObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedPreviousObjectType0Enum(e.EventStreamCloudEventRoleCreatedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleCreatedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleCreatedPreviousObjectType1Enum(e.EventStreamCloudEventRoleCreatedPreviousObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleCreatedPreviousObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedPreviousObjectType0EnumTenant EventStreamCloudEventRoleCreatedPreviousObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleCreatedPreviousObjectType0EnumFromString(s string) (EventStreamCloudEventRoleCreatedPreviousObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleCreatedPreviousObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleCreatedPreviousObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedPreviousObjectType0Enum) Ptr() *EventStreamCloudEventRoleCreatedPreviousObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleCreatedPreviousObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleCreatedPreviousObjectType1EnumOrganization EventStreamCloudEventRoleCreatedPreviousObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleCreatedPreviousObjectType1EnumFromString(s string) (EventStreamCloudEventRoleCreatedPreviousObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleCreatedPreviousObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleCreatedPreviousObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedPreviousObjectType1Enum) Ptr() *EventStreamCloudEventRoleCreatedPreviousObjectType1Enum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleDeletedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleDeletedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for role.deleted.
+type EventStreamCloudEventRoleDeleted struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                      `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventRoleDeletedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleDeleted) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventRoleDeleted) GetEvent() *EventStreamCloudEventRoleDeletedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventRoleDeleted) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleDeleted) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeleted) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventRoleDeletedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeleted) SetEvent(event *EventStreamCloudEventRoleDeletedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventRoleDeletedFieldEvent)
+}
+
+func (e *EventStreamCloudEventRoleDeleted) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleDeleted
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleDeleted(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleDeleted) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleDeleted
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleDeleted) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleDeletedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleDeletedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleDeletedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleDeletedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleDeletedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventRoleDeletedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventRoleDeletedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventRoleDeletedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventRoleDeletedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a role is deleted.
+type EventStreamCloudEventRoleDeletedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum               `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventRoleDeletedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                             `json:"time" url:"time"`
+	Data *EventStreamCloudEventRoleDeletedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetType() EventStreamCloudEventRoleDeletedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetData() *EventStreamCloudEventRoleDeletedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetType(type_ EventStreamCloudEventRoleDeletedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetData(data *EventStreamCloudEventRoleDeletedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventRoleDeletedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventRoleDeletedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleDeletedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleDeletedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleDeletedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventRoleDeletedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventRoleDeletedCloudEventTypeEnumRoleDeleted EventStreamCloudEventRoleDeletedCloudEventTypeEnum = "role.deleted"
+)
+
+func NewEventStreamCloudEventRoleDeletedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventRoleDeletedCloudEventTypeEnum, error) {
+	switch s {
+	case "role.deleted":
+		return EventStreamCloudEventRoleDeletedCloudEventTypeEnumRoleDeleted, nil
+	}
+	var t EventStreamCloudEventRoleDeletedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedCloudEventTypeEnum) Ptr() *EventStreamCloudEventRoleDeletedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleDeletedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleDeletedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleDeletedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventRoleDeletedData struct {
+	Object         *EventStreamCloudEventRoleDeletedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventRoleDeletedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                   `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) GetObject() *EventStreamCloudEventRoleDeletedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) GetPreviousObject() EventStreamCloudEventRoleDeletedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventRoleDeletedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedData) SetObject(object *EventStreamCloudEventRoleDeletedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventRoleDeletedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedData) SetPreviousObject(previousObject *EventStreamCloudEventRoleDeletedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventRoleDeletedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventRoleDeletedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleDeletedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleDeletedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleDeletedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleDeletedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleDeletedObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleDeletedObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleDeletedObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleDeletedObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleDeletedObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content.
+type EventStreamCloudEventRoleDeletedObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                        `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleDeletedObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleDeletedObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetType() *EventStreamCloudEventRoleDeletedObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetOwnerID() EventStreamCloudEventRoleDeletedObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleDeletedObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleDeletedObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleDeletedObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleDeletedObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedObject) SetType(type_ *EventStreamCloudEventRoleDeletedObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleDeletedObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedObject) SetOwnerID(ownerID *EventStreamCloudEventRoleDeletedObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleDeletedObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleDeletedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleDeletedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleDeletedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleDeletedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleDeletedObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                             string
+	EventStreamCloudEventRoleDeletedObjectOwnerID1Enum EventStreamCloudEventRoleDeletedObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectOwnerID) GetEventStreamCloudEventRoleDeletedObjectOwnerID1Enum() EventStreamCloudEventRoleDeletedObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleDeletedObjectOwnerID1Enum EventStreamCloudEventRoleDeletedObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum = valueEventStreamCloudEventRoleDeletedObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleDeletedObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleDeletedObjectOwnerID1Enum(EventStreamCloudEventRoleDeletedObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectOwnerID) Accept(visitor EventStreamCloudEventRoleDeletedObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedObjectOwnerID1Enum(e.EventStreamCloudEventRoleDeletedObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleDeletedObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleDeletedObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleDeletedObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleDeletedObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleDeletedObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleDeletedObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleDeletedObjectType struct {
+	EventStreamCloudEventRoleDeletedObjectType0Enum EventStreamCloudEventRoleDeletedObjectType0Enum
+	EventStreamCloudEventRoleDeletedObjectType1Enum EventStreamCloudEventRoleDeletedObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectType) GetEventStreamCloudEventRoleDeletedObjectType0Enum() EventStreamCloudEventRoleDeletedObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectType) GetEventStreamCloudEventRoleDeletedObjectType1Enum() EventStreamCloudEventRoleDeletedObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleDeletedObjectType0Enum EventStreamCloudEventRoleDeletedObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedObjectType0Enum"
+		e.EventStreamCloudEventRoleDeletedObjectType0Enum = valueEventStreamCloudEventRoleDeletedObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleDeletedObjectType1Enum EventStreamCloudEventRoleDeletedObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedObjectType1Enum"
+		e.EventStreamCloudEventRoleDeletedObjectType1Enum = valueEventStreamCloudEventRoleDeletedObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleDeletedObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectType0Enum" || e.EventStreamCloudEventRoleDeletedObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectType1Enum" || e.EventStreamCloudEventRoleDeletedObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleDeletedObjectType0Enum(EventStreamCloudEventRoleDeletedObjectType0Enum) error
+	VisitEventStreamCloudEventRoleDeletedObjectType1Enum(EventStreamCloudEventRoleDeletedObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleDeletedObjectType) Accept(visitor EventStreamCloudEventRoleDeletedObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectType0Enum" || e.EventStreamCloudEventRoleDeletedObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedObjectType0Enum(e.EventStreamCloudEventRoleDeletedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedObjectType1Enum" || e.EventStreamCloudEventRoleDeletedObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedObjectType1Enum(e.EventStreamCloudEventRoleDeletedObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedObjectType0EnumTenant EventStreamCloudEventRoleDeletedObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleDeletedObjectType0EnumFromString(s string) (EventStreamCloudEventRoleDeletedObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleDeletedObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleDeletedObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedObjectType0Enum) Ptr() *EventStreamCloudEventRoleDeletedObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleDeletedObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedObjectType1EnumOrganization EventStreamCloudEventRoleDeletedObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleDeletedObjectType1EnumFromString(s string) (EventStreamCloudEventRoleDeletedObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleDeletedObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleDeletedObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedObjectType1Enum) Ptr() *EventStreamCloudEventRoleDeletedObjectType1Enum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleDeletedPreviousObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleDeletedPreviousObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleDeletedPreviousObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleDeletedPreviousObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleDeletedPreviousObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventRoleDeletedPreviousObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                                `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleDeletedPreviousObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetType() *EventStreamCloudEventRoleDeletedPreviousObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetOwnerID() EventStreamCloudEventRoleDeletedPreviousObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleDeletedPreviousObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleDeletedPreviousObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleDeletedPreviousObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleDeletedPreviousObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) SetType(type_ *EventStreamCloudEventRoleDeletedPreviousObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleDeletedPreviousObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) SetOwnerID(ownerID *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleDeletedPreviousObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleDeletedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleDeletedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleDeletedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleDeletedPreviousObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                                     string
+	EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) GetEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum() EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum = valueEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedPreviousObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum(EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID) Accept(visitor EventStreamCloudEventRoleDeletedPreviousObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum(e.EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleDeletedPreviousObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleDeletedPreviousObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleDeletedPreviousObjectType struct {
+	EventStreamCloudEventRoleDeletedPreviousObjectType0Enum EventStreamCloudEventRoleDeletedPreviousObjectType0Enum
+	EventStreamCloudEventRoleDeletedPreviousObjectType1Enum EventStreamCloudEventRoleDeletedPreviousObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectType) GetEventStreamCloudEventRoleDeletedPreviousObjectType0Enum() EventStreamCloudEventRoleDeletedPreviousObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectType) GetEventStreamCloudEventRoleDeletedPreviousObjectType1Enum() EventStreamCloudEventRoleDeletedPreviousObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleDeletedPreviousObjectType0Enum EventStreamCloudEventRoleDeletedPreviousObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedPreviousObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedPreviousObjectType0Enum"
+		e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum = valueEventStreamCloudEventRoleDeletedPreviousObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleDeletedPreviousObjectType1Enum EventStreamCloudEventRoleDeletedPreviousObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleDeletedPreviousObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleDeletedPreviousObjectType1Enum"
+		e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum = valueEventStreamCloudEventRoleDeletedPreviousObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleDeletedPreviousObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedPreviousObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleDeletedPreviousObjectType0Enum(EventStreamCloudEventRoleDeletedPreviousObjectType0Enum) error
+	VisitEventStreamCloudEventRoleDeletedPreviousObjectType1Enum(EventStreamCloudEventRoleDeletedPreviousObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleDeletedPreviousObjectType) Accept(visitor EventStreamCloudEventRoleDeletedPreviousObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedPreviousObjectType0Enum(e.EventStreamCloudEventRoleDeletedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleDeletedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleDeletedPreviousObjectType1Enum(e.EventStreamCloudEventRoleDeletedPreviousObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleDeletedPreviousObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedPreviousObjectType0EnumTenant EventStreamCloudEventRoleDeletedPreviousObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleDeletedPreviousObjectType0EnumFromString(s string) (EventStreamCloudEventRoleDeletedPreviousObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleDeletedPreviousObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleDeletedPreviousObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedPreviousObjectType0Enum) Ptr() *EventStreamCloudEventRoleDeletedPreviousObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleDeletedPreviousObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleDeletedPreviousObjectType1EnumOrganization EventStreamCloudEventRoleDeletedPreviousObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleDeletedPreviousObjectType1EnumFromString(s string) (EventStreamCloudEventRoleDeletedPreviousObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleDeletedPreviousObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleDeletedPreviousObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedPreviousObjectType1Enum) Ptr() *EventStreamCloudEventRoleDeletedPreviousObjectType1Enum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleUpdatedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleUpdatedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for role.updated.
+type EventStreamCloudEventRoleUpdated struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                      `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventRoleUpdatedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleUpdated) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventRoleUpdated) GetEvent() *EventStreamCloudEventRoleUpdatedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventRoleUpdated) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleUpdated) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdated) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventRoleUpdatedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdated) SetEvent(event *EventStreamCloudEventRoleUpdatedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventRoleUpdatedFieldEvent)
+}
+
+func (e *EventStreamCloudEventRoleUpdated) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleUpdated
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleUpdated(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleUpdated) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleUpdated
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleUpdated) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleUpdatedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventRoleUpdatedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a role is updated.
+type EventStreamCloudEventRoleUpdatedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum               `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventRoleUpdatedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                             `json:"time" url:"time"`
+	Data *EventStreamCloudEventRoleUpdatedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetType() EventStreamCloudEventRoleUpdatedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetData() *EventStreamCloudEventRoleUpdatedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetType(type_ EventStreamCloudEventRoleUpdatedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetData(data *EventStreamCloudEventRoleUpdatedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventRoleUpdatedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventRoleUpdatedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleUpdatedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleUpdatedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventRoleUpdatedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventRoleUpdatedCloudEventTypeEnumRoleUpdated EventStreamCloudEventRoleUpdatedCloudEventTypeEnum = "role.updated"
+)
+
+func NewEventStreamCloudEventRoleUpdatedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventRoleUpdatedCloudEventTypeEnum, error) {
+	switch s {
+	case "role.updated":
+		return EventStreamCloudEventRoleUpdatedCloudEventTypeEnumRoleUpdated, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedCloudEventTypeEnum) Ptr() *EventStreamCloudEventRoleUpdatedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleUpdatedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleUpdatedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleUpdatedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventRoleUpdatedData struct {
+	Object         *EventStreamCloudEventRoleUpdatedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventRoleUpdatedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                   `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) GetObject() *EventStreamCloudEventRoleUpdatedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) GetPreviousObject() EventStreamCloudEventRoleUpdatedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventRoleUpdatedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedData) SetObject(object *EventStreamCloudEventRoleUpdatedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventRoleUpdatedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedData) SetPreviousObject(previousObject *EventStreamCloudEventRoleUpdatedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventRoleUpdatedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventRoleUpdatedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleUpdatedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleUpdatedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleUpdatedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventRoleUpdatedObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleUpdatedObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleUpdatedObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleUpdatedObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleUpdatedObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content.
+type EventStreamCloudEventRoleUpdatedObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                        `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleUpdatedObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleUpdatedObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetType() *EventStreamCloudEventRoleUpdatedObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetOwnerID() EventStreamCloudEventRoleUpdatedObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleUpdatedObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleUpdatedObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleUpdatedObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleUpdatedObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedObject) SetType(type_ *EventStreamCloudEventRoleUpdatedObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleUpdatedObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedObject) SetOwnerID(ownerID *EventStreamCloudEventRoleUpdatedObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleUpdatedObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleUpdatedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleUpdatedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleUpdatedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleUpdatedObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                             string
+	EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectOwnerID) GetEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum() EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum = valueEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleUpdatedObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum(EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectOwnerID) Accept(visitor EventStreamCloudEventRoleUpdatedObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum" || e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedObjectOwnerID1Enum(e.EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleUpdatedObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleUpdatedObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleUpdatedObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleUpdatedObjectType struct {
+	EventStreamCloudEventRoleUpdatedObjectType0Enum EventStreamCloudEventRoleUpdatedObjectType0Enum
+	EventStreamCloudEventRoleUpdatedObjectType1Enum EventStreamCloudEventRoleUpdatedObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectType) GetEventStreamCloudEventRoleUpdatedObjectType0Enum() EventStreamCloudEventRoleUpdatedObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectType) GetEventStreamCloudEventRoleUpdatedObjectType1Enum() EventStreamCloudEventRoleUpdatedObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleUpdatedObjectType0Enum EventStreamCloudEventRoleUpdatedObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedObjectType0Enum"
+		e.EventStreamCloudEventRoleUpdatedObjectType0Enum = valueEventStreamCloudEventRoleUpdatedObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleUpdatedObjectType1Enum EventStreamCloudEventRoleUpdatedObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedObjectType1Enum"
+		e.EventStreamCloudEventRoleUpdatedObjectType1Enum = valueEventStreamCloudEventRoleUpdatedObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleUpdatedObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectType0Enum" || e.EventStreamCloudEventRoleUpdatedObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectType1Enum" || e.EventStreamCloudEventRoleUpdatedObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleUpdatedObjectType0Enum(EventStreamCloudEventRoleUpdatedObjectType0Enum) error
+	VisitEventStreamCloudEventRoleUpdatedObjectType1Enum(EventStreamCloudEventRoleUpdatedObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleUpdatedObjectType) Accept(visitor EventStreamCloudEventRoleUpdatedObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectType0Enum" || e.EventStreamCloudEventRoleUpdatedObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedObjectType0Enum(e.EventStreamCloudEventRoleUpdatedObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedObjectType1Enum" || e.EventStreamCloudEventRoleUpdatedObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedObjectType1Enum(e.EventStreamCloudEventRoleUpdatedObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedObjectType0EnumTenant EventStreamCloudEventRoleUpdatedObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleUpdatedObjectType0EnumFromString(s string) (EventStreamCloudEventRoleUpdatedObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleUpdatedObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedObjectType0Enum) Ptr() *EventStreamCloudEventRoleUpdatedObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleUpdatedObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedObjectType1EnumOrganization EventStreamCloudEventRoleUpdatedObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleUpdatedObjectType1EnumFromString(s string) (EventStreamCloudEventRoleUpdatedObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleUpdatedObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedObjectType1Enum) Ptr() *EventStreamCloudEventRoleUpdatedObjectType1Enum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventRoleUpdatedPreviousObjectFieldID          = big.NewInt(1 << 0)
+	eventStreamCloudEventRoleUpdatedPreviousObjectFieldName        = big.NewInt(1 << 1)
+	eventStreamCloudEventRoleUpdatedPreviousObjectFieldDescription = big.NewInt(1 << 2)
+	eventStreamCloudEventRoleUpdatedPreviousObjectFieldType        = big.NewInt(1 << 3)
+	eventStreamCloudEventRoleUpdatedPreviousObjectFieldOwnerID     = big.NewInt(1 << 4)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventRoleUpdatedPreviousObject struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+	// An optional description of the role.
+	Description *string                                                `json:"description,omitempty" url:"description,omitempty"`
+	Type        *EventStreamCloudEventRoleUpdatedPreviousObjectType    `json:"type" url:"type"`
+	OwnerID     *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID `json:"owner_id,omitempty" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetDescription() string {
+	if e == nil || e.Description == nil {
+		return ""
+	}
+	return *e.Description
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetType() *EventStreamCloudEventRoleUpdatedPreviousObjectType {
+	if e == nil {
+		return nil
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetOwnerID() EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID {
+	if e == nil || e.OwnerID == nil {
+		return EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID{}
+	}
+	return *e.OwnerID
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventRoleUpdatedPreviousObjectFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventRoleUpdatedPreviousObjectFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) SetDescription(description *string) {
+	e.Description = description
+	e.require(eventStreamCloudEventRoleUpdatedPreviousObjectFieldDescription)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) SetType(type_ *EventStreamCloudEventRoleUpdatedPreviousObjectType) {
+	e.Type = type_
+	e.require(eventStreamCloudEventRoleUpdatedPreviousObjectFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) SetOwnerID(ownerID *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) {
+	e.OwnerID = ownerID
+	e.require(eventStreamCloudEventRoleUpdatedPreviousObjectFieldOwnerID)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventRoleUpdatedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventRoleUpdatedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventRoleUpdatedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The owner of the role: the organization ID for org-scoped roles, or `auth0` for
+// Auth0-managed system roles. Not present for other tenant-scoped roles.
+type EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID struct {
+	// An auth0 organization identifier.
+	String                                                     string
+	EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) GetString() string {
+	if e == nil {
+		return ""
+	}
+	return e.String
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) GetEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum() EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		e.typ = "String"
+		e.String = valueString
+		return nil
+	}
+	var valueEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum"
+		e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum = valueEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) MarshalJSON() ([]byte, error) {
+	if e.typ == "String" || e.String != "" {
+		return json.Marshal(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedPreviousObjectOwnerIDVisitor interface {
+	VisitString(string) error
+	VisitEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum(EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID) Accept(visitor EventStreamCloudEventRoleUpdatedPreviousObjectOwnerIDVisitor) error {
+	if e.typ == "String" || e.String != "" {
+		return visitor.VisitString(e.String)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum(e.EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1EnumAuth0 EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum = "auth0"
+)
+
+func NewEventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1EnumFromString(s string) (EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum, error) {
+	switch s {
+	case "auth0":
+		return EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1EnumAuth0, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum) Ptr() *EventStreamCloudEventRoleUpdatedPreviousObjectOwnerID1Enum {
+	return &e
+}
+
+// The scope of the role.
+type EventStreamCloudEventRoleUpdatedPreviousObjectType struct {
+	EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum
+	EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum
+
+	typ string
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectType) GetEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum() EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectType) GetEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum() EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum {
+	if e == nil {
+		return ""
+	}
+	return e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectType) UnmarshalJSON(data []byte) error {
+	var valueEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum"
+		e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum = valueEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum
+		return nil
+	}
+	var valueEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum
+	if err := json.Unmarshal(data, &valueEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum); err == nil {
+		e.typ = "EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum"
+		e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum = valueEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e EventStreamCloudEventRoleUpdatedPreviousObjectType) MarshalJSON() ([]byte, error) {
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum != "" {
+		return json.Marshal(e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedPreviousObjectTypeVisitor interface {
+	VisitEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum(EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum) error
+	VisitEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum(EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum) error
+}
+
+func (e *EventStreamCloudEventRoleUpdatedPreviousObjectType) Accept(visitor EventStreamCloudEventRoleUpdatedPreviousObjectTypeVisitor) error {
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedPreviousObjectType0Enum(e.EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum)
+	}
+	if e.typ == "EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum" || e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum != "" {
+		return visitor.VisitEventStreamCloudEventRoleUpdatedPreviousObjectType1Enum(e.EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+type EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedPreviousObjectType0EnumTenant EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum = "tenant"
+)
+
+func NewEventStreamCloudEventRoleUpdatedPreviousObjectType0EnumFromString(s string) (EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum, error) {
+	switch s {
+	case "tenant":
+		return EventStreamCloudEventRoleUpdatedPreviousObjectType0EnumTenant, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum) Ptr() *EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum {
+	return &e
+}
+
+type EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum string
+
+const (
+	EventStreamCloudEventRoleUpdatedPreviousObjectType1EnumOrganization EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum = "organization"
+)
+
+func NewEventStreamCloudEventRoleUpdatedPreviousObjectType1EnumFromString(s string) (EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum, error) {
+	switch s {
+	case "organization":
+		return EventStreamCloudEventRoleUpdatedPreviousObjectType1EnumOrganization, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum) Ptr() *EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum {
+	return &e
+}
 
 // The version of the CloudEvents specification which the event uses.
 type EventStreamCloudEventSpecVersionEnum string
@@ -127833,6 +134645,2156 @@ func (e *EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialUserI
 type EventStreamCloudEventUserDeletedPreviousObjectUserMetadata = map[string]any
 
 var (
+	eventStreamCloudEventUserRoleAssignedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for user.role.assigned.
+type EventStreamCloudEventUserRoleAssigned struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                           `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventUserRoleAssignedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) GetEvent() *EventStreamCloudEventUserRoleAssignedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssigned) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventUserRoleAssignedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssigned) SetEvent(event *EventStreamCloudEventUserRoleAssignedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventUserRoleAssignedFieldEvent)
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssigned
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssigned(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssigned
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssigned) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a role is assigned to a user at tenant level.
+type EventStreamCloudEventUserRoleAssignedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum                    `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                                  `json:"time" url:"time"`
+	Data *EventStreamCloudEventUserRoleAssignedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetType() EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetData() *EventStreamCloudEventUserRoleAssignedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetType(type_ EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetData(data *EventStreamCloudEventUserRoleAssignedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventUserRoleAssignedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleAssignedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventUserRoleAssignedCloudEventTypeEnumUserRoleAssigned EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum = "user.role.assigned"
+)
+
+func NewEventStreamCloudEventUserRoleAssignedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum, error) {
+	switch s {
+	case "user.role.assigned":
+		return EventStreamCloudEventUserRoleAssignedCloudEventTypeEnumUserRoleAssigned, nil
+	}
+	var t EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum) Ptr() *EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventUserRoleAssignedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventUserRoleAssignedData struct {
+	Object         *EventStreamCloudEventUserRoleAssignedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventUserRoleAssignedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                        `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) GetObject() *EventStreamCloudEventUserRoleAssignedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) GetPreviousObject() EventStreamCloudEventUserRoleAssignedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventUserRoleAssignedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedData) SetObject(object *EventStreamCloudEventUserRoleAssignedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventUserRoleAssignedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedData) SetPreviousObject(previousObject *EventStreamCloudEventUserRoleAssignedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventUserRoleAssignedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventUserRoleAssignedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssignedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedObjectFieldUser = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedObjectFieldRole = big.NewInt(1 << 1)
+)
+
+// The event content.
+type EventStreamCloudEventUserRoleAssignedObject struct {
+	User *EventStreamCloudEventUserRoleAssignedObjectUser `json:"user" url:"user"`
+	Role *EventStreamCloudEventUserRoleAssignedObjectRole `json:"role" url:"role"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) GetUser() *EventStreamCloudEventUserRoleAssignedObjectUser {
+	if e == nil {
+		return nil
+	}
+	return e.User
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) GetRole() *EventStreamCloudEventUserRoleAssignedObjectRole {
+	if e == nil {
+		return nil
+	}
+	return e.Role
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedObject) SetUser(user *EventStreamCloudEventUserRoleAssignedObjectUser) {
+	e.User = user
+	e.require(eventStreamCloudEventUserRoleAssignedObjectFieldUser)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedObject) SetRole(role *EventStreamCloudEventUserRoleAssignedObjectRole) {
+	e.Role = role
+	e.require(eventStreamCloudEventUserRoleAssignedObjectFieldRole)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssignedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedObjectRoleFieldID   = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedObjectRoleFieldName = big.NewInt(1 << 1)
+)
+
+// The role that was assigned or removed.
+type EventStreamCloudEventUserRoleAssignedObjectRole struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleAssignedObjectRoleFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventUserRoleAssignedObjectRoleFieldName)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssignedObjectRole
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedObjectRole(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedObjectRole
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectRole) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedObjectUserFieldUserID = big.NewInt(1 << 0)
+)
+
+// The user to whom the role is assigned or from whom it was removed.
+type EventStreamCloudEventUserRoleAssignedObjectUser struct {
+	// ID of the user which can be used when interacting with other APIs.
+	UserID string `json:"user_id" url:"user_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	ExtraProperties map[string]interface{} `json:"-" url:"-"`
+
+	rawJSON json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) GetUserID() string {
+	if e == nil {
+		return ""
+	}
+	return e.UserID
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.ExtraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) SetUserID(userID string) {
+	e.UserID = userID
+	e.require(eventStreamCloudEventUserRoleAssignedObjectUserFieldUserID)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleAssignedObjectUser
+	var unmarshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedObjectUser(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.ExtraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedObjectUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, e.ExtraProperties)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedObjectUser) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedPreviousObjectFieldUser = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedPreviousObjectFieldRole = big.NewInt(1 << 1)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventUserRoleAssignedPreviousObject struct {
+	User *EventStreamCloudEventUserRoleAssignedPreviousObjectUser `json:"user" url:"user"`
+	Role *EventStreamCloudEventUserRoleAssignedPreviousObjectRole `json:"role" url:"role"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) GetUser() *EventStreamCloudEventUserRoleAssignedPreviousObjectUser {
+	if e == nil {
+		return nil
+	}
+	return e.User
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) GetRole() *EventStreamCloudEventUserRoleAssignedPreviousObjectRole {
+	if e == nil {
+		return nil
+	}
+	return e.Role
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) SetUser(user *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) {
+	e.User = user
+	e.require(eventStreamCloudEventUserRoleAssignedPreviousObjectFieldUser)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) SetRole(role *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) {
+	e.Role = role
+	e.require(eventStreamCloudEventUserRoleAssignedPreviousObjectFieldRole)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssignedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedPreviousObjectRoleFieldID   = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleAssignedPreviousObjectRoleFieldName = big.NewInt(1 << 1)
+)
+
+// The role that was assigned or removed.
+type EventStreamCloudEventUserRoleAssignedPreviousObjectRole struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleAssignedPreviousObjectRoleFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventUserRoleAssignedPreviousObjectRoleFieldName)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleAssignedPreviousObjectRole
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedPreviousObjectRole(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedPreviousObjectRole
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectRole) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleAssignedPreviousObjectUserFieldUserID = big.NewInt(1 << 0)
+)
+
+// The user to whom the role is assigned or from whom it was removed.
+type EventStreamCloudEventUserRoleAssignedPreviousObjectUser struct {
+	// ID of the user which can be used when interacting with other APIs.
+	UserID string `json:"user_id" url:"user_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	ExtraProperties map[string]interface{} `json:"-" url:"-"`
+
+	rawJSON json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) GetUserID() string {
+	if e == nil {
+		return ""
+	}
+	return e.UserID
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.ExtraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) SetUserID(userID string) {
+	e.UserID = userID
+	e.require(eventStreamCloudEventUserRoleAssignedPreviousObjectUserFieldUserID)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleAssignedPreviousObjectUser
+	var unmarshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleAssignedPreviousObjectUser(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.ExtraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleAssignedPreviousObjectUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, e.ExtraProperties)
+}
+
+func (e *EventStreamCloudEventUserRoleAssignedPreviousObjectUser) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedFieldOffset = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedFieldEvent  = big.NewInt(1 << 1)
+)
+
+// SSE message for user.role.deleted.
+type EventStreamCloudEventUserRoleDeleted struct {
+	// Opaque cursor representing position in the stream. Pass as the `from` query parameter to resume.
+	Offset string                                          `json:"offset" url:"offset"`
+	Event  *EventStreamCloudEventUserRoleDeletedCloudEvent `json:"event" url:"event"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) GetOffset() string {
+	if e == nil {
+		return ""
+	}
+	return e.Offset
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) GetEvent() *EventStreamCloudEventUserRoleDeletedCloudEvent {
+	if e == nil {
+		return nil
+	}
+	return e.Event
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetOffset sets the Offset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeleted) SetOffset(offset string) {
+	e.Offset = offset
+	e.require(eventStreamCloudEventUserRoleDeletedFieldOffset)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeleted) SetEvent(event *EventStreamCloudEventUserRoleDeletedCloudEvent) {
+	e.Event = event
+	e.require(eventStreamCloudEventUserRoleDeletedFieldEvent)
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeleted
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeleted(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeleted
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeleted) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldSpecversion = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldType        = big.NewInt(1 << 1)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldSource      = big.NewInt(1 << 2)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldID          = big.NewInt(1 << 3)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldTime        = big.NewInt(1 << 4)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldData        = big.NewInt(1 << 5)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Tenant    = big.NewInt(1 << 6)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Stream    = big.NewInt(1 << 7)
+	eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Purpose   = big.NewInt(1 << 8)
+)
+
+// Represents an event that occurs when a role is removed from a user at tenant level.
+type EventStreamCloudEventUserRoleDeletedCloudEvent struct {
+	Specversion EventStreamCloudEventSpecVersionEnum                   `json:"specversion" url:"specversion"`
+	Type        EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum `json:"type" url:"type"`
+	// The source of the event. This will take the form 'urn:auth0:<tenant>.<domain>'.
+	Source string `json:"source" url:"source"`
+	// A unique identifier for the event.
+	ID string `json:"id" url:"id"`
+	// An ISO-8601 timestamp indicating when the event physically occurred.
+	Time time.Time                                 `json:"time" url:"time"`
+	Data *EventStreamCloudEventUserRoleDeletedData `json:"data" url:"data"`
+	// The auth0 tenant ID to which the event is associated.
+	A0Tenant string `json:"a0tenant" url:"a0tenant"`
+	// The auth0 event stream ID of the stream the event was delivered on.
+	// Present when the event is delivered via an event stream; omitted when
+	// events are retrieved via the Events API (GET /api/v2/events).
+	A0Stream  *string                             `json:"a0stream,omitempty" url:"a0stream,omitempty"`
+	A0Purpose *EventStreamCloudEventA0PurposeEnum `json:"a0purpose,omitempty" url:"a0purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetSpecversion() EventStreamCloudEventSpecVersionEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Specversion
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetType() EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetSource() string {
+	if e == nil {
+		return ""
+	}
+	return e.Source
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetTime() time.Time {
+	if e == nil {
+		return time.Time{}
+	}
+	return e.Time
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetData() *EventStreamCloudEventUserRoleDeletedData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetA0Tenant() string {
+	if e == nil {
+		return ""
+	}
+	return e.A0Tenant
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetA0Stream() string {
+	if e == nil || e.A0Stream == nil {
+		return ""
+	}
+	return *e.A0Stream
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetA0Purpose() EventStreamCloudEventA0PurposeEnum {
+	if e == nil || e.A0Purpose == nil {
+		return ""
+	}
+	return *e.A0Purpose
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSpecversion sets the Specversion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetSpecversion(specversion EventStreamCloudEventSpecVersionEnum) {
+	e.Specversion = specversion
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldSpecversion)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetType(type_ EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum) {
+	e.Type = type_
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldType)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetSource(source string) {
+	e.Source = source
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldSource)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldID)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetTime(time time.Time) {
+	e.Time = time
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldTime)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetData(data *EventStreamCloudEventUserRoleDeletedData) {
+	e.Data = data
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldData)
+}
+
+// SetA0Tenant sets the A0Tenant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetA0Tenant(a0Tenant string) {
+	e.A0Tenant = a0Tenant
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Tenant)
+}
+
+// SetA0Stream sets the A0Stream field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetA0Stream(a0Stream *string) {
+	e.A0Stream = a0Stream
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Stream)
+}
+
+// SetA0Purpose sets the A0Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) SetA0Purpose(a0Purpose *EventStreamCloudEventA0PurposeEnum) {
+	e.A0Purpose = a0Purpose
+	e.require(eventStreamCloudEventUserRoleDeletedCloudEventFieldA0Purpose)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleDeletedCloudEvent
+	var unmarshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedCloudEvent(unmarshaler.embed)
+	e.Time = unmarshaler.Time.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedCloudEvent
+	var marshaler = struct {
+		embed
+		Time *internal.DateTime `json:"time"`
+	}{
+		embed: embed(*e),
+		Time:  internal.NewDateTime(e.Time),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedCloudEvent) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The type of the event which has happened.
+type EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum string
+
+const (
+	EventStreamCloudEventUserRoleDeletedCloudEventTypeEnumUserRoleDeleted EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum = "user.role.deleted"
+)
+
+func NewEventStreamCloudEventUserRoleDeletedCloudEventTypeEnumFromString(s string) (EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum, error) {
+	switch s {
+	case "user.role.deleted":
+		return EventStreamCloudEventUserRoleDeletedCloudEventTypeEnumUserRoleDeleted, nil
+	}
+	var t EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum) Ptr() *EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum {
+	return &e
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedDataFieldObject         = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedDataFieldPreviousObject = big.NewInt(1 << 1)
+	eventStreamCloudEventUserRoleDeletedDataFieldContext        = big.NewInt(1 << 2)
+)
+
+// The event payload.
+type EventStreamCloudEventUserRoleDeletedData struct {
+	Object         *EventStreamCloudEventUserRoleDeletedObject         `json:"object" url:"object"`
+	PreviousObject *EventStreamCloudEventUserRoleDeletedPreviousObject `json:"previous_object,omitempty" url:"previous_object,omitempty"`
+	Context        *EventStreamCloudEventContext                       `json:"context,omitempty" url:"context,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) GetObject() *EventStreamCloudEventUserRoleDeletedObject {
+	if e == nil {
+		return nil
+	}
+	return e.Object
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) GetPreviousObject() EventStreamCloudEventUserRoleDeletedPreviousObject {
+	if e == nil || e.PreviousObject == nil {
+		return EventStreamCloudEventUserRoleDeletedPreviousObject{}
+	}
+	return *e.PreviousObject
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) GetContext() EventStreamCloudEventContext {
+	if e == nil || e.Context == nil {
+		return EventStreamCloudEventContext{}
+	}
+	return *e.Context
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedData) SetObject(object *EventStreamCloudEventUserRoleDeletedObject) {
+	e.Object = object
+	e.require(eventStreamCloudEventUserRoleDeletedDataFieldObject)
+}
+
+// SetPreviousObject sets the PreviousObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedData) SetPreviousObject(previousObject *EventStreamCloudEventUserRoleDeletedPreviousObject) {
+	e.PreviousObject = previousObject
+	e.require(eventStreamCloudEventUserRoleDeletedDataFieldPreviousObject)
+}
+
+// SetContext sets the Context field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedData) SetContext(context *EventStreamCloudEventContext) {
+	e.Context = context
+	e.require(eventStreamCloudEventUserRoleDeletedDataFieldContext)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeletedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedObjectFieldUser = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedObjectFieldRole = big.NewInt(1 << 1)
+)
+
+// The event content.
+type EventStreamCloudEventUserRoleDeletedObject struct {
+	User *EventStreamCloudEventUserRoleDeletedObjectUser `json:"user" url:"user"`
+	Role *EventStreamCloudEventUserRoleDeletedObjectRole `json:"role" url:"role"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) GetUser() *EventStreamCloudEventUserRoleDeletedObjectUser {
+	if e == nil {
+		return nil
+	}
+	return e.User
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) GetRole() *EventStreamCloudEventUserRoleDeletedObjectRole {
+	if e == nil {
+		return nil
+	}
+	return e.Role
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedObject) SetUser(user *EventStreamCloudEventUserRoleDeletedObjectUser) {
+	e.User = user
+	e.require(eventStreamCloudEventUserRoleDeletedObjectFieldUser)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedObject) SetRole(role *EventStreamCloudEventUserRoleDeletedObjectRole) {
+	e.Role = role
+	e.require(eventStreamCloudEventUserRoleDeletedObjectFieldRole)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeletedObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedObjectRoleFieldID   = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedObjectRoleFieldName = big.NewInt(1 << 1)
+)
+
+// The role that was assigned or removed.
+type EventStreamCloudEventUserRoleDeletedObjectRole struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleDeletedObjectRoleFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventUserRoleDeletedObjectRoleFieldName)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeletedObjectRole
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedObjectRole(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedObjectRole
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectRole) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedObjectUserFieldUserID = big.NewInt(1 << 0)
+)
+
+// The user to whom the role is assigned or from whom it was removed.
+type EventStreamCloudEventUserRoleDeletedObjectUser struct {
+	// ID of the user which can be used when interacting with other APIs.
+	UserID string `json:"user_id" url:"user_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	ExtraProperties map[string]interface{} `json:"-" url:"-"`
+
+	rawJSON json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) GetUserID() string {
+	if e == nil {
+		return ""
+	}
+	return e.UserID
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.ExtraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) SetUserID(userID string) {
+	e.UserID = userID
+	e.require(eventStreamCloudEventUserRoleDeletedObjectUserFieldUserID)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleDeletedObjectUser
+	var unmarshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedObjectUser(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.ExtraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedObjectUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, e.ExtraProperties)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedObjectUser) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedPreviousObjectFieldUser = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedPreviousObjectFieldRole = big.NewInt(1 << 1)
+)
+
+// The event content as it was prior to the change described by this event, when applicable.
+type EventStreamCloudEventUserRoleDeletedPreviousObject struct {
+	User *EventStreamCloudEventUserRoleDeletedPreviousObjectUser `json:"user" url:"user"`
+	Role *EventStreamCloudEventUserRoleDeletedPreviousObjectRole `json:"role" url:"role"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) GetUser() *EventStreamCloudEventUserRoleDeletedPreviousObjectUser {
+	if e == nil {
+		return nil
+	}
+	return e.User
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) GetRole() *EventStreamCloudEventUserRoleDeletedPreviousObjectRole {
+	if e == nil {
+		return nil
+	}
+	return e.Role
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) SetUser(user *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) {
+	e.User = user
+	e.require(eventStreamCloudEventUserRoleDeletedPreviousObjectFieldUser)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) SetRole(role *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) {
+	e.Role = role
+	e.require(eventStreamCloudEventUserRoleDeletedPreviousObjectFieldRole)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeletedPreviousObject
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedPreviousObject(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedPreviousObject
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObject) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedPreviousObjectRoleFieldID   = big.NewInt(1 << 0)
+	eventStreamCloudEventUserRoleDeletedPreviousObjectRoleFieldName = big.NewInt(1 << 1)
+)
+
+// The role that was assigned or removed.
+type EventStreamCloudEventUserRoleDeletedPreviousObjectRole struct {
+	// The ID of the role.
+	ID string `json:"id" url:"id"`
+	// The name of the role.
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) SetID(id string) {
+	e.ID = id
+	e.require(eventStreamCloudEventUserRoleDeletedPreviousObjectRoleFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) SetName(name string) {
+	e.Name = name
+	e.require(eventStreamCloudEventUserRoleDeletedPreviousObjectRoleFieldName)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) UnmarshalJSON(data []byte) error {
+	type unmarshaler EventStreamCloudEventUserRoleDeletedPreviousObjectRole
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedPreviousObjectRole(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedPreviousObjectRole
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectRole) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	eventStreamCloudEventUserRoleDeletedPreviousObjectUserFieldUserID = big.NewInt(1 << 0)
+)
+
+// The user to whom the role is assigned or from whom it was removed.
+type EventStreamCloudEventUserRoleDeletedPreviousObjectUser struct {
+	// ID of the user which can be used when interacting with other APIs.
+	UserID string `json:"user_id" url:"user_id"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	ExtraProperties map[string]interface{} `json:"-" url:"-"`
+
+	rawJSON json.RawMessage
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) GetUserID() string {
+	if e == nil {
+		return ""
+	}
+	return e.UserID
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.ExtraProperties
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) SetUserID(userID string) {
+	e.UserID = userID
+	e.require(eventStreamCloudEventUserRoleDeletedPreviousObjectUserFieldUserID)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) UnmarshalJSON(data []byte) error {
+	type embed EventStreamCloudEventUserRoleDeletedPreviousObjectUser
+	var unmarshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*e = EventStreamCloudEventUserRoleDeletedPreviousObjectUser(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.ExtraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) MarshalJSON() ([]byte, error) {
+	type embed EventStreamCloudEventUserRoleDeletedPreviousObjectUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, e.ExtraProperties)
+}
+
+func (e *EventStreamCloudEventUserRoleDeletedPreviousObjectUser) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
 	eventStreamCloudEventUserUpdatedFieldOffset = big.NewInt(1 << 0)
 	eventStreamCloudEventUserUpdatedFieldEvent  = big.NewInt(1 << 1)
 )
@@ -134412,6 +143374,9 @@ const (
 	EventStreamSubscribeEventsEventTypeEnumGroupRoleAssigned              EventStreamSubscribeEventsEventTypeEnum = "group.role.assigned"
 	EventStreamSubscribeEventsEventTypeEnumGroupRoleDeleted               EventStreamSubscribeEventsEventTypeEnum = "group.role.deleted"
 	EventStreamSubscribeEventsEventTypeEnumGroupUpdated                   EventStreamSubscribeEventsEventTypeEnum = "group.updated"
+	EventStreamSubscribeEventsEventTypeEnumOrganizationClientAdded        EventStreamSubscribeEventsEventTypeEnum = "organization.client.added"
+	EventStreamSubscribeEventsEventTypeEnumOrganizationClientRemoved      EventStreamSubscribeEventsEventTypeEnum = "organization.client.removed"
+	EventStreamSubscribeEventsEventTypeEnumOrganizationClientUpdated      EventStreamSubscribeEventsEventTypeEnum = "organization.client.updated"
 	EventStreamSubscribeEventsEventTypeEnumOrganizationConnectionAdded    EventStreamSubscribeEventsEventTypeEnum = "organization.connection.added"
 	EventStreamSubscribeEventsEventTypeEnumOrganizationConnectionRemoved  EventStreamSubscribeEventsEventTypeEnum = "organization.connection.removed"
 	EventStreamSubscribeEventsEventTypeEnumOrganizationConnectionUpdated  EventStreamSubscribeEventsEventTypeEnum = "organization.connection.updated"
@@ -134424,8 +143389,13 @@ const (
 	EventStreamSubscribeEventsEventTypeEnumOrganizationMemberRoleAssigned EventStreamSubscribeEventsEventTypeEnum = "organization.member.role.assigned"
 	EventStreamSubscribeEventsEventTypeEnumOrganizationMemberRoleDeleted  EventStreamSubscribeEventsEventTypeEnum = "organization.member.role.deleted"
 	EventStreamSubscribeEventsEventTypeEnumOrganizationUpdated            EventStreamSubscribeEventsEventTypeEnum = "organization.updated"
+	EventStreamSubscribeEventsEventTypeEnumRoleCreated                    EventStreamSubscribeEventsEventTypeEnum = "role.created"
+	EventStreamSubscribeEventsEventTypeEnumRoleDeleted                    EventStreamSubscribeEventsEventTypeEnum = "role.deleted"
+	EventStreamSubscribeEventsEventTypeEnumRoleUpdated                    EventStreamSubscribeEventsEventTypeEnum = "role.updated"
 	EventStreamSubscribeEventsEventTypeEnumUserCreated                    EventStreamSubscribeEventsEventTypeEnum = "user.created"
 	EventStreamSubscribeEventsEventTypeEnumUserDeleted                    EventStreamSubscribeEventsEventTypeEnum = "user.deleted"
+	EventStreamSubscribeEventsEventTypeEnumUserRoleAssigned               EventStreamSubscribeEventsEventTypeEnum = "user.role.assigned"
+	EventStreamSubscribeEventsEventTypeEnumUserRoleDeleted                EventStreamSubscribeEventsEventTypeEnum = "user.role.deleted"
 	EventStreamSubscribeEventsEventTypeEnumUserUpdated                    EventStreamSubscribeEventsEventTypeEnum = "user.updated"
 )
 
@@ -134451,6 +143421,12 @@ func NewEventStreamSubscribeEventsEventTypeEnumFromString(s string) (EventStream
 		return EventStreamSubscribeEventsEventTypeEnumGroupRoleDeleted, nil
 	case "group.updated":
 		return EventStreamSubscribeEventsEventTypeEnumGroupUpdated, nil
+	case "organization.client.added":
+		return EventStreamSubscribeEventsEventTypeEnumOrganizationClientAdded, nil
+	case "organization.client.removed":
+		return EventStreamSubscribeEventsEventTypeEnumOrganizationClientRemoved, nil
+	case "organization.client.updated":
+		return EventStreamSubscribeEventsEventTypeEnumOrganizationClientUpdated, nil
 	case "organization.connection.added":
 		return EventStreamSubscribeEventsEventTypeEnumOrganizationConnectionAdded, nil
 	case "organization.connection.removed":
@@ -134475,10 +143451,20 @@ func NewEventStreamSubscribeEventsEventTypeEnumFromString(s string) (EventStream
 		return EventStreamSubscribeEventsEventTypeEnumOrganizationMemberRoleDeleted, nil
 	case "organization.updated":
 		return EventStreamSubscribeEventsEventTypeEnumOrganizationUpdated, nil
+	case "role.created":
+		return EventStreamSubscribeEventsEventTypeEnumRoleCreated, nil
+	case "role.deleted":
+		return EventStreamSubscribeEventsEventTypeEnumRoleDeleted, nil
+	case "role.updated":
+		return EventStreamSubscribeEventsEventTypeEnumRoleUpdated, nil
 	case "user.created":
 		return EventStreamSubscribeEventsEventTypeEnumUserCreated, nil
 	case "user.deleted":
 		return EventStreamSubscribeEventsEventTypeEnumUserDeleted, nil
+	case "user.role.assigned":
+		return EventStreamSubscribeEventsEventTypeEnumUserRoleAssigned, nil
+	case "user.role.deleted":
+		return EventStreamSubscribeEventsEventTypeEnumUserRoleDeleted, nil
 	case "user.updated":
 		return EventStreamSubscribeEventsEventTypeEnumUserUpdated, nil
 	}
@@ -134503,6 +143489,9 @@ type EventStreamSubscribeEventsResponseContent struct {
 	GroupRoleAssigned              *EventStreamCloudEventGroupRoleAssigned
 	GroupRoleDeleted               *EventStreamCloudEventGroupRoleDeleted
 	GroupUpdated                   *EventStreamCloudEventGroupUpdated
+	OrganizationClientAdded        *EventStreamCloudEventOrgClientAdded
+	OrganizationClientRemoved      *EventStreamCloudEventOrgClientRemoved
+	OrganizationClientUpdated      *EventStreamCloudEventOrgClientUpdated
 	OrganizationConnectionAdded    *EventStreamCloudEventOrgConnectionAdded
 	OrganizationConnectionRemoved  *EventStreamCloudEventOrgConnectionRemoved
 	OrganizationConnectionUpdated  *EventStreamCloudEventOrgConnectionUpdated
@@ -134515,8 +143504,13 @@ type EventStreamSubscribeEventsResponseContent struct {
 	OrganizationMemberRoleAssigned *EventStreamCloudEventOrgMemberRoleAssigned
 	OrganizationMemberRoleDeleted  *EventStreamCloudEventOrgMemberRoleDeleted
 	OrganizationUpdated            *EventStreamCloudEventOrgUpdated
+	RoleCreated                    *EventStreamCloudEventRoleCreated
+	RoleDeleted                    *EventStreamCloudEventRoleDeleted
+	RoleUpdated                    *EventStreamCloudEventRoleUpdated
 	UserCreated                    *EventStreamCloudEventUserCreated
 	UserDeleted                    *EventStreamCloudEventUserDeleted
+	UserRoleAssigned               *EventStreamCloudEventUserRoleAssigned
+	UserRoleDeleted                *EventStreamCloudEventUserRoleDeleted
 	UserUpdated                    *EventStreamCloudEventUserUpdated
 	Error                          *EventStreamCloudEventErrorMessage
 	OffsetOnly                     *EventStreamCloudEventOffsetOnlyMessage
@@ -134599,6 +143593,27 @@ func (e *EventStreamSubscribeEventsResponseContent) GetGroupUpdated() *EventStre
 		return nil
 	}
 	return e.GroupUpdated
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetOrganizationClientAdded() *EventStreamCloudEventOrgClientAdded {
+	if e == nil {
+		return nil
+	}
+	return e.OrganizationClientAdded
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetOrganizationClientRemoved() *EventStreamCloudEventOrgClientRemoved {
+	if e == nil {
+		return nil
+	}
+	return e.OrganizationClientRemoved
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetOrganizationClientUpdated() *EventStreamCloudEventOrgClientUpdated {
+	if e == nil {
+		return nil
+	}
+	return e.OrganizationClientUpdated
 }
 
 func (e *EventStreamSubscribeEventsResponseContent) GetOrganizationConnectionAdded() *EventStreamCloudEventOrgConnectionAdded {
@@ -134685,6 +143700,27 @@ func (e *EventStreamSubscribeEventsResponseContent) GetOrganizationUpdated() *Ev
 	return e.OrganizationUpdated
 }
 
+func (e *EventStreamSubscribeEventsResponseContent) GetRoleCreated() *EventStreamCloudEventRoleCreated {
+	if e == nil {
+		return nil
+	}
+	return e.RoleCreated
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetRoleDeleted() *EventStreamCloudEventRoleDeleted {
+	if e == nil {
+		return nil
+	}
+	return e.RoleDeleted
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetRoleUpdated() *EventStreamCloudEventRoleUpdated {
+	if e == nil {
+		return nil
+	}
+	return e.RoleUpdated
+}
+
 func (e *EventStreamSubscribeEventsResponseContent) GetUserCreated() *EventStreamCloudEventUserCreated {
 	if e == nil {
 		return nil
@@ -134697,6 +143733,20 @@ func (e *EventStreamSubscribeEventsResponseContent) GetUserDeleted() *EventStrea
 		return nil
 	}
 	return e.UserDeleted
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetUserRoleAssigned() *EventStreamCloudEventUserRoleAssigned {
+	if e == nil {
+		return nil
+	}
+	return e.UserRoleAssigned
+}
+
+func (e *EventStreamSubscribeEventsResponseContent) GetUserRoleDeleted() *EventStreamCloudEventUserRoleDeleted {
+	if e == nil {
+		return nil
+	}
+	return e.UserRoleDeleted
 }
 
 func (e *EventStreamSubscribeEventsResponseContent) GetUserUpdated() *EventStreamCloudEventUserUpdated {
@@ -134792,6 +143842,24 @@ func (e *EventStreamSubscribeEventsResponseContent) UnmarshalJSON(data []byte) e
 			return err
 		}
 		e.GroupUpdated = value
+	case "organization.client.added":
+		value := new(EventStreamCloudEventOrgClientAdded)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.OrganizationClientAdded = value
+	case "organization.client.removed":
+		value := new(EventStreamCloudEventOrgClientRemoved)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.OrganizationClientRemoved = value
+	case "organization.client.updated":
+		value := new(EventStreamCloudEventOrgClientUpdated)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.OrganizationClientUpdated = value
 	case "organization.connection.added":
 		value := new(EventStreamCloudEventOrgConnectionAdded)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -134864,6 +143932,24 @@ func (e *EventStreamSubscribeEventsResponseContent) UnmarshalJSON(data []byte) e
 			return err
 		}
 		e.OrganizationUpdated = value
+	case "role.created":
+		value := new(EventStreamCloudEventRoleCreated)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.RoleCreated = value
+	case "role.deleted":
+		value := new(EventStreamCloudEventRoleDeleted)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.RoleDeleted = value
+	case "role.updated":
+		value := new(EventStreamCloudEventRoleUpdated)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.RoleUpdated = value
 	case "user.created":
 		value := new(EventStreamCloudEventUserCreated)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -134876,6 +143962,18 @@ func (e *EventStreamSubscribeEventsResponseContent) UnmarshalJSON(data []byte) e
 			return err
 		}
 		e.UserDeleted = value
+	case "user.role.assigned":
+		value := new(EventStreamCloudEventUserRoleAssigned)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.UserRoleAssigned = value
+	case "user.role.deleted":
+		value := new(EventStreamCloudEventUserRoleDeleted)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.UserRoleDeleted = value
 	case "user.updated":
 		value := new(EventStreamCloudEventUserUpdated)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -134933,6 +144031,15 @@ func (e EventStreamSubscribeEventsResponseContent) MarshalJSON() ([]byte, error)
 	if e.GroupUpdated != nil {
 		return internal.MarshalJSONWithExtraProperty(e.GroupUpdated, "type", "group.updated")
 	}
+	if e.OrganizationClientAdded != nil {
+		return internal.MarshalJSONWithExtraProperty(e.OrganizationClientAdded, "type", "organization.client.added")
+	}
+	if e.OrganizationClientRemoved != nil {
+		return internal.MarshalJSONWithExtraProperty(e.OrganizationClientRemoved, "type", "organization.client.removed")
+	}
+	if e.OrganizationClientUpdated != nil {
+		return internal.MarshalJSONWithExtraProperty(e.OrganizationClientUpdated, "type", "organization.client.updated")
+	}
 	if e.OrganizationConnectionAdded != nil {
 		return internal.MarshalJSONWithExtraProperty(e.OrganizationConnectionAdded, "type", "organization.connection.added")
 	}
@@ -134969,11 +144076,26 @@ func (e EventStreamSubscribeEventsResponseContent) MarshalJSON() ([]byte, error)
 	if e.OrganizationUpdated != nil {
 		return internal.MarshalJSONWithExtraProperty(e.OrganizationUpdated, "type", "organization.updated")
 	}
+	if e.RoleCreated != nil {
+		return internal.MarshalJSONWithExtraProperty(e.RoleCreated, "type", "role.created")
+	}
+	if e.RoleDeleted != nil {
+		return internal.MarshalJSONWithExtraProperty(e.RoleDeleted, "type", "role.deleted")
+	}
+	if e.RoleUpdated != nil {
+		return internal.MarshalJSONWithExtraProperty(e.RoleUpdated, "type", "role.updated")
+	}
 	if e.UserCreated != nil {
 		return internal.MarshalJSONWithExtraProperty(e.UserCreated, "type", "user.created")
 	}
 	if e.UserDeleted != nil {
 		return internal.MarshalJSONWithExtraProperty(e.UserDeleted, "type", "user.deleted")
+	}
+	if e.UserRoleAssigned != nil {
+		return internal.MarshalJSONWithExtraProperty(e.UserRoleAssigned, "type", "user.role.assigned")
+	}
+	if e.UserRoleDeleted != nil {
+		return internal.MarshalJSONWithExtraProperty(e.UserRoleDeleted, "type", "user.role.deleted")
 	}
 	if e.UserUpdated != nil {
 		return internal.MarshalJSONWithExtraProperty(e.UserUpdated, "type", "user.updated")
@@ -135001,6 +144123,9 @@ type EventStreamSubscribeEventsResponseContentVisitor interface {
 	VisitGroupRoleAssigned(*EventStreamCloudEventGroupRoleAssigned) error
 	VisitGroupRoleDeleted(*EventStreamCloudEventGroupRoleDeleted) error
 	VisitGroupUpdated(*EventStreamCloudEventGroupUpdated) error
+	VisitOrganizationClientAdded(*EventStreamCloudEventOrgClientAdded) error
+	VisitOrganizationClientRemoved(*EventStreamCloudEventOrgClientRemoved) error
+	VisitOrganizationClientUpdated(*EventStreamCloudEventOrgClientUpdated) error
 	VisitOrganizationConnectionAdded(*EventStreamCloudEventOrgConnectionAdded) error
 	VisitOrganizationConnectionRemoved(*EventStreamCloudEventOrgConnectionRemoved) error
 	VisitOrganizationConnectionUpdated(*EventStreamCloudEventOrgConnectionUpdated) error
@@ -135013,8 +144138,13 @@ type EventStreamSubscribeEventsResponseContentVisitor interface {
 	VisitOrganizationMemberRoleAssigned(*EventStreamCloudEventOrgMemberRoleAssigned) error
 	VisitOrganizationMemberRoleDeleted(*EventStreamCloudEventOrgMemberRoleDeleted) error
 	VisitOrganizationUpdated(*EventStreamCloudEventOrgUpdated) error
+	VisitRoleCreated(*EventStreamCloudEventRoleCreated) error
+	VisitRoleDeleted(*EventStreamCloudEventRoleDeleted) error
+	VisitRoleUpdated(*EventStreamCloudEventRoleUpdated) error
 	VisitUserCreated(*EventStreamCloudEventUserCreated) error
 	VisitUserDeleted(*EventStreamCloudEventUserDeleted) error
+	VisitUserRoleAssigned(*EventStreamCloudEventUserRoleAssigned) error
+	VisitUserRoleDeleted(*EventStreamCloudEventUserRoleDeleted) error
 	VisitUserUpdated(*EventStreamCloudEventUserUpdated) error
 	VisitError(*EventStreamCloudEventErrorMessage) error
 	VisitOffsetOnly(*EventStreamCloudEventOffsetOnlyMessage) error
@@ -135050,6 +144180,15 @@ func (e *EventStreamSubscribeEventsResponseContent) Accept(visitor EventStreamSu
 	}
 	if e.GroupUpdated != nil {
 		return visitor.VisitGroupUpdated(e.GroupUpdated)
+	}
+	if e.OrganizationClientAdded != nil {
+		return visitor.VisitOrganizationClientAdded(e.OrganizationClientAdded)
+	}
+	if e.OrganizationClientRemoved != nil {
+		return visitor.VisitOrganizationClientRemoved(e.OrganizationClientRemoved)
+	}
+	if e.OrganizationClientUpdated != nil {
+		return visitor.VisitOrganizationClientUpdated(e.OrganizationClientUpdated)
 	}
 	if e.OrganizationConnectionAdded != nil {
 		return visitor.VisitOrganizationConnectionAdded(e.OrganizationConnectionAdded)
@@ -135087,11 +144226,26 @@ func (e *EventStreamSubscribeEventsResponseContent) Accept(visitor EventStreamSu
 	if e.OrganizationUpdated != nil {
 		return visitor.VisitOrganizationUpdated(e.OrganizationUpdated)
 	}
+	if e.RoleCreated != nil {
+		return visitor.VisitRoleCreated(e.RoleCreated)
+	}
+	if e.RoleDeleted != nil {
+		return visitor.VisitRoleDeleted(e.RoleDeleted)
+	}
+	if e.RoleUpdated != nil {
+		return visitor.VisitRoleUpdated(e.RoleUpdated)
+	}
 	if e.UserCreated != nil {
 		return visitor.VisitUserCreated(e.UserCreated)
 	}
 	if e.UserDeleted != nil {
 		return visitor.VisitUserDeleted(e.UserDeleted)
+	}
+	if e.UserRoleAssigned != nil {
+		return visitor.VisitUserRoleAssigned(e.UserRoleAssigned)
+	}
+	if e.UserRoleDeleted != nil {
+		return visitor.VisitUserRoleDeleted(e.UserRoleDeleted)
 	}
 	if e.UserUpdated != nil {
 		return visitor.VisitUserUpdated(e.UserUpdated)
@@ -135140,6 +144294,15 @@ func (e *EventStreamSubscribeEventsResponseContent) validate() error {
 	if e.GroupUpdated != nil {
 		fields = append(fields, "group.updated")
 	}
+	if e.OrganizationClientAdded != nil {
+		fields = append(fields, "organization.client.added")
+	}
+	if e.OrganizationClientRemoved != nil {
+		fields = append(fields, "organization.client.removed")
+	}
+	if e.OrganizationClientUpdated != nil {
+		fields = append(fields, "organization.client.updated")
+	}
 	if e.OrganizationConnectionAdded != nil {
 		fields = append(fields, "organization.connection.added")
 	}
@@ -135176,11 +144339,26 @@ func (e *EventStreamSubscribeEventsResponseContent) validate() error {
 	if e.OrganizationUpdated != nil {
 		fields = append(fields, "organization.updated")
 	}
+	if e.RoleCreated != nil {
+		fields = append(fields, "role.created")
+	}
+	if e.RoleDeleted != nil {
+		fields = append(fields, "role.deleted")
+	}
+	if e.RoleUpdated != nil {
+		fields = append(fields, "role.updated")
+	}
 	if e.UserCreated != nil {
 		fields = append(fields, "user.created")
 	}
 	if e.UserDeleted != nil {
 		fields = append(fields, "user.deleted")
+	}
+	if e.UserRoleAssigned != nil {
+		fields = append(fields, "user.role.assigned")
+	}
+	if e.UserRoleDeleted != nil {
+		fields = append(fields, "user.role.deleted")
 	}
 	if e.UserUpdated != nil {
 		fields = append(fields, "user.updated")

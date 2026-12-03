@@ -6429,6 +6429,7 @@ var (
 	clientAuthenticationMethodFieldPrivateKeyJwt           = big.NewInt(1 << 0)
 	clientAuthenticationMethodFieldTLSClientAuth           = big.NewInt(1 << 1)
 	clientAuthenticationMethodFieldSelfSignedTLSClientAuth = big.NewInt(1 << 2)
+	clientAuthenticationMethodFieldWorkloadFederation      = big.NewInt(1 << 3)
 )
 
 // Defines client authentication methods.
@@ -6436,6 +6437,7 @@ type ClientAuthenticationMethod struct {
 	PrivateKeyJwt           *ClientAuthenticationMethodPrivateKeyJwt           `json:"private_key_jwt,omitempty" url:"private_key_jwt,omitempty"`
 	TLSClientAuth           *ClientAuthenticationMethodTLSClientAuth           `json:"tls_client_auth,omitempty" url:"tls_client_auth,omitempty"`
 	SelfSignedTLSClientAuth *ClientAuthenticationMethodSelfSignedTLSClientAuth `json:"self_signed_tls_client_auth,omitempty" url:"self_signed_tls_client_auth,omitempty"`
+	WorkloadFederation      *ClientAuthenticationMethodWorkloadFederation      `json:"workload_federation,omitempty" url:"workload_federation,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6463,6 +6465,13 @@ func (c *ClientAuthenticationMethod) GetSelfSignedTLSClientAuth() ClientAuthenti
 		return ClientAuthenticationMethodSelfSignedTLSClientAuth{}
 	}
 	return *c.SelfSignedTLSClientAuth
+}
+
+func (c *ClientAuthenticationMethod) GetWorkloadFederation() ClientAuthenticationMethodWorkloadFederation {
+	if c == nil || c.WorkloadFederation == nil {
+		return ClientAuthenticationMethodWorkloadFederation{}
+	}
+	return *c.WorkloadFederation
 }
 
 func (c *ClientAuthenticationMethod) GetExtraProperties() map[string]interface{} {
@@ -6500,6 +6509,13 @@ func (c *ClientAuthenticationMethod) SetTLSClientAuth(tlsClientAuth *ClientAuthe
 func (c *ClientAuthenticationMethod) SetSelfSignedTLSClientAuth(selfSignedTLSClientAuth *ClientAuthenticationMethodSelfSignedTLSClientAuth) {
 	c.SelfSignedTLSClientAuth = selfSignedTLSClientAuth
 	c.require(clientAuthenticationMethodFieldSelfSignedTLSClientAuth)
+}
+
+// SetWorkloadFederation sets the WorkloadFederation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientAuthenticationMethod) SetWorkloadFederation(workloadFederation *ClientAuthenticationMethodWorkloadFederation) {
+	c.WorkloadFederation = workloadFederation
+	c.require(clientAuthenticationMethodFieldWorkloadFederation)
 }
 
 func (c *ClientAuthenticationMethod) UnmarshalJSON(data []byte) error {
@@ -6814,6 +6830,217 @@ func (c *ClientAuthenticationMethodTLSClientAuth) String() string {
 // A list of unique and previously created credential IDs enabled on the client for CA-based mTLS authentication.
 type ClientAuthenticationMethodTLSClientAuthCredentials = []*CredentialID
 
+var (
+	clientAuthenticationMethodWorkloadFederationFieldIssuerID = big.NewInt(1 << 0)
+	clientAuthenticationMethodWorkloadFederationFieldRules    = big.NewInt(1 << 1)
+)
+
+// Defines the workload_federation client authentication method. If this property is defined, the client is enabled to use the Workload Federation authentication method. It can only be set when the client is created, and the authentication method cannot be changed afterwards. Its issuer_id and rules can be updated, provided that rules are not set without an issuer_id and all rule claims are mapped by the referenced issuer
+type ClientAuthenticationMethodWorkloadFederation struct {
+	// The ID of the workload identity issuer this client trusts. Must reference an existing workload identity issuer in the tenant.
+	IssuerID *string                                            `json:"issuer_id,omitempty" url:"issuer_id,omitempty"`
+	Rules    *ClientAuthenticationMethodWorkloadFederationRules `json:"rules,omitempty" url:"rules,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) GetIssuerID() string {
+	if c == nil || c.IssuerID == nil {
+		return ""
+	}
+	return *c.IssuerID
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) GetRules() ClientAuthenticationMethodWorkloadFederationRules {
+	if c == nil || c.Rules == nil {
+		return nil
+	}
+	return *c.Rules
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetIssuerID sets the IssuerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientAuthenticationMethodWorkloadFederation) SetIssuerID(issuerID *string) {
+	c.IssuerID = issuerID
+	c.require(clientAuthenticationMethodWorkloadFederationFieldIssuerID)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientAuthenticationMethodWorkloadFederation) SetRules(rules *ClientAuthenticationMethodWorkloadFederationRules) {
+	c.Rules = rules
+	c.require(clientAuthenticationMethodWorkloadFederationFieldRules)
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) UnmarshalJSON(data []byte) error {
+	type unmarshaler ClientAuthenticationMethodWorkloadFederation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ClientAuthenticationMethodWorkloadFederation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) MarshalJSON() ([]byte, error) {
+	type embed ClientAuthenticationMethodWorkloadFederation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederation) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	clientAuthenticationMethodWorkloadFederationRuleFieldClaim   = big.NewInt(1 << 0)
+	clientAuthenticationMethodWorkloadFederationRuleFieldPattern = big.NewInt(1 << 1)
+)
+
+type ClientAuthenticationMethodWorkloadFederationRule struct {
+	// The claim this rule checks. Must be a claim the referenced issuer maps.
+	Claim string `json:"claim" url:"claim"`
+	// The value the claim must match. An exact value, or a prefix ending in `*`.
+	Pattern string `json:"pattern" url:"pattern"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) GetClaim() string {
+	if c == nil {
+		return ""
+	}
+	return c.Claim
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) GetPattern() string {
+	if c == nil {
+		return ""
+	}
+	return c.Pattern
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetClaim sets the Claim field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientAuthenticationMethodWorkloadFederationRule) SetClaim(claim string) {
+	c.Claim = claim
+	c.require(clientAuthenticationMethodWorkloadFederationRuleFieldClaim)
+}
+
+// SetPattern sets the Pattern field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientAuthenticationMethodWorkloadFederationRule) SetPattern(pattern string) {
+	c.Pattern = pattern
+	c.require(clientAuthenticationMethodWorkloadFederationRuleFieldPattern)
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) UnmarshalJSON(data []byte) error {
+	type unmarshaler ClientAuthenticationMethodWorkloadFederationRule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ClientAuthenticationMethodWorkloadFederationRule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) MarshalJSON() ([]byte, error) {
+	type embed ClientAuthenticationMethodWorkloadFederationRule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ClientAuthenticationMethodWorkloadFederationRule) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// The rules an incoming token must match to authenticate as this client. Every rule must match. A claim may be used by at most one rule. Requires `issuer_id`.
+type ClientAuthenticationMethodWorkloadFederationRules = []*ClientAuthenticationMethodWorkloadFederationRule
+
 // Defines the compliance level for this client, which may restrict it's capabilities
 type ClientComplianceLevelEnum string
 
@@ -6850,6 +7077,7 @@ var (
 	clientCreateAuthenticationMethodFieldPrivateKeyJwt           = big.NewInt(1 << 0)
 	clientCreateAuthenticationMethodFieldTLSClientAuth           = big.NewInt(1 << 1)
 	clientCreateAuthenticationMethodFieldSelfSignedTLSClientAuth = big.NewInt(1 << 2)
+	clientCreateAuthenticationMethodFieldWorkloadFederation      = big.NewInt(1 << 3)
 )
 
 // Defines client authentication methods.
@@ -6857,6 +7085,7 @@ type ClientCreateAuthenticationMethod struct {
 	PrivateKeyJwt           *ClientCreateAuthenticationMethodPrivateKeyJwt           `json:"private_key_jwt,omitempty" url:"private_key_jwt,omitempty"`
 	TLSClientAuth           *ClientCreateAuthenticationMethodTLSClientAuth           `json:"tls_client_auth,omitempty" url:"tls_client_auth,omitempty"`
 	SelfSignedTLSClientAuth *CreateClientAuthenticationMethodSelfSignedTLSClientAuth `json:"self_signed_tls_client_auth,omitempty" url:"self_signed_tls_client_auth,omitempty"`
+	WorkloadFederation      *ClientCreateAuthenticationMethodWorkloadFederation      `json:"workload_federation,omitempty" url:"workload_federation,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6884,6 +7113,13 @@ func (c *ClientCreateAuthenticationMethod) GetSelfSignedTLSClientAuth() CreateCl
 		return CreateClientAuthenticationMethodSelfSignedTLSClientAuth{}
 	}
 	return *c.SelfSignedTLSClientAuth
+}
+
+func (c *ClientCreateAuthenticationMethod) GetWorkloadFederation() ClientCreateAuthenticationMethodWorkloadFederation {
+	if c == nil || c.WorkloadFederation == nil {
+		return ClientCreateAuthenticationMethodWorkloadFederation{}
+	}
+	return *c.WorkloadFederation
 }
 
 func (c *ClientCreateAuthenticationMethod) GetExtraProperties() map[string]interface{} {
@@ -6921,6 +7157,13 @@ func (c *ClientCreateAuthenticationMethod) SetTLSClientAuth(tlsClientAuth *Clien
 func (c *ClientCreateAuthenticationMethod) SetSelfSignedTLSClientAuth(selfSignedTLSClientAuth *CreateClientAuthenticationMethodSelfSignedTLSClientAuth) {
 	c.SelfSignedTLSClientAuth = selfSignedTLSClientAuth
 	c.require(clientCreateAuthenticationMethodFieldSelfSignedTLSClientAuth)
+}
+
+// SetWorkloadFederation sets the WorkloadFederation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientCreateAuthenticationMethod) SetWorkloadFederation(workloadFederation *ClientCreateAuthenticationMethodWorkloadFederation) {
+	c.WorkloadFederation = workloadFederation
+	c.require(clientCreateAuthenticationMethodFieldWorkloadFederation)
 }
 
 func (c *ClientCreateAuthenticationMethod) UnmarshalJSON(data []byte) error {
@@ -7144,6 +7387,217 @@ func (c *ClientCreateAuthenticationMethodTLSClientAuth) String() string {
 
 // Fully defined credentials that will be enabled on the client for CA-based mTLS authentication.
 type ClientCreateAuthenticationMethodTLSClientAuthCredentials = []*CertificateSubjectDnCredential
+
+var (
+	clientCreateAuthenticationMethodWorkloadFederationFieldIssuerID = big.NewInt(1 << 0)
+	clientCreateAuthenticationMethodWorkloadFederationFieldRules    = big.NewInt(1 << 1)
+)
+
+// Defines the workload_federation client authentication method. If this property is defined, the client is enabled to use the Workload Federation authentication method. It can only be set when the client is created, and the authentication method cannot be changed afterwards. Its issuer_id and rules can be updated, provided that rules are not set without an issuer_id and all rule claims are mapped by the referenced issuer
+type ClientCreateAuthenticationMethodWorkloadFederation struct {
+	// The ID of the workload identity issuer this client trusts. Must reference an existing workload identity issuer in the tenant.
+	IssuerID *string                                                  `json:"issuer_id,omitempty" url:"issuer_id,omitempty"`
+	Rules    *ClientCreateAuthenticationMethodWorkloadFederationRules `json:"rules,omitempty" url:"rules,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) GetIssuerID() string {
+	if c == nil || c.IssuerID == nil {
+		return ""
+	}
+	return *c.IssuerID
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) GetRules() ClientCreateAuthenticationMethodWorkloadFederationRules {
+	if c == nil || c.Rules == nil {
+		return nil
+	}
+	return *c.Rules
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetIssuerID sets the IssuerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) SetIssuerID(issuerID *string) {
+	c.IssuerID = issuerID
+	c.require(clientCreateAuthenticationMethodWorkloadFederationFieldIssuerID)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) SetRules(rules *ClientCreateAuthenticationMethodWorkloadFederationRules) {
+	c.Rules = rules
+	c.require(clientCreateAuthenticationMethodWorkloadFederationFieldRules)
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) UnmarshalJSON(data []byte) error {
+	type unmarshaler ClientCreateAuthenticationMethodWorkloadFederation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ClientCreateAuthenticationMethodWorkloadFederation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) MarshalJSON() ([]byte, error) {
+	type embed ClientCreateAuthenticationMethodWorkloadFederation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederation) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	clientCreateAuthenticationMethodWorkloadFederationRuleFieldClaim   = big.NewInt(1 << 0)
+	clientCreateAuthenticationMethodWorkloadFederationRuleFieldPattern = big.NewInt(1 << 1)
+)
+
+type ClientCreateAuthenticationMethodWorkloadFederationRule struct {
+	// The claim this rule checks. Must be a claim the referenced issuer maps.
+	Claim string `json:"claim" url:"claim"`
+	// The value the claim must match. An exact value, or a prefix ending in `*`.
+	Pattern string `json:"pattern" url:"pattern"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) GetClaim() string {
+	if c == nil {
+		return ""
+	}
+	return c.Claim
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) GetPattern() string {
+	if c == nil {
+		return ""
+	}
+	return c.Pattern
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetClaim sets the Claim field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) SetClaim(claim string) {
+	c.Claim = claim
+	c.require(clientCreateAuthenticationMethodWorkloadFederationRuleFieldClaim)
+}
+
+// SetPattern sets the Pattern field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) SetPattern(pattern string) {
+	c.Pattern = pattern
+	c.require(clientCreateAuthenticationMethodWorkloadFederationRuleFieldPattern)
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) UnmarshalJSON(data []byte) error {
+	type unmarshaler ClientCreateAuthenticationMethodWorkloadFederationRule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ClientCreateAuthenticationMethodWorkloadFederationRule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) MarshalJSON() ([]byte, error) {
+	type embed ClientCreateAuthenticationMethodWorkloadFederationRule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ClientCreateAuthenticationMethodWorkloadFederationRule) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// The rules an incoming token must match to authenticate as this client. Every rule must match. A claim may be used by at most one rule. Requires `issuer_id`.
+type ClientCreateAuthenticationMethodWorkloadFederationRules = []*ClientCreateAuthenticationMethodWorkloadFederationRule
 
 var (
 	clientDefaultOrganizationFieldOrganizationID = big.NewInt(1 << 0)
