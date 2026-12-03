@@ -5334,6 +5334,38 @@ func (c *ConnectionOptionsGoogleOAuth2) GetCalendar() bool {
 	return *c.Calendar
 }
 
+// GetCalendarAddonsExecute returns the CalendarAddonsExecute field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetCalendarAddonsExecute() bool {
+	if c == nil || c.CalendarAddonsExecute == nil {
+		return false
+	}
+	return *c.CalendarAddonsExecute
+}
+
+// GetCalendarEvents returns the CalendarEvents field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetCalendarEvents() bool {
+	if c == nil || c.CalendarEvents == nil {
+		return false
+	}
+	return *c.CalendarEvents
+}
+
+// GetCalendarEventsReadonly returns the CalendarEventsReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetCalendarEventsReadonly() bool {
+	if c == nil || c.CalendarEventsReadonly == nil {
+		return false
+	}
+	return *c.CalendarEventsReadonly
+}
+
+// GetCalendarSettingsReadonly returns the CalendarSettingsReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetCalendarSettingsReadonly() bool {
+	if c == nil || c.CalendarSettingsReadonly == nil {
+		return false
+	}
+	return *c.CalendarSettingsReadonly
+}
+
 // GetChromeWebStore returns the ChromeWebStore field if it's non-nil, zero value otherwise.
 func (c *ConnectionOptionsGoogleOAuth2) GetChromeWebStore() bool {
 	if c == nil || c.ChromeWebStore == nil {
@@ -5366,6 +5398,30 @@ func (c *ConnectionOptionsGoogleOAuth2) GetContacts() bool {
 	return *c.Contacts
 }
 
+// GetContactsNew returns the ContactsNew field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetContactsNew() bool {
+	if c == nil || c.ContactsNew == nil {
+		return false
+	}
+	return *c.ContactsNew
+}
+
+// GetContactsOtherReadonly returns the ContactsOtherReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetContactsOtherReadonly() bool {
+	if c == nil || c.ContactsOtherReadonly == nil {
+		return false
+	}
+	return *c.ContactsOtherReadonly
+}
+
+// GetContactsReadonly returns the ContactsReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetContactsReadonly() bool {
+	if c == nil || c.ContactsReadonly == nil {
+		return false
+	}
+	return *c.ContactsReadonly
+}
+
 // GetContentAPIForShopping returns the ContentAPIForShopping field if it's non-nil, zero value otherwise.
 func (c *ConnectionOptionsGoogleOAuth2) GetContentAPIForShopping() bool {
 	if c == nil || c.ContentAPIForShopping == nil {
@@ -5390,12 +5446,108 @@ func (c *ConnectionOptionsGoogleOAuth2) GetCoordinateReadonly() bool {
 	return *c.CoordinateReadonly
 }
 
+// GetDirectoryReadonly returns the DirectoryReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDirectoryReadonly() bool {
+	if c == nil || c.DirectoryReadonly == nil {
+		return false
+	}
+	return *c.DirectoryReadonly
+}
+
 // GetDocumentList returns the DocumentList field if it's non-nil, zero value otherwise.
 func (c *ConnectionOptionsGoogleOAuth2) GetDocumentList() bool {
 	if c == nil || c.DocumentList == nil {
 		return false
 	}
 	return *c.DocumentList
+}
+
+// GetDrive returns the Drive field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDrive() bool {
+	if c == nil || c.Drive == nil {
+		return false
+	}
+	return *c.Drive
+}
+
+// GetDriveActivity returns the DriveActivity field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveActivity() bool {
+	if c == nil || c.DriveActivity == nil {
+		return false
+	}
+	return *c.DriveActivity
+}
+
+// GetDriveActivityReadonly returns the DriveActivityReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveActivityReadonly() bool {
+	if c == nil || c.DriveActivityReadonly == nil {
+		return false
+	}
+	return *c.DriveActivityReadonly
+}
+
+// GetDriveAppdata returns the DriveAppdata field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveAppdata() bool {
+	if c == nil || c.DriveAppdata == nil {
+		return false
+	}
+	return *c.DriveAppdata
+}
+
+// GetDriveAppsReadonly returns the DriveAppsReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveAppsReadonly() bool {
+	if c == nil || c.DriveAppsReadonly == nil {
+		return false
+	}
+	return *c.DriveAppsReadonly
+}
+
+// GetDriveFile returns the DriveFile field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveFile() bool {
+	if c == nil || c.DriveFile == nil {
+		return false
+	}
+	return *c.DriveFile
+}
+
+// GetDriveMetadata returns the DriveMetadata field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveMetadata() bool {
+	if c == nil || c.DriveMetadata == nil {
+		return false
+	}
+	return *c.DriveMetadata
+}
+
+// GetDriveMetadataReadonly returns the DriveMetadataReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveMetadataReadonly() bool {
+	if c == nil || c.DriveMetadataReadonly == nil {
+		return false
+	}
+	return *c.DriveMetadataReadonly
+}
+
+// GetDrivePhotosReadonly returns the DrivePhotosReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDrivePhotosReadonly() bool {
+	if c == nil || c.DrivePhotosReadonly == nil {
+		return false
+	}
+	return *c.DrivePhotosReadonly
+}
+
+// GetDriveReadonly returns the DriveReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveReadonly() bool {
+	if c == nil || c.DriveReadonly == nil {
+		return false
+	}
+	return *c.DriveReadonly
+}
+
+// GetDriveScripts returns the DriveScripts field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetDriveScripts() bool {
+	if c == nil || c.DriveScripts == nil {
+		return false
+	}
+	return *c.DriveScripts
 }
 
 // GetEmail returns the Email field if it's non-nil, zero value otherwise.
@@ -5406,12 +5558,100 @@ func (c *ConnectionOptionsGoogleOAuth2) GetEmail() bool {
 	return *c.Email
 }
 
+// GetFreeformScopes returns the FreeformScopes field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetFreeformScopes() []string {
+	if c == nil || c.FreeformScopes == nil {
+		return nil
+	}
+	return *c.FreeformScopes
+}
+
 // GetGmail returns the Gmail field if it's non-nil, zero value otherwise.
 func (c *ConnectionOptionsGoogleOAuth2) GetGmail() bool {
 	if c == nil || c.Gmail == nil {
 		return false
 	}
 	return *c.Gmail
+}
+
+// GetGmailCompose returns the GmailCompose field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailCompose() bool {
+	if c == nil || c.GmailCompose == nil {
+		return false
+	}
+	return *c.GmailCompose
+}
+
+// GetGmailInsert returns the GmailInsert field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailInsert() bool {
+	if c == nil || c.GmailInsert == nil {
+		return false
+	}
+	return *c.GmailInsert
+}
+
+// GetGmailLabels returns the GmailLabels field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailLabels() bool {
+	if c == nil || c.GmailLabels == nil {
+		return false
+	}
+	return *c.GmailLabels
+}
+
+// GetGmailMetadata returns the GmailMetadata field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailMetadata() bool {
+	if c == nil || c.GmailMetadata == nil {
+		return false
+	}
+	return *c.GmailMetadata
+}
+
+// GetGmailModify returns the GmailModify field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailModify() bool {
+	if c == nil || c.GmailModify == nil {
+		return false
+	}
+	return *c.GmailModify
+}
+
+// GetGmailNew returns the GmailNew field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailNew() bool {
+	if c == nil || c.GmailNew == nil {
+		return false
+	}
+	return *c.GmailNew
+}
+
+// GetGmailReadonly returns the GmailReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailReadonly() bool {
+	if c == nil || c.GmailReadonly == nil {
+		return false
+	}
+	return *c.GmailReadonly
+}
+
+// GetGmailSend returns the GmailSend field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailSend() bool {
+	if c == nil || c.GmailSend == nil {
+		return false
+	}
+	return *c.GmailSend
+}
+
+// GetGmailSettingsBasic returns the GmailSettingsBasic field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailSettingsBasic() bool {
+	if c == nil || c.GmailSettingsBasic == nil {
+		return false
+	}
+	return *c.GmailSettingsBasic
+}
+
+// GetGmailSettingsSharing returns the GmailSettingsSharing field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetGmailSettingsSharing() bool {
+	if c == nil || c.GmailSettingsSharing == nil {
+		return false
+	}
+	return *c.GmailSettingsSharing
 }
 
 // GetGoogleAffiliateNetwork returns the GoogleAffiliateNetwork field if it's non-nil, zero value otherwise.
@@ -5550,6 +5790,14 @@ func (c *ConnectionOptionsGoogleOAuth2) GetTasks() bool {
 	return *c.Tasks
 }
 
+// GetTasksReadonly returns the TasksReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetTasksReadonly() bool {
+	if c == nil || c.TasksReadonly == nil {
+		return false
+	}
+	return *c.TasksReadonly
+}
+
 // GetUpstreamParams returns the UpstreamParams map if it's non-nil, an empty map otherwise.
 func (c *ConnectionOptionsGoogleOAuth2) GetUpstreamParams() map[string]interface{} {
 	if c == nil || c.UpstreamParams == nil {
@@ -5580,6 +5828,46 @@ func (c *ConnectionOptionsGoogleOAuth2) GetYoutube() bool {
 		return false
 	}
 	return *c.Youtube
+}
+
+// GetYoutubeChannelmembershipsCreator returns the YoutubeChannelmembershipsCreator field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetYoutubeChannelmembershipsCreator() bool {
+	if c == nil || c.YoutubeChannelmembershipsCreator == nil {
+		return false
+	}
+	return *c.YoutubeChannelmembershipsCreator
+}
+
+// GetYoutubeNew returns the YoutubeNew field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetYoutubeNew() bool {
+	if c == nil || c.YoutubeNew == nil {
+		return false
+	}
+	return *c.YoutubeNew
+}
+
+// GetYoutubepartner returns the Youtubepartner field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetYoutubepartner() bool {
+	if c == nil || c.Youtubepartner == nil {
+		return false
+	}
+	return *c.Youtubepartner
+}
+
+// GetYoutubeReadonly returns the YoutubeReadonly field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetYoutubeReadonly() bool {
+	if c == nil || c.YoutubeReadonly == nil {
+		return false
+	}
+	return *c.YoutubeReadonly
+}
+
+// GetYoutubeUpload returns the YoutubeUpload field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsGoogleOAuth2) GetYoutubeUpload() bool {
+	if c == nil || c.YoutubeUpload == nil {
+		return false
+	}
+	return *c.YoutubeUpload
 }
 
 // String returns a string representation of ConnectionOptionsGoogleOAuth2.
