@@ -156,9 +156,7 @@ func (c *Client) Update(
 
 // Example:
 //
-//	request := map[string]any{
-//	    "key": "value",
-//	}
+//	request := &management.ResetPhoneTemplateRequestContent{}
 //	client.Branding.Phone.Templates.Reset(
 //	    context.TODO(),
 //	    "id",
@@ -167,7 +165,7 @@ func (c *Client) Update(
 func (c *Client) Reset(
 	ctx context.Context,
 	id string,
-	request management.ResetPhoneTemplateRequestContent,
+	request *management.ResetPhoneTemplateRequestContent,
 	opts ...option.RequestOption,
 ) (*management.ResetPhoneTemplateResponseContent, error) {
 	response, err := c.WithRawResponse.Reset(

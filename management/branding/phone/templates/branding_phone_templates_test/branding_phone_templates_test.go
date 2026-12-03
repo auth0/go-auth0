@@ -211,9 +211,7 @@ func TestBrandingPhoneTemplatesResetWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := map[string]any{
-		"key": "value",
-	}
+	request := &management.ResetPhoneTemplateRequestContent{}
 	_, invocationErr := client.Branding.Phone.Templates.Reset(
 		context.TODO(),
 		"id",
