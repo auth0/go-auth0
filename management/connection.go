@@ -875,39 +875,78 @@ type ConnectionOptionsGoogleOAuth2 struct {
 
 	AllowedAudiences *[]string `json:"-"`
 
-	Email                  *bool         `json:"email,omitempty" scope:"email"`
-	Profile                *bool         `json:"profile,omitempty" scope:"profile"`
-	Contacts               *bool         `json:"contacts,omitempty" scope:"contacts"`
-	Blogger                *bool         `json:"blogger,omitempty" scope:"blogger"`
-	Calendar               *bool         `json:"calendar,omitempty" scope:"calendar"`
-	Gmail                  *bool         `json:"gmail,omitempty" scope:"gmail"`
-	GooglePlus             *bool         `json:"google_plus,omitempty" scope:"google_plus"`
-	Orkut                  *bool         `json:"orkut,omitempty" scope:"orkut"`
-	PicasaWeb              *bool         `json:"picasa_web,omitempty" scope:"picasa_web"`
-	Tasks                  *bool         `json:"tasks,omitempty" scope:"tasks"`
-	Youtube                *bool         `json:"youtube,omitempty" scope:"youtube"`
-	AdsenseManagement      *bool         `json:"adsense_management,omitempty" scope:"adsense_management"`
-	GoogleAffiliateNetwork *bool         `json:"google_affiliate_network,omitempty" scope:"google_affiliate_network"`
-	Analytics              *bool         `json:"analytics,omitempty" scope:"analytics"`
-	GoogleBooks            *bool         `json:"google_books,omitempty" scope:"google_books"`
-	GoogleCloudStorage     *bool         `json:"google_cloud_storage,omitempty" scope:"google_cloud_storage"`
-	ContentAPIForShopping  *bool         `json:"content_api_for_shopping,omitempty" scope:"content_api_for_shopping"`
-	ChromeWebStore         *bool         `json:"chrome_web_store,omitempty" scope:"chrome_web_store"`
-	DocumentList           *bool         `json:"document_list,omitempty" scope:"document_list"`
-	GoogleDrive            *bool         `json:"google_drive,omitempty" scope:"google_drive"`
-	GoogleDriveFiles       *bool         `json:"google_drive_files,omitempty" scope:"google_drive_files"`
-	LatitudeBest           *bool         `json:"latitude_best,omitempty" scope:"latitude_best"`
-	LatitudeCity           *bool         `json:"latitude_city,omitempty" scope:"latitude_city"`
-	Moderator              *bool         `json:"moderator,omitempty" scope:"moderator"`
-	Sites                  *bool         `json:"sites,omitempty" scope:"sites"`
-	Spreadsheets           *bool         `json:"spreadsheets,omitempty" scope:"spreadsheets"`
-	URLShortener           *bool         `json:"url_shortener,omitempty" scope:"url_shortener"`
-	WebmasterTools         *bool         `json:"webmaster_tools,omitempty" scope:"webmaster_tools"`
-	Coordinate             *bool         `json:"coordinate,omitempty" scope:"coordinate"`
-	CoordinateReadonly     *bool         `json:"coordinate_readonly,omitempty" scope:"coordinate_readonly"`
-	SetUserAttributes      *string       `json:"set_user_root_attributes,omitempty"`
-	NonPersistentAttrs     *[]string     `json:"non_persistent_attrs,omitempty"`
-	Scope                  []interface{} `json:"scope,omitempty"`
+	Email                            *bool         `json:"email,omitempty" scope:"email"`
+	Profile                          *bool         `json:"profile,omitempty" scope:"profile"`
+	Contacts                         *bool         `json:"contacts,omitempty" scope:"contacts"`
+	Blogger                          *bool         `json:"blogger,omitempty" scope:"blogger"`
+	Calendar                         *bool         `json:"calendar,omitempty" scope:"calendar"`
+	Gmail                            *bool         `json:"gmail,omitempty" scope:"gmail"`
+	GooglePlus                       *bool         `json:"google_plus,omitempty" scope:"google_plus"`
+	Orkut                            *bool         `json:"orkut,omitempty" scope:"orkut"`
+	PicasaWeb                        *bool         `json:"picasa_web,omitempty" scope:"picasa_web"`
+	Tasks                            *bool         `json:"tasks,omitempty" scope:"tasks"`
+	Youtube                          *bool         `json:"youtube,omitempty" scope:"youtube"`
+	AdsenseManagement                *bool         `json:"adsense_management,omitempty" scope:"adsense_management"`
+	GoogleAffiliateNetwork           *bool         `json:"google_affiliate_network,omitempty" scope:"google_affiliate_network"`
+	Analytics                        *bool         `json:"analytics,omitempty" scope:"analytics"`
+	GoogleBooks                      *bool         `json:"google_books,omitempty" scope:"google_books"`
+	GoogleCloudStorage               *bool         `json:"google_cloud_storage,omitempty" scope:"google_cloud_storage"`
+	ContentAPIForShopping            *bool         `json:"content_api_for_shopping,omitempty" scope:"content_api_for_shopping"`
+	ChromeWebStore                   *bool         `json:"chrome_web_store,omitempty" scope:"chrome_web_store"`
+	DocumentList                     *bool         `json:"document_list,omitempty" scope:"document_list"`
+	GoogleDrive                      *bool         `json:"google_drive,omitempty" scope:"google_drive"`
+	GoogleDriveFiles                 *bool         `json:"google_drive_files,omitempty" scope:"google_drive_files"`
+	LatitudeBest                     *bool         `json:"latitude_best,omitempty" scope:"latitude_best"`
+	LatitudeCity                     *bool         `json:"latitude_city,omitempty" scope:"latitude_city"`
+	Moderator                        *bool         `json:"moderator,omitempty" scope:"moderator"`
+	Sites                            *bool         `json:"sites,omitempty" scope:"sites"`
+	Spreadsheets                     *bool         `json:"spreadsheets,omitempty" scope:"spreadsheets"`
+	URLShortener                     *bool         `json:"url_shortener,omitempty" scope:"url_shortener"`
+	WebmasterTools                   *bool         `json:"webmaster_tools,omitempty" scope:"webmaster_tools"`
+	Coordinate                       *bool         `json:"coordinate,omitempty" scope:"coordinate"`
+	CoordinateReadonly               *bool         `json:"coordinate_readonly,omitempty" scope:"coordinate_readonly"`
+	CalendarAddonsExecute            *bool         `json:"calendar_addons_execute,omitempty" scope:"calendar_addons_execute"`
+	CalendarEvents                   *bool         `json:"calendar_events,omitempty" scope:"calendar_events"`
+	CalendarEventsReadonly           *bool         `json:"calendar_events_readonly,omitempty" scope:"calendar_events_readonly"`
+	CalendarSettingsReadonly         *bool         `json:"calendar_settings_readonly,omitempty" scope:"calendar_settings_readonly"`
+	ContactsNew                      *bool         `json:"contacts_new,omitempty" scope:"contacts_new"`
+	ContactsOtherReadonly            *bool         `json:"contacts_other_readonly,omitempty" scope:"contacts_other_readonly"`
+	ContactsReadonly                 *bool         `json:"contacts_readonly,omitempty" scope:"contacts_readonly"`
+	DirectoryReadonly                *bool         `json:"directory_readonly,omitempty" scope:"directory_readonly"`
+	Drive                            *bool         `json:"drive,omitempty" scope:"drive"`
+	DriveActivity                    *bool         `json:"drive_activity,omitempty" scope:"drive_activity"`
+	DriveActivityReadonly            *bool         `json:"drive_activity_readonly,omitempty" scope:"drive_activity_readonly"`
+	DriveAppdata                     *bool         `json:"drive_appdata,omitempty" scope:"drive_appdata"`
+	DriveAppsReadonly                *bool         `json:"drive_apps_readonly,omitempty" scope:"drive_apps_readonly"`
+	DriveFile                        *bool         `json:"drive_file,omitempty" scope:"drive_file"`
+	DriveMetadata                    *bool         `json:"drive_metadata,omitempty" scope:"drive_metadata"`
+	DriveMetadataReadonly            *bool         `json:"drive_metadata_readonly,omitempty" scope:"drive_metadata_readonly"`
+	DrivePhotosReadonly              *bool         `json:"drive_photos_readonly,omitempty" scope:"drive_photos_readonly"`
+	DriveReadonly                    *bool         `json:"drive_readonly,omitempty" scope:"drive_readonly"`
+	DriveScripts                     *bool         `json:"drive_scripts,omitempty" scope:"drive_scripts"`
+	GmailCompose                     *bool         `json:"gmail_compose,omitempty" scope:"gmail_compose"`
+	GmailInsert                      *bool         `json:"gmail_insert,omitempty" scope:"gmail_insert"`
+	GmailLabels                      *bool         `json:"gmail_labels,omitempty" scope:"gmail_labels"`
+	GmailMetadata                    *bool         `json:"gmail_metadata,omitempty" scope:"gmail_metadata"`
+	GmailModify                      *bool         `json:"gmail_modify,omitempty" scope:"gmail_modify"`
+	GmailNew                         *bool         `json:"gmail_new,omitempty" scope:"gmail_new"`
+	GmailReadonly                    *bool         `json:"gmail_readonly,omitempty" scope:"gmail_readonly"`
+	GmailSend                        *bool         `json:"gmail_send,omitempty" scope:"gmail_send"`
+	GmailSettingsBasic               *bool         `json:"gmail_settings_basic,omitempty" scope:"gmail_settings_basic"`
+	GmailSettingsSharing             *bool         `json:"gmail_settings_sharing,omitempty" scope:"gmail_settings_sharing"`
+	TasksReadonly                    *bool         `json:"tasks_readonly,omitempty" scope:"tasks_readonly"`
+	YoutubeChannelmembershipsCreator *bool         `json:"youtube_channelmemberships_creator,omitempty" scope:"youtube_channelmemberships_creator"`
+	YoutubeNew                       *bool         `json:"youtube_new,omitempty" scope:"youtube_new"`
+	YoutubeReadonly                  *bool         `json:"youtube_readonly,omitempty" scope:"youtube_readonly"`
+	YoutubeUpload                    *bool         `json:"youtube_upload,omitempty" scope:"youtube_upload"`
+	Youtubepartner                   *bool         `json:"youtubepartner,omitempty" scope:"youtubepartner"`
+	SetUserAttributes                *string       `json:"set_user_root_attributes,omitempty"`
+	NonPersistentAttrs               *[]string     `json:"non_persistent_attrs,omitempty"`
+	Scope                            []interface{} `json:"scope,omitempty"`
+
+	// FreeformScopes are custom OAuth 2.0 scopes to request from Google, for scopes
+	// that no permission flag above covers. The API adds them to Scope.
+	FreeformScopes *[]string `json:"freeform_scopes,omitempty"`
 
 	UpstreamParams map[string]interface{} `json:"upstream_params,omitempty"`
 }
