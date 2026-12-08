@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/lestrrat-go/httprc/v3"
 	"github.com/lestrrat-go/jwx/v3/jwa"
 	"github.com/lestrrat-go/jwx/v3/jwk"
 	"github.com/lestrrat-go/jwx/v3/jwt"
@@ -995,6 +996,21 @@ func TestIDTokenValidatorNewErrors(t *testing.T) {
 		_, err := New(context.Background(), "invalid domain", jwtClientID, jwtClientSecret, "RS256")
 
 		assert.Error(t, err)
+	})
+
+	t.Run("returns an error when the key list cache cannot be started", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+
+		// A client can only be started once, so starting it again fails.
+		client := httprc.NewClient()
+		_, err := client.Start(ctx)
+		assert.NoError(t, err)
+
+		set, err := newKeySet(ctx, client, "https://example.com/.well-known/jwks.json")
+
+		assert.Error(t, err)
+		assert.Nil(t, set)
 	})
 
 	t.Run("returns an error when the context is already canceled", func(t *testing.T) {
