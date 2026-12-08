@@ -69,53 +69,68 @@ func New(
 	}
 
 	if alg == jwa.RS256() {
-		jwksURL := i.issuer + ".well-known/jwks.json"
-
-		cache, err := jwk.NewCache(ctx, httprc.NewClient())
-		if err != nil {
-			return nil, err
-		}
-
 		// Keys that cannot be parsed, such as keys of a type that is not supported, are skipped
 		// so that they do not prevent the other keys of the set from being used.
-		// The key list is fetched by the refresh below, which returns an error right away when it cannot
-		// be fetched. Waiting for the cache to be ready would instead block until the context is canceled.
-		// Registering also makes the cache start a fetch of its own, so the key list can be requested twice
-		// when the validator is created.
+		// The key list is fetched by the refresh in newKeySet, which returns an error right away when it
+		// cannot be fetched. Waiting for the cache to be ready would instead block until the context is
+		// canceled. Registering also makes the cache start a fetch of its own, so the key list can be
+		// requested twice when the validator is created.
 		registerOpts := []jwk.RegisterOption{jwk.WithIgnoreParseError(true), jwk.WithWaitReady(false)}
 
 		if i.httpClient != nil {
 			registerOpts = append(registerOpts, jwk.WithHTTPClient(i.httpClient))
 		}
 
-		err = cache.Register(ctx, jwksURL, registerOpts...)
+		i.jwks, err = newKeySet(ctx, httprc.NewClient(), i.issuer+".well-known/jwks.json", registerOpts...)
 		if err != nil {
-			_ = cache.Shutdown(ctx)
-
 			return nil, err
 		}
-
-		_, err = cache.Refresh(ctx, jwksURL)
-		if err != nil {
-			_ = cache.Shutdown(ctx)
-
-			return nil, err
-		}
-
-		// The cached set is looked up now, while the cache is running. Looking it up on every Validate
-		// would ask the cache's background loop, which no longer answers once ctx is canceled.
-		// The cached set only reads the last fetched keys from the resource.
-		resource, err := cache.LookupResource(ctx, jwksURL)
-		if err != nil {
-			_ = cache.Shutdown(ctx)
-
-			return nil, err
-		}
-
-		i.jwks = jwk.NewCachedSet(resource)
 	}
 
 	return i, nil
+}
+
+// newKeySet starts a key list cache with the given client, fetches the key list at jwksURL once and
+// returns a view on the cached keys. The cache is stopped again if it cannot be set up.
+func newKeySet(
+	ctx context.Context,
+	client *httprc.Client,
+	jwksURL string,
+	opts ...jwk.RegisterOption,
+) (jwk.CachedSet, error) {
+	cache, err := jwk.NewCache(ctx, client)
+	if err != nil {
+		return nil, err
+	}
+
+	resource, err := fetchKeySetResource(ctx, cache, jwksURL, opts...)
+	if err != nil {
+		_ = cache.Shutdown(ctx)
+
+		return nil, err
+	}
+
+	// The cached set only reads the last fetched keys from the resource. It is created now, while the
+	// cache is running. Looking the set up on every Validate would ask the cache's background loop,
+	// which no longer answers once ctx is canceled.
+	return jwk.NewCachedSet(resource), nil
+}
+
+func fetchKeySetResource(
+	ctx context.Context,
+	cache *jwk.Cache,
+	jwksURL string,
+	opts ...jwk.RegisterOption,
+) (*httprc.ResourceBase[jwk.Set], error) {
+	if err := cache.Register(ctx, jwksURL, opts...); err != nil {
+		return nil, err
+	}
+
+	if _, err := cache.Refresh(ctx, jwksURL); err != nil {
+		return nil, err
+	}
+
+	return cache.LookupResource(ctx, jwksURL)
 }
 
 // Validate validates the provided ID token against the values provided during the IDTokenValidator creation.
