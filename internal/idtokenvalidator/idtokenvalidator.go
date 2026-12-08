@@ -30,11 +30,15 @@ type IDTokenValidator struct {
 	clockTolerance time.Duration
 	httpClient     *http.Client
 	issuer         string
-	jwks           *jwk.Cache
-	jwksURL        string
+	jwks           jwk.CachedSet
 }
 
 // New creates and returns a new IDTokenValidator.
+//
+// When the ID token signing algorithm is RS256, the key list of the tenant is fetched once before New
+// returns, and a background goroutine group (owned by the jwx key list cache) keeps it refreshed. That
+// background work lives as long as ctx: it stops when ctx is canceled, after which Validate keeps using
+// the last fetched keys without refreshing them. Validate itself never starts a goroutine.
 func New(
 	ctx context.Context,
 	domain string,
@@ -65,9 +69,9 @@ func New(
 	}
 
 	if alg == jwa.RS256() {
-		i.jwksURL = i.issuer + ".well-known/jwks.json"
+		jwksURL := i.issuer + ".well-known/jwks.json"
 
-		i.jwks, err = jwk.NewCache(ctx, httprc.NewClient())
+		cache, err := jwk.NewCache(ctx, httprc.NewClient())
 		if err != nil {
 			return nil, err
 		}
@@ -76,21 +80,39 @@ func New(
 		// so that they do not prevent the other keys of the set from being used.
 		// The key list is fetched by the refresh below, which returns an error right away when it cannot
 		// be fetched. Waiting for the cache to be ready would instead block until the context is canceled.
+		// Registering also makes the cache start a fetch of its own, so the key list can be requested twice
+		// when the validator is created.
 		registerOpts := []jwk.RegisterOption{jwk.WithIgnoreParseError(true), jwk.WithWaitReady(false)}
 
 		if i.httpClient != nil {
 			registerOpts = append(registerOpts, jwk.WithHTTPClient(i.httpClient))
 		}
 
-		err = i.jwks.Register(ctx, i.jwksURL, registerOpts...)
+		err = cache.Register(ctx, jwksURL, registerOpts...)
 		if err != nil {
+			_ = cache.Shutdown(ctx)
+
 			return nil, err
 		}
 
-		_, err = i.jwks.Refresh(ctx, i.jwksURL)
+		_, err = cache.Refresh(ctx, jwksURL)
 		if err != nil {
+			_ = cache.Shutdown(ctx)
+
 			return nil, err
 		}
+
+		// The cached set is looked up now, while the cache is running. Looking it up on every Validate
+		// would ask the cache's background loop, which no longer answers once ctx is canceled.
+		// The cached set only reads the last fetched keys from the resource.
+		resource, err := cache.LookupResource(ctx, jwksURL)
+		if err != nil {
+			_ = cache.Shutdown(ctx)
+
+			return nil, err
+		}
+
+		i.jwks = jwk.NewCachedSet(resource)
 	}
 
 	return i, nil
@@ -209,12 +231,7 @@ func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) 
 	if i.alg == jwa.HS256() {
 		keyOpts = append(keyOpts, jwt.WithKey(i.alg, i.clientSecret))
 	} else {
-		cachedSet, err := i.jwks.CachedSet(i.jwksURL)
-		if err != nil {
-			return err
-		}
-
-		keyOpts = append(keyOpts, jwt.WithKeySet(cachedSet))
+		keyOpts = append(keyOpts, jwt.WithKeySet(i.jwks))
 	}
 
 	_, err = jwt.Parse([]byte(idToken), keyOpts...)

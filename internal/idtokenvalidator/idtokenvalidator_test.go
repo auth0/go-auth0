@@ -7,7 +7,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"runtime"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -92,6 +94,8 @@ func TestIDTokenValidation(t *testing.T) {
 				URL, err := url.Parse(server.URL)
 				assert.NoError(t, err)
 
+				before := runtime.NumGoroutine()
+
 				// The context is not canceled by the test, so an error that is only returned
 				// when the context times out means that the key list was waited for.
 				ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -103,6 +107,21 @@ func TestIDTokenValidation(t *testing.T) {
 				assert.Error(t, err)
 				assert.NoError(t, ctx.Err())
 				assert.Less(t, time.Since(start), 10*time.Second)
+
+				// The key list cache that was started for the validator is stopped again.
+				server.Client().CloseIdleConnections()
+
+				var after int
+
+				for deadline := time.Now().Add(5 * time.Second); time.Now().Before(deadline); {
+					time.Sleep(100 * time.Millisecond)
+
+					if after = runtime.NumGoroutine(); after <= before {
+						break
+					}
+				}
+
+				assert.LessOrEqual(t, after, before)
 			})
 		}
 	})
@@ -823,4 +842,135 @@ func configureSigning(t *testing.T, args jwtArgs) (jwa.SignatureAlgorithm, jwk.K
 	err = privateKey.Set(jwk.AlgorithmKey, jwa.RS256())
 
 	return jwa.RS256(), privateKey, s, err
+}
+
+func TestIDTokenValidatorContext(t *testing.T) {
+	newValidator := func(t *testing.T, ctx context.Context) (*IDTokenValidator, string, *httptest.Server, *atomic.Int32) {
+		t.Helper()
+
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+
+		token, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		var requests atomic.Int32
+
+		handler := server.Config.Handler
+		server.Config.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			requests.Add(1)
+			handler.ServeHTTP(w, r)
+		})
+
+		URL, err := url.Parse(server.URL)
+		assert.NoError(t, err)
+
+		validator, err := New(ctx, URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+		if !assert.NoError(t, err) {
+			t.FailNow()
+		}
+
+		return validator, token, server, &requests
+	}
+
+	validateWithin := func(t *testing.T, validator *IDTokenValidator, token string) error {
+		t.Helper()
+
+		done := make(chan error, 1)
+		go func() { done <- validator.Validate(token, ValidationOptions{}) }()
+
+		select {
+		case err := <-done:
+			return err
+		case <-time.After(5 * time.Second):
+			t.Fatal("Validate did not return")
+			return nil
+		}
+	}
+
+	settle := func(server *httptest.Server) int {
+		server.Client().CloseIdleConnections()
+		time.Sleep(100 * time.Millisecond)
+
+		return runtime.NumGoroutine()
+	}
+
+	t.Run("validates a token after the context passed to New is canceled", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(context.Background())
+		validator, token, _, _ := newValidator(t, ctx)
+
+		cancel()
+
+		assert.NoError(t, validateWithin(t, validator, token))
+		assert.NoError(t, validateWithin(t, validator, token))
+	})
+
+	t.Run("does not start a goroutine for every validation", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+
+		validator, token, server, _ := newValidator(t, ctx)
+
+		assert.NoError(t, validateWithin(t, validator, token))
+
+		before := settle(server)
+
+		for range 50 {
+			assert.NoError(t, validateWithin(t, validator, token))
+		}
+
+		assert.LessOrEqual(t, settle(server), before)
+	})
+
+	t.Run("stops its background goroutines when the context is canceled", func(t *testing.T) {
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+
+		_, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		URL, err := url.Parse(server.URL)
+		assert.NoError(t, err)
+
+		baseline := settle(server)
+
+		ctx, cancel := context.WithCancel(context.Background())
+
+		_, err = New(ctx, URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+		assert.NoError(t, err)
+		assert.Greater(t, settle(server), baseline, "the key list cache runs in the background until the context is canceled")
+
+		cancel()
+
+		// Poll in this goroutine: assert.Eventually runs its condition in a goroutine of its own.
+		var after int
+		for deadline := time.Now().Add(5 * time.Second); time.Now().Before(deadline); {
+			if after = settle(server); after <= baseline {
+				break
+			}
+		}
+
+		assert.LessOrEqual(t, after, baseline)
+	})
+
+	t.Run("does not keep fetching the JWKS after it is created", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+
+		_, _, _, requests := newValidator(t, ctx)
+
+		// The explicit fetch of New can be joined by the one the cache starts by itself when the
+		// key list is registered, so up to 2 requests are expected, and none after that.
+		time.Sleep(500 * time.Millisecond)
+
+		first := requests.Load()
+
+		assert.GreaterOrEqual(t, first, int32(1))
+		assert.LessOrEqual(t, first, int32(2))
+
+		time.Sleep(500 * time.Millisecond)
+		assert.Equal(t, first, requests.Load())
+	})
 }
