@@ -265,7 +265,7 @@ func (r *RawClient) Update(
 func (r *RawClient) Reset(
 	ctx context.Context,
 	id string,
-	request management.ResetPhoneTemplateRequestContent,
+	request *management.ResetPhoneTemplateRequestContent,
 	opts ...option.RequestOption,
 ) (*core.Response[*management.ResetPhoneTemplateResponseContent], error) {
 	options := core.NewRequestOptions(opts...)
@@ -282,6 +282,7 @@ func (r *RawClient) Reset(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response *management.ResetPhoneTemplateResponseContent
 	raw, err := r.caller.Call(
 		ctx,

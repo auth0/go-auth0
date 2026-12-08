@@ -21,7 +21,8 @@ var (
 	connectionProfileFieldConnectionConfig             = big.NewInt(1 << 5)
 	connectionProfileFieldStrategyOverrides            = big.NewInt(1 << 6)
 	connectionProfileFieldProvisioning                 = big.NewInt(1 << 7)
-	connectionProfileFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
+	connectionProfileFieldDomainAliasesConfig          = big.NewInt(1 << 8)
+	connectionProfileFieldCrossAppAccessResourceApp    = big.NewInt(1 << 9)
 )
 
 type ConnectionProfile struct {
@@ -33,6 +34,7 @@ type ConnectionProfile struct {
 	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"connection_config,omitempty"`
 	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"strategy_overrides,omitempty"`
 	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"provisioning,omitempty"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"domain_aliases_config,omitempty"`
 	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"cross_app_access_resource_app,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -96,6 +98,13 @@ func (c *ConnectionProfile) GetProvisioning() ConnectionProfileProvisioning {
 		return ConnectionProfileProvisioning{}
 	}
 	return *c.Provisioning
+}
+
+func (c *ConnectionProfile) GetDomainAliasesConfig() ConnectionProfileDomainAliasesConfig {
+	if c == nil || c.DomainAliasesConfig == nil {
+		return ConnectionProfileDomainAliasesConfig{}
+	}
+	return *c.DomainAliasesConfig
 }
 
 func (c *ConnectionProfile) GetCrossAppAccessResourceApp() ConnectionProfileCrossAppAccessResourceApp {
@@ -175,6 +184,13 @@ func (c *ConnectionProfile) SetStrategyOverrides(strategyOverrides *ConnectionPr
 func (c *ConnectionProfile) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
 	c.Provisioning = provisioning
 	c.require(connectionProfileFieldProvisioning)
+}
+
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionProfile) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	c.DomainAliasesConfig = domainAliasesConfig
+	c.require(connectionProfileFieldDomainAliasesConfig)
 }
 
 // SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
@@ -530,6 +546,119 @@ func NewConnectionProfileCrossAppAccessResourceAppStatusValueEnumFromString(s st
 }
 
 func (c ConnectionProfileCrossAppAccessResourceAppStatusValueEnum) Ptr() *ConnectionProfileCrossAppAccessResourceAppStatusValueEnum {
+	return &c
+}
+
+var (
+	connectionProfileDomainAliasesConfigFieldDomainVerification = big.NewInt(1 << 0)
+)
+
+// Domain aliases settings for connections created from this profile.
+type ConnectionProfileDomainAliasesConfig struct {
+	DomainVerification ConnectionProfileDomainAliasesConfigDomainVerificationEnum `json:"domain_verification" url:"domain_verification"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) GetDomainVerification() ConnectionProfileDomainAliasesConfigDomainVerificationEnum {
+	if c == nil {
+		return ""
+	}
+	return c.DomainVerification
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetDomainVerification sets the DomainVerification field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionProfileDomainAliasesConfig) SetDomainVerification(domainVerification ConnectionProfileDomainAliasesConfigDomainVerificationEnum) {
+	c.DomainVerification = domainVerification
+	c.require(connectionProfileDomainAliasesConfigFieldDomainVerification)
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConnectionProfileDomainAliasesConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConnectionProfileDomainAliasesConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) MarshalJSON() ([]byte, error) {
+	type embed ConnectionProfileDomainAliasesConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConnectionProfileDomainAliasesConfig) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Whether a verified domain is needed to set up this connection. 'none' (no verification needed), 'optional' (domains can be added but must be verified), or 'required' (a verified domain is mandatory to create the connection). Defaults to 'optional'.
+type ConnectionProfileDomainAliasesConfigDomainVerificationEnum string
+
+const (
+	ConnectionProfileDomainAliasesConfigDomainVerificationEnumNone     ConnectionProfileDomainAliasesConfigDomainVerificationEnum = "none"
+	ConnectionProfileDomainAliasesConfigDomainVerificationEnumOptional ConnectionProfileDomainAliasesConfigDomainVerificationEnum = "optional"
+	ConnectionProfileDomainAliasesConfigDomainVerificationEnumRequired ConnectionProfileDomainAliasesConfigDomainVerificationEnum = "required"
+)
+
+func NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString(s string) (ConnectionProfileDomainAliasesConfigDomainVerificationEnum, error) {
+	switch s {
+	case "none":
+		return ConnectionProfileDomainAliasesConfigDomainVerificationEnumNone, nil
+	case "optional":
+		return ConnectionProfileDomainAliasesConfigDomainVerificationEnumOptional, nil
+	case "required":
+		return ConnectionProfileDomainAliasesConfigDomainVerificationEnumRequired, nil
+	}
+	var t ConnectionProfileDomainAliasesConfigDomainVerificationEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionProfileDomainAliasesConfigDomainVerificationEnum) Ptr() *ConnectionProfileDomainAliasesConfigDomainVerificationEnum {
 	return &c
 }
 
@@ -1954,7 +2083,8 @@ var (
 	createConnectionProfileResponseContentFieldConnectionConfig             = big.NewInt(1 << 5)
 	createConnectionProfileResponseContentFieldStrategyOverrides            = big.NewInt(1 << 6)
 	createConnectionProfileResponseContentFieldProvisioning                 = big.NewInt(1 << 7)
-	createConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
+	createConnectionProfileResponseContentFieldDomainAliasesConfig          = big.NewInt(1 << 8)
+	createConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 9)
 )
 
 type CreateConnectionProfileResponseContent struct {
@@ -1966,6 +2096,7 @@ type CreateConnectionProfileResponseContent struct {
 	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"connection_config,omitempty"`
 	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"strategy_overrides,omitempty"`
 	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"provisioning,omitempty"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"domain_aliases_config,omitempty"`
 	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"cross_app_access_resource_app,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2029,6 +2160,13 @@ func (c *CreateConnectionProfileResponseContent) GetProvisioning() ConnectionPro
 		return ConnectionProfileProvisioning{}
 	}
 	return *c.Provisioning
+}
+
+func (c *CreateConnectionProfileResponseContent) GetDomainAliasesConfig() ConnectionProfileDomainAliasesConfig {
+	if c == nil || c.DomainAliasesConfig == nil {
+		return ConnectionProfileDomainAliasesConfig{}
+	}
+	return *c.DomainAliasesConfig
 }
 
 func (c *CreateConnectionProfileResponseContent) GetCrossAppAccessResourceApp() ConnectionProfileCrossAppAccessResourceApp {
@@ -2108,6 +2246,13 @@ func (c *CreateConnectionProfileResponseContent) SetStrategyOverrides(strategyOv
 func (c *CreateConnectionProfileResponseContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
 	c.Provisioning = provisioning
 	c.require(createConnectionProfileResponseContentFieldProvisioning)
+}
+
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileResponseContent) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	c.DomainAliasesConfig = domainAliasesConfig
+	c.require(createConnectionProfileResponseContentFieldDomainAliasesConfig)
 }
 
 // SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
@@ -2194,7 +2339,8 @@ var (
 	getConnectionProfileResponseContentFieldConnectionConfig             = big.NewInt(1 << 5)
 	getConnectionProfileResponseContentFieldStrategyOverrides            = big.NewInt(1 << 6)
 	getConnectionProfileResponseContentFieldProvisioning                 = big.NewInt(1 << 7)
-	getConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
+	getConnectionProfileResponseContentFieldDomainAliasesConfig          = big.NewInt(1 << 8)
+	getConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 9)
 )
 
 type GetConnectionProfileResponseContent struct {
@@ -2206,6 +2352,7 @@ type GetConnectionProfileResponseContent struct {
 	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"connection_config,omitempty"`
 	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"strategy_overrides,omitempty"`
 	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"provisioning,omitempty"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"domain_aliases_config,omitempty"`
 	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"cross_app_access_resource_app,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2269,6 +2416,13 @@ func (g *GetConnectionProfileResponseContent) GetProvisioning() ConnectionProfil
 		return ConnectionProfileProvisioning{}
 	}
 	return *g.Provisioning
+}
+
+func (g *GetConnectionProfileResponseContent) GetDomainAliasesConfig() ConnectionProfileDomainAliasesConfig {
+	if g == nil || g.DomainAliasesConfig == nil {
+		return ConnectionProfileDomainAliasesConfig{}
+	}
+	return *g.DomainAliasesConfig
 }
 
 func (g *GetConnectionProfileResponseContent) GetCrossAppAccessResourceApp() ConnectionProfileCrossAppAccessResourceApp {
@@ -2348,6 +2502,13 @@ func (g *GetConnectionProfileResponseContent) SetStrategyOverrides(strategyOverr
 func (g *GetConnectionProfileResponseContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
 	g.Provisioning = provisioning
 	g.require(getConnectionProfileResponseContentFieldProvisioning)
+}
+
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetConnectionProfileResponseContent) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	g.DomainAliasesConfig = domainAliasesConfig
+	g.require(getConnectionProfileResponseContentFieldDomainAliasesConfig)
 }
 
 // SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
@@ -2717,7 +2878,8 @@ var (
 	updateConnectionProfileResponseContentFieldConnectionConfig             = big.NewInt(1 << 5)
 	updateConnectionProfileResponseContentFieldStrategyOverrides            = big.NewInt(1 << 6)
 	updateConnectionProfileResponseContentFieldProvisioning                 = big.NewInt(1 << 7)
-	updateConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
+	updateConnectionProfileResponseContentFieldDomainAliasesConfig          = big.NewInt(1 << 8)
+	updateConnectionProfileResponseContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 9)
 )
 
 type UpdateConnectionProfileResponseContent struct {
@@ -2729,6 +2891,7 @@ type UpdateConnectionProfileResponseContent struct {
 	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"connection_config,omitempty"`
 	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"strategy_overrides,omitempty"`
 	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"provisioning,omitempty"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"domain_aliases_config,omitempty"`
 	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"cross_app_access_resource_app,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2792,6 +2955,13 @@ func (u *UpdateConnectionProfileResponseContent) GetProvisioning() ConnectionPro
 		return ConnectionProfileProvisioning{}
 	}
 	return *u.Provisioning
+}
+
+func (u *UpdateConnectionProfileResponseContent) GetDomainAliasesConfig() ConnectionProfileDomainAliasesConfig {
+	if u == nil || u.DomainAliasesConfig == nil {
+		return ConnectionProfileDomainAliasesConfig{}
+	}
+	return *u.DomainAliasesConfig
 }
 
 func (u *UpdateConnectionProfileResponseContent) GetCrossAppAccessResourceApp() ConnectionProfileCrossAppAccessResourceApp {
@@ -2871,6 +3041,13 @@ func (u *UpdateConnectionProfileResponseContent) SetStrategyOverrides(strategyOv
 func (u *UpdateConnectionProfileResponseContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
 	u.Provisioning = provisioning
 	u.require(updateConnectionProfileResponseContentFieldProvisioning)
+}
+
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionProfileResponseContent) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	u.DomainAliasesConfig = domainAliasesConfig
+	u.require(updateConnectionProfileResponseContentFieldDomainAliasesConfig)
 }
 
 // SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;

@@ -74,6 +74,14 @@ func TestSettersConnectionProfile(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDomainAliasesConfig", func(t *testing.T) {
+		obj := &ConnectionProfile{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+		assert.Equal(t, fernTestValueDomainAliasesConfig, obj.DomainAliasesConfig)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCrossAppAccessResourceApp", func(t *testing.T) {
 		obj := &ConnectionProfile{}
 		var fernTestValueCrossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp
@@ -355,6 +363,40 @@ func TestGettersConnectionProfile(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvisioning() // Should return zero value
+	})
+
+	t.Run("GetDomainAliasesConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfile{}
+		var value ConnectionProfileDomainAliasesConfig
+		obj.DomainAliasesConfig = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetDomainAliasesConfig(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfile{}
+		obj.DomainAliasesConfig = nil
+		var expectedZero ConnectionProfileDomainAliasesConfig
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetDomainAliasesConfig(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionProfile
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomainAliasesConfig() // Should return zero value
 	})
 
 	t.Run("GetCrossAppAccessResourceApp", func(t *testing.T) {
@@ -642,6 +684,37 @@ func TestSettersMarkExplicitConnectionProfile(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetDomainAliasesConfig_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfile{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+
+		// Act
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCrossAppAccessResourceApp_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -875,6 +948,77 @@ func TestSettersMarkExplicitConnectionProfileCrossAppAccessResourceAppStatus(t *
 
 		// Act
 		obj.SetAllowedValues(fernTestValueAllowedValues)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("SetDomainVerification", func(t *testing.T) {
+		obj := &ConnectionProfileDomainAliasesConfig{}
+		var fernTestValueDomainVerification ConnectionProfileDomainAliasesConfigDomainVerificationEnum
+		obj.SetDomainVerification(fernTestValueDomainVerification)
+		assert.Equal(t, fernTestValueDomainVerification, obj.DomainVerification)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("GetDomainVerification", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfileDomainAliasesConfig{}
+		var expected ConnectionProfileDomainAliasesConfigDomainVerificationEnum
+		obj.DomainVerification = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDomainVerification(), "getter should return the property value")
+	})
+
+	t.Run("GetDomainVerification_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionProfileDomainAliasesConfig
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomainVerification() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("SetDomainVerification_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfileDomainAliasesConfig{}
+		var fernTestValueDomainVerification ConnectionProfileDomainAliasesConfigDomainVerificationEnum
+
+		// Act
+		obj.SetDomainVerification(fernTestValueDomainVerification)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3368,6 +3512,14 @@ func TestSettersCreateConnectionProfileResponseContent(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDomainAliasesConfig", func(t *testing.T) {
+		obj := &CreateConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+		assert.Equal(t, fernTestValueDomainAliasesConfig, obj.DomainAliasesConfig)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCrossAppAccessResourceApp", func(t *testing.T) {
 		obj := &CreateConnectionProfileResponseContent{}
 		var fernTestValueCrossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp
@@ -3649,6 +3801,40 @@ func TestGettersCreateConnectionProfileResponseContent(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvisioning() // Should return zero value
+	})
+
+	t.Run("GetDomainAliasesConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateConnectionProfileResponseContent{}
+		var value ConnectionProfileDomainAliasesConfig
+		obj.DomainAliasesConfig = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetDomainAliasesConfig(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateConnectionProfileResponseContent{}
+		obj.DomainAliasesConfig = nil
+		var expectedZero ConnectionProfileDomainAliasesConfig
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetDomainAliasesConfig(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateConnectionProfileResponseContent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomainAliasesConfig() // Should return zero value
 	})
 
 	t.Run("GetCrossAppAccessResourceApp", func(t *testing.T) {
@@ -3936,6 +4122,37 @@ func TestSettersMarkExplicitCreateConnectionProfileResponseContent(t *testing.T)
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetDomainAliasesConfig_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+
+		// Act
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCrossAppAccessResourceApp_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4031,6 +4248,14 @@ func TestSettersGetConnectionProfileResponseContent(t *testing.T) {
 		var fernTestValueProvisioning *ConnectionProfileProvisioning
 		obj.SetProvisioning(fernTestValueProvisioning)
 		assert.Equal(t, fernTestValueProvisioning, obj.Provisioning)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDomainAliasesConfig", func(t *testing.T) {
+		obj := &GetConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+		assert.Equal(t, fernTestValueDomainAliasesConfig, obj.DomainAliasesConfig)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -4317,6 +4542,40 @@ func TestGettersGetConnectionProfileResponseContent(t *testing.T) {
 		_ = obj.GetProvisioning() // Should return zero value
 	})
 
+	t.Run("GetDomainAliasesConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetConnectionProfileResponseContent{}
+		var value ConnectionProfileDomainAliasesConfig
+		obj.DomainAliasesConfig = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetDomainAliasesConfig(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetConnectionProfileResponseContent{}
+		obj.DomainAliasesConfig = nil
+		var expectedZero ConnectionProfileDomainAliasesConfig
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetDomainAliasesConfig(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetConnectionProfileResponseContent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomainAliasesConfig() // Should return zero value
+	})
+
 	t.Run("GetCrossAppAccessResourceApp", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4579,6 +4838,37 @@ func TestSettersMarkExplicitGetConnectionProfileResponseContent(t *testing.T) {
 
 		// Act
 		obj.SetProvisioning(fernTestValueProvisioning)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDomainAliasesConfig_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+
+		// Act
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5163,6 +5453,14 @@ func TestSettersUpdateConnectionProfileResponseContent(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDomainAliasesConfig", func(t *testing.T) {
+		obj := &UpdateConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+		assert.Equal(t, fernTestValueDomainAliasesConfig, obj.DomainAliasesConfig)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCrossAppAccessResourceApp", func(t *testing.T) {
 		obj := &UpdateConnectionProfileResponseContent{}
 		var fernTestValueCrossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp
@@ -5444,6 +5742,40 @@ func TestGettersUpdateConnectionProfileResponseContent(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvisioning() // Should return zero value
+	})
+
+	t.Run("GetDomainAliasesConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionProfileResponseContent{}
+		var value ConnectionProfileDomainAliasesConfig
+		obj.DomainAliasesConfig = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetDomainAliasesConfig(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionProfileResponseContent{}
+		obj.DomainAliasesConfig = nil
+		var expectedZero ConnectionProfileDomainAliasesConfig
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetDomainAliasesConfig(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetDomainAliasesConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionProfileResponseContent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomainAliasesConfig() // Should return zero value
 	})
 
 	t.Run("GetCrossAppAccessResourceApp", func(t *testing.T) {
@@ -5731,6 +6063,37 @@ func TestSettersMarkExplicitUpdateConnectionProfileResponseContent(t *testing.T)
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetDomainAliasesConfig_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionProfileResponseContent{}
+		var fernTestValueDomainAliasesConfig *ConnectionProfileDomainAliasesConfig
+
+		// Act
+		obj.SetDomainAliasesConfig(fernTestValueDomainAliasesConfig)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCrossAppAccessResourceApp_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5891,6 +6254,39 @@ func TestJSONMarshalingConnectionProfileCrossAppAccessResourceAppStatus(t *testi
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ConnectionProfileCrossAppAccessResourceAppStatus
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionProfileDomainAliasesConfig{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ConnectionProfileDomainAliasesConfig
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ConnectionProfileDomainAliasesConfig
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ConnectionProfileDomainAliasesConfig
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -6565,6 +6961,22 @@ func TestStringConnectionProfileCrossAppAccessResourceAppStatus(t *testing.T) {
 	})
 }
 
+func TestStringConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ConnectionProfileDomainAliasesConfig{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionProfileDomainAliasesConfig
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringConnectionProfileOrganization(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -6895,6 +7307,42 @@ func TestEnumConnectionProfileCrossAppAccessResourceAppStatusValueEnum(t *testin
 	})
 }
 
+func TestEnumConnectionProfileDomainAliasesConfigDomainVerificationEnum(t *testing.T) {
+	t.Run("NewFromString_none", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString("none")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionProfileDomainAliasesConfigDomainVerificationEnum("none"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_optional", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString("optional")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionProfileDomainAliasesConfigDomainVerificationEnum("optional"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_required", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString("required")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionProfileDomainAliasesConfigDomainVerificationEnum("required"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewConnectionProfileDomainAliasesConfigDomainVerificationEnumFromString("none")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumConnectionProfileOrganizationAssignMembershipOnLoginEnum(t *testing.T) {
 	t.Run("NewFromString_none", func(t *testing.T) {
 		t.Parallel()
@@ -7140,6 +7588,29 @@ func TestExtraPropertiesConnectionProfileCrossAppAccessResourceAppStatus(t *test
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ConnectionProfileCrossAppAccessResourceAppStatus
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesConnectionProfileDomainAliasesConfig(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ConnectionProfileDomainAliasesConfig{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionProfileDomainAliasesConfig
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

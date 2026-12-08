@@ -6262,6 +6262,27 @@ func TestEnumEventStreamTestEventTypeEnum(t *testing.T) {
 		assert.Equal(t, EventStreamTestEventTypeEnum("group.updated"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_organization_client_added", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("organization.client.added")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("organization.client.added"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_organization_client_removed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("organization.client.removed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("organization.client.removed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_organization_client_updated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("organization.client.updated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("organization.client.updated"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_organization_connection_added", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEventStreamTestEventTypeEnumFromString("organization.connection.added")
@@ -6346,6 +6367,27 @@ func TestEnumEventStreamTestEventTypeEnum(t *testing.T) {
 		assert.Equal(t, EventStreamTestEventTypeEnum("organization.updated"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_role_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("role.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("role.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_role_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("role.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("role.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_role_updated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("role.updated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("role.updated"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_user_created", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEventStreamTestEventTypeEnumFromString("user.created")
@@ -6358,6 +6400,20 @@ func TestEnumEventStreamTestEventTypeEnum(t *testing.T) {
 		val, err := NewEventStreamTestEventTypeEnumFromString("user.deleted")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, EventStreamTestEventTypeEnum("user.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_role_assigned", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("user.role.assigned")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("user.role.assigned"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_role_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamTestEventTypeEnumFromString("user.role.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamTestEventTypeEnum("user.role.deleted"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_user_updated", func(t *testing.T) {

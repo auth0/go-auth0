@@ -411,6 +411,39 @@ func TestGettersPageComponent(t *testing.T) {
 		_ = obj.GetPageComponentAuth0MyOrganizationDetailsEdit() // Should return zero value
 	})
 
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponent{}
+		var expected *PageComponentAuth0MyOrganizationSSOProviderManagement
+		obj.PageComponentAuth0MyOrganizationSSOProviderManagement = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement(), "getter should return the property value")
+	})
+
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponent{}
+		obj.PageComponentAuth0MyOrganizationSSOProviderManagement = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponent
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement() // Should return zero value
+	})
+
 	t.Run("GetPageComponentAuth0MyAccountPasskeyManagement", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1373,6 +1406,88 @@ func TestSettersMarkExplicitPageComponentAuth0MyOrganizationMemberManagement(t *
 		// Arrange
 		obj := &PageComponentAuth0MyOrganizationMemberManagement{}
 		var fernTestValueConfig *PageComponentAuth0MyOrganizationMemberManagementConfig
+
+		// Act
+		obj.SetConfig(fernTestValueConfig)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("SetConfig", func(t *testing.T) {
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		var fernTestValueConfig *PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		obj.SetConfig(fernTestValueConfig)
+		assert.Equal(t, fernTestValueConfig, obj.Config)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("GetConfig", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		var value PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		obj.Config = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetConfig(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetConfig_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		obj.Config = nil
+		var expectedZero PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetConfig(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetConfig_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentAuth0MyOrganizationSSOProviderManagement
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetConfig() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("SetConfig_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		var fernTestValueConfig *PageComponentAuth0MyOrganizationSSOProviderManagementConfig
 
 		// Act
 		obj.SetConfig(fernTestValueConfig)
@@ -2671,6 +2786,39 @@ func TestGettersPageComponentNoChildren(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPageComponentAuth0MyOrganizationDetailsEdit() // Should return zero value
+	})
+
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentNoChildren{}
+		var expected *PageComponentAuth0MyOrganizationSSOProviderManagement
+		obj.PageComponentAuth0MyOrganizationSSOProviderManagement = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement(), "getter should return the property value")
+	})
+
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentNoChildren{}
+		obj.PageComponentAuth0MyOrganizationSSOProviderManagement = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPageComponentAuth0MyOrganizationSSOProviderManagement_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentNoChildren
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPageComponentAuth0MyOrganizationSSOProviderManagement() // Should return zero value
 	})
 
 	t.Run("GetPageComponentAuth0MyAccountPasskeyManagement", func(t *testing.T) {
@@ -6404,6 +6552,72 @@ func TestJSONMarshalingPageComponentAuth0MyOrganizationMemberManagementConfig(t 
 	})
 }
 
+func TestJSONMarshalingPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled PageComponentAuth0MyOrganizationSSOProviderManagement
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj PageComponentAuth0MyOrganizationSSOProviderManagement
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj PageComponentAuth0MyOrganizationSSOProviderManagement
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingPageComponentAuth0MyOrganizationSSOProviderManagementConfig(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagementConfig{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingPageComponentAuth0StructureSection(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -7469,6 +7683,38 @@ func TestStringPageComponentAuth0MyOrganizationMemberManagementConfig(t *testing
 	})
 }
 
+func TestStringPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentAuth0MyOrganizationSSOProviderManagement
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringPageComponentAuth0MyOrganizationSSOProviderManagementConfig(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagementConfig{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentAuth0MyOrganizationSSOProviderManagementConfig
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringPageComponentAuth0StructureSection(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -8354,6 +8600,52 @@ func TestExtraPropertiesPageComponentAuth0MyOrganizationMemberManagementConfig(t
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *PageComponentAuth0MyOrganizationMemberManagementConfig
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesPageComponentAuth0MyOrganizationSSOProviderManagement(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagement{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentAuth0MyOrganizationSSOProviderManagement
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesPageComponentAuth0MyOrganizationSSOProviderManagementConfig(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &PageComponentAuth0MyOrganizationSSOProviderManagementConfig{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PageComponentAuth0MyOrganizationSSOProviderManagementConfig
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

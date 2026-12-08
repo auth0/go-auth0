@@ -3974,42 +3974,6 @@ func TestEnumClientGrantSortFieldEnum(t *testing.T) {
 	})
 }
 
-func TestEnumClientGrantSubjectTypeEnum(t *testing.T) {
-	t.Run("NewFromString_client", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewClientGrantSubjectTypeEnumFromString("client")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ClientGrantSubjectTypeEnum("client"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_user", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewClientGrantSubjectTypeEnumFromString("user")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ClientGrantSubjectTypeEnum("user"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_anonymous_user", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewClientGrantSubjectTypeEnumFromString("anonymous_user")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, ClientGrantSubjectTypeEnum("anonymous_user"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewClientGrantSubjectTypeEnumFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewClientGrantSubjectTypeEnumFromString("client")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestExtraPropertiesClientGrantResponseContent(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
