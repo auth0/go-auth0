@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lestrrat-go/jwx/v2/jwa"
-	"github.com/lestrrat-go/jwx/v2/jwk"
-	"github.com/lestrrat-go/jwx/v2/jwt"
+	"github.com/lestrrat-go/jwx/v3/jwa"
+	"github.com/lestrrat-go/jwx/v3/jwk"
+	"github.com/lestrrat-go/jwx/v3/jwt"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -78,6 +78,33 @@ func TestIDTokenValidation(t *testing.T) {
 	t.Run("should error if passed unsupported idTokenSigningAlg", func(t *testing.T) {
 		_, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS512")
 		assert.ErrorContains(t, err, "unsupported algorithm")
+	})
+
+	t.Run("returns an error when the JWKS cannot be fetched", func(t *testing.T) {
+		for name, handler := range map[string]http.HandlerFunc{
+			"unexpected status code": func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusInternalServerError) },
+			"invalid body":           func(w http.ResponseWriter, _ *http.Request) { _, _ = fmt.Fprint(w, "not a key set") },
+		} {
+			t.Run(name, func(t *testing.T) {
+				server := httptest.NewTLSServer(handler)
+				t.Cleanup(server.Close)
+
+				URL, err := url.Parse(server.URL)
+				assert.NoError(t, err)
+
+				// The context is not canceled by the test, so an error that is only returned
+				// when the context times out means that the key list was waited for.
+				ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+				defer cancel()
+
+				start := time.Now()
+				_, err = New(ctx, URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+
+				assert.Error(t, err)
+				assert.NoError(t, ctx.Err())
+				assert.Less(t, time.Since(start), 10*time.Second)
+			})
+		}
 	})
 
 	t.Run("validates a token signed by a secret", func(t *testing.T) {
@@ -184,7 +211,7 @@ func TestIDTokenValidation(t *testing.T) {
 		token, err := builder.Build()
 		assert.NoError(t, err)
 
-		jwtPayload, err := jwt.Sign(token, jwt.WithKey(jwa.HS512, []byte(jwtClientSecret)))
+		jwtPayload, err := jwt.Sign(token, jwt.WithKey(jwa.HS512(), []byte(jwtClientSecret)))
 		assert.NoError(t, err)
 
 		validator, err := New(context.Background(), jwtDomain, jwtClientSecret, jwtClientID, "HS256")
@@ -358,7 +385,7 @@ func TestIDTokenValidation(t *testing.T) {
 
 		// Minimal JWT with no time based values and is missing iss. This can't be achieved by building using jwx
 		err = validator.Validate("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYXVkIjoidGVzdC1jbGllbnQtaWQifQ.52jn1t1Jh_HS2rg1xbyvO1HdNXXVF22e7D1g9TGeWJI", ValidationOptions{})
-		assert.ErrorContains(t, err, "\"iss\" not satisfied: required claim not found")
+		assert.ErrorContains(t, err, "required claim \"iss\" is missing")
 	})
 
 	t.Run("verifies iss is valid", func(t *testing.T) {
@@ -390,7 +417,7 @@ func TestIDTokenValidation(t *testing.T) {
 
 		// Minimal JWT with no time based values and is missing iss. This can't be achieved by building using jwx
 		err = validator.Validate("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiSm9obiBEb2UiLCJhdWQiOiJ0ZXN0LWNsaWVudC1pZCIsImlzcyI6Imh0dHBzOi8vbm90LWEtdGVuYW50LmNvbS8ifQ.LrVdUAUzsADeOz2TBt4rsiQW93knty1SVEp9eYG48SE", ValidationOptions{})
-		assert.ErrorContains(t, err, "\"sub\" not satisfied: required claim not found")
+		assert.ErrorContains(t, err, "required claim \"sub\" is missing")
 	})
 
 	t.Run("verifies sub is valid", func(t *testing.T) {
@@ -422,7 +449,7 @@ func TestIDTokenValidation(t *testing.T) {
 		assert.NoError(t, err)
 
 		err = validator.Validate(token, ValidationOptions{})
-		assert.ErrorContains(t, err, "\"aud\" not satisfied: required claim not found")
+		assert.ErrorContains(t, err, "required claim \"aud\" is missing")
 	})
 
 	t.Run("verifies aud is valid", func(t *testing.T) {
@@ -740,23 +767,23 @@ func configureSigning(t *testing.T, args jwtArgs) (jwa.SignatureAlgorithm, jwk.K
 	t.Helper()
 
 	if args.clientSecret != "" {
-		raw, err := jwk.FromRaw([]byte(args.clientSecret))
-		return jwa.HS256, raw, nil, err
+		raw, err := jwk.Import([]byte(args.clientSecret))
+		return jwa.HS256(), raw, nil, err
 	}
 
 	publicKey, err := jwk.ParseKey([]byte(args.publicKey), jwk.WithPEM(true))
 	if err != nil {
-		return jwa.RS256, nil, nil, err
+		return jwa.RS256(), nil, nil, err
 	}
 
 	err = publicKey.Set(jwk.KeyIDKey, "1")
 	if err != nil {
-		return jwa.RS256, nil, nil, err
+		return jwa.RS256(), nil, nil, err
 	}
 
-	err = publicKey.Set(jwk.AlgorithmKey, jwa.RS256)
+	err = publicKey.Set(jwk.AlgorithmKey, jwa.RS256())
 	if err != nil {
-		return jwa.RS256, nil, nil, err
+		return jwa.RS256(), nil, nil, err
 	}
 
 	h := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
@@ -785,15 +812,15 @@ func configureSigning(t *testing.T, args jwtArgs) (jwa.SignatureAlgorithm, jwk.K
 
 	privateKey, err := jwk.ParseKey([]byte(args.privateKey), jwk.WithPEM(true))
 	if err != nil {
-		return jwa.RS256, nil, nil, err
+		return jwa.RS256(), nil, nil, err
 	}
 
 	err = privateKey.Set(jwk.KeyIDKey, "1")
 	if err != nil {
-		return jwa.RS256, nil, nil, err
+		return jwa.RS256(), nil, nil, err
 	}
 
-	err = privateKey.Set(jwk.AlgorithmKey, jwa.RS256)
+	err = privateKey.Set(jwk.AlgorithmKey, jwa.RS256())
 
-	return jwa.RS256, privateKey, s, err
+	return jwa.RS256(), privateKey, s, err
 }

@@ -8,10 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lestrrat-go/jwx/v2/jwa"
-	"github.com/lestrrat-go/jwx/v2/jwk"
-	"github.com/lestrrat-go/jwx/v2/jws"
-	"github.com/lestrrat-go/jwx/v2/jwt"
+	"github.com/lestrrat-go/httprc/v3"
+	"github.com/lestrrat-go/jwx/v3/jwa"
+	"github.com/lestrrat-go/jwx/v3/jwk"
+	"github.com/lestrrat-go/jwx/v3/jws"
+	"github.com/lestrrat-go/jwx/v3/jwt"
 )
 
 // ValidationOptions allows validating optional claims that might not always be in the ID token.
@@ -63,18 +64,25 @@ func New(
 		option(i)
 	}
 
-	if alg == jwa.RS256 {
+	if alg == jwa.RS256() {
 		i.jwksURL = i.issuer + ".well-known/jwks.json"
-		i.jwks = jwk.NewCache(ctx)
+
+		i.jwks, err = jwk.NewCache(ctx, httprc.NewClient())
+		if err != nil {
+			return nil, err
+		}
+
 		// Keys that cannot be parsed, such as keys of a type that is not supported, are skipped
 		// so that they do not prevent the other keys of the set from being used.
-		registerOpts := []jwk.RegisterOption{jwk.WithIgnoreParseError(true)}
+		// The key list is fetched by the refresh below, which returns an error right away when it cannot
+		// be fetched. Waiting for the cache to be ready would instead block until the context is canceled.
+		registerOpts := []jwk.RegisterOption{jwk.WithIgnoreParseError(true), jwk.WithWaitReady(false)}
 
 		if i.httpClient != nil {
 			registerOpts = append(registerOpts, jwk.WithHTTPClient(i.httpClient))
 		}
 
-		err = i.jwks.Register(i.jwksURL, registerOpts...)
+		err = i.jwks.Register(ctx, i.jwksURL, registerOpts...)
 		if err != nil {
 			return nil, err
 		}
@@ -90,31 +98,31 @@ func New(
 
 // Validate validates the provided ID token against the values provided during the IDTokenValidator creation.
 func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) error {
-	validator := jwt.ValidatorFunc(func(_ context.Context, t jwt.Token) jwt.ValidationError {
-		if t.Subject() == "" {
-			return jwt.NewValidationError(errors.New("sub claim must be a string present in the ID token"))
+	validator := jwt.ValidatorFunc(func(_ context.Context, t jwt.Token) error {
+		if sub, _ := t.Subject(); sub == "" {
+			return errors.New("sub claim must be a string present in the ID token")
 		}
 
 		if optional.Organization != "" {
 			if strings.HasPrefix(optional.Organization, "org_") {
-				orgID, exists := t.Get("org_id")
+				var orgID any
 
-				if !exists {
-					return jwt.NewValidationError(errors.New("org_id claim must be a string present in the ID token"))
+				if err := t.Get("org_id", &orgID); err != nil {
+					return errors.New("org_id claim must be a string present in the ID token")
 				}
 
 				if orgID != optional.Organization {
-					return jwt.NewValidationError(fmt.Errorf("org_id claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Organization, orgID))
+					return fmt.Errorf("org_id claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Organization, orgID)
 				}
 			} else {
-				orgName, exists := t.Get("org_name")
+				var orgName any
 
-				if !exists {
-					return jwt.NewValidationError(errors.New("org_name claim must be a string present in the ID token"))
+				if err := t.Get("org_name", &orgName); err != nil {
+					return errors.New("org_name claim must be a string present in the ID token")
 				}
 
 				if orgName != strings.ToLower(optional.Organization) {
-					return jwt.NewValidationError(fmt.Errorf("org_name claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Organization, orgName))
+					return fmt.Errorf("org_name claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Organization, orgName)
 				}
 			}
 		}
@@ -122,45 +130,45 @@ func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) 
 		now := time.Now()
 
 		if optional.Nonce != "" {
-			nonce, exists := t.Get("nonce")
+			var nonce any
 
-			if !exists {
-				return jwt.NewValidationError(errors.New("nonce claim must be a string present in the ID token"))
+			if err := t.Get("nonce", &nonce); err != nil {
+				return errors.New("nonce claim must be a string present in the ID token")
 			}
 
 			if nonce != optional.Nonce {
-				return jwt.NewValidationError(fmt.Errorf("nonce claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Nonce, nonce))
+				return fmt.Errorf("nonce claim value mismatch in the ID token; expected \"%s\", found \"%s\"", optional.Nonce, nonce)
 			}
 		}
 
-		if len(t.Audience()) > 1 {
-			azp, azpExists := t.Get("azp")
+		if aud, _ := t.Audience(); len(aud) > 1 {
+			var azp any
 
-			if !azpExists {
-				return jwt.NewValidationError(errors.New("azp claim must be a string present in the ID token when Audience (aud) claim has multiple values"))
+			if err := t.Get("azp", &azp); err != nil {
+				return errors.New("azp claim must be a string present in the ID token when Audience (aud) claim has multiple values")
 			}
 
 			if azp != i.audience {
-				return jwt.NewValidationError(fmt.Errorf("azp claim mismatch in the ID token; expected \"%s\", found \"%s\"", i.audience, azp))
+				return fmt.Errorf("azp claim mismatch in the ID token; expected \"%s\", found \"%s\"", i.audience, azp)
 			}
 		}
 
 		if optional.MaxAge != 0 {
-			authTime, exists := t.Get("auth_time")
+			var authTime any
 
-			if !exists {
-				return jwt.NewValidationError(errors.New("auth_time claim must be a number present in the ID token when MaxAge is specified"))
+			if err := t.Get("auth_time", &authTime); err != nil {
+				return errors.New("auth_time claim must be a number present in the ID token when MaxAge is specified")
 			}
 
 			if _, ok := authTime.(float64); !ok {
-				return jwt.NewValidationError(errors.New("auth_time claim must be a number present in the ID token when MaxAge is specified"))
+				return errors.New("auth_time claim must be a number present in the ID token when MaxAge is specified")
 			}
 
 			at := time.Unix(int64(authTime.(float64)), 0)
 			validUntil := at.Add(optional.MaxAge).Add(i.clockTolerance)
 
 			if now.After(validUntil) {
-				return jwt.NewValidationError(fmt.Errorf("auth_time claim in the ID token indicates that too much time has passed since the last end-user authentication. Current time %s is after last auth at %s", now, validUntil))
+				return fmt.Errorf("auth_time claim in the ID token indicates that too much time has passed since the last end-user authentication. Current time %s is after last auth at %s", now, validUntil)
 			}
 		}
 
@@ -174,12 +182,14 @@ func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) 
 
 	headers := decodedToken.Signatures()[0].ProtectedHeaders()
 
-	if headers.Algorithm() != jwa.HS256 && headers.Algorithm() != jwa.RS256 {
-		return fmt.Errorf("signature algorithm \"%s\" is not supported. Expected the ID token to be signed with \"HS256\" or \"RS256\"", headers.Algorithm())
+	headerAlg, _ := headers.Algorithm()
+
+	if headerAlg != jwa.HS256() && headerAlg != jwa.RS256() {
+		return fmt.Errorf("signature algorithm \"%s\" is not supported. Expected the ID token to be signed with \"HS256\" or \"RS256\"", headerAlg)
 	}
 
-	if headers.Algorithm() != i.alg {
-		return fmt.Errorf("unexpected signature algorithm; found \"%s\" but expected \"%s\"", headers.Algorithm(), i.alg)
+	if headerAlg != i.alg {
+		return fmt.Errorf("unexpected signature algorithm; found \"%s\" but expected \"%s\"", headerAlg, i.alg)
 	}
 
 	// These options run in the order specified, so changing the order may change the errors returned.
@@ -196,10 +206,15 @@ func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) 
 		jwt.WithValidator(validator),
 	}
 
-	if i.alg == jwa.HS256 {
+	if i.alg == jwa.HS256() {
 		keyOpts = append(keyOpts, jwt.WithKey(i.alg, i.clientSecret))
 	} else {
-		keyOpts = append(keyOpts, jwt.WithKeySet(jwk.NewCachedSet(i.jwks, i.jwksURL)))
+		cachedSet, err := i.jwks.CachedSet(i.jwksURL)
+		if err != nil {
+			return err
+		}
+
+		keyOpts = append(keyOpts, jwt.WithKeySet(cachedSet))
 	}
 
 	_, err = jwt.Parse([]byte(idToken), keyOpts...)
@@ -210,10 +225,10 @@ func (i *IDTokenValidator) Validate(idToken string, optional ValidationOptions) 
 func determineSigningAlgorithm(alg string) (jwa.SignatureAlgorithm, error) {
 	switch alg {
 	case "HS256":
-		return jwa.HS256, nil
+		return jwa.HS256(), nil
 	case "RS256":
-		return jwa.RS256, nil
+		return jwa.RS256(), nil
 	default:
-		return "", fmt.Errorf("unsupported algorithm provided: %q", alg)
+		return jwa.SignatureAlgorithm{}, fmt.Errorf("unsupported algorithm provided: %q", alg)
 	}
 }
