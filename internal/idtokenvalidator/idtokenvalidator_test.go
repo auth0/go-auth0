@@ -974,3 +974,45 @@ func TestIDTokenValidatorContext(t *testing.T) {
 		assert.Equal(t, first, requests.Load())
 	})
 }
+
+func TestIDTokenValidatorNewErrors(t *testing.T) {
+	t.Run("accepts a domain that includes the scheme", func(t *testing.T) {
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+
+		token, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		// server.URL starts with "https://", which New strips from the domain.
+		validator, err := New(context.Background(), server.URL, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+		if assert.NoError(t, err) {
+			assert.NoError(t, validator.Validate(token, ValidationOptions{}))
+		}
+	})
+
+	t.Run("returns an error when the key list URL is not valid", func(t *testing.T) {
+		_, err := New(context.Background(), "invalid domain", jwtClientID, jwtClientSecret, "RS256")
+
+		assert.Error(t, err)
+	})
+
+	t.Run("returns an error when the context is already canceled", func(t *testing.T) {
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+
+		_, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		URL, err := url.Parse(server.URL)
+		assert.NoError(t, err)
+
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+
+		_, err = New(ctx, URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+
+		assert.Error(t, err)
+	})
+}
