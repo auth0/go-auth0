@@ -49,22 +49,28 @@ func TestNewDoesNotShareClientInfo(t *testing.T) {
 	if a1.auth0ClientInfo == a2.auth0ClientInfo {
 		t.Fatal("two authentication clients share the same Auth0ClientInfo pointer")
 	}
+
 	a1.auth0ClientInfo.Env["probe"] = "a1"
 	if _, leaked := a2.auth0ClientInfo.Env["probe"]; leaked {
 		t.Fatal("mutating the Env map of one client leaked into another client's Auth0ClientInfo")
 	}
+
 	if _, leaked := client.DefaultAuth0ClientInfo().Env["probe"]; leaked {
 		t.Fatal("mutating a client's Env map leaked into DefaultAuth0ClientInfo")
 	}
+
 	if got := a1.auth0ClientInfo.Env["test-entry"]; got != "one" {
 		t.Fatalf("first client has test-entry=%q, want %q", got, "one")
 	}
+
 	if got := a2.auth0ClientInfo.Env["test-entry"]; got != "two" {
 		t.Fatalf("second client has test-entry=%q, want %q", got, "two")
 	}
+
 	if got := a1.auth0ClientInfo.Env["go"]; got == "" {
 		t.Fatal("default env entry \"go\" was lost from the client's copy")
 	}
+
 	assertDefaultClientInfoIntact(t)
 }
 
@@ -79,6 +85,7 @@ func TestNewConcurrentClientInfo(t *testing.T) {
 	const clients = 64
 
 	var wg sync.WaitGroup
+
 	errCh := make(chan error, clients)
 	for i := 0; i < clients; i++ {
 		wg.Add(1)
@@ -97,16 +104,19 @@ func TestNewConcurrentClientInfo(t *testing.T) {
 				errCh <- fmt.Errorf("client %d: %w", i, err)
 				return
 			}
+
 			if got, want := a.auth0ClientInfo.Env["test-entry"], fmt.Sprintf("client-%d", i); got != want {
 				errCh <- fmt.Errorf("client %d has test-entry=%q, want %q", i, got, want)
 			}
 		}(i)
 	}
+
 	wg.Wait()
 	close(errCh)
 
 	for err := range errCh {
 		t.Error(err)
 	}
+
 	assertDefaultClientInfoIntact(t)
 }
