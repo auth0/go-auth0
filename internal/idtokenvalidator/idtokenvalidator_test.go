@@ -62,14 +62,20 @@ qmIg7QoHrVEmZrvCMiFw8bbuBvoMnvu1o1zfvAkNrDfibZyxYKHzSqgeVPQShvLa
 P6JCu67ieCGP8C8CMFiQhJ9n4sYGnkzkz67NpkHSzDPA6DfvG4pYuvBQRIefnhYh
 IDGpghhKHMV2DAyzeM4cDU8=
 -----END PRIVATE KEY-----`
-	defaultJWTArgs = jwtArgs{
+)
+
+// newJWTArgs returns the default arguments of a token. The expiry and the issue time are taken when it
+// is called and not when the package is initialized, so that a test that runs late, because the suite is
+// slow or is repeated with -count, does not get an expired token.
+func newJWTArgs() jwtArgs {
+	return jwtArgs{
 		issuer: jwtURL,
 		sub:    "me",
 		exp:    time.Now().Add(3 * time.Second),
 		iat:    time.Now(),
 		aud:    []string{jwtClientID},
 	}
-)
+}
 
 // Keys of types the validator cannot use: a key of an unknown type and a key of type AKP.
 var unusableKeys = []string{
@@ -128,7 +134,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("validates a token signed by a secret", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 
 		token, _, err := givenAJWT(t, args)
@@ -142,7 +148,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("validates a token signed by a private key", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
@@ -160,7 +166,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("validates a token when the JWKS also contains keys that cannot be used", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 		args.extraKeys = unusableKeys
@@ -181,7 +187,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("does not validate a token when none of the keys in the JWKS can be used", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 		args.extraKeys = unusableKeys
@@ -203,7 +209,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("validates the signing alg provided is the one used", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
@@ -221,12 +227,14 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("validates the jwt signing algorithm is supported", func(t *testing.T) {
+		defaults := newJWTArgs()
+
 		builder := jwt.NewBuilder().
-			Issuer(defaultJWTArgs.issuer).
-			Subject(defaultJWTArgs.sub).
-			Audience(defaultJWTArgs.aud).
-			Expiration(defaultJWTArgs.exp).
-			IssuedAt(defaultJWTArgs.iat)
+			Issuer(defaults.issuer).
+			Subject(defaults.sub).
+			Audience(defaults.aud).
+			Expiration(defaults.exp).
+			IssuedAt(defaults.iat)
 
 		token, err := builder.Build()
 		assert.NoError(t, err)
@@ -242,7 +250,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("rejects a token using JWS flattened JSON serialization", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 
 		token, _, err := givenAJWT(t, args)
@@ -271,7 +279,7 @@ func TestIDTokenValidation(t *testing.T) {
 	})
 
 	t.Run("rejects a token using JWS general JSON serialization", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 
 		token, _, err := givenAJWT(t, args)
@@ -304,7 +312,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.aud = []string{jwtClientID, "bar"}
 
@@ -319,7 +327,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.aud = []string{jwtClientID, "bar"}
 		args.payload = map[string]interface{}{
@@ -337,7 +345,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.aud = []string{jwtClientID, "bar"}
 		args.payload = map[string]interface{}{
@@ -355,7 +363,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"nonce": "test-nonce",
@@ -372,7 +380,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 
 		token, _, err := givenAJWT(t, args)
@@ -386,7 +394,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"nonce": "different-nonce",
@@ -412,7 +420,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.issuer = "invalid-iss"
 
@@ -444,7 +452,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"sub": "",
@@ -461,7 +469,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.aud = nil
 
@@ -476,7 +484,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.aud = []string{}
 
@@ -491,7 +499,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256", WithClockTolerance(10*time.Second))
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"iat": time.Now().Add(5 * time.Second),
@@ -508,7 +516,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256", WithClockTolerance(time.Second))
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"exp": time.Now().Add(-10 * time.Second),
@@ -525,7 +533,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256", WithClockTolerance(10*time.Second))
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"exp": time.Now().Add(-5 * time.Second),
@@ -542,7 +550,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"auth_time": time.Now().Add(-100 * time.Second).Unix(),
@@ -559,7 +567,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"auth_time": time.Now().Add(-500 * time.Second).Unix(),
@@ -576,7 +584,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256", WithClockTolerance(100*time.Second))
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"auth_time": time.Now().Add(-250 * time.Second).Unix(),
@@ -594,7 +602,7 @@ func TestIDTokenValidation(t *testing.T) {
 		assert.NoError(t, err)
 
 		// Test when value doesn't exist
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{}
 
@@ -619,7 +627,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"org_id": "org_12345",
@@ -636,7 +644,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{}
 
@@ -651,7 +659,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"org_id": "invalid-value",
@@ -668,7 +676,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"org_name": "my-org",
@@ -685,7 +693,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{}
 
@@ -700,7 +708,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"org_name": "invalid-value",
@@ -717,7 +725,7 @@ func TestIDTokenValidation(t *testing.T) {
 		validator, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS256")
 		assert.NoError(t, err)
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.clientSecret = jwtClientSecret
 		args.payload = map[string]interface{}{
 			"org_name": "my-org",
@@ -849,7 +857,7 @@ func TestIDTokenValidatorContext(t *testing.T) {
 	newValidator := func(t *testing.T, ctx context.Context) (*IDTokenValidator, string, *httptest.Server, *atomic.Int32) {
 		t.Helper()
 
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
@@ -925,7 +933,7 @@ func TestIDTokenValidatorContext(t *testing.T) {
 	})
 
 	t.Run("stops its background goroutines when the context is canceled", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
@@ -978,7 +986,7 @@ func TestIDTokenValidatorContext(t *testing.T) {
 
 func TestIDTokenValidatorNewErrors(t *testing.T) {
 	t.Run("accepts a domain that includes the scheme", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
@@ -1014,7 +1022,7 @@ func TestIDTokenValidatorNewErrors(t *testing.T) {
 	})
 
 	t.Run("returns an error when the context is already canceled", func(t *testing.T) {
-		args := defaultJWTArgs
+		args := newJWTArgs()
 		args.privateKey = jwtPrivateKey
 		args.publicKey = jwtPublicKey
 
