@@ -1,5 +1,23 @@
 # Change Log
 
+## [v3.15.0-beta.0](https://github.com/auth0/go-auth0/tree/v3.15.0-beta.0) (2026-12-09)
+
+**Beta**
+- feat: add `AllowPersonalAgentBrowserJoin` on clients, `UseForPersonalAgentProtocol` on resource servers and `PersonalAgentProtocolCompanyDomains` on tenant settings (Beta)
+- feat: add `IDTokenEncryptedResponseAlg` and `IDTokenEncryptedResponseEncs` on OIDC and Okta connection options, and `EncryptionAlg` on connection keys requests (Beta)
+- breaking: remove `Management.VerifiableCredentials` and its verification templates API, along with the `VerifiableCredentialTemplate*` and `MdlPresentation*` types (Beta)
+
+**Stable (from main)**
+- feat: add `MetricStreams` for managing metric streams with CloudWatch, Datadog and OTLP destinations
+- feat: add `OrganizationTemplates` and `Organizations.OrganizationTemplate`
+- feat: add `WorkloadIdentityIssuers`, the `WorkloadIdentityIssuerID` client filter and `WorkloadFederation` on client authentication methods
+- feat: add `DomainAliasesConfig` to connection profiles and `TotalIsCapped` to the roles list response
+- feat: add `SubjectType` and `AllowAllScopes` to organization client grants
+- feat: add organization client, role and user role event stream events
+- breaking: `AssociateOrganizationClientGrantResponseContent.ID` is replaced by `GrantID`
+- breaking: branding theme response `DisplayName` is now `*string`
+- breaking: `Branding.Phone.Templates.Reset` takes a typed `*management.ResetPhoneTemplateRequestContent`
+
 ## [v3.14.0-beta.1](https://github.com/auth0/go-auth0/tree/v3.14.0-beta.1) (2026-12-09)
 
 **Beta**
