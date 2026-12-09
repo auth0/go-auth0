@@ -629,116 +629,142 @@ func (c *ClearAssessorsRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
-	createNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
-	createNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
-	createNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
+	postClientCredentialRequestContentFieldCredentialType      = big.NewInt(1 << 0)
+	postClientCredentialRequestContentFieldName                = big.NewInt(1 << 1)
+	postClientCredentialRequestContentFieldSubjectDn           = big.NewInt(1 << 2)
+	postClientCredentialRequestContentFieldPem                 = big.NewInt(1 << 3)
+	postClientCredentialRequestContentFieldAlg                 = big.NewInt(1 << 4)
+	postClientCredentialRequestContentFieldParseExpiryFromCert = big.NewInt(1 << 5)
+	postClientCredentialRequestContentFieldExpiresAt           = big.NewInt(1 << 6)
+	postClientCredentialRequestContentFieldKid                 = big.NewInt(1 << 7)
 )
 
-type CreateNetworkACLRequestContent struct {
-	Description string `json:"description" url:"-"`
-	// Indicates whether or not this access control list is actively being used
-	Active bool `json:"active" url:"-"`
-	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
-	Priority *float64        `json:"priority,omitempty" url:"-"`
-	Rule     *NetworkACLRule `json:"rule" url:"-"`
+type PostClientCredentialRequestContent struct {
+	CredentialType ClientCredentialTypeEnum `json:"credential_type" url:"-"`
+	// Friendly name for a credential.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Subject Distinguished Name. Mutually exclusive with `pem` property. Applies to `cert_subject_dn` credential type.
+	SubjectDn *string `json:"subject_dn,omitempty" url:"-"`
+	// PEM-formatted public key (SPKI and PKCS1) or X509 certificate. Must be JSON escaped.
+	Pem *string                           `json:"pem,omitempty" url:"-"`
+	Alg *PublicKeyCredentialAlgorithmEnum `json:"alg,omitempty" url:"-"`
+	// Parse expiry from x509 certificate. If true, attempts to parse the expiry date from the provided PEM. Applies to `public_key` credential type.
+	ParseExpiryFromCert *bool `json:"parse_expiry_from_cert,omitempty" url:"-"`
+	// The ISO 8601 formatted date representing the expiration of the credential. If not specified (not recommended), the credential never expires. Applies to `public_key` credential type.
+	ExpiresAt *time.Time `json:"expires_at,omitempty" url:"-"`
+	// Optional kid (Key ID), used to uniquely identify the credential. If not specified, a kid value will be auto-generated. The kid header parameter in JWTs sent by your client should match this value. Valid format is [0-9a-zA-Z-_]{10,64}
+	Kid *string `json:"kid,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreateNetworkACLRequestContent) require(field *big.Int) {
+func (p *PostClientCredentialRequestContent) require(field *big.Int) {
 	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
 	next.Or(next, field)
-	c.explicitFields = next
+	p.explicitFields = next
 }
 
-// SetDescription sets the Description field and marks it as non-optional;
+// SetCredentialType sets the CredentialType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateNetworkACLRequestContent) SetDescription(description string) {
-	c.Description = description
-	c.require(createNetworkACLRequestContentFieldDescription)
+func (p *PostClientCredentialRequestContent) SetCredentialType(credentialType ClientCredentialTypeEnum) {
+	p.CredentialType = credentialType
+	p.require(postClientCredentialRequestContentFieldCredentialType)
 }
 
-// SetActive sets the Active field and marks it as non-optional;
+// SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateNetworkACLRequestContent) SetActive(active bool) {
-	c.Active = active
-	c.require(createNetworkACLRequestContentFieldActive)
+func (p *PostClientCredentialRequestContent) SetName(name *string) {
+	p.Name = name
+	p.require(postClientCredentialRequestContentFieldName)
 }
 
-// SetPriority sets the Priority field and marks it as non-optional;
+// SetSubjectDn sets the SubjectDn field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateNetworkACLRequestContent) SetPriority(priority *float64) {
-	c.Priority = priority
-	c.require(createNetworkACLRequestContentFieldPriority)
+func (p *PostClientCredentialRequestContent) SetSubjectDn(subjectDn *string) {
+	p.SubjectDn = subjectDn
+	p.require(postClientCredentialRequestContentFieldSubjectDn)
 }
 
-// SetRule sets the Rule field and marks it as non-optional;
+// SetPem sets the Pem field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
-	c.Rule = rule
-	c.require(createNetworkACLRequestContentFieldRule)
+func (p *PostClientCredentialRequestContent) SetPem(pem *string) {
+	p.Pem = pem
+	p.require(postClientCredentialRequestContentFieldPem)
 }
 
-func (c *CreateNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateNetworkACLRequestContent
-	var body unmarshaler
+// SetAlg sets the Alg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostClientCredentialRequestContent) SetAlg(alg *PublicKeyCredentialAlgorithmEnum) {
+	p.Alg = alg
+	p.require(postClientCredentialRequestContentFieldAlg)
+}
+
+// SetParseExpiryFromCert sets the ParseExpiryFromCert field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostClientCredentialRequestContent) SetParseExpiryFromCert(parseExpiryFromCert *bool) {
+	p.ParseExpiryFromCert = parseExpiryFromCert
+	p.require(postClientCredentialRequestContentFieldParseExpiryFromCert)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostClientCredentialRequestContent) SetExpiresAt(expiresAt *time.Time) {
+	p.ExpiresAt = expiresAt
+	p.require(postClientCredentialRequestContentFieldExpiresAt)
+}
+
+// SetKid sets the Kid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostClientCredentialRequestContent) SetKid(kid *string) {
+	p.Kid = kid
+	p.require(postClientCredentialRequestContentFieldKid)
+}
+
+func (p *PostClientCredentialRequestContent) UnmarshalJSON(data []byte) error {
+	type embed PostClientCredentialRequestContent
+	var body = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
+	}{
+		embed: embed(*p),
+	}
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateNetworkACLRequestContent(body)
+	*p = PostClientCredentialRequestContent(body.embed)
+	p.ExpiresAt = body.ExpiresAt.TimePtr()
 	return nil
 }
 
-func (c *CreateNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateNetworkACLRequestContent
+func (p *PostClientCredentialRequestContent) MarshalJSON() ([]byte, error) {
+	type embed PostClientCredentialRequestContent
 	var marshaler = struct {
 		embed
+		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
 	}{
-		embed: embed(*c),
+		embed:     embed(*p),
+		ExpiresAt: internal.NewOptionalDateTime(p.ExpiresAt),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
 var (
-	createClientGrantRequestContentFieldClientID                  = big.NewInt(1 << 0)
-	createClientGrantRequestContentFieldAudience                  = big.NewInt(1 << 1)
-	createClientGrantRequestContentFieldDefaultFor                = big.NewInt(1 << 2)
-	createClientGrantRequestContentFieldOrganizationUsage         = big.NewInt(1 << 3)
-	createClientGrantRequestContentFieldAllowAnyOrganization      = big.NewInt(1 << 4)
-	createClientGrantRequestContentFieldScope                     = big.NewInt(1 << 5)
-	createClientGrantRequestContentFieldSubjectType               = big.NewInt(1 << 6)
-	createClientGrantRequestContentFieldAuthorizationDetailsTypes = big.NewInt(1 << 7)
-	createClientGrantRequestContentFieldAllowAllScopes            = big.NewInt(1 << 8)
+	createEncryptionKeyRequestContentFieldType = big.NewInt(1 << 0)
 )
 
-type CreateClientGrantRequestContent struct {
-	// ID of the client.
-	ClientID *string `json:"client_id,omitempty" url:"-"`
-	// The audience (API identifier) of this client grant
-	Audience          string                            `json:"audience" url:"-"`
-	DefaultFor        *ClientGrantDefaultForEnum        `json:"default_for,omitempty" url:"-"`
-	OrganizationUsage *ClientGrantOrganizationUsageEnum `json:"organization_usage,omitempty" url:"-"`
-	// If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.
-	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"-"`
-	// Scopes allowed for this client grant.
-	Scope       []string                    `json:"scope,omitempty" url:"-"`
-	SubjectType *ClientGrantSubjectTypeEnum `json:"subject_type,omitempty" url:"-"`
-	// Types of authorization_details allowed for this client grant.
-	AuthorizationDetailsTypes []string `json:"authorization_details_types,omitempty" url:"-"`
-	// If enabled, all scopes configured on the resource server are allowed for this grant.
-	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"-"`
+type CreateEncryptionKeyRequestContent struct {
+	Type CreateEncryptionKeyType `json:"type" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreateClientGrantRequestContent) require(field *big.Int) {
+func (c *CreateEncryptionKeyRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -747,81 +773,25 @@ func (c *CreateClientGrantRequestContent) require(field *big.Int) {
 	c.explicitFields = next
 }
 
-// SetClientID sets the ClientID field and marks it as non-optional;
+// SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetClientID(clientID *string) {
-	c.ClientID = clientID
-	c.require(createClientGrantRequestContentFieldClientID)
+func (c *CreateEncryptionKeyRequestContent) SetType(type_ CreateEncryptionKeyType) {
+	c.Type = type_
+	c.require(createEncryptionKeyRequestContentFieldType)
 }
 
-// SetAudience sets the Audience field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetAudience(audience string) {
-	c.Audience = audience
-	c.require(createClientGrantRequestContentFieldAudience)
-}
-
-// SetDefaultFor sets the DefaultFor field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetDefaultFor(defaultFor *ClientGrantDefaultForEnum) {
-	c.DefaultFor = defaultFor
-	c.require(createClientGrantRequestContentFieldDefaultFor)
-}
-
-// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetOrganizationUsage(organizationUsage *ClientGrantOrganizationUsageEnum) {
-	c.OrganizationUsage = organizationUsage
-	c.require(createClientGrantRequestContentFieldOrganizationUsage)
-}
-
-// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetAllowAnyOrganization(allowAnyOrganization *bool) {
-	c.AllowAnyOrganization = allowAnyOrganization
-	c.require(createClientGrantRequestContentFieldAllowAnyOrganization)
-}
-
-// SetScope sets the Scope field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetScope(scope []string) {
-	c.Scope = scope
-	c.require(createClientGrantRequestContentFieldScope)
-}
-
-// SetSubjectType sets the SubjectType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetSubjectType(subjectType *ClientGrantSubjectTypeEnum) {
-	c.SubjectType = subjectType
-	c.require(createClientGrantRequestContentFieldSubjectType)
-}
-
-// SetAuthorizationDetailsTypes sets the AuthorizationDetailsTypes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetAuthorizationDetailsTypes(authorizationDetailsTypes []string) {
-	c.AuthorizationDetailsTypes = authorizationDetailsTypes
-	c.require(createClientGrantRequestContentFieldAuthorizationDetailsTypes)
-}
-
-// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientGrantRequestContent) SetAllowAllScopes(allowAllScopes *bool) {
-	c.AllowAllScopes = allowAllScopes
-	c.require(createClientGrantRequestContentFieldAllowAllScopes)
-}
-
-func (c *CreateClientGrantRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateClientGrantRequestContent
+func (c *CreateEncryptionKeyRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEncryptionKeyRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateClientGrantRequestContent(body)
+	*c = CreateEncryptionKeyRequestContent(body)
 	return nil
 }
 
-func (c *CreateClientGrantRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateClientGrantRequestContent
+func (c *CreateEncryptionKeyRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateEncryptionKeyRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -1951,7 +1921,8 @@ var (
 	createSelfServiceProfileSSOTicketRequestContentFieldProvisioningConfig           = big.NewInt(1 << 6)
 	createSelfServiceProfileSSOTicketRequestContentFieldUseForOrganizationDiscovery  = big.NewInt(1 << 7)
 	createSelfServiceProfileSSOTicketRequestContentFieldThirdPartyClientAccessConfig = big.NewInt(1 << 8)
-	createSelfServiceProfileSSOTicketRequestContentFieldEnabledFeatures              = big.NewInt(1 << 9)
+	createSelfServiceProfileSSOTicketRequestContentFieldUniversalLogoutConfig        = big.NewInt(1 << 9)
+	createSelfServiceProfileSSOTicketRequestContentFieldEnabledFeatures              = big.NewInt(1 << 10)
 )
 
 type CreateSelfServiceProfileSSOTicketRequestContent struct {
@@ -1967,9 +1938,10 @@ type CreateSelfServiceProfileSSOTicketRequestContent struct {
 	DomainAliasesConfig *SelfServiceProfileSSOTicketDomainAliasesConfig `json:"domain_aliases_config,omitempty" url:"-"`
 	ProvisioningConfig  *SelfServiceProfileSSOTicketProvisioningConfig  `json:"provisioning_config,omitempty" url:"-"`
 	// Indicates whether a verified domain should be used for organization discovery during authentication.
-	UseForOrganizationDiscovery  *bool                                       `json:"use_for_organization_discovery,omitempty" url:"-"`
-	ThirdPartyClientAccessConfig *ThirdPartyClientAccessConfig               `json:"third_party_client_access_config,omitempty" url:"-"`
-	EnabledFeatures              *SelfServiceProfileSSOTicketEnabledFeatures `json:"enabled_features,omitempty" url:"-"`
+	UseForOrganizationDiscovery  *bool                                             `json:"use_for_organization_discovery,omitempty" url:"-"`
+	ThirdPartyClientAccessConfig *ThirdPartyClientAccessConfig                     `json:"third_party_client_access_config,omitempty" url:"-"`
+	UniversalLogoutConfig        *SelfServiceProfileSSOTicketUniversalLogoutConfig `json:"universal_logout_config,omitempty" url:"-"`
+	EnabledFeatures              *SelfServiceProfileSSOTicketEnabledFeatures       `json:"enabled_features,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2045,6 +2017,13 @@ func (c *CreateSelfServiceProfileSSOTicketRequestContent) SetUseForOrganizationD
 func (c *CreateSelfServiceProfileSSOTicketRequestContent) SetThirdPartyClientAccessConfig(thirdPartyClientAccessConfig *ThirdPartyClientAccessConfig) {
 	c.ThirdPartyClientAccessConfig = thirdPartyClientAccessConfig
 	c.require(createSelfServiceProfileSSOTicketRequestContentFieldThirdPartyClientAccessConfig)
+}
+
+// SetUniversalLogoutConfig sets the UniversalLogoutConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSelfServiceProfileSSOTicketRequestContent) SetUniversalLogoutConfig(universalLogoutConfig *SelfServiceProfileSSOTicketUniversalLogoutConfig) {
+	c.UniversalLogoutConfig = universalLogoutConfig
+	c.require(createSelfServiceProfileSSOTicketRequestContentFieldUniversalLogoutConfig)
 }
 
 // SetEnabledFeatures sets the EnabledFeatures field and marks it as non-optional;
@@ -2742,6 +2721,84 @@ func (c *CreateHookRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createExportUsersRequestContentFieldConnectionID = big.NewInt(1 << 0)
+	createExportUsersRequestContentFieldFormat       = big.NewInt(1 << 1)
+	createExportUsersRequestContentFieldLimit        = big.NewInt(1 << 2)
+	createExportUsersRequestContentFieldFields       = big.NewInt(1 << 3)
+)
+
+type CreateExportUsersRequestContent struct {
+	// connection_id of the connection from which users will be exported.
+	ConnectionID *string            `json:"connection_id,omitempty" url:"-"`
+	Format       *JobFileFormatEnum `json:"format,omitempty" url:"-"`
+	// Limit the number of records.
+	Limit *int `json:"limit,omitempty" url:"-"`
+	// List of fields to be included in the CSV. Defaults to a predefined set of fields.
+	Fields []*CreateExportUsersFields `json:"fields,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateExportUsersRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetConnectionID sets the ConnectionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExportUsersRequestContent) SetConnectionID(connectionID *string) {
+	c.ConnectionID = connectionID
+	c.require(createExportUsersRequestContentFieldConnectionID)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExportUsersRequestContent) SetFormat(format *JobFileFormatEnum) {
+	c.Format = format
+	c.require(createExportUsersRequestContentFieldFormat)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExportUsersRequestContent) SetLimit(limit *int) {
+	c.Limit = limit
+	c.require(createExportUsersRequestContentFieldLimit)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateExportUsersRequestContent) SetFields(fields []*CreateExportUsersFields) {
+	c.Fields = fields
+	c.require(createExportUsersRequestContentFieldFields)
+}
+
+func (c *CreateExportUsersRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateExportUsersRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateExportUsersRequestContent(body)
+	return nil
+}
+
+func (c *CreateExportUsersRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateExportUsersRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createBrandingThemeRequestContentFieldBorders        = big.NewInt(1 << 0)
 	createBrandingThemeRequestContentFieldColors         = big.NewInt(1 << 1)
 	createBrandingThemeRequestContentFieldDisplayName    = big.NewInt(1 << 2)
@@ -2845,84 +2902,6 @@ func (c *CreateBrandingThemeRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createExportUsersRequestContentFieldConnectionID = big.NewInt(1 << 0)
-	createExportUsersRequestContentFieldFormat       = big.NewInt(1 << 1)
-	createExportUsersRequestContentFieldLimit        = big.NewInt(1 << 2)
-	createExportUsersRequestContentFieldFields       = big.NewInt(1 << 3)
-)
-
-type CreateExportUsersRequestContent struct {
-	// connection_id of the connection from which users will be exported.
-	ConnectionID *string            `json:"connection_id,omitempty" url:"-"`
-	Format       *JobFileFormatEnum `json:"format,omitempty" url:"-"`
-	// Limit the number of records.
-	Limit *int `json:"limit,omitempty" url:"-"`
-	// List of fields to be included in the CSV. Defaults to a predefined set of fields.
-	Fields []*CreateExportUsersFields `json:"fields,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateExportUsersRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetConnectionID sets the ConnectionID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateExportUsersRequestContent) SetConnectionID(connectionID *string) {
-	c.ConnectionID = connectionID
-	c.require(createExportUsersRequestContentFieldConnectionID)
-}
-
-// SetFormat sets the Format field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateExportUsersRequestContent) SetFormat(format *JobFileFormatEnum) {
-	c.Format = format
-	c.require(createExportUsersRequestContentFieldFormat)
-}
-
-// SetLimit sets the Limit field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateExportUsersRequestContent) SetLimit(limit *int) {
-	c.Limit = limit
-	c.require(createExportUsersRequestContentFieldLimit)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateExportUsersRequestContent) SetFields(fields []*CreateExportUsersFields) {
-	c.Fields = fields
-	c.require(createExportUsersRequestContentFieldFields)
-}
-
-func (c *CreateExportUsersRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateExportUsersRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateExportUsersRequestContent(body)
-	return nil
-}
-
-func (c *CreateExportUsersRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateExportUsersRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	assignRoleGroupsRequestContentFieldGroups = big.NewInt(1 << 0)
 )
 
@@ -2971,168 +2950,6 @@ func (a *AssignRoleGroupsRequestContent) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-var (
-	createConnectionRequestContentFieldName                        = big.NewInt(1 << 0)
-	createConnectionRequestContentFieldDisplayName                 = big.NewInt(1 << 1)
-	createConnectionRequestContentFieldStrategy                    = big.NewInt(1 << 2)
-	createConnectionRequestContentFieldOptions                     = big.NewInt(1 << 3)
-	createConnectionRequestContentFieldEnabledClients              = big.NewInt(1 << 4)
-	createConnectionRequestContentFieldIsDomainConnection          = big.NewInt(1 << 5)
-	createConnectionRequestContentFieldShowAsButton                = big.NewInt(1 << 6)
-	createConnectionRequestContentFieldRealms                      = big.NewInt(1 << 7)
-	createConnectionRequestContentFieldMetadata                    = big.NewInt(1 << 8)
-	createConnectionRequestContentFieldAuthentication              = big.NewInt(1 << 9)
-	createConnectionRequestContentFieldConnectedAccounts           = big.NewInt(1 << 10)
-	createConnectionRequestContentFieldCrossAppAccessRequestingApp = big.NewInt(1 << 11)
-	createConnectionRequestContentFieldCrossAppAccessResourceApp   = big.NewInt(1 << 12)
-)
-
-type CreateConnectionRequestContent struct {
-	// The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
-	Name string `json:"name" url:"-"`
-	// Connection name used in the new universal login experience
-	DisplayName *string                        `json:"display_name,omitempty" url:"-"`
-	Strategy    ConnectionIdentityProviderEnum `json:"strategy" url:"-"`
-	Options     *ConnectionPropertiesOptions   `json:"options,omitempty" url:"-"`
-	// Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-	EnabledClients []string `json:"enabled_clients,omitempty" url:"-"`
-	// <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-	IsDomainConnection *bool `json:"is_domain_connection,omitempty" url:"-"`
-	// Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-	ShowAsButton *bool `json:"show_as_button,omitempty" url:"-"`
-	// Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-	Realms                      []string                            `json:"realms,omitempty" url:"-"`
-	Metadata                    *ConnectionsMetadata                `json:"metadata,omitempty" url:"-"`
-	Authentication              *ConnectionAuthenticationPurpose    `json:"authentication,omitempty" url:"-"`
-	ConnectedAccounts           *ConnectionConnectedAccountsPurpose `json:"connected_accounts,omitempty" url:"-"`
-	CrossAppAccessRequestingApp *CrossAppAccessRequestingApp        `json:"cross_app_access_requesting_app,omitempty" url:"-"`
-	CrossAppAccessResourceApp   *CreateCrossAppAccessResourceApp    `json:"cross_app_access_resource_app,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateConnectionRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetName(name string) {
-	c.Name = name
-	c.require(createConnectionRequestContentFieldName)
-}
-
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetDisplayName(displayName *string) {
-	c.DisplayName = displayName
-	c.require(createConnectionRequestContentFieldDisplayName)
-}
-
-// SetStrategy sets the Strategy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetStrategy(strategy ConnectionIdentityProviderEnum) {
-	c.Strategy = strategy
-	c.require(createConnectionRequestContentFieldStrategy)
-}
-
-// SetOptions sets the Options field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetOptions(options *ConnectionPropertiesOptions) {
-	c.Options = options
-	c.require(createConnectionRequestContentFieldOptions)
-}
-
-// SetEnabledClients sets the EnabledClients field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetEnabledClients(enabledClients []string) {
-	c.EnabledClients = enabledClients
-	c.require(createConnectionRequestContentFieldEnabledClients)
-}
-
-// SetIsDomainConnection sets the IsDomainConnection field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetIsDomainConnection(isDomainConnection *bool) {
-	c.IsDomainConnection = isDomainConnection
-	c.require(createConnectionRequestContentFieldIsDomainConnection)
-}
-
-// SetShowAsButton sets the ShowAsButton field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetShowAsButton(showAsButton *bool) {
-	c.ShowAsButton = showAsButton
-	c.require(createConnectionRequestContentFieldShowAsButton)
-}
-
-// SetRealms sets the Realms field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetRealms(realms []string) {
-	c.Realms = realms
-	c.require(createConnectionRequestContentFieldRealms)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetMetadata(metadata *ConnectionsMetadata) {
-	c.Metadata = metadata
-	c.require(createConnectionRequestContentFieldMetadata)
-}
-
-// SetAuthentication sets the Authentication field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetAuthentication(authentication *ConnectionAuthenticationPurpose) {
-	c.Authentication = authentication
-	c.require(createConnectionRequestContentFieldAuthentication)
-}
-
-// SetConnectedAccounts sets the ConnectedAccounts field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetConnectedAccounts(connectedAccounts *ConnectionConnectedAccountsPurpose) {
-	c.ConnectedAccounts = connectedAccounts
-	c.require(createConnectionRequestContentFieldConnectedAccounts)
-}
-
-// SetCrossAppAccessRequestingApp sets the CrossAppAccessRequestingApp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetCrossAppAccessRequestingApp(crossAppAccessRequestingApp *CrossAppAccessRequestingApp) {
-	c.CrossAppAccessRequestingApp = crossAppAccessRequestingApp
-	c.require(createConnectionRequestContentFieldCrossAppAccessRequestingApp)
-}
-
-// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *CreateCrossAppAccessResourceApp) {
-	c.CrossAppAccessResourceApp = crossAppAccessResourceApp
-	c.require(createConnectionRequestContentFieldCrossAppAccessResourceApp)
-}
-
-func (c *CreateConnectionRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateConnectionRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateConnectionRequestContent(body)
-	return nil
-}
-
-func (c *CreateConnectionRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateConnectionRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
 type CreateImportUsersRequestContent struct {
 	Users io.Reader `json:"-" url:"-"`
 	// connection_id of the connection to which users will be imported.
@@ -3155,6 +2972,126 @@ func (c *CreateImportUsersRequestContent) require(field *big.Int) {
 	}
 	next.Or(next, field)
 	c.explicitFields = next
+}
+
+var (
+	createConnectionProfileRequestContentFieldName                         = big.NewInt(1 << 0)
+	createConnectionProfileRequestContentFieldOrganization                 = big.NewInt(1 << 1)
+	createConnectionProfileRequestContentFieldConnectionNamePrefixTemplate = big.NewInt(1 << 2)
+	createConnectionProfileRequestContentFieldEnabledFeatures              = big.NewInt(1 << 3)
+	createConnectionProfileRequestContentFieldConnectionConfig             = big.NewInt(1 << 4)
+	createConnectionProfileRequestContentFieldStrategyOverrides            = big.NewInt(1 << 5)
+	createConnectionProfileRequestContentFieldProvisioning                 = big.NewInt(1 << 6)
+	createConnectionProfileRequestContentFieldDomainAliasesConfig          = big.NewInt(1 << 7)
+	createConnectionProfileRequestContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
+)
+
+type CreateConnectionProfileRequestContent struct {
+	Name                         ConnectionProfileName                       `json:"name" url:"-"`
+	Organization                 *ConnectionProfileOrganization              `json:"organization,omitempty" url:"-"`
+	ConnectionNamePrefixTemplate *ConnectionNamePrefixTemplate               `json:"connection_name_prefix_template,omitempty" url:"-"`
+	EnabledFeatures              *ConnectionProfileEnabledFeatures           `json:"enabled_features,omitempty" url:"-"`
+	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"-"`
+	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"-"`
+	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"-"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"-"`
+	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateConnectionProfileRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetName(name ConnectionProfileName) {
+	c.Name = name
+	c.require(createConnectionProfileRequestContentFieldName)
+}
+
+// SetOrganization sets the Organization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetOrganization(organization *ConnectionProfileOrganization) {
+	c.Organization = organization
+	c.require(createConnectionProfileRequestContentFieldOrganization)
+}
+
+// SetConnectionNamePrefixTemplate sets the ConnectionNamePrefixTemplate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetConnectionNamePrefixTemplate(connectionNamePrefixTemplate *ConnectionNamePrefixTemplate) {
+	c.ConnectionNamePrefixTemplate = connectionNamePrefixTemplate
+	c.require(createConnectionProfileRequestContentFieldConnectionNamePrefixTemplate)
+}
+
+// SetEnabledFeatures sets the EnabledFeatures field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetEnabledFeatures(enabledFeatures *ConnectionProfileEnabledFeatures) {
+	c.EnabledFeatures = enabledFeatures
+	c.require(createConnectionProfileRequestContentFieldEnabledFeatures)
+}
+
+// SetConnectionConfig sets the ConnectionConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetConnectionConfig(connectionConfig *ConnectionProfileConfig) {
+	c.ConnectionConfig = connectionConfig
+	c.require(createConnectionProfileRequestContentFieldConnectionConfig)
+}
+
+// SetStrategyOverrides sets the StrategyOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetStrategyOverrides(strategyOverrides *ConnectionProfileStrategyOverrides) {
+	c.StrategyOverrides = strategyOverrides
+	c.require(createConnectionProfileRequestContentFieldStrategyOverrides)
+}
+
+// SetProvisioning sets the Provisioning field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
+	c.Provisioning = provisioning
+	c.require(createConnectionProfileRequestContentFieldProvisioning)
+}
+
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	c.DomainAliasesConfig = domainAliasesConfig
+	c.require(createConnectionProfileRequestContentFieldDomainAliasesConfig)
+}
+
+// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionProfileRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp) {
+	c.CrossAppAccessResourceApp = crossAppAccessResourceApp
+	c.require(createConnectionProfileRequestContentFieldCrossAppAccessResourceApp)
+}
+
+func (c *CreateConnectionProfileRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateConnectionProfileRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateConnectionProfileRequestContent(body)
+	return nil
+}
+
+func (c *CreateConnectionProfileRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateConnectionProfileRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (
@@ -3315,27 +3252,75 @@ func (c *CreateVerificationEmailRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createEmailProviderRequestContentFieldName               = big.NewInt(1 << 0)
-	createEmailProviderRequestContentFieldEnabled            = big.NewInt(1 << 1)
-	createEmailProviderRequestContentFieldDefaultFromAddress = big.NewInt(1 << 2)
-	createEmailProviderRequestContentFieldCredentials        = big.NewInt(1 << 3)
-	createEmailProviderRequestContentFieldSettings           = big.NewInt(1 << 4)
+	createResourceServerRequestContentFieldName                                      = big.NewInt(1 << 0)
+	createResourceServerRequestContentFieldIdentifier                                = big.NewInt(1 << 1)
+	createResourceServerRequestContentFieldScopes                                    = big.NewInt(1 << 2)
+	createResourceServerRequestContentFieldSigningAlg                                = big.NewInt(1 << 3)
+	createResourceServerRequestContentFieldSigningSecret                             = big.NewInt(1 << 4)
+	createResourceServerRequestContentFieldAllowOfflineAccess                        = big.NewInt(1 << 5)
+	createResourceServerRequestContentFieldAllowOnlineAccess                         = big.NewInt(1 << 6)
+	createResourceServerRequestContentFieldAllowOnlineAccessWithEphemeralSessions    = big.NewInt(1 << 7)
+	createResourceServerRequestContentFieldTokenLifetime                             = big.NewInt(1 << 8)
+	createResourceServerRequestContentFieldTokenLifetimeForAnonymousAccessTokens     = big.NewInt(1 << 9)
+	createResourceServerRequestContentFieldTokenDialect                              = big.NewInt(1 << 10)
+	createResourceServerRequestContentFieldSkipConsentForVerifiableFirstPartyClients = big.NewInt(1 << 11)
+	createResourceServerRequestContentFieldEnforcePolicies                           = big.NewInt(1 << 12)
+	createResourceServerRequestContentFieldAccessToken                               = big.NewInt(1 << 13)
+	createResourceServerRequestContentFieldTokenEncryption                           = big.NewInt(1 << 14)
+	createResourceServerRequestContentFieldConsentPolicy                             = big.NewInt(1 << 15)
+	createResourceServerRequestContentFieldRequireConsentNonRepudiation              = big.NewInt(1 << 16)
+	createResourceServerRequestContentFieldAuthorizationDetails                      = big.NewInt(1 << 17)
+	createResourceServerRequestContentFieldProofOfPossession                         = big.NewInt(1 << 18)
+	createResourceServerRequestContentFieldSubjectTypeAuthorization                  = big.NewInt(1 << 19)
+	createResourceServerRequestContentFieldAuthorizationPolicy                       = big.NewInt(1 << 20)
+	createResourceServerRequestContentFieldAgentSubjectClaims                        = big.NewInt(1 << 21)
+	createResourceServerRequestContentFieldUseForPersonalAgentProtocol               = big.NewInt(1 << 22)
+	createResourceServerRequestContentFieldType                                      = big.NewInt(1 << 23)
 )
 
-type CreateEmailProviderRequestContent struct {
-	Name EmailProviderNameEnum `json:"name" url:"-"`
-	// Whether the provider is enabled (true) or disabled (false).
-	Enabled *bool `json:"enabled,omitempty" url:"-"`
-	// Email address to use as "from" when no other address specified.
-	DefaultFromAddress *string                                                `json:"default_from_address,omitempty" url:"-"`
-	Credentials        *EmailProviderCredentialsSchema                        `json:"credentials,omitempty" url:"-"`
-	Settings           *EmailSpecificProviderSettingsWithAdditionalProperties `json:"settings,omitempty" url:"-"`
+type CreateResourceServerRequestContent struct {
+	// Friendly name for this resource server. Can not contain `<` or `>` characters.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Unique identifier for the API used as the audience parameter on authorization calls. Can not be changed once set.
+	Identifier string `json:"identifier" url:"-"`
+	// List of permissions (scopes) that this API uses.
+	Scopes     []*ResourceServerScope `json:"scopes,omitempty" url:"-"`
+	SigningAlg *SigningAlgorithmEnum  `json:"signing_alg,omitempty" url:"-"`
+	// Secret used to sign tokens when using symmetric algorithms (HS256).
+	SigningSecret *string `json:"signing_secret,omitempty" url:"-"`
+	// Whether refresh tokens can be issued for this API (true) or not (false).
+	AllowOfflineAccess *bool `json:"allow_offline_access,omitempty" url:"-"`
+	// Whether Online Refresh Tokens can be issued for this API (true) or not (false).
+	AllowOnlineAccess *bool `json:"allow_online_access,omitempty" url:"-"`
+	// Whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral (true) or not (false).
+	AllowOnlineAccessWithEphemeralSessions *bool `json:"allow_online_access_with_ephemeral_sessions,omitempty" url:"-"`
+	// Expiration value (in seconds) for access tokens issued for this API from the token endpoint.
+	TokenLifetime *int `json:"token_lifetime,omitempty" url:"-"`
+	// Expiration value (in seconds) for anonymous-session access tokens issued for this API.
+	TokenLifetimeForAnonymousAccessTokens *int                                  `json:"token_lifetime_for_anonymous_access_tokens,omitempty" url:"-"`
+	TokenDialect                          *ResourceServerTokenDialectSchemaEnum `json:"token_dialect,omitempty" url:"-"`
+	// Whether to skip user consent for applications flagged as first party (true) or not (false).
+	SkipConsentForVerifiableFirstPartyClients *bool `json:"skip_consent_for_verifiable_first_party_clients,omitempty" url:"-"`
+	// Whether to enforce authorization policies (true) or to ignore them (false).
+	EnforcePolicies *bool                            `json:"enforce_policies,omitempty" url:"-"`
+	AccessToken     *ResourceServerAccessToken       `json:"access_token,omitempty" url:"-"`
+	TokenEncryption *ResourceServerTokenEncryption   `json:"token_encryption,omitempty" url:"-"`
+	ConsentPolicy   *ResourceServerConsentPolicyEnum `json:"consent_policy,omitempty" url:"-"`
+	// When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.
+	RequireConsentNonRepudiation *bool                                       `json:"require_consent_non_repudiation,omitempty" url:"-"`
+	AuthorizationDetails         []any                                       `json:"authorization_details,omitempty" url:"-"`
+	ProofOfPossession            *ResourceServerProofOfPossession            `json:"proof_of_possession,omitempty" url:"-"`
+	SubjectTypeAuthorization     *ResourceServerSubjectTypeAuthorization     `json:"subject_type_authorization,omitempty" url:"-"`
+	AuthorizationPolicy          *ResourceServerAuthorizationPolicy          `json:"authorization_policy,omitempty" url:"-"`
+	AgentSubjectClaims           *ResourceServerAgentSubjectClaimsSchemaEnum `json:"agent_subject_claims,omitempty" url:"-"`
+	UseForPersonalAgentProtocol  *ResourceServerUseForPersonalAgentProtocol  `json:"use_for_personal_agent_protocol,omitempty" url:"-"`
+	Type                         *ResourceServerTypeEnum                     `json:"type,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreateEmailProviderRequestContent) require(field *big.Int) {
+func (c *CreateResourceServerRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -3346,126 +3331,184 @@ func (c *CreateEmailProviderRequestContent) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEmailProviderRequestContent) SetName(name EmailProviderNameEnum) {
+func (c *CreateResourceServerRequestContent) SetName(name *string) {
 	c.Name = name
-	c.require(createEmailProviderRequestContentFieldName)
+	c.require(createResourceServerRequestContentFieldName)
 }
 
-// SetEnabled sets the Enabled field and marks it as non-optional;
+// SetIdentifier sets the Identifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEmailProviderRequestContent) SetEnabled(enabled *bool) {
-	c.Enabled = enabled
-	c.require(createEmailProviderRequestContentFieldEnabled)
+func (c *CreateResourceServerRequestContent) SetIdentifier(identifier string) {
+	c.Identifier = identifier
+	c.require(createResourceServerRequestContentFieldIdentifier)
 }
 
-// SetDefaultFromAddress sets the DefaultFromAddress field and marks it as non-optional;
+// SetScopes sets the Scopes field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEmailProviderRequestContent) SetDefaultFromAddress(defaultFromAddress *string) {
-	c.DefaultFromAddress = defaultFromAddress
-	c.require(createEmailProviderRequestContentFieldDefaultFromAddress)
+func (c *CreateResourceServerRequestContent) SetScopes(scopes []*ResourceServerScope) {
+	c.Scopes = scopes
+	c.require(createResourceServerRequestContentFieldScopes)
 }
 
-// SetCredentials sets the Credentials field and marks it as non-optional;
+// SetSigningAlg sets the SigningAlg field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEmailProviderRequestContent) SetCredentials(credentials *EmailProviderCredentialsSchema) {
-	c.Credentials = credentials
-	c.require(createEmailProviderRequestContentFieldCredentials)
+func (c *CreateResourceServerRequestContent) SetSigningAlg(signingAlg *SigningAlgorithmEnum) {
+	c.SigningAlg = signingAlg
+	c.require(createResourceServerRequestContentFieldSigningAlg)
 }
 
-// SetSettings sets the Settings field and marks it as non-optional;
+// SetSigningSecret sets the SigningSecret field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEmailProviderRequestContent) SetSettings(settings *EmailSpecificProviderSettingsWithAdditionalProperties) {
-	c.Settings = settings
-	c.require(createEmailProviderRequestContentFieldSettings)
+func (c *CreateResourceServerRequestContent) SetSigningSecret(signingSecret *string) {
+	c.SigningSecret = signingSecret
+	c.require(createResourceServerRequestContentFieldSigningSecret)
 }
 
-func (c *CreateEmailProviderRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateEmailProviderRequestContent
+// SetAllowOfflineAccess sets the AllowOfflineAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAllowOfflineAccess(allowOfflineAccess *bool) {
+	c.AllowOfflineAccess = allowOfflineAccess
+	c.require(createResourceServerRequestContentFieldAllowOfflineAccess)
+}
+
+// SetAllowOnlineAccess sets the AllowOnlineAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAllowOnlineAccess(allowOnlineAccess *bool) {
+	c.AllowOnlineAccess = allowOnlineAccess
+	c.require(createResourceServerRequestContentFieldAllowOnlineAccess)
+}
+
+// SetAllowOnlineAccessWithEphemeralSessions sets the AllowOnlineAccessWithEphemeralSessions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAllowOnlineAccessWithEphemeralSessions(allowOnlineAccessWithEphemeralSessions *bool) {
+	c.AllowOnlineAccessWithEphemeralSessions = allowOnlineAccessWithEphemeralSessions
+	c.require(createResourceServerRequestContentFieldAllowOnlineAccessWithEphemeralSessions)
+}
+
+// SetTokenLifetime sets the TokenLifetime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetTokenLifetime(tokenLifetime *int) {
+	c.TokenLifetime = tokenLifetime
+	c.require(createResourceServerRequestContentFieldTokenLifetime)
+}
+
+// SetTokenLifetimeForAnonymousAccessTokens sets the TokenLifetimeForAnonymousAccessTokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetTokenLifetimeForAnonymousAccessTokens(tokenLifetimeForAnonymousAccessTokens *int) {
+	c.TokenLifetimeForAnonymousAccessTokens = tokenLifetimeForAnonymousAccessTokens
+	c.require(createResourceServerRequestContentFieldTokenLifetimeForAnonymousAccessTokens)
+}
+
+// SetTokenDialect sets the TokenDialect field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetTokenDialect(tokenDialect *ResourceServerTokenDialectSchemaEnum) {
+	c.TokenDialect = tokenDialect
+	c.require(createResourceServerRequestContentFieldTokenDialect)
+}
+
+// SetSkipConsentForVerifiableFirstPartyClients sets the SkipConsentForVerifiableFirstPartyClients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetSkipConsentForVerifiableFirstPartyClients(skipConsentForVerifiableFirstPartyClients *bool) {
+	c.SkipConsentForVerifiableFirstPartyClients = skipConsentForVerifiableFirstPartyClients
+	c.require(createResourceServerRequestContentFieldSkipConsentForVerifiableFirstPartyClients)
+}
+
+// SetEnforcePolicies sets the EnforcePolicies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetEnforcePolicies(enforcePolicies *bool) {
+	c.EnforcePolicies = enforcePolicies
+	c.require(createResourceServerRequestContentFieldEnforcePolicies)
+}
+
+// SetAccessToken sets the AccessToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAccessToken(accessToken *ResourceServerAccessToken) {
+	c.AccessToken = accessToken
+	c.require(createResourceServerRequestContentFieldAccessToken)
+}
+
+// SetTokenEncryption sets the TokenEncryption field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetTokenEncryption(tokenEncryption *ResourceServerTokenEncryption) {
+	c.TokenEncryption = tokenEncryption
+	c.require(createResourceServerRequestContentFieldTokenEncryption)
+}
+
+// SetConsentPolicy sets the ConsentPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetConsentPolicy(consentPolicy *ResourceServerConsentPolicyEnum) {
+	c.ConsentPolicy = consentPolicy
+	c.require(createResourceServerRequestContentFieldConsentPolicy)
+}
+
+// SetRequireConsentNonRepudiation sets the RequireConsentNonRepudiation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetRequireConsentNonRepudiation(requireConsentNonRepudiation *bool) {
+	c.RequireConsentNonRepudiation = requireConsentNonRepudiation
+	c.require(createResourceServerRequestContentFieldRequireConsentNonRepudiation)
+}
+
+// SetAuthorizationDetails sets the AuthorizationDetails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAuthorizationDetails(authorizationDetails []any) {
+	c.AuthorizationDetails = authorizationDetails
+	c.require(createResourceServerRequestContentFieldAuthorizationDetails)
+}
+
+// SetProofOfPossession sets the ProofOfPossession field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetProofOfPossession(proofOfPossession *ResourceServerProofOfPossession) {
+	c.ProofOfPossession = proofOfPossession
+	c.require(createResourceServerRequestContentFieldProofOfPossession)
+}
+
+// SetSubjectTypeAuthorization sets the SubjectTypeAuthorization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetSubjectTypeAuthorization(subjectTypeAuthorization *ResourceServerSubjectTypeAuthorization) {
+	c.SubjectTypeAuthorization = subjectTypeAuthorization
+	c.require(createResourceServerRequestContentFieldSubjectTypeAuthorization)
+}
+
+// SetAuthorizationPolicy sets the AuthorizationPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAuthorizationPolicy(authorizationPolicy *ResourceServerAuthorizationPolicy) {
+	c.AuthorizationPolicy = authorizationPolicy
+	c.require(createResourceServerRequestContentFieldAuthorizationPolicy)
+}
+
+// SetAgentSubjectClaims sets the AgentSubjectClaims field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetAgentSubjectClaims(agentSubjectClaims *ResourceServerAgentSubjectClaimsSchemaEnum) {
+	c.AgentSubjectClaims = agentSubjectClaims
+	c.require(createResourceServerRequestContentFieldAgentSubjectClaims)
+}
+
+// SetUseForPersonalAgentProtocol sets the UseForPersonalAgentProtocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetUseForPersonalAgentProtocol(useForPersonalAgentProtocol *ResourceServerUseForPersonalAgentProtocol) {
+	c.UseForPersonalAgentProtocol = useForPersonalAgentProtocol
+	c.require(createResourceServerRequestContentFieldUseForPersonalAgentProtocol)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateResourceServerRequestContent) SetType(type_ *ResourceServerTypeEnum) {
+	c.Type = type_
+	c.require(createResourceServerRequestContentFieldType)
+}
+
+func (c *CreateResourceServerRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateResourceServerRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreateEmailProviderRequestContent(body)
+	*c = CreateResourceServerRequestContent(body)
 	return nil
 }
 
-func (c *CreateEmailProviderRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateEmailProviderRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createClientProfileRequestContentFieldName                = big.NewInt(1 << 0)
-	createClientProfileRequestContentFieldDescription         = big.NewInt(1 << 1)
-	createClientProfileRequestContentFieldClientConfiguration = big.NewInt(1 << 2)
-	createClientProfileRequestContentFieldApplyPolicy         = big.NewInt(1 << 3)
-)
-
-type CreateClientProfileRequestContent struct {
-	Name                ClientProfileName                 `json:"name" url:"-"`
-	Description         *ClientProfileDescription         `json:"description,omitempty" url:"-"`
-	ClientConfiguration *ClientProfileClientConfiguration `json:"client_configuration" url:"-"`
-	ApplyPolicy         *ClientProfileApplyPolicy         `json:"apply_policy" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateClientProfileRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientProfileRequestContent) SetName(name ClientProfileName) {
-	c.Name = name
-	c.require(createClientProfileRequestContentFieldName)
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientProfileRequestContent) SetDescription(description *ClientProfileDescription) {
-	c.Description = description
-	c.require(createClientProfileRequestContentFieldDescription)
-}
-
-// SetClientConfiguration sets the ClientConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientProfileRequestContent) SetClientConfiguration(clientConfiguration *ClientProfileClientConfiguration) {
-	c.ClientConfiguration = clientConfiguration
-	c.require(createClientProfileRequestContentFieldClientConfiguration)
-}
-
-// SetApplyPolicy sets the ApplyPolicy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateClientProfileRequestContent) SetApplyPolicy(applyPolicy *ClientProfileApplyPolicy) {
-	c.ApplyPolicy = applyPolicy
-	c.require(createClientProfileRequestContentFieldApplyPolicy)
-}
-
-func (c *CreateClientProfileRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateClientProfileRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateClientProfileRequestContent(body)
-	return nil
-}
-
-func (c *CreateClientProfileRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateClientProfileRequestContent
+func (c *CreateResourceServerRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateResourceServerRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -3542,6 +3585,81 @@ func (c *CreateRateLimitPolicyRequestContent) UnmarshalJSON(data []byte) error {
 
 func (c *CreateRateLimitPolicyRequestContent) MarshalJSON() ([]byte, error) {
 	type embed CreateRateLimitPolicyRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createClientProfileRequestContentFieldName                = big.NewInt(1 << 0)
+	createClientProfileRequestContentFieldDescription         = big.NewInt(1 << 1)
+	createClientProfileRequestContentFieldClientConfiguration = big.NewInt(1 << 2)
+	createClientProfileRequestContentFieldApplyPolicy         = big.NewInt(1 << 3)
+)
+
+type CreateClientProfileRequestContent struct {
+	Name                ClientProfileName                 `json:"name" url:"-"`
+	Description         *ClientProfileDescription         `json:"description,omitempty" url:"-"`
+	ClientConfiguration *ClientProfileClientConfiguration `json:"client_configuration" url:"-"`
+	ApplyPolicy         *ClientProfileApplyPolicy         `json:"apply_policy" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateClientProfileRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientProfileRequestContent) SetName(name ClientProfileName) {
+	c.Name = name
+	c.require(createClientProfileRequestContentFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientProfileRequestContent) SetDescription(description *ClientProfileDescription) {
+	c.Description = description
+	c.require(createClientProfileRequestContentFieldDescription)
+}
+
+// SetClientConfiguration sets the ClientConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientProfileRequestContent) SetClientConfiguration(clientConfiguration *ClientProfileClientConfiguration) {
+	c.ClientConfiguration = clientConfiguration
+	c.require(createClientProfileRequestContentFieldClientConfiguration)
+}
+
+// SetApplyPolicy sets the ApplyPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientProfileRequestContent) SetApplyPolicy(applyPolicy *ClientProfileApplyPolicy) {
+	c.ApplyPolicy = applyPolicy
+	c.require(createClientProfileRequestContentFieldApplyPolicy)
+}
+
+func (c *CreateClientProfileRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateClientProfileRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateClientProfileRequestContent(body)
+	return nil
+}
+
+func (c *CreateClientProfileRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateClientProfileRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -3651,6 +3769,99 @@ func (c *CreateActionModuleRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createPortalRequestContentFieldSlug       = big.NewInt(1 << 0)
+	createPortalRequestContentFieldName       = big.NewInt(1 << 1)
+	createPortalRequestContentFieldClient     = big.NewInt(1 << 2)
+	createPortalRequestContentFieldNavigation = big.NewInt(1 << 3)
+	createPortalRequestContentFieldPages      = big.NewInt(1 << 4)
+	createPortalRequestContentFieldCustomCode = big.NewInt(1 << 5)
+)
+
+type CreatePortalRequestContent struct {
+	Slug       PortalSlug                     `json:"slug" url:"-"`
+	Name       PortalName                     `json:"name" url:"-"`
+	Client     *PortalClientSecretPostRequest `json:"client" url:"-"`
+	Navigation *PortalNavigation              `json:"navigation,omitempty" url:"-"`
+	Pages      *PortalPagesByType             `json:"pages,omitempty" url:"-"`
+	CustomCode *PortalCustomCode              `json:"custom_code,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreatePortalRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetSlug sets the Slug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetSlug(slug PortalSlug) {
+	c.Slug = slug
+	c.require(createPortalRequestContentFieldSlug)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetName(name PortalName) {
+	c.Name = name
+	c.require(createPortalRequestContentFieldName)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetClient(client *PortalClientSecretPostRequest) {
+	c.Client = client
+	c.require(createPortalRequestContentFieldClient)
+}
+
+// SetNavigation sets the Navigation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetNavigation(navigation *PortalNavigation) {
+	c.Navigation = navigation
+	c.require(createPortalRequestContentFieldNavigation)
+}
+
+// SetPages sets the Pages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetPages(pages *PortalPagesByType) {
+	c.Pages = pages
+	c.require(createPortalRequestContentFieldPages)
+}
+
+// SetCustomCode sets the CustomCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePortalRequestContent) SetCustomCode(customCode *PortalCustomCode) {
+	c.CustomCode = customCode
+	c.require(createPortalRequestContentFieldCustomCode)
+}
+
+func (c *CreatePortalRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePortalRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreatePortalRequestContent(body)
+	return nil
+}
+
+func (c *CreatePortalRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreatePortalRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createClientRequestContentFieldName                                           = big.NewInt(1 << 0)
 	createClientRequestContentFieldDescription                                    = big.NewInt(1 << 1)
 	createClientRequestContentFieldLogoURI                                        = big.NewInt(1 << 2)
@@ -3710,9 +3921,10 @@ var (
 	createClientRequestContentFieldExpressConfiguration                           = big.NewInt(1 << 56)
 	createClientRequestContentFieldB2BIntegrationConfiguration                    = big.NewInt(1 << 57)
 	createClientRequestContentFieldMyOrganizationConfiguration                    = big.NewInt(1 << 58)
-	createClientRequestContentFieldAsyncApprovalNotificationChannels              = big.NewInt(1 << 59)
-	createClientRequestContentFieldAgentID                                        = big.NewInt(1 << 60)
-	createClientRequestContentFieldOidcSupport                                    = big.NewInt(1 << 61)
+	createClientRequestContentFieldGoogleAccountLinking                           = big.NewInt(1 << 59)
+	createClientRequestContentFieldAsyncApprovalNotificationChannels              = big.NewInt(1 << 60)
+	createClientRequestContentFieldAgentID                                        = big.NewInt(1 << 61)
+	createClientRequestContentFieldOidcSupport                                    = big.NewInt(1 << 62)
 )
 
 type CreateClientRequestContent struct {
@@ -3806,6 +4018,7 @@ type CreateClientRequestContent struct {
 	ExpressConfiguration                     *ExpressConfiguration                                         `json:"express_configuration,omitempty" url:"-"`
 	B2BIntegrationConfiguration              *B2BIntegrationConfiguration                                  `json:"b2b_integration_configuration,omitempty" url:"-"`
 	MyOrganizationConfiguration              *ClientMyOrganizationPostConfiguration                        `json:"my_organization_configuration,omitempty" url:"-"`
+	GoogleAccountLinking                     *GoogleAccountLinkingConfigurationCreate                      `json:"google_account_linking,omitempty" url:"-"`
 	AsyncApprovalNotificationChannels        *ClientAsyncApprovalNotificationsChannelsAPIPostConfiguration `json:"async_approval_notification_channels,omitempty" url:"-"`
 	// ID of the agent to associate with this client.
 	AgentID     *string                `json:"agent_id,omitempty" url:"-"`
@@ -4237,6 +4450,13 @@ func (c *CreateClientRequestContent) SetMyOrganizationConfiguration(myOrganizati
 	c.require(createClientRequestContentFieldMyOrganizationConfiguration)
 }
 
+// SetGoogleAccountLinking sets the GoogleAccountLinking field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientRequestContent) SetGoogleAccountLinking(googleAccountLinking *GoogleAccountLinkingConfigurationCreate) {
+	c.GoogleAccountLinking = googleAccountLinking
+	c.require(createClientRequestContentFieldGoogleAccountLinking)
+}
+
 // SetAsyncApprovalNotificationChannels sets the AsyncApprovalNotificationChannels field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateClientRequestContent) SetAsyncApprovalNotificationChannels(asyncApprovalNotificationChannels *ClientAsyncApprovalNotificationsChannelsAPIPostConfiguration) {
@@ -4280,137 +4500,82 @@ func (c *CreateClientRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createPortalRequestContentFieldSlug       = big.NewInt(1 << 0)
-	createPortalRequestContentFieldName       = big.NewInt(1 << 1)
-	createPortalRequestContentFieldClient     = big.NewInt(1 << 2)
-	createPortalRequestContentFieldNavigation = big.NewInt(1 << 3)
-	createPortalRequestContentFieldPages      = big.NewInt(1 << 4)
-	createPortalRequestContentFieldCustomCode = big.NewInt(1 << 5)
+	createEmailProviderRequestContentFieldName               = big.NewInt(1 << 0)
+	createEmailProviderRequestContentFieldEnabled            = big.NewInt(1 << 1)
+	createEmailProviderRequestContentFieldDefaultFromAddress = big.NewInt(1 << 2)
+	createEmailProviderRequestContentFieldCredentials        = big.NewInt(1 << 3)
+	createEmailProviderRequestContentFieldSettings           = big.NewInt(1 << 4)
 )
 
-type CreatePortalRequestContent struct {
-	Slug       PortalSlug                     `json:"slug" url:"-"`
-	Name       PortalName                     `json:"name" url:"-"`
-	Client     *PortalClientSecretPostRequest `json:"client" url:"-"`
-	Navigation *PortalNavigation              `json:"navigation,omitempty" url:"-"`
-	Pages      *PortalPagesByType             `json:"pages,omitempty" url:"-"`
-	CustomCode *PortalCustomCode              `json:"custom_code,omitempty" url:"-"`
+type CreateEmailProviderRequestContent struct {
+	Name EmailProviderNameEnum `json:"name" url:"-"`
+	// Whether the provider is enabled (true) or disabled (false).
+	Enabled *bool `json:"enabled,omitempty" url:"-"`
+	// Email address to use as "from" when no other address specified.
+	DefaultFromAddress *string                                                `json:"default_from_address,omitempty" url:"-"`
+	Credentials        *EmailProviderCredentialsSchema                        `json:"credentials,omitempty" url:"-"`
+	Settings           *EmailSpecificProviderSettingsWithAdditionalProperties `json:"settings,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreatePortalRequestContent) require(field *big.Int) {
+func (c *CreateEmailProviderRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
 	}
 	next.Or(next, field)
 	c.explicitFields = next
-}
-
-// SetSlug sets the Slug field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetSlug(slug PortalSlug) {
-	c.Slug = slug
-	c.require(createPortalRequestContentFieldSlug)
 }
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetName(name PortalName) {
+func (c *CreateEmailProviderRequestContent) SetName(name EmailProviderNameEnum) {
 	c.Name = name
-	c.require(createPortalRequestContentFieldName)
+	c.require(createEmailProviderRequestContentFieldName)
 }
 
-// SetClient sets the Client field and marks it as non-optional;
+// SetEnabled sets the Enabled field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetClient(client *PortalClientSecretPostRequest) {
-	c.Client = client
-	c.require(createPortalRequestContentFieldClient)
+func (c *CreateEmailProviderRequestContent) SetEnabled(enabled *bool) {
+	c.Enabled = enabled
+	c.require(createEmailProviderRequestContentFieldEnabled)
 }
 
-// SetNavigation sets the Navigation field and marks it as non-optional;
+// SetDefaultFromAddress sets the DefaultFromAddress field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetNavigation(navigation *PortalNavigation) {
-	c.Navigation = navigation
-	c.require(createPortalRequestContentFieldNavigation)
+func (c *CreateEmailProviderRequestContent) SetDefaultFromAddress(defaultFromAddress *string) {
+	c.DefaultFromAddress = defaultFromAddress
+	c.require(createEmailProviderRequestContentFieldDefaultFromAddress)
 }
 
-// SetPages sets the Pages field and marks it as non-optional;
+// SetCredentials sets the Credentials field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetPages(pages *PortalPagesByType) {
-	c.Pages = pages
-	c.require(createPortalRequestContentFieldPages)
+func (c *CreateEmailProviderRequestContent) SetCredentials(credentials *EmailProviderCredentialsSchema) {
+	c.Credentials = credentials
+	c.require(createEmailProviderRequestContentFieldCredentials)
 }
 
-// SetCustomCode sets the CustomCode field and marks it as non-optional;
+// SetSettings sets the Settings field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePortalRequestContent) SetCustomCode(customCode *PortalCustomCode) {
-	c.CustomCode = customCode
-	c.require(createPortalRequestContentFieldCustomCode)
+func (c *CreateEmailProviderRequestContent) SetSettings(settings *EmailSpecificProviderSettingsWithAdditionalProperties) {
+	c.Settings = settings
+	c.require(createEmailProviderRequestContentFieldSettings)
 }
 
-func (c *CreatePortalRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreatePortalRequestContent
+func (c *CreateEmailProviderRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEmailProviderRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreatePortalRequestContent(body)
+	*c = CreateEmailProviderRequestContent(body)
 	return nil
 }
 
-func (c *CreatePortalRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreatePortalRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createEncryptionKeyRequestContentFieldType = big.NewInt(1 << 0)
-)
-
-type CreateEncryptionKeyRequestContent struct {
-	Type CreateEncryptionKeyType `json:"type" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateEncryptionKeyRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateEncryptionKeyRequestContent) SetType(type_ CreateEncryptionKeyType) {
-	c.Type = type_
-	c.require(createEncryptionKeyRequestContentFieldType)
-}
-
-func (c *CreateEncryptionKeyRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateEncryptionKeyRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateEncryptionKeyRequestContent(body)
-	return nil
-}
-
-func (c *CreateEncryptionKeyRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateEncryptionKeyRequestContent
+func (c *CreateEmailProviderRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateEmailProviderRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -4617,6 +4782,297 @@ func (c *CreateKeysNetworkACLsRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
+	createNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
+	createNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
+	createNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
+)
+
+type CreateNetworkACLRequestContent struct {
+	Description string `json:"description" url:"-"`
+	// Indicates whether or not this access control list is actively being used
+	Active bool `json:"active" url:"-"`
+	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
+	Priority *float64        `json:"priority,omitempty" url:"-"`
+	Rule     *NetworkACLRule `json:"rule" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateNetworkACLRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateNetworkACLRequestContent) SetDescription(description string) {
+	c.Description = description
+	c.require(createNetworkACLRequestContentFieldDescription)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateNetworkACLRequestContent) SetActive(active bool) {
+	c.Active = active
+	c.require(createNetworkACLRequestContentFieldActive)
+}
+
+// SetPriority sets the Priority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateNetworkACLRequestContent) SetPriority(priority *float64) {
+	c.Priority = priority
+	c.require(createNetworkACLRequestContentFieldPriority)
+}
+
+// SetRule sets the Rule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
+	c.Rule = rule
+	c.require(createNetworkACLRequestContentFieldRule)
+}
+
+func (c *CreateNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateNetworkACLRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateNetworkACLRequestContent(body)
+	return nil
+}
+
+func (c *CreateNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateNetworkACLRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createOrganizationMemberRequestContentFieldMembers = big.NewInt(1 << 0)
+)
+
+type CreateOrganizationMemberRequestContent struct {
+	// List of user IDs to add to the organization as members.
+	Members []string `json:"members" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateOrganizationMemberRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetMembers sets the Members field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationMemberRequestContent) SetMembers(members []string) {
+	c.Members = members
+	c.require(createOrganizationMemberRequestContentFieldMembers)
+}
+
+func (c *CreateOrganizationMemberRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrganizationMemberRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateOrganizationMemberRequestContent(body)
+	return nil
+}
+
+func (c *CreateOrganizationMemberRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateOrganizationMemberRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createOrganizationTemplateRequestContentFieldName                             = big.NewInt(1 << 0)
+	createOrganizationTemplateRequestContentFieldIsDefault                        = big.NewInt(1 << 1)
+	createOrganizationTemplateRequestContentFieldOrganizationDeletionBehavior     = big.NewInt(1 << 2)
+	createOrganizationTemplateRequestContentFieldConnectionDeletionBehavior       = big.NewInt(1 << 3)
+	createOrganizationTemplateRequestContentFieldEnforcePermissionCeiling         = big.NewInt(1 << 4)
+	createOrganizationTemplateRequestContentFieldEnforceSelfAssignmentRestriction = big.NewInt(1 << 5)
+	createOrganizationTemplateRequestContentFieldConnectionProfileID              = big.NewInt(1 << 6)
+	createOrganizationTemplateRequestContentFieldUserAttributeProfileID           = big.NewInt(1 << 7)
+	createOrganizationTemplateRequestContentFieldAllowedStrategies                = big.NewInt(1 << 8)
+	createOrganizationTemplateRequestContentFieldInvitationLandingClientID        = big.NewInt(1 << 9)
+	createOrganizationTemplateRequestContentFieldAdminRolesAssignment             = big.NewInt(1 << 10)
+	createOrganizationTemplateRequestContentFieldUseForOrganizationDiscovery      = big.NewInt(1 << 11)
+	createOrganizationTemplateRequestContentFieldThirdPartyClientAccess           = big.NewInt(1 << 12)
+)
+
+type CreateOrganizationTemplateRequestContent struct {
+	// The name of the organization template.
+	Name string `json:"name" url:"-"`
+	// Whether this is the default template applied to new organizations.
+	IsDefault                    *bool                            `json:"is_default,omitempty" url:"-"`
+	OrganizationDeletionBehavior OrganizationDeletionBehaviorEnum `json:"organization_deletion_behavior" url:"-"`
+	ConnectionDeletionBehavior   *ConnectionDeletionBehaviorEnum  `json:"connection_deletion_behavior,omitempty" url:"-"`
+	// Whether to enforce permission ceiling for organizations using this template.
+	EnforcePermissionCeiling bool `json:"enforce_permission_ceiling" url:"-"`
+	// Whether to enforce self-assignment restrictions for organizations using this template.
+	EnforceSelfAssignmentRestriction bool `json:"enforce_self_assignment_restriction" url:"-"`
+	// The connection profile to apply to new connections.
+	ConnectionProfileID *string `json:"connection_profile_id,omitempty" url:"-"`
+	// The user attribute profile to apply to organizations.
+	UserAttributeProfileID *string `json:"user_attribute_profile_id,omitempty" url:"-"`
+	// List of allowed connection strategies for this template.
+	AllowedStrategies []OrganizationTemplateAllowedStrategyEnum `json:"allowed_strategies,omitempty" url:"-"`
+	// The client ID for the invitation landing page.
+	InvitationLandingClientID *string `json:"invitation_landing_client_id,omitempty" url:"-"`
+	// Default admin roles to assign to organization creators.
+	AdminRolesAssignment        []string                                         `json:"admin_roles_assignment,omitempty" url:"-"`
+	UseForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery `json:"use_for_organization_discovery,omitempty" url:"-"`
+	ThirdPartyClientAccess      *OrganizationTemplateThirdPartyClientAccess      `json:"third_party_client_access,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateOrganizationTemplateRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetName(name string) {
+	c.Name = name
+	c.require(createOrganizationTemplateRequestContentFieldName)
+}
+
+// SetIsDefault sets the IsDefault field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetIsDefault(isDefault *bool) {
+	c.IsDefault = isDefault
+	c.require(createOrganizationTemplateRequestContentFieldIsDefault)
+}
+
+// SetOrganizationDeletionBehavior sets the OrganizationDeletionBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetOrganizationDeletionBehavior(organizationDeletionBehavior OrganizationDeletionBehaviorEnum) {
+	c.OrganizationDeletionBehavior = organizationDeletionBehavior
+	c.require(createOrganizationTemplateRequestContentFieldOrganizationDeletionBehavior)
+}
+
+// SetConnectionDeletionBehavior sets the ConnectionDeletionBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetConnectionDeletionBehavior(connectionDeletionBehavior *ConnectionDeletionBehaviorEnum) {
+	c.ConnectionDeletionBehavior = connectionDeletionBehavior
+	c.require(createOrganizationTemplateRequestContentFieldConnectionDeletionBehavior)
+}
+
+// SetEnforcePermissionCeiling sets the EnforcePermissionCeiling field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetEnforcePermissionCeiling(enforcePermissionCeiling bool) {
+	c.EnforcePermissionCeiling = enforcePermissionCeiling
+	c.require(createOrganizationTemplateRequestContentFieldEnforcePermissionCeiling)
+}
+
+// SetEnforceSelfAssignmentRestriction sets the EnforceSelfAssignmentRestriction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetEnforceSelfAssignmentRestriction(enforceSelfAssignmentRestriction bool) {
+	c.EnforceSelfAssignmentRestriction = enforceSelfAssignmentRestriction
+	c.require(createOrganizationTemplateRequestContentFieldEnforceSelfAssignmentRestriction)
+}
+
+// SetConnectionProfileID sets the ConnectionProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetConnectionProfileID(connectionProfileID *string) {
+	c.ConnectionProfileID = connectionProfileID
+	c.require(createOrganizationTemplateRequestContentFieldConnectionProfileID)
+}
+
+// SetUserAttributeProfileID sets the UserAttributeProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetUserAttributeProfileID(userAttributeProfileID *string) {
+	c.UserAttributeProfileID = userAttributeProfileID
+	c.require(createOrganizationTemplateRequestContentFieldUserAttributeProfileID)
+}
+
+// SetAllowedStrategies sets the AllowedStrategies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetAllowedStrategies(allowedStrategies []OrganizationTemplateAllowedStrategyEnum) {
+	c.AllowedStrategies = allowedStrategies
+	c.require(createOrganizationTemplateRequestContentFieldAllowedStrategies)
+}
+
+// SetInvitationLandingClientID sets the InvitationLandingClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetInvitationLandingClientID(invitationLandingClientID *string) {
+	c.InvitationLandingClientID = invitationLandingClientID
+	c.require(createOrganizationTemplateRequestContentFieldInvitationLandingClientID)
+}
+
+// SetAdminRolesAssignment sets the AdminRolesAssignment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetAdminRolesAssignment(adminRolesAssignment []string) {
+	c.AdminRolesAssignment = adminRolesAssignment
+	c.require(createOrganizationTemplateRequestContentFieldAdminRolesAssignment)
+}
+
+// SetUseForOrganizationDiscovery sets the UseForOrganizationDiscovery field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetUseForOrganizationDiscovery(useForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery) {
+	c.UseForOrganizationDiscovery = useForOrganizationDiscovery
+	c.require(createOrganizationTemplateRequestContentFieldUseForOrganizationDiscovery)
+}
+
+// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationTemplateRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationTemplateThirdPartyClientAccess) {
+	c.ThirdPartyClientAccess = thirdPartyClientAccess
+	c.require(createOrganizationTemplateRequestContentFieldThirdPartyClientAccess)
+}
+
+func (c *CreateOrganizationTemplateRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrganizationTemplateRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateOrganizationTemplateRequestContent(body)
+	return nil
+}
+
+func (c *CreateOrganizationTemplateRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateOrganizationTemplateRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createFlowRequestContentFieldName    = big.NewInt(1 << 0)
 	createFlowRequestContentFieldActions = big.NewInt(1 << 1)
 )
@@ -4664,295 +5120,6 @@ func (c *CreateFlowRequestContent) UnmarshalJSON(data []byte) error {
 
 func (c *CreateFlowRequestContent) MarshalJSON() ([]byte, error) {
 	type embed CreateFlowRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createOrganizationRequestContentFieldName                   = big.NewInt(1 << 0)
-	createOrganizationRequestContentFieldDisplayName            = big.NewInt(1 << 1)
-	createOrganizationRequestContentFieldBranding               = big.NewInt(1 << 2)
-	createOrganizationRequestContentFieldMetadata               = big.NewInt(1 << 3)
-	createOrganizationRequestContentFieldEnabledConnections     = big.NewInt(1 << 4)
-	createOrganizationRequestContentFieldTokenQuota             = big.NewInt(1 << 5)
-	createOrganizationRequestContentFieldThirdPartyClientAccess = big.NewInt(1 << 6)
-	createOrganizationRequestContentFieldIsAppEntitlementActive = big.NewInt(1 << 7)
-)
-
-type CreateOrganizationRequestContent struct {
-	// The name of this organization.
-	Name string `json:"name" url:"-"`
-	// Friendly name of this organization.
-	DisplayName *string               `json:"display_name,omitempty" url:"-"`
-	Branding    *OrganizationBranding `json:"branding,omitempty" url:"-"`
-	Metadata    *OrganizationMetadata `json:"metadata,omitempty" url:"-"`
-	// Connections that will be enabled for this organization. See POST enabled_connections endpoint for the object format. (Max of 10 connections allowed)
-	EnabledConnections     []*ConnectionForOrganization            `json:"enabled_connections,omitempty" url:"-"`
-	TokenQuota             *CreateTokenQuota                       `json:"token_quota,omitempty" url:"-"`
-	ThirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty" url:"-"`
-	// Whether app entitlement is active for this organization.
-	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateOrganizationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetName(name string) {
-	c.Name = name
-	c.require(createOrganizationRequestContentFieldName)
-}
-
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetDisplayName(displayName *string) {
-	c.DisplayName = displayName
-	c.require(createOrganizationRequestContentFieldDisplayName)
-}
-
-// SetBranding sets the Branding field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetBranding(branding *OrganizationBranding) {
-	c.Branding = branding
-	c.require(createOrganizationRequestContentFieldBranding)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetMetadata(metadata *OrganizationMetadata) {
-	c.Metadata = metadata
-	c.require(createOrganizationRequestContentFieldMetadata)
-}
-
-// SetEnabledConnections sets the EnabledConnections field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetEnabledConnections(enabledConnections []*ConnectionForOrganization) {
-	c.EnabledConnections = enabledConnections
-	c.require(createOrganizationRequestContentFieldEnabledConnections)
-}
-
-// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetTokenQuota(tokenQuota *CreateTokenQuota) {
-	c.TokenQuota = tokenQuota
-	c.require(createOrganizationRequestContentFieldTokenQuota)
-}
-
-// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum) {
-	c.ThirdPartyClientAccess = thirdPartyClientAccess
-	c.require(createOrganizationRequestContentFieldThirdPartyClientAccess)
-}
-
-// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationRequestContent) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
-	c.IsAppEntitlementActive = isAppEntitlementActive
-	c.require(createOrganizationRequestContentFieldIsAppEntitlementActive)
-}
-
-func (c *CreateOrganizationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateOrganizationRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateOrganizationRequestContent(body)
-	return nil
-}
-
-func (c *CreateOrganizationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateOrganizationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	postClientCredentialRequestContentFieldCredentialType      = big.NewInt(1 << 0)
-	postClientCredentialRequestContentFieldName                = big.NewInt(1 << 1)
-	postClientCredentialRequestContentFieldSubjectDn           = big.NewInt(1 << 2)
-	postClientCredentialRequestContentFieldPem                 = big.NewInt(1 << 3)
-	postClientCredentialRequestContentFieldAlg                 = big.NewInt(1 << 4)
-	postClientCredentialRequestContentFieldParseExpiryFromCert = big.NewInt(1 << 5)
-	postClientCredentialRequestContentFieldExpiresAt           = big.NewInt(1 << 6)
-	postClientCredentialRequestContentFieldKid                 = big.NewInt(1 << 7)
-)
-
-type PostClientCredentialRequestContent struct {
-	CredentialType ClientCredentialTypeEnum `json:"credential_type" url:"-"`
-	// Friendly name for a credential.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Subject Distinguished Name. Mutually exclusive with `pem` property. Applies to `cert_subject_dn` credential type.
-	SubjectDn *string `json:"subject_dn,omitempty" url:"-"`
-	// PEM-formatted public key (SPKI and PKCS1) or X509 certificate. Must be JSON escaped.
-	Pem *string                           `json:"pem,omitempty" url:"-"`
-	Alg *PublicKeyCredentialAlgorithmEnum `json:"alg,omitempty" url:"-"`
-	// Parse expiry from x509 certificate. If true, attempts to parse the expiry date from the provided PEM. Applies to `public_key` credential type.
-	ParseExpiryFromCert *bool `json:"parse_expiry_from_cert,omitempty" url:"-"`
-	// The ISO 8601 formatted date representing the expiration of the credential. If not specified (not recommended), the credential never expires. Applies to `public_key` credential type.
-	ExpiresAt *time.Time `json:"expires_at,omitempty" url:"-"`
-	// Optional kid (Key ID), used to uniquely identify the credential. If not specified, a kid value will be auto-generated. The kid header parameter in JWTs sent by your client should match this value. Valid format is [0-9a-zA-Z-_]{10,64}
-	Kid *string `json:"kid,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (p *PostClientCredentialRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetCredentialType sets the CredentialType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetCredentialType(credentialType ClientCredentialTypeEnum) {
-	p.CredentialType = credentialType
-	p.require(postClientCredentialRequestContentFieldCredentialType)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetName(name *string) {
-	p.Name = name
-	p.require(postClientCredentialRequestContentFieldName)
-}
-
-// SetSubjectDn sets the SubjectDn field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetSubjectDn(subjectDn *string) {
-	p.SubjectDn = subjectDn
-	p.require(postClientCredentialRequestContentFieldSubjectDn)
-}
-
-// SetPem sets the Pem field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetPem(pem *string) {
-	p.Pem = pem
-	p.require(postClientCredentialRequestContentFieldPem)
-}
-
-// SetAlg sets the Alg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetAlg(alg *PublicKeyCredentialAlgorithmEnum) {
-	p.Alg = alg
-	p.require(postClientCredentialRequestContentFieldAlg)
-}
-
-// SetParseExpiryFromCert sets the ParseExpiryFromCert field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetParseExpiryFromCert(parseExpiryFromCert *bool) {
-	p.ParseExpiryFromCert = parseExpiryFromCert
-	p.require(postClientCredentialRequestContentFieldParseExpiryFromCert)
-}
-
-// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetExpiresAt(expiresAt *time.Time) {
-	p.ExpiresAt = expiresAt
-	p.require(postClientCredentialRequestContentFieldExpiresAt)
-}
-
-// SetKid sets the Kid field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PostClientCredentialRequestContent) SetKid(kid *string) {
-	p.Kid = kid
-	p.require(postClientCredentialRequestContentFieldKid)
-}
-
-func (p *PostClientCredentialRequestContent) UnmarshalJSON(data []byte) error {
-	type embed PostClientCredentialRequestContent
-	var body = struct {
-		embed
-		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*p = PostClientCredentialRequestContent(body.embed)
-	p.ExpiresAt = body.ExpiresAt.TimePtr()
-	return nil
-}
-
-func (p *PostClientCredentialRequestContent) MarshalJSON() ([]byte, error) {
-	type embed PostClientCredentialRequestContent
-	var marshaler = struct {
-		embed
-		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
-	}{
-		embed:     embed(*p),
-		ExpiresAt: internal.NewOptionalDateTime(p.ExpiresAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createOrganizationMemberRequestContentFieldMembers = big.NewInt(1 << 0)
-)
-
-type CreateOrganizationMemberRequestContent struct {
-	// List of user IDs to add to the organization as members.
-	Members []string `json:"members" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateOrganizationMemberRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetMembers sets the Members field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationMemberRequestContent) SetMembers(members []string) {
-	c.Members = members
-	c.require(createOrganizationMemberRequestContentFieldMembers)
-}
-
-func (c *CreateOrganizationMemberRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateOrganizationMemberRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateOrganizationMemberRequestContent(body)
-	return nil
-}
-
-func (c *CreateOrganizationMemberRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateOrganizationMemberRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -5057,433 +5224,6 @@ func (c *CreateCustomDomainRequestContent) UnmarshalJSON(data []byte) error {
 
 func (c *CreateCustomDomainRequestContent) MarshalJSON() ([]byte, error) {
 	type embed CreateCustomDomainRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createConnectionProfileRequestContentFieldName                         = big.NewInt(1 << 0)
-	createConnectionProfileRequestContentFieldOrganization                 = big.NewInt(1 << 1)
-	createConnectionProfileRequestContentFieldConnectionNamePrefixTemplate = big.NewInt(1 << 2)
-	createConnectionProfileRequestContentFieldEnabledFeatures              = big.NewInt(1 << 3)
-	createConnectionProfileRequestContentFieldConnectionConfig             = big.NewInt(1 << 4)
-	createConnectionProfileRequestContentFieldStrategyOverrides            = big.NewInt(1 << 5)
-	createConnectionProfileRequestContentFieldProvisioning                 = big.NewInt(1 << 6)
-	createConnectionProfileRequestContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 7)
-)
-
-type CreateConnectionProfileRequestContent struct {
-	Name                         ConnectionProfileName                       `json:"name" url:"-"`
-	Organization                 *ConnectionProfileOrganization              `json:"organization,omitempty" url:"-"`
-	ConnectionNamePrefixTemplate *ConnectionNamePrefixTemplate               `json:"connection_name_prefix_template,omitempty" url:"-"`
-	EnabledFeatures              *ConnectionProfileEnabledFeatures           `json:"enabled_features,omitempty" url:"-"`
-	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"-"`
-	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"-"`
-	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"-"`
-	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateConnectionProfileRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetName(name ConnectionProfileName) {
-	c.Name = name
-	c.require(createConnectionProfileRequestContentFieldName)
-}
-
-// SetOrganization sets the Organization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetOrganization(organization *ConnectionProfileOrganization) {
-	c.Organization = organization
-	c.require(createConnectionProfileRequestContentFieldOrganization)
-}
-
-// SetConnectionNamePrefixTemplate sets the ConnectionNamePrefixTemplate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetConnectionNamePrefixTemplate(connectionNamePrefixTemplate *ConnectionNamePrefixTemplate) {
-	c.ConnectionNamePrefixTemplate = connectionNamePrefixTemplate
-	c.require(createConnectionProfileRequestContentFieldConnectionNamePrefixTemplate)
-}
-
-// SetEnabledFeatures sets the EnabledFeatures field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetEnabledFeatures(enabledFeatures *ConnectionProfileEnabledFeatures) {
-	c.EnabledFeatures = enabledFeatures
-	c.require(createConnectionProfileRequestContentFieldEnabledFeatures)
-}
-
-// SetConnectionConfig sets the ConnectionConfig field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetConnectionConfig(connectionConfig *ConnectionProfileConfig) {
-	c.ConnectionConfig = connectionConfig
-	c.require(createConnectionProfileRequestContentFieldConnectionConfig)
-}
-
-// SetStrategyOverrides sets the StrategyOverrides field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetStrategyOverrides(strategyOverrides *ConnectionProfileStrategyOverrides) {
-	c.StrategyOverrides = strategyOverrides
-	c.require(createConnectionProfileRequestContentFieldStrategyOverrides)
-}
-
-// SetProvisioning sets the Provisioning field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
-	c.Provisioning = provisioning
-	c.require(createConnectionProfileRequestContentFieldProvisioning)
-}
-
-// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateConnectionProfileRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp) {
-	c.CrossAppAccessResourceApp = crossAppAccessResourceApp
-	c.require(createConnectionProfileRequestContentFieldCrossAppAccessResourceApp)
-}
-
-func (c *CreateConnectionProfileRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateConnectionProfileRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateConnectionProfileRequestContent(body)
-	return nil
-}
-
-func (c *CreateConnectionProfileRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateConnectionProfileRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	associateOrganizationClientGrantRequestContentFieldGrantID = big.NewInt(1 << 0)
-)
-
-type AssociateOrganizationClientGrantRequestContent struct {
-	// A Client Grant ID to add to the organization.
-	GrantID string `json:"grant_id" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (a *AssociateOrganizationClientGrantRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if a.explicitFields != nil {
-		next.Set(a.explicitFields)
-	}
-	next.Or(next, field)
-	a.explicitFields = next
-}
-
-// SetGrantID sets the GrantID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AssociateOrganizationClientGrantRequestContent) SetGrantID(grantID string) {
-	a.GrantID = grantID
-	a.require(associateOrganizationClientGrantRequestContentFieldGrantID)
-}
-
-func (a *AssociateOrganizationClientGrantRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler AssociateOrganizationClientGrantRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*a = AssociateOrganizationClientGrantRequestContent(body)
-	return nil
-}
-
-func (a *AssociateOrganizationClientGrantRequestContent) MarshalJSON() ([]byte, error) {
-	type embed AssociateOrganizationClientGrantRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*a),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createResourceServerRequestContentFieldName                                      = big.NewInt(1 << 0)
-	createResourceServerRequestContentFieldIdentifier                                = big.NewInt(1 << 1)
-	createResourceServerRequestContentFieldScopes                                    = big.NewInt(1 << 2)
-	createResourceServerRequestContentFieldSigningAlg                                = big.NewInt(1 << 3)
-	createResourceServerRequestContentFieldSigningSecret                             = big.NewInt(1 << 4)
-	createResourceServerRequestContentFieldAllowOfflineAccess                        = big.NewInt(1 << 5)
-	createResourceServerRequestContentFieldAllowOnlineAccess                         = big.NewInt(1 << 6)
-	createResourceServerRequestContentFieldAllowOnlineAccessWithEphemeralSessions    = big.NewInt(1 << 7)
-	createResourceServerRequestContentFieldTokenLifetime                             = big.NewInt(1 << 8)
-	createResourceServerRequestContentFieldTokenLifetimeForAnonymousAccessTokens     = big.NewInt(1 << 9)
-	createResourceServerRequestContentFieldTokenDialect                              = big.NewInt(1 << 10)
-	createResourceServerRequestContentFieldSkipConsentForVerifiableFirstPartyClients = big.NewInt(1 << 11)
-	createResourceServerRequestContentFieldEnforcePolicies                           = big.NewInt(1 << 12)
-	createResourceServerRequestContentFieldAccessToken                               = big.NewInt(1 << 13)
-	createResourceServerRequestContentFieldTokenEncryption                           = big.NewInt(1 << 14)
-	createResourceServerRequestContentFieldConsentPolicy                             = big.NewInt(1 << 15)
-	createResourceServerRequestContentFieldRequireConsentNonRepudiation              = big.NewInt(1 << 16)
-	createResourceServerRequestContentFieldAuthorizationDetails                      = big.NewInt(1 << 17)
-	createResourceServerRequestContentFieldProofOfPossession                         = big.NewInt(1 << 18)
-	createResourceServerRequestContentFieldSubjectTypeAuthorization                  = big.NewInt(1 << 19)
-	createResourceServerRequestContentFieldAuthorizationPolicy                       = big.NewInt(1 << 20)
-	createResourceServerRequestContentFieldAgentSubjectClaims                        = big.NewInt(1 << 21)
-	createResourceServerRequestContentFieldUseForPersonalAgentProtocol               = big.NewInt(1 << 22)
-	createResourceServerRequestContentFieldType                                      = big.NewInt(1 << 23)
-)
-
-type CreateResourceServerRequestContent struct {
-	// Friendly name for this resource server. Can not contain `<` or `>` characters.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Unique identifier for the API used as the audience parameter on authorization calls. Can not be changed once set.
-	Identifier string `json:"identifier" url:"-"`
-	// List of permissions (scopes) that this API uses.
-	Scopes     []*ResourceServerScope `json:"scopes,omitempty" url:"-"`
-	SigningAlg *SigningAlgorithmEnum  `json:"signing_alg,omitempty" url:"-"`
-	// Secret used to sign tokens when using symmetric algorithms (HS256).
-	SigningSecret *string `json:"signing_secret,omitempty" url:"-"`
-	// Whether refresh tokens can be issued for this API (true) or not (false).
-	AllowOfflineAccess *bool `json:"allow_offline_access,omitempty" url:"-"`
-	// Whether Online Refresh Tokens can be issued for this API (true) or not (false).
-	AllowOnlineAccess *bool `json:"allow_online_access,omitempty" url:"-"`
-	// Whether Online Refresh Tokens can be issued even when sessions are configured as ephemeral (true) or not (false).
-	AllowOnlineAccessWithEphemeralSessions *bool `json:"allow_online_access_with_ephemeral_sessions,omitempty" url:"-"`
-	// Expiration value (in seconds) for access tokens issued for this API from the token endpoint.
-	TokenLifetime *int `json:"token_lifetime,omitempty" url:"-"`
-	// Expiration value (in seconds) for anonymous-session access tokens issued for this API.
-	TokenLifetimeForAnonymousAccessTokens *int                                  `json:"token_lifetime_for_anonymous_access_tokens,omitempty" url:"-"`
-	TokenDialect                          *ResourceServerTokenDialectSchemaEnum `json:"token_dialect,omitempty" url:"-"`
-	// Whether to skip user consent for applications flagged as first party (true) or not (false).
-	SkipConsentForVerifiableFirstPartyClients *bool `json:"skip_consent_for_verifiable_first_party_clients,omitempty" url:"-"`
-	// Whether to enforce authorization policies (true) or to ignore them (false).
-	EnforcePolicies *bool                            `json:"enforce_policies,omitempty" url:"-"`
-	AccessToken     *ResourceServerAccessToken       `json:"access_token,omitempty" url:"-"`
-	TokenEncryption *ResourceServerTokenEncryption   `json:"token_encryption,omitempty" url:"-"`
-	ConsentPolicy   *ResourceServerConsentPolicyEnum `json:"consent_policy,omitempty" url:"-"`
-	// When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.
-	RequireConsentNonRepudiation *bool                                       `json:"require_consent_non_repudiation,omitempty" url:"-"`
-	AuthorizationDetails         []any                                       `json:"authorization_details,omitempty" url:"-"`
-	ProofOfPossession            *ResourceServerProofOfPossession            `json:"proof_of_possession,omitempty" url:"-"`
-	SubjectTypeAuthorization     *ResourceServerSubjectTypeAuthorization     `json:"subject_type_authorization,omitempty" url:"-"`
-	AuthorizationPolicy          *ResourceServerAuthorizationPolicy          `json:"authorization_policy,omitempty" url:"-"`
-	AgentSubjectClaims           *ResourceServerAgentSubjectClaimsSchemaEnum `json:"agent_subject_claims,omitempty" url:"-"`
-	UseForPersonalAgentProtocol  *ResourceServerUseForPersonalAgentProtocol  `json:"use_for_personal_agent_protocol,omitempty" url:"-"`
-	Type                         *ResourceServerTypeEnum                     `json:"type,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateResourceServerRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetName(name *string) {
-	c.Name = name
-	c.require(createResourceServerRequestContentFieldName)
-}
-
-// SetIdentifier sets the Identifier field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetIdentifier(identifier string) {
-	c.Identifier = identifier
-	c.require(createResourceServerRequestContentFieldIdentifier)
-}
-
-// SetScopes sets the Scopes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetScopes(scopes []*ResourceServerScope) {
-	c.Scopes = scopes
-	c.require(createResourceServerRequestContentFieldScopes)
-}
-
-// SetSigningAlg sets the SigningAlg field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetSigningAlg(signingAlg *SigningAlgorithmEnum) {
-	c.SigningAlg = signingAlg
-	c.require(createResourceServerRequestContentFieldSigningAlg)
-}
-
-// SetSigningSecret sets the SigningSecret field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetSigningSecret(signingSecret *string) {
-	c.SigningSecret = signingSecret
-	c.require(createResourceServerRequestContentFieldSigningSecret)
-}
-
-// SetAllowOfflineAccess sets the AllowOfflineAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAllowOfflineAccess(allowOfflineAccess *bool) {
-	c.AllowOfflineAccess = allowOfflineAccess
-	c.require(createResourceServerRequestContentFieldAllowOfflineAccess)
-}
-
-// SetAllowOnlineAccess sets the AllowOnlineAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAllowOnlineAccess(allowOnlineAccess *bool) {
-	c.AllowOnlineAccess = allowOnlineAccess
-	c.require(createResourceServerRequestContentFieldAllowOnlineAccess)
-}
-
-// SetAllowOnlineAccessWithEphemeralSessions sets the AllowOnlineAccessWithEphemeralSessions field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAllowOnlineAccessWithEphemeralSessions(allowOnlineAccessWithEphemeralSessions *bool) {
-	c.AllowOnlineAccessWithEphemeralSessions = allowOnlineAccessWithEphemeralSessions
-	c.require(createResourceServerRequestContentFieldAllowOnlineAccessWithEphemeralSessions)
-}
-
-// SetTokenLifetime sets the TokenLifetime field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetTokenLifetime(tokenLifetime *int) {
-	c.TokenLifetime = tokenLifetime
-	c.require(createResourceServerRequestContentFieldTokenLifetime)
-}
-
-// SetTokenLifetimeForAnonymousAccessTokens sets the TokenLifetimeForAnonymousAccessTokens field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetTokenLifetimeForAnonymousAccessTokens(tokenLifetimeForAnonymousAccessTokens *int) {
-	c.TokenLifetimeForAnonymousAccessTokens = tokenLifetimeForAnonymousAccessTokens
-	c.require(createResourceServerRequestContentFieldTokenLifetimeForAnonymousAccessTokens)
-}
-
-// SetTokenDialect sets the TokenDialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetTokenDialect(tokenDialect *ResourceServerTokenDialectSchemaEnum) {
-	c.TokenDialect = tokenDialect
-	c.require(createResourceServerRequestContentFieldTokenDialect)
-}
-
-// SetSkipConsentForVerifiableFirstPartyClients sets the SkipConsentForVerifiableFirstPartyClients field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetSkipConsentForVerifiableFirstPartyClients(skipConsentForVerifiableFirstPartyClients *bool) {
-	c.SkipConsentForVerifiableFirstPartyClients = skipConsentForVerifiableFirstPartyClients
-	c.require(createResourceServerRequestContentFieldSkipConsentForVerifiableFirstPartyClients)
-}
-
-// SetEnforcePolicies sets the EnforcePolicies field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetEnforcePolicies(enforcePolicies *bool) {
-	c.EnforcePolicies = enforcePolicies
-	c.require(createResourceServerRequestContentFieldEnforcePolicies)
-}
-
-// SetAccessToken sets the AccessToken field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAccessToken(accessToken *ResourceServerAccessToken) {
-	c.AccessToken = accessToken
-	c.require(createResourceServerRequestContentFieldAccessToken)
-}
-
-// SetTokenEncryption sets the TokenEncryption field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetTokenEncryption(tokenEncryption *ResourceServerTokenEncryption) {
-	c.TokenEncryption = tokenEncryption
-	c.require(createResourceServerRequestContentFieldTokenEncryption)
-}
-
-// SetConsentPolicy sets the ConsentPolicy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetConsentPolicy(consentPolicy *ResourceServerConsentPolicyEnum) {
-	c.ConsentPolicy = consentPolicy
-	c.require(createResourceServerRequestContentFieldConsentPolicy)
-}
-
-// SetRequireConsentNonRepudiation sets the RequireConsentNonRepudiation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetRequireConsentNonRepudiation(requireConsentNonRepudiation *bool) {
-	c.RequireConsentNonRepudiation = requireConsentNonRepudiation
-	c.require(createResourceServerRequestContentFieldRequireConsentNonRepudiation)
-}
-
-// SetAuthorizationDetails sets the AuthorizationDetails field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAuthorizationDetails(authorizationDetails []any) {
-	c.AuthorizationDetails = authorizationDetails
-	c.require(createResourceServerRequestContentFieldAuthorizationDetails)
-}
-
-// SetProofOfPossession sets the ProofOfPossession field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetProofOfPossession(proofOfPossession *ResourceServerProofOfPossession) {
-	c.ProofOfPossession = proofOfPossession
-	c.require(createResourceServerRequestContentFieldProofOfPossession)
-}
-
-// SetSubjectTypeAuthorization sets the SubjectTypeAuthorization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetSubjectTypeAuthorization(subjectTypeAuthorization *ResourceServerSubjectTypeAuthorization) {
-	c.SubjectTypeAuthorization = subjectTypeAuthorization
-	c.require(createResourceServerRequestContentFieldSubjectTypeAuthorization)
-}
-
-// SetAuthorizationPolicy sets the AuthorizationPolicy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAuthorizationPolicy(authorizationPolicy *ResourceServerAuthorizationPolicy) {
-	c.AuthorizationPolicy = authorizationPolicy
-	c.require(createResourceServerRequestContentFieldAuthorizationPolicy)
-}
-
-// SetAgentSubjectClaims sets the AgentSubjectClaims field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetAgentSubjectClaims(agentSubjectClaims *ResourceServerAgentSubjectClaimsSchemaEnum) {
-	c.AgentSubjectClaims = agentSubjectClaims
-	c.require(createResourceServerRequestContentFieldAgentSubjectClaims)
-}
-
-// SetUseForPersonalAgentProtocol sets the UseForPersonalAgentProtocol field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetUseForPersonalAgentProtocol(useForPersonalAgentProtocol *ResourceServerUseForPersonalAgentProtocol) {
-	c.UseForPersonalAgentProtocol = useForPersonalAgentProtocol
-	c.require(createResourceServerRequestContentFieldUseForPersonalAgentProtocol)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateResourceServerRequestContent) SetType(type_ *ResourceServerTypeEnum) {
-	c.Type = type_
-	c.require(createResourceServerRequestContentFieldType)
-}
-
-func (c *CreateResourceServerRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateResourceServerRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateResourceServerRequestContent(body)
-	return nil
-}
-
-func (c *CreateResourceServerRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateResourceServerRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -5619,6 +5359,247 @@ func (c *CreateOrganizationInvitationRequestContent) MarshalJSON() ([]byte, erro
 }
 
 var (
+	createClientGrantRequestContentFieldClientID                  = big.NewInt(1 << 0)
+	createClientGrantRequestContentFieldAudience                  = big.NewInt(1 << 1)
+	createClientGrantRequestContentFieldDefaultFor                = big.NewInt(1 << 2)
+	createClientGrantRequestContentFieldOrganizationUsage         = big.NewInt(1 << 3)
+	createClientGrantRequestContentFieldAllowAnyOrganization      = big.NewInt(1 << 4)
+	createClientGrantRequestContentFieldScope                     = big.NewInt(1 << 5)
+	createClientGrantRequestContentFieldSubjectType               = big.NewInt(1 << 6)
+	createClientGrantRequestContentFieldAuthorizationDetailsTypes = big.NewInt(1 << 7)
+	createClientGrantRequestContentFieldAllowAllScopes            = big.NewInt(1 << 8)
+)
+
+type CreateClientGrantRequestContent struct {
+	// ID of the client.
+	ClientID *string `json:"client_id,omitempty" url:"-"`
+	// The audience (API identifier) of this client grant
+	Audience          string                            `json:"audience" url:"-"`
+	DefaultFor        *ClientGrantDefaultForEnum        `json:"default_for,omitempty" url:"-"`
+	OrganizationUsage *ClientGrantOrganizationUsageEnum `json:"organization_usage,omitempty" url:"-"`
+	// If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.
+	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"-"`
+	// Scopes allowed for this client grant.
+	Scope       []string                    `json:"scope,omitempty" url:"-"`
+	SubjectType *ClientGrantSubjectTypeEnum `json:"subject_type,omitempty" url:"-"`
+	// Types of authorization_details allowed for this client grant.
+	AuthorizationDetailsTypes []string `json:"authorization_details_types,omitempty" url:"-"`
+	// If enabled, all scopes configured on the resource server are allowed for this grant.
+	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateClientGrantRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetClientID(clientID *string) {
+	c.ClientID = clientID
+	c.require(createClientGrantRequestContentFieldClientID)
+}
+
+// SetAudience sets the Audience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetAudience(audience string) {
+	c.Audience = audience
+	c.require(createClientGrantRequestContentFieldAudience)
+}
+
+// SetDefaultFor sets the DefaultFor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetDefaultFor(defaultFor *ClientGrantDefaultForEnum) {
+	c.DefaultFor = defaultFor
+	c.require(createClientGrantRequestContentFieldDefaultFor)
+}
+
+// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetOrganizationUsage(organizationUsage *ClientGrantOrganizationUsageEnum) {
+	c.OrganizationUsage = organizationUsage
+	c.require(createClientGrantRequestContentFieldOrganizationUsage)
+}
+
+// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetAllowAnyOrganization(allowAnyOrganization *bool) {
+	c.AllowAnyOrganization = allowAnyOrganization
+	c.require(createClientGrantRequestContentFieldAllowAnyOrganization)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetScope(scope []string) {
+	c.Scope = scope
+	c.require(createClientGrantRequestContentFieldScope)
+}
+
+// SetSubjectType sets the SubjectType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetSubjectType(subjectType *ClientGrantSubjectTypeEnum) {
+	c.SubjectType = subjectType
+	c.require(createClientGrantRequestContentFieldSubjectType)
+}
+
+// SetAuthorizationDetailsTypes sets the AuthorizationDetailsTypes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetAuthorizationDetailsTypes(authorizationDetailsTypes []string) {
+	c.AuthorizationDetailsTypes = authorizationDetailsTypes
+	c.require(createClientGrantRequestContentFieldAuthorizationDetailsTypes)
+}
+
+// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateClientGrantRequestContent) SetAllowAllScopes(allowAllScopes *bool) {
+	c.AllowAllScopes = allowAllScopes
+	c.require(createClientGrantRequestContentFieldAllowAllScopes)
+}
+
+func (c *CreateClientGrantRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateClientGrantRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateClientGrantRequestContent(body)
+	return nil
+}
+
+func (c *CreateClientGrantRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateClientGrantRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createOrganizationRequestContentFieldName                   = big.NewInt(1 << 0)
+	createOrganizationRequestContentFieldDisplayName            = big.NewInt(1 << 1)
+	createOrganizationRequestContentFieldBranding               = big.NewInt(1 << 2)
+	createOrganizationRequestContentFieldMetadata               = big.NewInt(1 << 3)
+	createOrganizationRequestContentFieldEnabledConnections     = big.NewInt(1 << 4)
+	createOrganizationRequestContentFieldTokenQuota             = big.NewInt(1 << 5)
+	createOrganizationRequestContentFieldThirdPartyClientAccess = big.NewInt(1 << 6)
+	createOrganizationRequestContentFieldIsAppEntitlementActive = big.NewInt(1 << 7)
+)
+
+type CreateOrganizationRequestContent struct {
+	// The name of this organization.
+	Name string `json:"name" url:"-"`
+	// Friendly name of this organization.
+	DisplayName *string               `json:"display_name,omitempty" url:"-"`
+	Branding    *OrganizationBranding `json:"branding,omitempty" url:"-"`
+	Metadata    *OrganizationMetadata `json:"metadata,omitempty" url:"-"`
+	// Connections that will be enabled for this organization. See POST enabled_connections endpoint for the object format. (Max of 10 connections allowed)
+	EnabledConnections     []*ConnectionForOrganization            `json:"enabled_connections,omitempty" url:"-"`
+	TokenQuota             *CreateTokenQuota                       `json:"token_quota,omitempty" url:"-"`
+	ThirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty" url:"-"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateOrganizationRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetName(name string) {
+	c.Name = name
+	c.require(createOrganizationRequestContentFieldName)
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetDisplayName(displayName *string) {
+	c.DisplayName = displayName
+	c.require(createOrganizationRequestContentFieldDisplayName)
+}
+
+// SetBranding sets the Branding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetBranding(branding *OrganizationBranding) {
+	c.Branding = branding
+	c.require(createOrganizationRequestContentFieldBranding)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetMetadata(metadata *OrganizationMetadata) {
+	c.Metadata = metadata
+	c.require(createOrganizationRequestContentFieldMetadata)
+}
+
+// SetEnabledConnections sets the EnabledConnections field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetEnabledConnections(enabledConnections []*ConnectionForOrganization) {
+	c.EnabledConnections = enabledConnections
+	c.require(createOrganizationRequestContentFieldEnabledConnections)
+}
+
+// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetTokenQuota(tokenQuota *CreateTokenQuota) {
+	c.TokenQuota = tokenQuota
+	c.require(createOrganizationRequestContentFieldTokenQuota)
+}
+
+// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum) {
+	c.ThirdPartyClientAccess = thirdPartyClientAccess
+	c.require(createOrganizationRequestContentFieldThirdPartyClientAccess)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationRequestContent) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	c.IsAppEntitlementActive = isAppEntitlementActive
+	c.require(createOrganizationRequestContentFieldIsAppEntitlementActive)
+}
+
+func (c *CreateOrganizationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrganizationRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateOrganizationRequestContent(body)
+	return nil
+}
+
+func (c *CreateOrganizationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateOrganizationRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createSCIMTokenRequestContentFieldScopes        = big.NewInt(1 << 0)
 	createSCIMTokenRequestContentFieldTokenLifetime = big.NewInt(1 << 1)
 )
@@ -5678,6 +5659,292 @@ func (c *CreateSCIMTokenRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createConnectionRequestContentFieldName                        = big.NewInt(1 << 0)
+	createConnectionRequestContentFieldDisplayName                 = big.NewInt(1 << 1)
+	createConnectionRequestContentFieldStrategy                    = big.NewInt(1 << 2)
+	createConnectionRequestContentFieldOptions                     = big.NewInt(1 << 3)
+	createConnectionRequestContentFieldEnabledClients              = big.NewInt(1 << 4)
+	createConnectionRequestContentFieldIsDomainConnection          = big.NewInt(1 << 5)
+	createConnectionRequestContentFieldShowAsButton                = big.NewInt(1 << 6)
+	createConnectionRequestContentFieldRealms                      = big.NewInt(1 << 7)
+	createConnectionRequestContentFieldMetadata                    = big.NewInt(1 << 8)
+	createConnectionRequestContentFieldAuthentication              = big.NewInt(1 << 9)
+	createConnectionRequestContentFieldConnectedAccounts           = big.NewInt(1 << 10)
+	createConnectionRequestContentFieldCrossAppAccessRequestingApp = big.NewInt(1 << 11)
+	createConnectionRequestContentFieldCrossAppAccessResourceApp   = big.NewInt(1 << 12)
+)
+
+type CreateConnectionRequestContent struct {
+	// The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
+	Name string `json:"name" url:"-"`
+	// Connection name used in the new universal login experience
+	DisplayName *string                        `json:"display_name,omitempty" url:"-"`
+	Strategy    ConnectionIdentityProviderEnum `json:"strategy" url:"-"`
+	Options     *ConnectionPropertiesOptions   `json:"options,omitempty" url:"-"`
+	// Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
+	EnabledClients []string `json:"enabled_clients,omitempty" url:"-"`
+	// <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
+	IsDomainConnection *bool `json:"is_domain_connection,omitempty" url:"-"`
+	// Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
+	ShowAsButton *bool `json:"show_as_button,omitempty" url:"-"`
+	// Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
+	Realms                      []string                            `json:"realms,omitempty" url:"-"`
+	Metadata                    *ConnectionsMetadata                `json:"metadata,omitempty" url:"-"`
+	Authentication              *ConnectionAuthenticationPurpose    `json:"authentication,omitempty" url:"-"`
+	ConnectedAccounts           *ConnectionConnectedAccountsPurpose `json:"connected_accounts,omitempty" url:"-"`
+	CrossAppAccessRequestingApp *CrossAppAccessRequestingApp        `json:"cross_app_access_requesting_app,omitempty" url:"-"`
+	CrossAppAccessResourceApp   *CreateCrossAppAccessResourceApp    `json:"cross_app_access_resource_app,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateConnectionRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetName(name string) {
+	c.Name = name
+	c.require(createConnectionRequestContentFieldName)
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetDisplayName(displayName *string) {
+	c.DisplayName = displayName
+	c.require(createConnectionRequestContentFieldDisplayName)
+}
+
+// SetStrategy sets the Strategy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetStrategy(strategy ConnectionIdentityProviderEnum) {
+	c.Strategy = strategy
+	c.require(createConnectionRequestContentFieldStrategy)
+}
+
+// SetOptions sets the Options field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetOptions(options *ConnectionPropertiesOptions) {
+	c.Options = options
+	c.require(createConnectionRequestContentFieldOptions)
+}
+
+// SetEnabledClients sets the EnabledClients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetEnabledClients(enabledClients []string) {
+	c.EnabledClients = enabledClients
+	c.require(createConnectionRequestContentFieldEnabledClients)
+}
+
+// SetIsDomainConnection sets the IsDomainConnection field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetIsDomainConnection(isDomainConnection *bool) {
+	c.IsDomainConnection = isDomainConnection
+	c.require(createConnectionRequestContentFieldIsDomainConnection)
+}
+
+// SetShowAsButton sets the ShowAsButton field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetShowAsButton(showAsButton *bool) {
+	c.ShowAsButton = showAsButton
+	c.require(createConnectionRequestContentFieldShowAsButton)
+}
+
+// SetRealms sets the Realms field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetRealms(realms []string) {
+	c.Realms = realms
+	c.require(createConnectionRequestContentFieldRealms)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetMetadata(metadata *ConnectionsMetadata) {
+	c.Metadata = metadata
+	c.require(createConnectionRequestContentFieldMetadata)
+}
+
+// SetAuthentication sets the Authentication field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetAuthentication(authentication *ConnectionAuthenticationPurpose) {
+	c.Authentication = authentication
+	c.require(createConnectionRequestContentFieldAuthentication)
+}
+
+// SetConnectedAccounts sets the ConnectedAccounts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetConnectedAccounts(connectedAccounts *ConnectionConnectedAccountsPurpose) {
+	c.ConnectedAccounts = connectedAccounts
+	c.require(createConnectionRequestContentFieldConnectedAccounts)
+}
+
+// SetCrossAppAccessRequestingApp sets the CrossAppAccessRequestingApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetCrossAppAccessRequestingApp(crossAppAccessRequestingApp *CrossAppAccessRequestingApp) {
+	c.CrossAppAccessRequestingApp = crossAppAccessRequestingApp
+	c.require(createConnectionRequestContentFieldCrossAppAccessRequestingApp)
+}
+
+// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateConnectionRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *CreateCrossAppAccessResourceApp) {
+	c.CrossAppAccessResourceApp = crossAppAccessResourceApp
+	c.require(createConnectionRequestContentFieldCrossAppAccessResourceApp)
+}
+
+func (c *CreateConnectionRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateConnectionRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateConnectionRequestContent(body)
+	return nil
+}
+
+func (c *CreateConnectionRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateConnectionRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	associateOrganizationClientGrantRequestContentFieldGrantID = big.NewInt(1 << 0)
+)
+
+type AssociateOrganizationClientGrantRequestContent struct {
+	// A Client Grant ID to add to the organization.
+	GrantID string `json:"grant_id" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (a *AssociateOrganizationClientGrantRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetGrantID sets the GrantID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssociateOrganizationClientGrantRequestContent) SetGrantID(grantID string) {
+	a.GrantID = grantID
+	a.require(associateOrganizationClientGrantRequestContentFieldGrantID)
+}
+
+func (a *AssociateOrganizationClientGrantRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssociateOrganizationClientGrantRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*a = AssociateOrganizationClientGrantRequestContent(body)
+	return nil
+}
+
+func (a *AssociateOrganizationClientGrantRequestContent) MarshalJSON() ([]byte, error) {
+	type embed AssociateOrganizationClientGrantRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createWorkloadIdentityIssuerRequestContentFieldDisplayName = big.NewInt(1 << 0)
+	createWorkloadIdentityIssuerRequestContentFieldIssuer      = big.NewInt(1 << 1)
+	createWorkloadIdentityIssuerRequestContentFieldJwksURI     = big.NewInt(1 << 2)
+	createWorkloadIdentityIssuerRequestContentFieldMappings    = big.NewInt(1 << 3)
+)
+
+type CreateWorkloadIdentityIssuerRequestContent struct {
+	DisplayName *WorkloadIdentityIssuerDisplayName     `json:"display_name,omitempty" url:"-"`
+	Issuer      WorkloadIdentityIssuerURL              `json:"issuer" url:"-"`
+	JwksURI     WorkloadIdentityIssuerJwksURI          `json:"jwks_uri" url:"-"`
+	Mappings    *WorkloadIdentityIssuerRequestMappings `json:"mappings,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateWorkloadIdentityIssuerRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateWorkloadIdentityIssuerRequestContent) SetDisplayName(displayName *WorkloadIdentityIssuerDisplayName) {
+	c.DisplayName = displayName
+	c.require(createWorkloadIdentityIssuerRequestContentFieldDisplayName)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateWorkloadIdentityIssuerRequestContent) SetIssuer(issuer WorkloadIdentityIssuerURL) {
+	c.Issuer = issuer
+	c.require(createWorkloadIdentityIssuerRequestContentFieldIssuer)
+}
+
+// SetJwksURI sets the JwksURI field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateWorkloadIdentityIssuerRequestContent) SetJwksURI(jwksURI WorkloadIdentityIssuerJwksURI) {
+	c.JwksURI = jwksURI
+	c.require(createWorkloadIdentityIssuerRequestContentFieldJwksURI)
+}
+
+// SetMappings sets the Mappings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateWorkloadIdentityIssuerRequestContent) SetMappings(mappings *WorkloadIdentityIssuerRequestMappings) {
+	c.Mappings = mappings
+	c.require(createWorkloadIdentityIssuerRequestContentFieldMappings)
+}
+
+func (c *CreateWorkloadIdentityIssuerRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateWorkloadIdentityIssuerRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateWorkloadIdentityIssuerRequestContent(body)
+	return nil
+}
+
+func (c *CreateWorkloadIdentityIssuerRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateWorkloadIdentityIssuerRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createOrganizationGroupRolesRequestContentFieldRoles = big.NewInt(1 << 0)
 )
 
@@ -5717,148 +5984,6 @@ func (c *CreateOrganizationGroupRolesRequestContent) UnmarshalJSON(data []byte) 
 
 func (c *CreateOrganizationGroupRolesRequestContent) MarshalJSON() ([]byte, error) {
 	type embed CreateOrganizationGroupRolesRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createOrganizationClientsRequestContentFieldClients = big.NewInt(1 << 0)
-)
-
-type CreateOrganizationClientsRequestContent struct {
-	// List of clients to associate with the organization.
-	Clients []*CreateOrganizationClientRequestItem `json:"clients" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateOrganizationClientsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetClients sets the Clients field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateOrganizationClientsRequestContent) SetClients(clients []*CreateOrganizationClientRequestItem) {
-	c.Clients = clients
-	c.require(createOrganizationClientsRequestContentFieldClients)
-}
-
-func (c *CreateOrganizationClientsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateOrganizationClientsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateOrganizationClientsRequestContent(body)
-	return nil
-}
-
-func (c *CreateOrganizationClientsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateOrganizationClientsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	createVerifiableCredentialTemplateRequestContentFieldName                       = big.NewInt(1 << 0)
-	createVerifiableCredentialTemplateRequestContentFieldType                       = big.NewInt(1 << 1)
-	createVerifiableCredentialTemplateRequestContentFieldDialect                    = big.NewInt(1 << 2)
-	createVerifiableCredentialTemplateRequestContentFieldPresentation               = big.NewInt(1 << 3)
-	createVerifiableCredentialTemplateRequestContentFieldCustomCertificateAuthority = big.NewInt(1 << 4)
-	createVerifiableCredentialTemplateRequestContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 5)
-)
-
-type CreateVerifiableCredentialTemplateRequestContent struct {
-	Name                       string                  `json:"name" url:"-"`
-	Type                       string                  `json:"type" url:"-"`
-	Dialect                    string                  `json:"dialect" url:"-"`
-	Presentation               *MdlPresentationRequest `json:"presentation" url:"-"`
-	CustomCertificateAuthority *string                 `json:"custom_certificate_authority,omitempty" url:"-"`
-	WellKnownTrustedIssuers    string                  `json:"well_known_trusted_issuers" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateVerifiableCredentialTemplateRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetName(name string) {
-	c.Name = name
-	c.require(createVerifiableCredentialTemplateRequestContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetType(type_ string) {
-	c.Type = type_
-	c.require(createVerifiableCredentialTemplateRequestContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetDialect(dialect string) {
-	c.Dialect = dialect
-	c.require(createVerifiableCredentialTemplateRequestContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetPresentation(presentation *MdlPresentationRequest) {
-	c.Presentation = presentation
-	c.require(createVerifiableCredentialTemplateRequestContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	c.CustomCertificateAuthority = customCertificateAuthority
-	c.require(createVerifiableCredentialTemplateRequestContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateRequestContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers string) {
-	c.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	c.require(createVerifiableCredentialTemplateRequestContentFieldWellKnownTrustedIssuers)
-}
-
-func (c *CreateVerifiableCredentialTemplateRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateVerifiableCredentialTemplateRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateVerifiableCredentialTemplateRequestContent(body)
-	return nil
-}
-
-func (c *CreateVerifiableCredentialTemplateRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreateVerifiableCredentialTemplateRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -6044,6 +6169,55 @@ func (c *CreateOrganizationAllConnectionRequestParameters) UnmarshalJSON(data []
 
 func (c *CreateOrganizationAllConnectionRequestParameters) MarshalJSON() ([]byte, error) {
 	type embed CreateOrganizationAllConnectionRequestParameters
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	createOrganizationClientsRequestContentFieldClients = big.NewInt(1 << 0)
+)
+
+type CreateOrganizationClientsRequestContent struct {
+	// List of clients to associate with the organization.
+	Clients []*CreateOrganizationClientRequestItem `json:"clients" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateOrganizationClientsRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetClients sets the Clients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrganizationClientsRequestContent) SetClients(clients []*CreateOrganizationClientRequestItem) {
+	c.Clients = clients
+	c.require(createOrganizationClientsRequestContentFieldClients)
+}
+
+func (c *CreateOrganizationClientsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrganizationClientsRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateOrganizationClientsRequestContent(body)
+	return nil
+}
+
+func (c *CreateOrganizationClientsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreateOrganizationClientsRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -6240,6 +6414,83 @@ func (c *CreateGuardianEnrollmentTicketRequestContent) MarshalJSON() ([]byte, er
 }
 
 var (
+	deleteGroupRolesRequestContentFieldRoles = big.NewInt(1 << 0)
+)
+
+type DeleteGroupRolesRequestContent struct {
+	// Array of role IDs to remove from the group.
+	Roles []string `json:"roles" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteGroupRolesRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetRoles sets the Roles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteGroupRolesRequestContent) SetRoles(roles []string) {
+	d.Roles = roles
+	d.require(deleteGroupRolesRequestContentFieldRoles)
+}
+
+func (d *DeleteGroupRolesRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteGroupRolesRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DeleteGroupRolesRequestContent(body)
+	return nil
+}
+
+func (d *DeleteGroupRolesRequestContent) MarshalJSON() ([]byte, error) {
+	type embed DeleteGroupRolesRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteActionRequestParametersFieldForce = big.NewInt(1 << 0)
+)
+
+type DeleteActionRequestParameters struct {
+	// Force action deletion detaching bindings
+	Force *bool `json:"-" url:"force,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteActionRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetForce sets the Force field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteActionRequestParameters) SetForce(force *bool) {
+	d.Force = force
+	d.require(deleteActionRequestParametersFieldForce)
+}
+
+var (
 	deleteRoleGroupsRequestContentFieldGroups = big.NewInt(1 << 0)
 )
 
@@ -6279,55 +6530,6 @@ func (d *DeleteRoleGroupsRequestContent) UnmarshalJSON(data []byte) error {
 
 func (d *DeleteRoleGroupsRequestContent) MarshalJSON() ([]byte, error) {
 	type embed DeleteRoleGroupsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*d),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	deleteUserRolesRequestContentFieldRoles = big.NewInt(1 << 0)
-)
-
-type DeleteUserRolesRequestContent struct {
-	// List of roles IDs to remove from the user.
-	Roles []string `json:"roles" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (d *DeleteUserRolesRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if d.explicitFields != nil {
-		next.Set(d.explicitFields)
-	}
-	next.Or(next, field)
-	d.explicitFields = next
-}
-
-// SetRoles sets the Roles field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteUserRolesRequestContent) SetRoles(roles []string) {
-	d.Roles = roles
-	d.require(deleteUserRolesRequestContentFieldRoles)
-}
-
-func (d *DeleteUserRolesRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler DeleteUserRolesRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*d = DeleteUserRolesRequestContent(body)
-	return nil
-}
-
-func (d *DeleteUserRolesRequestContent) MarshalJSON() ([]byte, error) {
-	type embed DeleteUserRolesRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -6387,132 +6589,6 @@ func (d *DeleteOrganizationGroupRolesRequestContent) MarshalJSON() ([]byte, erro
 }
 
 var (
-	deleteActionRequestParametersFieldForce = big.NewInt(1 << 0)
-)
-
-type DeleteActionRequestParameters struct {
-	// Force action deletion detaching bindings
-	Force *bool `json:"-" url:"force,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (d *DeleteActionRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if d.explicitFields != nil {
-		next.Set(d.explicitFields)
-	}
-	next.Or(next, field)
-	d.explicitFields = next
-}
-
-// SetForce sets the Force field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteActionRequestParameters) SetForce(force *bool) {
-	d.Force = force
-	d.require(deleteActionRequestParametersFieldForce)
-}
-
-var (
-	deleteOrganizationMemberRolesRequestContentFieldRoles = big.NewInt(1 << 0)
-)
-
-type DeleteOrganizationMemberRolesRequestContent struct {
-	// List of roles IDs associated with the organization member to remove.
-	Roles []string `json:"roles" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (d *DeleteOrganizationMemberRolesRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if d.explicitFields != nil {
-		next.Set(d.explicitFields)
-	}
-	next.Or(next, field)
-	d.explicitFields = next
-}
-
-// SetRoles sets the Roles field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteOrganizationMemberRolesRequestContent) SetRoles(roles []string) {
-	d.Roles = roles
-	d.require(deleteOrganizationMemberRolesRequestContentFieldRoles)
-}
-
-func (d *DeleteOrganizationMemberRolesRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler DeleteOrganizationMemberRolesRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*d = DeleteOrganizationMemberRolesRequestContent(body)
-	return nil
-}
-
-func (d *DeleteOrganizationMemberRolesRequestContent) MarshalJSON() ([]byte, error) {
-	type embed DeleteOrganizationMemberRolesRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*d),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	deleteGroupRolesRequestContentFieldRoles = big.NewInt(1 << 0)
-)
-
-type DeleteGroupRolesRequestContent struct {
-	// Array of role IDs to remove from the group.
-	Roles []string `json:"roles" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (d *DeleteGroupRolesRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if d.explicitFields != nil {
-		next.Set(d.explicitFields)
-	}
-	next.Or(next, field)
-	d.explicitFields = next
-}
-
-// SetRoles sets the Roles field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteGroupRolesRequestContent) SetRoles(roles []string) {
-	d.Roles = roles
-	d.require(deleteGroupRolesRequestContentFieldRoles)
-}
-
-func (d *DeleteGroupRolesRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler DeleteGroupRolesRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*d = DeleteGroupRolesRequestContent(body)
-	return nil
-}
-
-func (d *DeleteGroupRolesRequestContent) MarshalJSON() ([]byte, error) {
-	type embed DeleteGroupRolesRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*d),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	deleteOrganizationClientsRequestContentFieldClients = big.NewInt(1 << 0)
 )
 
@@ -6562,18 +6638,18 @@ func (d *DeleteOrganizationClientsRequestContent) MarshalJSON() ([]byte, error) 
 }
 
 var (
-	deleteOrganizationMembersRequestContentFieldMembers = big.NewInt(1 << 0)
+	deleteUserPermissionsRequestContentFieldPermissions = big.NewInt(1 << 0)
 )
 
-type DeleteOrganizationMembersRequestContent struct {
-	// List of user IDs to remove from the organization.
-	Members []string `json:"members" url:"-"`
+type DeleteUserPermissionsRequestContent struct {
+	// List of permissions to remove from this user.
+	Permissions []*PermissionRequestPayload `json:"permissions" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (d *DeleteOrganizationMembersRequestContent) require(field *big.Int) {
+func (d *DeleteUserPermissionsRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if d.explicitFields != nil {
 		next.Set(d.explicitFields)
@@ -6582,25 +6658,74 @@ func (d *DeleteOrganizationMembersRequestContent) require(field *big.Int) {
 	d.explicitFields = next
 }
 
-// SetMembers sets the Members field and marks it as non-optional;
+// SetPermissions sets the Permissions field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteOrganizationMembersRequestContent) SetMembers(members []string) {
-	d.Members = members
-	d.require(deleteOrganizationMembersRequestContentFieldMembers)
+func (d *DeleteUserPermissionsRequestContent) SetPermissions(permissions []*PermissionRequestPayload) {
+	d.Permissions = permissions
+	d.require(deleteUserPermissionsRequestContentFieldPermissions)
 }
 
-func (d *DeleteOrganizationMembersRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler DeleteOrganizationMembersRequestContent
+func (d *DeleteUserPermissionsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteUserPermissionsRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*d = DeleteOrganizationMembersRequestContent(body)
+	*d = DeleteUserPermissionsRequestContent(body)
 	return nil
 }
 
-func (d *DeleteOrganizationMembersRequestContent) MarshalJSON() ([]byte, error) {
-	type embed DeleteOrganizationMembersRequestContent
+func (d *DeleteUserPermissionsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed DeleteUserPermissionsRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteOrganizationMemberRolesRequestContentFieldRoles = big.NewInt(1 << 0)
+)
+
+type DeleteOrganizationMemberRolesRequestContent struct {
+	// List of roles IDs associated with the organization member to remove.
+	Roles []string `json:"roles" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteOrganizationMemberRolesRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetRoles sets the Roles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteOrganizationMemberRolesRequestContent) SetRoles(roles []string) {
+	d.Roles = roles
+	d.require(deleteOrganizationMemberRolesRequestContentFieldRoles)
+}
+
+func (d *DeleteOrganizationMemberRolesRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteOrganizationMemberRolesRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DeleteOrganizationMemberRolesRequestContent(body)
+	return nil
+}
+
+func (d *DeleteOrganizationMemberRolesRequestContent) MarshalJSON() ([]byte, error) {
+	type embed DeleteOrganizationMemberRolesRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -6660,18 +6785,18 @@ func (d *DeleteRolePermissionsRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	deleteUserPermissionsRequestContentFieldPermissions = big.NewInt(1 << 0)
+	deleteOrganizationMembersRequestContentFieldMembers = big.NewInt(1 << 0)
 )
 
-type DeleteUserPermissionsRequestContent struct {
-	// List of permissions to remove from this user.
-	Permissions []*PermissionRequestPayload `json:"permissions" url:"-"`
+type DeleteOrganizationMembersRequestContent struct {
+	// List of user IDs to remove from the organization.
+	Members []string `json:"members" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (d *DeleteUserPermissionsRequestContent) require(field *big.Int) {
+func (d *DeleteOrganizationMembersRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if d.explicitFields != nil {
 		next.Set(d.explicitFields)
@@ -6680,25 +6805,74 @@ func (d *DeleteUserPermissionsRequestContent) require(field *big.Int) {
 	d.explicitFields = next
 }
 
-// SetPermissions sets the Permissions field and marks it as non-optional;
+// SetMembers sets the Members field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DeleteUserPermissionsRequestContent) SetPermissions(permissions []*PermissionRequestPayload) {
-	d.Permissions = permissions
-	d.require(deleteUserPermissionsRequestContentFieldPermissions)
+func (d *DeleteOrganizationMembersRequestContent) SetMembers(members []string) {
+	d.Members = members
+	d.require(deleteOrganizationMembersRequestContentFieldMembers)
 }
 
-func (d *DeleteUserPermissionsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler DeleteUserPermissionsRequestContent
+func (d *DeleteOrganizationMembersRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteOrganizationMembersRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*d = DeleteUserPermissionsRequestContent(body)
+	*d = DeleteOrganizationMembersRequestContent(body)
 	return nil
 }
 
-func (d *DeleteUserPermissionsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed DeleteUserPermissionsRequestContent
+func (d *DeleteOrganizationMembersRequestContent) MarshalJSON() ([]byte, error) {
+	type embed DeleteOrganizationMembersRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteUserRolesRequestContentFieldRoles = big.NewInt(1 << 0)
+)
+
+type DeleteUserRolesRequestContent struct {
+	// List of roles IDs to remove from the user.
+	Roles []string `json:"roles" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteUserRolesRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetRoles sets the Roles field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteUserRolesRequestContent) SetRoles(roles []string) {
+	d.Roles = roles
+	d.require(deleteUserRolesRequestContentFieldRoles)
+}
+
+func (d *DeleteUserRolesRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteUserRolesRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DeleteUserRolesRequestContent(body)
+	return nil
+}
+
+func (d *DeleteUserRolesRequestContent) MarshalJSON() ([]byte, error) {
+	type embed DeleteUserRolesRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -6946,21 +7120,21 @@ func (g *GetResourceServerRequestParameters) SetIncludeFields(includeFields *boo
 }
 
 var (
-	getConnectionRequestParametersFieldFields        = big.NewInt(1 << 0)
-	getConnectionRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
+	getConnectionEnabledClientsRequestParametersFieldTake = big.NewInt(1 << 0)
+	getConnectionEnabledClientsRequestParametersFieldFrom = big.NewInt(1 << 1)
 )
 
-type GetConnectionRequestParameters struct {
-	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// <code>true</code> if the fields specified are to be included in the result, <code>false</code> otherwise (defaults to <code>true</code>)
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+type GetConnectionEnabledClientsRequestParameters struct {
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetConnectionRequestParameters) require(field *big.Int) {
+func (g *GetConnectionEnabledClientsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -6969,18 +7143,18 @@ func (g *GetConnectionRequestParameters) require(field *big.Int) {
 	g.explicitFields = next
 }
 
-// SetFields sets the Fields field and marks it as non-optional;
+// SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetConnectionRequestParameters) SetFields(fields *string) {
-	g.Fields = fields
-	g.require(getConnectionRequestParametersFieldFields)
+func (g *GetConnectionEnabledClientsRequestParameters) SetTake(take *int) {
+	g.Take = take
+	g.require(getConnectionEnabledClientsRequestParametersFieldTake)
 }
 
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
+// SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetConnectionRequestParameters) SetIncludeFields(includeFields *bool) {
-	g.IncludeFields = includeFields
-	g.require(getConnectionRequestParametersFieldIncludeFields)
+func (g *GetConnectionEnabledClientsRequestParameters) SetFrom(from *string) {
+	g.From = from
+	g.require(getConnectionEnabledClientsRequestParametersFieldFrom)
 }
 
 var (
@@ -7012,21 +7186,30 @@ func (g *GetHookRequestParameters) SetFields(fields *string) {
 }
 
 var (
-	getEmailProviderRequestParametersFieldFields        = big.NewInt(1 << 0)
-	getEmailProviderRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
+	getUserGroupsRequestParametersFieldFields        = big.NewInt(1 << 0)
+	getUserGroupsRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
+	getUserGroupsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	getUserGroupsRequestParametersFieldFrom          = big.NewInt(1 << 3)
+	getUserGroupsRequestParametersFieldTake          = big.NewInt(1 << 4)
 )
 
-type GetEmailProviderRequestParameters struct {
-	// Comma-separated list of fields to include or exclude (dependent upon include_fields) from the result. Leave empty to retrieve `name` and `enabled`. Additional fields available include `credentials`, `default_from_address`, and `settings`.
+type GetUserGroupsRequestParameters struct {
+	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
 	Fields *string `json:"-" url:"fields,omitempty"`
 	// Whether specified fields are to be included (true) or excluded (false).
 	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetEmailProviderRequestParameters) require(field *big.Int) {
+func (g *GetUserGroupsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -7037,16 +7220,65 @@ func (g *GetEmailProviderRequestParameters) require(field *big.Int) {
 
 // SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetEmailProviderRequestParameters) SetFields(fields *string) {
+func (g *GetUserGroupsRequestParameters) SetFields(fields *string) {
 	g.Fields = fields
-	g.require(getEmailProviderRequestParametersFieldFields)
+	g.require(getUserGroupsRequestParametersFieldFields)
 }
 
 // SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetEmailProviderRequestParameters) SetIncludeFields(includeFields *bool) {
+func (g *GetUserGroupsRequestParameters) SetIncludeFields(includeFields *bool) {
 	g.IncludeFields = includeFields
-	g.require(getEmailProviderRequestParametersFieldIncludeFields)
+	g.require(getUserGroupsRequestParametersFieldIncludeFields)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetUserGroupsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	g.IncludeTotals = includeTotals
+	g.require(getUserGroupsRequestParametersFieldIncludeTotals)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetUserGroupsRequestParameters) SetFrom(from *string) {
+	g.From = from
+	g.require(getUserGroupsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetUserGroupsRequestParameters) SetTake(take *int) {
+	g.Take = take
+	g.require(getUserGroupsRequestParametersFieldTake)
+}
+
+var (
+	getFlowRequestParametersFieldHydrate = big.NewInt(1 << 0)
+)
+
+type GetFlowRequestParameters struct {
+	// hydration param
+	Hydrate []*GetFlowRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetFlowRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
+	}
+	next.Or(next, field)
+	g.explicitFields = next
+}
+
+// SetHydrate sets the Hydrate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetFlowRequestParameters) SetHydrate(hydrate []*GetFlowRequestParametersHydrateEnum) {
+	g.Hydrate = hydrate
+	g.require(getFlowRequestParametersFieldHydrate)
 }
 
 var (
@@ -7156,21 +7388,21 @@ func (c *ConnectionsGetRequest) SetIncludeFields(includeFields *bool) {
 }
 
 var (
-	getOrganizationInvitationRequestParametersFieldFields        = big.NewInt(1 << 0)
-	getOrganizationInvitationRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
+	getEmailProviderRequestParametersFieldFields        = big.NewInt(1 << 0)
+	getEmailProviderRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
 )
 
-type GetOrganizationInvitationRequestParameters struct {
-	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
+type GetEmailProviderRequestParameters struct {
+	// Comma-separated list of fields to include or exclude (dependent upon include_fields) from the result. Leave empty to retrieve `name` and `enabled`. Additional fields available include `credentials`, `default_from_address`, and `settings`.
 	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
+	// Whether specified fields are to be included (true) or excluded (false).
 	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetOrganizationInvitationRequestParameters) require(field *big.Int) {
+func (g *GetEmailProviderRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -7181,16 +7413,16 @@ func (g *GetOrganizationInvitationRequestParameters) require(field *big.Int) {
 
 // SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetOrganizationInvitationRequestParameters) SetFields(fields *string) {
+func (g *GetEmailProviderRequestParameters) SetFields(fields *string) {
 	g.Fields = fields
-	g.require(getOrganizationInvitationRequestParametersFieldFields)
+	g.require(getEmailProviderRequestParametersFieldFields)
 }
 
 // SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetOrganizationInvitationRequestParameters) SetIncludeFields(includeFields *bool) {
+func (g *GetEmailProviderRequestParameters) SetIncludeFields(includeFields *bool) {
 	g.IncludeFields = includeFields
-	g.require(getOrganizationInvitationRequestParametersFieldIncludeFields)
+	g.require(getEmailProviderRequestParametersFieldIncludeFields)
 }
 
 var (
@@ -7229,34 +7461,6 @@ func (g *GetUserRequestParameters) SetFields(fields *string) {
 func (g *GetUserRequestParameters) SetIncludeFields(includeFields *bool) {
 	g.IncludeFields = includeFields
 	g.require(getUserRequestParametersFieldIncludeFields)
-}
-
-var (
-	getFlowExecutionRequestParametersFieldHydrate = big.NewInt(1 << 0)
-)
-
-type GetFlowExecutionRequestParameters struct {
-	// Hydration param
-	Hydrate []*GetFlowExecutionRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (g *GetFlowExecutionRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if g.explicitFields != nil {
-		next.Set(g.explicitFields)
-	}
-	next.Or(next, field)
-	g.explicitFields = next
-}
-
-// SetHydrate sets the Hydrate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetFlowExecutionRequestParameters) SetHydrate(hydrate []*GetFlowExecutionRequestParametersHydrateEnum) {
-	g.Hydrate = hydrate
-	g.require(getFlowExecutionRequestParametersFieldHydrate)
 }
 
 var (
@@ -7356,18 +7560,18 @@ func (g *GetGroupMembersRequestParameters) SetTake(take *int) {
 }
 
 var (
-	getFlowRequestParametersFieldHydrate = big.NewInt(1 << 0)
+	getFlowExecutionRequestParametersFieldHydrate = big.NewInt(1 << 0)
 )
 
-type GetFlowRequestParameters struct {
-	// hydration param
-	Hydrate []*GetFlowRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
+type GetFlowExecutionRequestParameters struct {
+	// Hydration param
+	Hydrate []*GetFlowExecutionRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetFlowRequestParameters) require(field *big.Int) {
+func (g *GetFlowExecutionRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -7378,9 +7582,9 @@ func (g *GetFlowRequestParameters) require(field *big.Int) {
 
 // SetHydrate sets the Hydrate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetFlowRequestParameters) SetHydrate(hydrate []*GetFlowRequestParametersHydrateEnum) {
+func (g *GetFlowExecutionRequestParameters) SetHydrate(hydrate []*GetFlowExecutionRequestParametersHydrateEnum) {
 	g.Hydrate = hydrate
-	g.require(getFlowRequestParametersFieldHydrate)
+	g.require(getFlowExecutionRequestParametersFieldHydrate)
 }
 
 var (
@@ -7412,30 +7616,21 @@ func (g *GetFormRequestParameters) SetHydrate(hydrate []*FormsRequestParametersH
 }
 
 var (
-	getUserGroupsRequestParametersFieldFields        = big.NewInt(1 << 0)
-	getUserGroupsRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
-	getUserGroupsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-	getUserGroupsRequestParametersFieldFrom          = big.NewInt(1 << 3)
-	getUserGroupsRequestParametersFieldTake          = big.NewInt(1 << 4)
+	getOrganizationInvitationRequestParametersFieldFields        = big.NewInt(1 << 0)
+	getOrganizationInvitationRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
 )
 
-type GetUserGroupsRequestParameters struct {
-	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
+type GetOrganizationInvitationRequestParameters struct {
+	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
 	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false).
+	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
 	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetUserGroupsRequestParameters) require(field *big.Int) {
+func (g *GetOrganizationInvitationRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -7446,55 +7641,34 @@ func (g *GetUserGroupsRequestParameters) require(field *big.Int) {
 
 // SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetUserGroupsRequestParameters) SetFields(fields *string) {
+func (g *GetOrganizationInvitationRequestParameters) SetFields(fields *string) {
 	g.Fields = fields
-	g.require(getUserGroupsRequestParametersFieldFields)
+	g.require(getOrganizationInvitationRequestParametersFieldFields)
 }
 
 // SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetUserGroupsRequestParameters) SetIncludeFields(includeFields *bool) {
+func (g *GetOrganizationInvitationRequestParameters) SetIncludeFields(includeFields *bool) {
 	g.IncludeFields = includeFields
-	g.require(getUserGroupsRequestParametersFieldIncludeFields)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetUserGroupsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	g.IncludeTotals = includeTotals
-	g.require(getUserGroupsRequestParametersFieldIncludeTotals)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetUserGroupsRequestParameters) SetFrom(from *string) {
-	g.From = from
-	g.require(getUserGroupsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetUserGroupsRequestParameters) SetTake(take *int) {
-	g.Take = take
-	g.require(getUserGroupsRequestParametersFieldTake)
+	g.require(getOrganizationInvitationRequestParametersFieldIncludeFields)
 }
 
 var (
-	getConnectionEnabledClientsRequestParametersFieldTake = big.NewInt(1 << 0)
-	getConnectionEnabledClientsRequestParametersFieldFrom = big.NewInt(1 << 1)
+	getConnectionRequestParametersFieldFields        = big.NewInt(1 << 0)
+	getConnectionRequestParametersFieldIncludeFields = big.NewInt(1 << 1)
 )
 
-type GetConnectionEnabledClientsRequestParameters struct {
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
+type GetConnectionRequestParameters struct {
+	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// <code>true</code> if the fields specified are to be included in the result, <code>false</code> otherwise (defaults to <code>true</code>)
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetConnectionEnabledClientsRequestParameters) require(field *big.Int) {
+func (g *GetConnectionRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -7503,18 +7677,18 @@ func (g *GetConnectionEnabledClientsRequestParameters) require(field *big.Int) {
 	g.explicitFields = next
 }
 
-// SetTake sets the Take field and marks it as non-optional;
+// SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetConnectionEnabledClientsRequestParameters) SetTake(take *int) {
-	g.Take = take
-	g.require(getConnectionEnabledClientsRequestParametersFieldTake)
+func (g *GetConnectionRequestParameters) SetFields(fields *string) {
+	g.Fields = fields
+	g.require(getConnectionRequestParametersFieldFields)
 }
 
-// SetFrom sets the From field and marks it as non-optional;
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetConnectionEnabledClientsRequestParameters) SetFrom(from *string) {
-	g.From = from
-	g.require(getConnectionEnabledClientsRequestParametersFieldFrom)
+func (g *GetConnectionRequestParameters) SetIncludeFields(includeFields *bool) {
+	g.IncludeFields = includeFields
+	g.require(getConnectionRequestParametersFieldIncludeFields)
 }
 
 var (
@@ -7742,33 +7916,30 @@ func (l *ListCustomDomainsRequestParameters) SetSort(sort *string) {
 }
 
 var (
-	listEventStreamDeliveriesRequestParametersFieldStatuses   = big.NewInt(1 << 0)
-	listEventStreamDeliveriesRequestParametersFieldEventTypes = big.NewInt(1 << 1)
-	listEventStreamDeliveriesRequestParametersFieldDateFrom   = big.NewInt(1 << 2)
-	listEventStreamDeliveriesRequestParametersFieldDateTo     = big.NewInt(1 << 3)
-	listEventStreamDeliveriesRequestParametersFieldFrom       = big.NewInt(1 << 4)
-	listEventStreamDeliveriesRequestParametersFieldTake       = big.NewInt(1 << 5)
+	listFlowsRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listFlowsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listFlowsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listFlowsRequestParametersFieldHydrate       = big.NewInt(1 << 3)
+	listFlowsRequestParametersFieldSynchronous   = big.NewInt(1 << 4)
 )
 
-type ListEventStreamDeliveriesRequestParameters struct {
-	// Comma-separated list of statuses by which to filter
-	Statuses *string `json:"-" url:"statuses,omitempty"`
-	// Comma-separated list of event types by which to filter
-	EventTypes *string `json:"-" url:"event_types,omitempty"`
-	// An RFC-3339 date-time for redelivery start, inclusive. Does not allow sub-second precision.
-	DateFrom *string `json:"-" url:"date_from,omitempty"`
-	// An RFC-3339 date-time for redelivery end, exclusive. Does not allow sub-second precision.
-	DateTo *string `json:"-" url:"date_to,omitempty"`
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
+type ListFlowsRequestParameters struct {
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
 	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// hydration param
+	Hydrate []*ListFlowsRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
+	// flag to filter by sync/async flows
+	Synchronous *bool `json:"-" url:"synchronous,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListEventStreamDeliveriesRequestParameters) require(field *big.Int) {
+func (l *ListFlowsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -7777,64 +7948,57 @@ func (l *ListEventStreamDeliveriesRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetStatuses sets the Statuses field and marks it as non-optional;
+// SetPage sets the Page field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetStatuses(statuses *string) {
-	l.Statuses = statuses
-	l.require(listEventStreamDeliveriesRequestParametersFieldStatuses)
+func (l *ListFlowsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listFlowsRequestParametersFieldPage)
 }
 
-// SetEventTypes sets the EventTypes field and marks it as non-optional;
+// SetPerPage sets the PerPage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetEventTypes(eventTypes *string) {
-	l.EventTypes = eventTypes
-	l.require(listEventStreamDeliveriesRequestParametersFieldEventTypes)
+func (l *ListFlowsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listFlowsRequestParametersFieldPerPage)
 }
 
-// SetDateFrom sets the DateFrom field and marks it as non-optional;
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetDateFrom(dateFrom *string) {
-	l.DateFrom = dateFrom
-	l.require(listEventStreamDeliveriesRequestParametersFieldDateFrom)
+func (l *ListFlowsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listFlowsRequestParametersFieldIncludeTotals)
 }
 
-// SetDateTo sets the DateTo field and marks it as non-optional;
+// SetHydrate sets the Hydrate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetDateTo(dateTo *string) {
-	l.DateTo = dateTo
-	l.require(listEventStreamDeliveriesRequestParametersFieldDateTo)
+func (l *ListFlowsRequestParameters) SetHydrate(hydrate []*ListFlowsRequestParametersHydrateEnum) {
+	l.Hydrate = hydrate
+	l.require(listFlowsRequestParametersFieldHydrate)
 }
 
-// SetFrom sets the From field and marks it as non-optional;
+// SetSynchronous sets the Synchronous field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listEventStreamDeliveriesRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListEventStreamDeliveriesRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listEventStreamDeliveriesRequestParametersFieldTake)
+func (l *ListFlowsRequestParameters) SetSynchronous(synchronous *bool) {
+	l.Synchronous = synchronous
+	l.require(listFlowsRequestParametersFieldSynchronous)
 }
 
 var (
-	listVerifiableCredentialTemplatesRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listVerifiableCredentialTemplatesRequestParametersFieldTake = big.NewInt(1 << 1)
+	listWorkloadIdentityIssuersRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listWorkloadIdentityIssuersRequestParametersFieldTake = big.NewInt(1 << 1)
 )
 
-type ListVerifiableCredentialTemplatesRequestParameters struct {
+type ListWorkloadIdentityIssuersRequestParameters struct {
 	// Optional Id from which to start selection.
 	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
+	// Number of results per page. Defaults to 50; values that are not a positive integer fall back to 50 and values above 100 are capped at 100.
 	Take *int `json:"-" url:"take,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListVerifiableCredentialTemplatesRequestParameters) require(field *big.Int) {
+func (l *ListWorkloadIdentityIssuersRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -7845,16 +8009,16 @@ func (l *ListVerifiableCredentialTemplatesRequestParameters) require(field *big.
 
 // SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesRequestParameters) SetFrom(from *string) {
+func (l *ListWorkloadIdentityIssuersRequestParameters) SetFrom(from *string) {
 	l.From = from
-	l.require(listVerifiableCredentialTemplatesRequestParametersFieldFrom)
+	l.require(listWorkloadIdentityIssuersRequestParametersFieldFrom)
 }
 
 // SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesRequestParameters) SetTake(take *int) {
+func (l *ListWorkloadIdentityIssuersRequestParameters) SetTake(take *int) {
 	l.Take = take
-	l.require(listVerifiableCredentialTemplatesRequestParametersFieldTake)
+	l.require(listWorkloadIdentityIssuersRequestParametersFieldTake)
 }
 
 var (
@@ -8252,33 +8416,21 @@ func (l *ListRefreshTokensRequestParameters) SetTake(take *int) {
 }
 
 var (
-	listOrganizationInvitationsRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listOrganizationInvitationsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listOrganizationInvitationsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-	listOrganizationInvitationsRequestParametersFieldFields        = big.NewInt(1 << 3)
-	listOrganizationInvitationsRequestParametersFieldIncludeFields = big.NewInt(1 << 4)
-	listOrganizationInvitationsRequestParametersFieldSort          = big.NewInt(1 << 5)
+	listOrganizationMemberEffectiveRolesRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationMemberEffectiveRolesRequestParametersFieldTake = big.NewInt(1 << 1)
 )
 
-type ListOrganizationInvitationsRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
+type ListOrganizationMemberEffectiveRolesRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
 	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// When true, return results inside an object that also contains the start and limit.  When false (default), a direct array of results is returned.  We do not yet support returning the total invitations count.
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
-	// Field to sort by. Use field:order where order is 1 for ascending and -1 for descending Defaults to created_at:-1.
-	Sort *string `json:"-" url:"sort,omitempty"`
+	Take *int `json:"-" url:"take,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListOrganizationInvitationsRequestParameters) require(field *big.Int) {
+func (l *ListOrganizationMemberEffectiveRolesRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -8287,46 +8439,18 @@ func (l *ListOrganizationInvitationsRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetPage sets the Page field and marks it as non-optional;
+// SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listOrganizationInvitationsRequestParametersFieldPage)
+func (l *ListOrganizationMemberEffectiveRolesRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationMemberEffectiveRolesRequestParametersFieldFrom)
 }
 
-// SetPerPage sets the PerPage field and marks it as non-optional;
+// SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listOrganizationInvitationsRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listOrganizationInvitationsRequestParametersFieldIncludeTotals)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetFields(fields *string) {
-	l.Fields = fields
-	l.require(listOrganizationInvitationsRequestParametersFieldFields)
-}
-
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetIncludeFields(includeFields *bool) {
-	l.IncludeFields = includeFields
-	l.require(listOrganizationInvitationsRequestParametersFieldIncludeFields)
-}
-
-// SetSort sets the Sort field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationInvitationsRequestParameters) SetSort(sort *string) {
-	l.Sort = sort
-	l.require(listOrganizationInvitationsRequestParametersFieldSort)
+func (l *ListOrganizationMemberEffectiveRolesRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationMemberEffectiveRolesRequestParametersFieldTake)
 }
 
 var (
@@ -8534,16 +8658,16 @@ func (l *ListGroupRolesRequestParameters) SetTake(take *int) {
 }
 
 var (
-	listUserPermissionsRequestParametersFieldPerPage       = big.NewInt(1 << 0)
-	listUserPermissionsRequestParametersFieldPage          = big.NewInt(1 << 1)
-	listUserPermissionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listOrganizationMemberRolesRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listOrganizationMemberRolesRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listOrganizationMemberRolesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
 )
 
-type ListUserPermissionsRequestParameters struct {
-	// Number of results per page.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
+type ListOrganizationMemberRolesRequestParameters struct {
 	// Page index of the results to return. First page is 0.
 	Page *int `json:"-" url:"page,omitempty"`
+	// Number of results per page. Defaults to 50.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
 	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
 	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
 
@@ -8551,7 +8675,7 @@ type ListUserPermissionsRequestParameters struct {
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListUserPermissionsRequestParameters) require(field *big.Int) {
+func (l *ListOrganizationMemberRolesRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -8560,25 +8684,25 @@ func (l *ListUserPermissionsRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListUserPermissionsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listUserPermissionsRequestParametersFieldPerPage)
-}
-
 // SetPage sets the Page field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListUserPermissionsRequestParameters) SetPage(page *int) {
+func (l *ListOrganizationMemberRolesRequestParameters) SetPage(page *int) {
 	l.Page = page
-	l.require(listUserPermissionsRequestParametersFieldPage)
+	l.require(listOrganizationMemberRolesRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMemberRolesRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listOrganizationMemberRolesRequestParametersFieldPerPage)
 }
 
 // SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListUserPermissionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+func (l *ListOrganizationMemberRolesRequestParameters) SetIncludeTotals(includeTotals *bool) {
 	l.IncludeTotals = includeTotals
-	l.require(listUserPermissionsRequestParametersFieldIncludeTotals)
+	l.require(listOrganizationMemberRolesRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -8647,6 +8771,54 @@ func (l *ListExperimentsRequestParameters) SetAuthenticationFlow(authenticationF
 func (l *ListExperimentsRequestParameters) SetFeatureFlagID(featureFlagID *string) {
 	l.FeatureFlagID = featureFlagID
 	l.require(listExperimentsRequestParametersFieldFeatureFlagID)
+}
+
+var (
+	listUserPermissionsRequestParametersFieldPerPage       = big.NewInt(1 << 0)
+	listUserPermissionsRequestParametersFieldPage          = big.NewInt(1 << 1)
+	listUserPermissionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+)
+
+type ListUserPermissionsRequestParameters struct {
+	// Number of results per page.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListUserPermissionsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListUserPermissionsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listUserPermissionsRequestParametersFieldPerPage)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListUserPermissionsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listUserPermissionsRequestParametersFieldPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListUserPermissionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listUserPermissionsRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -9110,6 +9282,74 @@ func (l *ListUserAuthenticationMethodsRequestParameters) SetIncludeTotals(includ
 }
 
 var (
+	listOrganizationMembersRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
+	listOrganizationMembersRequestParametersFieldFrom          = big.NewInt(1 << 1)
+	listOrganizationMembersRequestParametersFieldTake          = big.NewInt(1 << 2)
+	listOrganizationMembersRequestParametersFieldFields        = big.NewInt(1 << 3)
+	listOrganizationMembersRequestParametersFieldIncludeFields = big.NewInt(1 << 4)
+)
+
+type ListOrganizationMembersRequestParameters struct {
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// Whether specified fields are to be included (true) or excluded (false).
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationMembersRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMembersRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listOrganizationMembersRequestParametersFieldIncludeTotals)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMembersRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationMembersRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMembersRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationMembersRequestParametersFieldTake)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMembersRequestParameters) SetFields(fields *string) {
+	l.Fields = fields
+	l.require(listOrganizationMembersRequestParametersFieldFields)
+}
+
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationMembersRequestParameters) SetIncludeFields(includeFields *bool) {
+	l.IncludeFields = includeFields
+	l.require(listOrganizationMembersRequestParametersFieldIncludeFields)
+}
+
+var (
 	listActionVersionsRequestParametersFieldPage    = big.NewInt(1 << 0)
 	listActionVersionsRequestParametersFieldPerPage = big.NewInt(1 << 1)
 )
@@ -9148,36 +9388,21 @@ func (l *ListActionVersionsRequestParameters) SetPerPage(perPage *int) {
 }
 
 var (
-	listConnectionsQueryParametersFieldIncludeTotals = big.NewInt(1 << 0)
-	listConnectionsQueryParametersFieldFrom          = big.NewInt(1 << 1)
-	listConnectionsQueryParametersFieldTake          = big.NewInt(1 << 2)
-	listConnectionsQueryParametersFieldStrategy      = big.NewInt(1 << 3)
-	listConnectionsQueryParametersFieldName          = big.NewInt(1 << 4)
-	listConnectionsQueryParametersFieldFields        = big.NewInt(1 << 5)
-	listConnectionsQueryParametersFieldIncludeFields = big.NewInt(1 << 6)
+	listConnectionProfileRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listConnectionProfileRequestParametersFieldTake = big.NewInt(1 << 1)
 )
 
-type ListConnectionsQueryParameters struct {
-	// true if a query summary must be included in the result, false otherwise. Not returned when using checkpoint pagination. Default <code>false</code>.
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+type ListConnectionProfileRequestParameters struct {
 	// Optional Id from which to start selection.
 	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
+	// Number of results per page. Defaults to 5.
 	Take *int `json:"-" url:"take,omitempty"`
-	// Provide strategies to only retrieve connections with such strategies
-	Strategy []*ConnectionStrategyEnum `json:"-" url:"strategy,omitempty"`
-	// Provide the name of the connection to retrieve
-	Name *string `json:"-" url:"name,omitempty"`
-	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// <code>true</code> if the fields specified are to be included in the result, <code>false</code> otherwise (defaults to <code>true</code>)
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListConnectionsQueryParameters) require(field *big.Int) {
+func (l *ListConnectionProfileRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -9186,53 +9411,18 @@ func (l *ListConnectionsQueryParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listConnectionsQueryParametersFieldIncludeTotals)
-}
-
 // SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetFrom(from *string) {
+func (l *ListConnectionProfileRequestParameters) SetFrom(from *string) {
 	l.From = from
-	l.require(listConnectionsQueryParametersFieldFrom)
+	l.require(listConnectionProfileRequestParametersFieldFrom)
 }
 
 // SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetTake(take *int) {
+func (l *ListConnectionProfileRequestParameters) SetTake(take *int) {
 	l.Take = take
-	l.require(listConnectionsQueryParametersFieldTake)
-}
-
-// SetStrategy sets the Strategy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetStrategy(strategy []*ConnectionStrategyEnum) {
-	l.Strategy = strategy
-	l.require(listConnectionsQueryParametersFieldStrategy)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetName(name *string) {
-	l.Name = name
-	l.require(listConnectionsQueryParametersFieldName)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetFields(fields *string) {
-	l.Fields = fields
-	l.require(listConnectionsQueryParametersFieldFields)
-}
-
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionsQueryParameters) SetIncludeFields(includeFields *bool) {
-	l.IncludeFields = includeFields
-	l.require(listConnectionsQueryParametersFieldIncludeFields)
+	l.require(listConnectionProfileRequestParametersFieldTake)
 }
 
 var (
@@ -9499,30 +9689,33 @@ func (l *ListUserBlocksRequestParameters) SetConsiderBruteForceEnablement(consid
 }
 
 var (
-	listOrganizationMembersRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
-	listOrganizationMembersRequestParametersFieldFrom          = big.NewInt(1 << 1)
-	listOrganizationMembersRequestParametersFieldTake          = big.NewInt(1 << 2)
-	listOrganizationMembersRequestParametersFieldFields        = big.NewInt(1 << 3)
-	listOrganizationMembersRequestParametersFieldIncludeFields = big.NewInt(1 << 4)
+	listOrganizationInvitationsRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listOrganizationInvitationsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listOrganizationInvitationsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listOrganizationInvitationsRequestParametersFieldFields        = big.NewInt(1 << 3)
+	listOrganizationInvitationsRequestParametersFieldIncludeFields = big.NewInt(1 << 4)
+	listOrganizationInvitationsRequestParametersFieldSort          = big.NewInt(1 << 5)
 )
 
-type ListOrganizationMembersRequestParameters struct {
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
+type ListOrganizationInvitationsRequestParameters struct {
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
 	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// When true, return results inside an object that also contains the start and limit.  When false (default), a direct array of results is returned.  We do not yet support returning the total invitations count.
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
 	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
 	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false).
+	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
 	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+	// Field to sort by. Use field:order where order is 1 for ascending and -1 for descending Defaults to created_at:-1.
+	Sort *string `json:"-" url:"sort,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListOrganizationMembersRequestParameters) require(field *big.Int) {
+func (l *ListOrganizationInvitationsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -9531,39 +9724,46 @@ func (l *ListOrganizationMembersRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationInvitationsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listOrganizationInvitationsRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationInvitationsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listOrganizationInvitationsRequestParametersFieldPerPage)
+}
+
 // SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMembersRequestParameters) SetIncludeTotals(includeTotals *bool) {
+func (l *ListOrganizationInvitationsRequestParameters) SetIncludeTotals(includeTotals *bool) {
 	l.IncludeTotals = includeTotals
-	l.require(listOrganizationMembersRequestParametersFieldIncludeTotals)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMembersRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationMembersRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMembersRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationMembersRequestParametersFieldTake)
+	l.require(listOrganizationInvitationsRequestParametersFieldIncludeTotals)
 }
 
 // SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMembersRequestParameters) SetFields(fields *string) {
+func (l *ListOrganizationInvitationsRequestParameters) SetFields(fields *string) {
 	l.Fields = fields
-	l.require(listOrganizationMembersRequestParametersFieldFields)
+	l.require(listOrganizationInvitationsRequestParametersFieldFields)
 }
 
 // SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMembersRequestParameters) SetIncludeFields(includeFields *bool) {
+func (l *ListOrganizationInvitationsRequestParameters) SetIncludeFields(includeFields *bool) {
 	l.IncludeFields = includeFields
-	l.require(listOrganizationMembersRequestParametersFieldIncludeFields)
+	l.require(listOrganizationInvitationsRequestParametersFieldIncludeFields)
+}
+
+// SetSort sets the Sort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationInvitationsRequestParameters) SetSort(sort *string) {
+	l.Sort = sort
+	l.require(listOrganizationInvitationsRequestParametersFieldSort)
 }
 
 var (
@@ -9643,6 +9843,94 @@ func (t *TokenExchangeProfilesListRequest) SetTake(take *int) {
 }
 
 var (
+	listConnectionsQueryParametersFieldIncludeTotals = big.NewInt(1 << 0)
+	listConnectionsQueryParametersFieldFrom          = big.NewInt(1 << 1)
+	listConnectionsQueryParametersFieldTake          = big.NewInt(1 << 2)
+	listConnectionsQueryParametersFieldStrategy      = big.NewInt(1 << 3)
+	listConnectionsQueryParametersFieldName          = big.NewInt(1 << 4)
+	listConnectionsQueryParametersFieldFields        = big.NewInt(1 << 5)
+	listConnectionsQueryParametersFieldIncludeFields = big.NewInt(1 << 6)
+)
+
+type ListConnectionsQueryParameters struct {
+	// true if a query summary must be included in the result, false otherwise. Not returned when using checkpoint pagination. Default <code>false</code>.
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Provide strategies to only retrieve connections with such strategies
+	Strategy []*ConnectionStrategyEnum `json:"-" url:"strategy,omitempty"`
+	// Provide the name of the connection to retrieve
+	Name *string `json:"-" url:"name,omitempty"`
+	// A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// <code>true</code> if the fields specified are to be included in the result, <code>false</code> otherwise (defaults to <code>true</code>)
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListConnectionsQueryParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listConnectionsQueryParametersFieldIncludeTotals)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listConnectionsQueryParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listConnectionsQueryParametersFieldTake)
+}
+
+// SetStrategy sets the Strategy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetStrategy(strategy []*ConnectionStrategyEnum) {
+	l.Strategy = strategy
+	l.require(listConnectionsQueryParametersFieldStrategy)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetName(name *string) {
+	l.Name = name
+	l.require(listConnectionsQueryParametersFieldName)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetFields(fields *string) {
+	l.Fields = fields
+	l.require(listConnectionsQueryParametersFieldFields)
+}
+
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListConnectionsQueryParameters) SetIncludeFields(includeFields *bool) {
+	l.IncludeFields = includeFields
+	l.require(listConnectionsQueryParametersFieldIncludeFields)
+}
+
+var (
 	listOrganizationGroupRolesRequestParametersFieldFrom = big.NewInt(1 << 0)
 	listOrganizationGroupRolesRequestParametersFieldTake = big.NewInt(1 << 1)
 )
@@ -9678,120 +9966,6 @@ func (l *ListOrganizationGroupRolesRequestParameters) SetFrom(from *string) {
 func (l *ListOrganizationGroupRolesRequestParameters) SetTake(take *int) {
 	l.Take = take
 	l.require(listOrganizationGroupRolesRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationGroupsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listOrganizationGroupsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListOrganizationGroupsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationGroupsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationGroupsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationGroupsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationGroupsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationGroupsRequestParametersFieldTake)
-}
-
-var (
-	listBrandingPhoneProvidersRequestParametersFieldDisabled = big.NewInt(1 << 0)
-)
-
-type ListBrandingPhoneProvidersRequestParameters struct {
-	// Whether the provider is enabled (false) or disabled (true).
-	Disabled *bool `json:"-" url:"disabled,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListBrandingPhoneProvidersRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetDisabled sets the Disabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListBrandingPhoneProvidersRequestParameters) SetDisabled(disabled *bool) {
-	l.Disabled = disabled
-	l.require(listBrandingPhoneProvidersRequestParametersFieldDisabled)
-}
-
-var (
-	listSelfServiceProfilesRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listSelfServiceProfilesRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listSelfServiceProfilesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-)
-
-type ListSelfServiceProfilesRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListSelfServiceProfilesRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListSelfServiceProfilesRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listSelfServiceProfilesRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListSelfServiceProfilesRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listSelfServiceProfilesRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListSelfServiceProfilesRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listSelfServiceProfilesRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -9873,21 +10047,33 @@ func (l *ListHooksRequestParameters) SetTriggerID(triggerID *HookTriggerIDEnum) 
 }
 
 var (
-	listConnectionProfileRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listConnectionProfileRequestParametersFieldTake = big.NewInt(1 << 1)
+	listEventStreamDeliveriesRequestParametersFieldStatuses   = big.NewInt(1 << 0)
+	listEventStreamDeliveriesRequestParametersFieldEventTypes = big.NewInt(1 << 1)
+	listEventStreamDeliveriesRequestParametersFieldDateFrom   = big.NewInt(1 << 2)
+	listEventStreamDeliveriesRequestParametersFieldDateTo     = big.NewInt(1 << 3)
+	listEventStreamDeliveriesRequestParametersFieldFrom       = big.NewInt(1 << 4)
+	listEventStreamDeliveriesRequestParametersFieldTake       = big.NewInt(1 << 5)
 )
 
-type ListConnectionProfileRequestParameters struct {
+type ListEventStreamDeliveriesRequestParameters struct {
+	// Comma-separated list of statuses by which to filter
+	Statuses *string `json:"-" url:"statuses,omitempty"`
+	// Comma-separated list of event types by which to filter
+	EventTypes *string `json:"-" url:"event_types,omitempty"`
+	// An RFC-3339 date-time for redelivery start, inclusive. Does not allow sub-second precision.
+	DateFrom *string `json:"-" url:"date_from,omitempty"`
+	// An RFC-3339 date-time for redelivery end, exclusive. Does not allow sub-second precision.
+	DateTo *string `json:"-" url:"date_to,omitempty"`
 	// Optional Id from which to start selection.
 	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 5.
+	// Number of results per page. Defaults to 50.
 	Take *int `json:"-" url:"take,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListConnectionProfileRequestParameters) require(field *big.Int) {
+func (l *ListEventStreamDeliveriesRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -9896,18 +10082,122 @@ func (l *ListConnectionProfileRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
+// SetStatuses sets the Statuses field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEventStreamDeliveriesRequestParameters) SetStatuses(statuses *string) {
+	l.Statuses = statuses
+	l.require(listEventStreamDeliveriesRequestParametersFieldStatuses)
+}
+
+// SetEventTypes sets the EventTypes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEventStreamDeliveriesRequestParameters) SetEventTypes(eventTypes *string) {
+	l.EventTypes = eventTypes
+	l.require(listEventStreamDeliveriesRequestParametersFieldEventTypes)
+}
+
+// SetDateFrom sets the DateFrom field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEventStreamDeliveriesRequestParameters) SetDateFrom(dateFrom *string) {
+	l.DateFrom = dateFrom
+	l.require(listEventStreamDeliveriesRequestParametersFieldDateFrom)
+}
+
+// SetDateTo sets the DateTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEventStreamDeliveriesRequestParameters) SetDateTo(dateTo *string) {
+	l.DateTo = dateTo
+	l.require(listEventStreamDeliveriesRequestParametersFieldDateTo)
+}
+
 // SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionProfileRequestParameters) SetFrom(from *string) {
+func (l *ListEventStreamDeliveriesRequestParameters) SetFrom(from *string) {
 	l.From = from
-	l.require(listConnectionProfileRequestParametersFieldFrom)
+	l.require(listEventStreamDeliveriesRequestParametersFieldFrom)
 }
 
 // SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListConnectionProfileRequestParameters) SetTake(take *int) {
+func (l *ListEventStreamDeliveriesRequestParameters) SetTake(take *int) {
 	l.Take = take
-	l.require(listConnectionProfileRequestParametersFieldTake)
+	l.require(listEventStreamDeliveriesRequestParametersFieldTake)
+}
+
+var (
+	listBrandingPhoneProvidersRequestParametersFieldDisabled = big.NewInt(1 << 0)
+)
+
+type ListBrandingPhoneProvidersRequestParameters struct {
+	// Whether the provider is enabled (false) or disabled (true).
+	Disabled *bool `json:"-" url:"disabled,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListBrandingPhoneProvidersRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetDisabled sets the Disabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListBrandingPhoneProvidersRequestParameters) SetDisabled(disabled *bool) {
+	l.Disabled = disabled
+	l.require(listBrandingPhoneProvidersRequestParametersFieldDisabled)
+}
+
+var (
+	listSelfServiceProfilesRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listSelfServiceProfilesRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listSelfServiceProfilesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+)
+
+type ListSelfServiceProfilesRequestParameters struct {
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Number of results per page. Defaults to 50.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListSelfServiceProfilesRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSelfServiceProfilesRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listSelfServiceProfilesRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSelfServiceProfilesRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listSelfServiceProfilesRequestParametersFieldPerPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSelfServiceProfilesRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listSelfServiceProfilesRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -9989,82 +10279,6 @@ func (l *ListRulesRequestParameters) SetIncludeFields(includeFields *bool) {
 }
 
 var (
-	listPhoneTemplatesRequestParametersFieldDisabled = big.NewInt(1 << 0)
-)
-
-type ListPhoneTemplatesRequestParameters struct {
-	// Whether the template is enabled (false) or disabled (true).
-	Disabled *bool `json:"-" url:"disabled,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListPhoneTemplatesRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetDisabled sets the Disabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListPhoneTemplatesRequestParameters) SetDisabled(disabled *bool) {
-	l.Disabled = disabled
-	l.require(listPhoneTemplatesRequestParametersFieldDisabled)
-}
-
-var (
-	listRoleUsersRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
-	listRoleUsersRequestParametersFieldFrom          = big.NewInt(1 << 1)
-	listRoleUsersRequestParametersFieldTake          = big.NewInt(1 << 2)
-)
-
-type ListRoleUsersRequestParameters struct {
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListRoleUsersRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRoleUsersRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listRoleUsersRequestParametersFieldIncludeTotals)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRoleUsersRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listRoleUsersRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRoleUsersRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listRoleUsersRequestParametersFieldTake)
-}
-
-var (
 	listEventStreamsRequestParametersFieldFrom = big.NewInt(1 << 0)
 	listEventStreamsRequestParametersFieldTake = big.NewInt(1 << 1)
 )
@@ -10103,24 +10317,18 @@ func (l *ListEventStreamsRequestParameters) SetTake(take *int) {
 }
 
 var (
-	listRolePermissionsRequestParametersFieldPerPage       = big.NewInt(1 << 0)
-	listRolePermissionsRequestParametersFieldPage          = big.NewInt(1 << 1)
-	listRolePermissionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listPhoneTemplatesRequestParametersFieldDisabled = big.NewInt(1 << 0)
 )
 
-type ListRolePermissionsRequestParameters struct {
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+type ListPhoneTemplatesRequestParameters struct {
+	// Whether the template is enabled (false) or disabled (true).
+	Disabled *bool `json:"-" url:"disabled,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListRolePermissionsRequestParameters) require(field *big.Int) {
+func (l *ListPhoneTemplatesRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -10129,61 +10337,32 @@ func (l *ListRolePermissionsRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetPerPage sets the PerPage field and marks it as non-optional;
+// SetDisabled sets the Disabled field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolePermissionsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listRolePermissionsRequestParametersFieldPerPage)
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolePermissionsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listRolePermissionsRequestParametersFieldPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolePermissionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listRolePermissionsRequestParametersFieldIncludeTotals)
+func (l *ListPhoneTemplatesRequestParameters) SetDisabled(disabled *bool) {
+	l.Disabled = disabled
+	l.require(listPhoneTemplatesRequestParametersFieldDisabled)
 }
 
 var (
-	listClientGrantsRequestParametersFieldIncludeTotals        = big.NewInt(1 << 0)
-	listClientGrantsRequestParametersFieldFrom                 = big.NewInt(1 << 1)
-	listClientGrantsRequestParametersFieldTake                 = big.NewInt(1 << 2)
-	listClientGrantsRequestParametersFieldAudience             = big.NewInt(1 << 3)
-	listClientGrantsRequestParametersFieldClientID             = big.NewInt(1 << 4)
-	listClientGrantsRequestParametersFieldAllowAnyOrganization = big.NewInt(1 << 5)
-	listClientGrantsRequestParametersFieldSubjectType          = big.NewInt(1 << 6)
-	listClientGrantsRequestParametersFieldDefaultFor           = big.NewInt(1 << 7)
+	listOrganizationMemberRoleSourceGroupsRequestParametersFieldFrom   = big.NewInt(1 << 0)
+	listOrganizationMemberRoleSourceGroupsRequestParametersFieldTake   = big.NewInt(1 << 1)
+	listOrganizationMemberRoleSourceGroupsRequestParametersFieldRoleID = big.NewInt(1 << 2)
 )
 
-type ListClientGrantsRequestParameters struct {
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+type ListOrganizationMemberRoleSourceGroupsRequestParameters struct {
 	// Optional Id from which to start selection.
 	From *string `json:"-" url:"from,omitempty"`
 	// Number of results per page. Defaults to 50.
 	Take *int `json:"-" url:"take,omitempty"`
-	// Optional filter on audience.
-	Audience *string `json:"-" url:"audience,omitempty"`
-	// Optional filter on client_id.
-	ClientID *string `json:"-" url:"client_id,omitempty"`
-	// Optional filter on allow_any_organization.
-	AllowAnyOrganization *ClientGrantAllowAnyOrganizationEnum `json:"-" url:"allow_any_organization,omitempty"`
-	// The type of application access the client grant allows.
-	SubjectType *ClientGrantSubjectTypeEnum `json:"-" url:"subject_type,omitempty"`
-	// Applies this client grant as the default for all clients in the specified group. The only accepted value is <a href="https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants#default-permissions-for-third-party-applications">`third_party_clients`</a>, which applies the grant to all third-party clients. Per-client grants for the same audience take precedence. Mutually exclusive with `client_id`.
-	DefaultFor *ClientGrantDefaultForEnum `json:"-" url:"default_for,omitempty"`
+	// The role ID to get group sources for.
+	RoleID string `json:"-" url:"role_id"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListClientGrantsRequestParameters) require(field *big.Int) {
+func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -10192,60 +10371,25 @@ func (l *ListClientGrantsRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listClientGrantsRequestParametersFieldIncludeTotals)
-}
-
 // SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetFrom(from *string) {
+func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetFrom(from *string) {
 	l.From = from
-	l.require(listClientGrantsRequestParametersFieldFrom)
+	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldFrom)
 }
 
 // SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetTake(take *int) {
+func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetTake(take *int) {
 	l.Take = take
-	l.require(listClientGrantsRequestParametersFieldTake)
+	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldTake)
 }
 
-// SetAudience sets the Audience field and marks it as non-optional;
+// SetRoleID sets the RoleID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetAudience(audience *string) {
-	l.Audience = audience
-	l.require(listClientGrantsRequestParametersFieldAudience)
-}
-
-// SetClientID sets the ClientID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetClientID(clientID *string) {
-	l.ClientID = clientID
-	l.require(listClientGrantsRequestParametersFieldClientID)
-}
-
-// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetAllowAnyOrganization(allowAnyOrganization *ClientGrantAllowAnyOrganizationEnum) {
-	l.AllowAnyOrganization = allowAnyOrganization
-	l.require(listClientGrantsRequestParametersFieldAllowAnyOrganization)
-}
-
-// SetSubjectType sets the SubjectType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetSubjectType(subjectType *ClientGrantSubjectTypeEnum) {
-	l.SubjectType = subjectType
-	l.require(listClientGrantsRequestParametersFieldSubjectType)
-}
-
-// SetDefaultFor sets the DefaultFor field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantsRequestParameters) SetDefaultFor(defaultFor *ClientGrantDefaultForEnum) {
-	l.DefaultFor = defaultFor
-	l.require(listClientGrantsRequestParametersFieldDefaultFor)
+func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetRoleID(roleID string) {
+	l.RoleID = roleID
+	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldRoleID)
 }
 
 var (
@@ -10297,90 +10441,12 @@ func (l *ListEncryptionKeysRequestParameters) SetIncludeTotals(includeTotals *bo
 }
 
 var (
-	listRolesRequestParametersFieldPerPage       = big.NewInt(1 << 0)
-	listRolesRequestParametersFieldPage          = big.NewInt(1 << 1)
-	listRolesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-	listRolesRequestParametersFieldNameFilter    = big.NewInt(1 << 3)
-	listRolesRequestParametersFieldType          = big.NewInt(1 << 4)
-	listRolesRequestParametersFieldOwnerID       = big.NewInt(1 << 5)
+	listRoleUsersRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
+	listRoleUsersRequestParametersFieldFrom          = big.NewInt(1 << 1)
+	listRoleUsersRequestParametersFieldTake          = big.NewInt(1 << 2)
 )
 
-type ListRolesRequestParameters struct {
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Optional filter on name (case-insensitive).
-	NameFilter *string `json:"-" url:"name_filter,omitempty"`
-	// Optional filter on the type of the role
-	Type *RoleTypeEnum `json:"-" url:"type,omitempty"`
-	// Filter organization-level roles by owner ID. Use an organization ID to filter that organization's roles, or "auth0" to retrieve Auth0-managed System Roles. Required when type is "organization".
-	OwnerID *RoleOwnerIDFilter `json:"-" url:"owner_id,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListRolesRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listRolesRequestParametersFieldPerPage)
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listRolesRequestParametersFieldPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listRolesRequestParametersFieldIncludeTotals)
-}
-
-// SetNameFilter sets the NameFilter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetNameFilter(nameFilter *string) {
-	l.NameFilter = nameFilter
-	l.require(listRolesRequestParametersFieldNameFilter)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetType(type_ *RoleTypeEnum) {
-	l.Type = type_
-	l.require(listRolesRequestParametersFieldType)
-}
-
-// SetOwnerID sets the OwnerID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRolesRequestParameters) SetOwnerID(ownerID *RoleOwnerIDFilter) {
-	l.OwnerID = ownerID
-	l.require(listRolesRequestParametersFieldOwnerID)
-}
-
-var (
-	listClientGrantOrganizationsRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
-	listClientGrantOrganizationsRequestParametersFieldFrom          = big.NewInt(1 << 1)
-	listClientGrantOrganizationsRequestParametersFieldTake          = big.NewInt(1 << 2)
-)
-
-type ListClientGrantOrganizationsRequestParameters struct {
+type ListRoleUsersRequestParameters struct {
 	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
 	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
 	// Optional Id from which to start selection.
@@ -10392,7 +10458,7 @@ type ListClientGrantOrganizationsRequestParameters struct {
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListClientGrantOrganizationsRequestParameters) require(field *big.Int) {
+func (l *ListRoleUsersRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -10403,23 +10469,61 @@ func (l *ListClientGrantOrganizationsRequestParameters) require(field *big.Int) 
 
 // SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantOrganizationsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+func (l *ListRoleUsersRequestParameters) SetIncludeTotals(includeTotals *bool) {
 	l.IncludeTotals = includeTotals
-	l.require(listClientGrantOrganizationsRequestParametersFieldIncludeTotals)
+	l.require(listRoleUsersRequestParametersFieldIncludeTotals)
 }
 
 // SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantOrganizationsRequestParameters) SetFrom(from *string) {
+func (l *ListRoleUsersRequestParameters) SetFrom(from *string) {
 	l.From = from
-	l.require(listClientGrantOrganizationsRequestParametersFieldFrom)
+	l.require(listRoleUsersRequestParametersFieldFrom)
 }
 
 // SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientGrantOrganizationsRequestParameters) SetTake(take *int) {
+func (l *ListRoleUsersRequestParameters) SetTake(take *int) {
 	l.Take = take
-	l.require(listClientGrantOrganizationsRequestParametersFieldTake)
+	l.require(listRoleUsersRequestParametersFieldTake)
+}
+
+var (
+	listOrganizationGroupsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationGroupsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListOrganizationGroupsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationGroupsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationGroupsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationGroupsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationGroupsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationGroupsRequestParametersFieldTake)
 }
 
 var (
@@ -10521,21 +10625,24 @@ func (l *ListDeviceCredentialsRequestParameters) SetType(type_ *DeviceCredential
 }
 
 var (
-	listClientProfilesRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listClientProfilesRequestParametersFieldTake = big.NewInt(1 << 1)
+	listRolePermissionsRequestParametersFieldPerPage       = big.NewInt(1 << 0)
+	listRolePermissionsRequestParametersFieldPage          = big.NewInt(1 << 1)
+	listRolePermissionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
 )
 
-type ListClientProfilesRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
+type ListRolePermissionsRequestParameters struct {
 	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (l *ListClientProfilesRequestParameters) require(field *big.Int) {
+func (l *ListRolePermissionsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -10544,18 +10651,25 @@ func (l *ListClientProfilesRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetFrom sets the From field and marks it as non-optional;
+// SetPerPage sets the PerPage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientProfilesRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listClientProfilesRequestParametersFieldFrom)
+func (l *ListRolePermissionsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listRolePermissionsRequestParametersFieldPerPage)
 }
 
-// SetTake sets the Take field and marks it as non-optional;
+// SetPage sets the Page field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListClientProfilesRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listClientProfilesRequestParametersFieldTake)
+func (l *ListRolePermissionsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listRolePermissionsRequestParametersFieldPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolePermissionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listRolePermissionsRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -10649,6 +10763,142 @@ func (l *ListLogsRequestParameters) SetSearch(search *string) {
 }
 
 var (
+	listMetricStreamsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listMetricStreamsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListMetricStreamsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListMetricStreamsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMetricStreamsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listMetricStreamsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListMetricStreamsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listMetricStreamsRequestParametersFieldTake)
+}
+
+var (
+	listClientGrantsRequestParametersFieldIncludeTotals        = big.NewInt(1 << 0)
+	listClientGrantsRequestParametersFieldFrom                 = big.NewInt(1 << 1)
+	listClientGrantsRequestParametersFieldTake                 = big.NewInt(1 << 2)
+	listClientGrantsRequestParametersFieldAudience             = big.NewInt(1 << 3)
+	listClientGrantsRequestParametersFieldClientID             = big.NewInt(1 << 4)
+	listClientGrantsRequestParametersFieldAllowAnyOrganization = big.NewInt(1 << 5)
+	listClientGrantsRequestParametersFieldSubjectType          = big.NewInt(1 << 6)
+	listClientGrantsRequestParametersFieldDefaultFor           = big.NewInt(1 << 7)
+)
+
+type ListClientGrantsRequestParameters struct {
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Optional filter on audience.
+	Audience *string `json:"-" url:"audience,omitempty"`
+	// Optional filter on client_id.
+	ClientID *string `json:"-" url:"client_id,omitempty"`
+	// Optional filter on allow_any_organization.
+	AllowAnyOrganization *ClientGrantAllowAnyOrganizationEnum `json:"-" url:"allow_any_organization,omitempty"`
+	// The type of application access the client grant allows.
+	SubjectType *ClientGrantSubjectTypeEnum `json:"-" url:"subject_type,omitempty"`
+	// Applies this client grant as the default for all clients in the specified group. The only accepted value is <a href="https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants#default-permissions-for-third-party-applications">`third_party_clients`</a>, which applies the grant to all third-party clients. Per-client grants for the same audience take precedence. Mutually exclusive with `client_id`.
+	DefaultFor *ClientGrantDefaultForEnum `json:"-" url:"default_for,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListClientGrantsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listClientGrantsRequestParametersFieldIncludeTotals)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listClientGrantsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listClientGrantsRequestParametersFieldTake)
+}
+
+// SetAudience sets the Audience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetAudience(audience *string) {
+	l.Audience = audience
+	l.require(listClientGrantsRequestParametersFieldAudience)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetClientID(clientID *string) {
+	l.ClientID = clientID
+	l.require(listClientGrantsRequestParametersFieldClientID)
+}
+
+// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetAllowAnyOrganization(allowAnyOrganization *ClientGrantAllowAnyOrganizationEnum) {
+	l.AllowAnyOrganization = allowAnyOrganization
+	l.require(listClientGrantsRequestParametersFieldAllowAnyOrganization)
+}
+
+// SetSubjectType sets the SubjectType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetSubjectType(subjectType *ClientGrantSubjectTypeEnum) {
+	l.SubjectType = subjectType
+	l.require(listClientGrantsRequestParametersFieldSubjectType)
+}
+
+// SetDefaultFor sets the DefaultFor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantsRequestParameters) SetDefaultFor(defaultFor *ClientGrantDefaultForEnum) {
+	l.DefaultFor = defaultFor
+	l.require(listClientGrantsRequestParametersFieldDefaultFor)
+}
+
+var (
 	listNetworkACLsRequestParametersFieldPage          = big.NewInt(1 << 0)
 	listNetworkACLsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
 	listNetworkACLsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
@@ -10694,6 +10944,266 @@ func (l *ListNetworkACLsRequestParameters) SetPerPage(perPage *int) {
 func (l *ListNetworkACLsRequestParameters) SetIncludeTotals(includeTotals *bool) {
 	l.IncludeTotals = includeTotals
 	l.require(listNetworkACLsRequestParametersFieldIncludeTotals)
+}
+
+var (
+	listOrganizationRoleGroupsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationRoleGroupsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListOrganizationRoleGroupsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationRoleGroupsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleGroupsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationRoleGroupsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleGroupsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationRoleGroupsRequestParametersFieldTake)
+}
+
+var (
+	listRolesRequestParametersFieldPerPage       = big.NewInt(1 << 0)
+	listRolesRequestParametersFieldPage          = big.NewInt(1 << 1)
+	listRolesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listRolesRequestParametersFieldNameFilter    = big.NewInt(1 << 3)
+	listRolesRequestParametersFieldType          = big.NewInt(1 << 4)
+	listRolesRequestParametersFieldOwnerID       = big.NewInt(1 << 5)
+)
+
+type ListRolesRequestParameters struct {
+	// Number of results per page. Defaults to 50.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional filter on name (case-insensitive).
+	NameFilter *string `json:"-" url:"name_filter,omitempty"`
+	// Optional filter on the type of the role
+	Type *RoleTypeEnum `json:"-" url:"type,omitempty"`
+	// Filter organization-level roles by owner ID. Use an organization ID to filter that organization's roles, or "auth0" to retrieve Auth0-managed System Roles. Required when type is "organization".
+	OwnerID *RoleOwnerIDFilter `json:"-" url:"owner_id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListRolesRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listRolesRequestParametersFieldPerPage)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listRolesRequestParametersFieldPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listRolesRequestParametersFieldIncludeTotals)
+}
+
+// SetNameFilter sets the NameFilter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetNameFilter(nameFilter *string) {
+	l.NameFilter = nameFilter
+	l.require(listRolesRequestParametersFieldNameFilter)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetType(type_ *RoleTypeEnum) {
+	l.Type = type_
+	l.require(listRolesRequestParametersFieldType)
+}
+
+// SetOwnerID sets the OwnerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesRequestParameters) SetOwnerID(ownerID *RoleOwnerIDFilter) {
+	l.OwnerID = ownerID
+	l.require(listRolesRequestParametersFieldOwnerID)
+}
+
+var (
+	listOrganizationRoleMembersRequestParametersFieldFrom          = big.NewInt(1 << 0)
+	listOrganizationRoleMembersRequestParametersFieldTake          = big.NewInt(1 << 1)
+	listOrganizationRoleMembersRequestParametersFieldFields        = big.NewInt(1 << 2)
+	listOrganizationRoleMembersRequestParametersFieldIncludeFields = big.NewInt(1 << 3)
+)
+
+type ListOrganizationRoleMembersRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50. Values above the maximum permitted size are capped.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationRoleMembersRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleMembersRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationRoleMembersRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleMembersRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationRoleMembersRequestParametersFieldTake)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleMembersRequestParameters) SetFields(fields *string) {
+	l.Fields = fields
+	l.require(listOrganizationRoleMembersRequestParametersFieldFields)
+}
+
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationRoleMembersRequestParameters) SetIncludeFields(includeFields *bool) {
+	l.IncludeFields = includeFields
+	l.require(listOrganizationRoleMembersRequestParametersFieldIncludeFields)
+}
+
+var (
+	listOrganizationTemplatesRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationTemplatesRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListOrganizationTemplatesRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationTemplatesRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationTemplatesRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationTemplatesRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationTemplatesRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationTemplatesRequestParametersFieldTake)
+}
+
+var (
+	listClientGrantOrganizationsRequestParametersFieldIncludeTotals = big.NewInt(1 << 0)
+	listClientGrantOrganizationsRequestParametersFieldFrom          = big.NewInt(1 << 1)
+	listClientGrantOrganizationsRequestParametersFieldTake          = big.NewInt(1 << 2)
+)
+
+type ListClientGrantOrganizationsRequestParameters struct {
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListClientGrantOrganizationsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantOrganizationsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listClientGrantOrganizationsRequestParametersFieldIncludeTotals)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantOrganizationsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listClientGrantOrganizationsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientGrantOrganizationsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listClientGrantOrganizationsRequestParametersFieldTake)
 }
 
 var (
@@ -10765,108 +11275,24 @@ func (l *ListResourceServerRequestParameters) SetIncludeFields(includeFields *bo
 }
 
 var (
-	getRefreshTokensRequestParametersFieldUserID        = big.NewInt(1 << 0)
-	getRefreshTokensRequestParametersFieldClientID      = big.NewInt(1 << 1)
-	getRefreshTokensRequestParametersFieldFrom          = big.NewInt(1 << 2)
-	getRefreshTokensRequestParametersFieldTake          = big.NewInt(1 << 3)
-	getRefreshTokensRequestParametersFieldFields        = big.NewInt(1 << 4)
-	getRefreshTokensRequestParametersFieldIncludeFields = big.NewInt(1 << 5)
+	listOrganizationConnectionsRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listOrganizationConnectionsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listOrganizationConnectionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
 )
 
-type GetRefreshTokensRequestParameters struct {
-	// ID of the user whose refresh tokens to retrieve. Required.
-	UserID string `json:"-" url:"user_id"`
-	// Filter results by client ID. Only valid when user_id is provided.
-	ClientID *string `json:"-" url:"client_id,omitempty"`
-	// An opaque cursor from which to start the selection (exclusive). Expires after 24 hours. Obtained from the next property of a previous response.
-	From *string `json:"-" url:"from,omitempty"`
+type ListOrganizationConnectionsRequestParameters struct {
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
 	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false).
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (g *GetRefreshTokensRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if g.explicitFields != nil {
-		next.Set(g.explicitFields)
-	}
-	next.Or(next, field)
-	g.explicitFields = next
-}
-
-// SetUserID sets the UserID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetUserID(userID string) {
-	g.UserID = userID
-	g.require(getRefreshTokensRequestParametersFieldUserID)
-}
-
-// SetClientID sets the ClientID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetClientID(clientID *string) {
-	g.ClientID = clientID
-	g.require(getRefreshTokensRequestParametersFieldClientID)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetFrom(from *string) {
-	g.From = from
-	g.require(getRefreshTokensRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetTake(take *int) {
-	g.Take = take
-	g.require(getRefreshTokensRequestParametersFieldTake)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetFields(fields *string) {
-	g.Fields = fields
-	g.require(getRefreshTokensRequestParametersFieldFields)
-}
-
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetRefreshTokensRequestParameters) SetIncludeFields(includeFields *bool) {
-	g.IncludeFields = includeFields
-	g.require(getRefreshTokensRequestParametersFieldIncludeFields)
-}
-
-var (
-	listRateLimitPoliciesRequestParametersFieldResource         = big.NewInt(1 << 0)
-	listRateLimitPoliciesRequestParametersFieldConsumer         = big.NewInt(1 << 1)
-	listRateLimitPoliciesRequestParametersFieldConsumerSelector = big.NewInt(1 << 2)
-	listRateLimitPoliciesRequestParametersFieldTake             = big.NewInt(1 << 3)
-	listRateLimitPoliciesRequestParametersFieldFrom             = big.NewInt(1 << 4)
-)
-
-type ListRateLimitPoliciesRequestParameters struct {
-	// The API protected by the Rate Limit Policy.
-	Resource *RateLimitPolicyResourceEnum `json:"-" url:"resource,omitempty"`
-	// The consumer to which the rate limit policy applies.
-	Consumer *RateLimitPolicyConsumerEnum `json:"-" url:"consumer,omitempty"`
-	// Identifier or category within the consumer to which the policy applies. Supported values: `client_id:<client_id>` to target a specific client by ID, `client_id:<cimd_uri>` to target a CIMD client by URI, `cimd_clients` to target all CIMD clients, `third_party_clients` to target all third-party clients, or `default` to apply the policy to any consumer identifier not otherwise explicitly targeted.
-	ConsumerSelector *string `json:"-" url:"consumer_selector,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-	// Cursor for pagination.
-	From *string `json:"-" url:"from,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListRateLimitPoliciesRequestParameters) require(field *big.Int) {
+func (l *ListOrganizationConnectionsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if l.explicitFields != nil {
 		next.Set(l.explicitFields)
@@ -10875,39 +11301,25 @@ func (l *ListRateLimitPoliciesRequestParameters) require(field *big.Int) {
 	l.explicitFields = next
 }
 
-// SetResource sets the Resource field and marks it as non-optional;
+// SetPage sets the Page field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRateLimitPoliciesRequestParameters) SetResource(resource *RateLimitPolicyResourceEnum) {
-	l.Resource = resource
-	l.require(listRateLimitPoliciesRequestParametersFieldResource)
+func (l *ListOrganizationConnectionsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listOrganizationConnectionsRequestParametersFieldPage)
 }
 
-// SetConsumer sets the Consumer field and marks it as non-optional;
+// SetPerPage sets the PerPage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRateLimitPoliciesRequestParameters) SetConsumer(consumer *RateLimitPolicyConsumerEnum) {
-	l.Consumer = consumer
-	l.require(listRateLimitPoliciesRequestParametersFieldConsumer)
+func (l *ListOrganizationConnectionsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listOrganizationConnectionsRequestParametersFieldPerPage)
 }
 
-// SetConsumerSelector sets the ConsumerSelector field and marks it as non-optional;
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRateLimitPoliciesRequestParameters) SetConsumerSelector(consumerSelector *string) {
-	l.ConsumerSelector = consumerSelector
-	l.require(listRateLimitPoliciesRequestParametersFieldConsumerSelector)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRateLimitPoliciesRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listRateLimitPoliciesRequestParametersFieldTake)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListRateLimitPoliciesRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listRateLimitPoliciesRequestParametersFieldFrom)
+func (l *ListOrganizationConnectionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listOrganizationConnectionsRequestParametersFieldIncludeTotals)
 }
 
 var (
@@ -10979,17 +11391,96 @@ func (l *ListOrganizationsRequestParameters) SetIncludeClientAssociationFor(incl
 }
 
 var (
-	listClientsRequestParametersFieldFields           = big.NewInt(1 << 0)
-	listClientsRequestParametersFieldIncludeFields    = big.NewInt(1 << 1)
-	listClientsRequestParametersFieldPage             = big.NewInt(1 << 2)
-	listClientsRequestParametersFieldPerPage          = big.NewInt(1 << 3)
-	listClientsRequestParametersFieldIncludeTotals    = big.NewInt(1 << 4)
-	listClientsRequestParametersFieldIsGlobal         = big.NewInt(1 << 5)
-	listClientsRequestParametersFieldIsFirstParty     = big.NewInt(1 << 6)
-	listClientsRequestParametersFieldAppType          = big.NewInt(1 << 7)
-	listClientsRequestParametersFieldExternalClientID = big.NewInt(1 << 8)
-	listClientsRequestParametersFieldAgentID          = big.NewInt(1 << 9)
-	listClientsRequestParametersFieldQ                = big.NewInt(1 << 10)
+	listActionsRequestParametersFieldTriggerID  = big.NewInt(1 << 0)
+	listActionsRequestParametersFieldActionName = big.NewInt(1 << 1)
+	listActionsRequestParametersFieldDeployed   = big.NewInt(1 << 2)
+	listActionsRequestParametersFieldPage       = big.NewInt(1 << 3)
+	listActionsRequestParametersFieldPerPage    = big.NewInt(1 << 4)
+	listActionsRequestParametersFieldInstalled  = big.NewInt(1 << 5)
+)
+
+type ListActionsRequestParameters struct {
+	// An actions extensibility point.
+	TriggerID *ActionTriggerTypeEnum `json:"-" url:"triggerId,omitempty"`
+	// The name of the action to retrieve.
+	ActionName *string `json:"-" url:"actionName,omitempty"`
+	// Optional filter to only retrieve actions that are deployed.
+	Deployed *bool `json:"-" url:"deployed,omitempty"`
+	// Use this field to request a specific page of the list results.
+	Page *int `json:"-" url:"page,omitempty"`
+	// The maximum number of results to be returned by the server in single response. 20 by default
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Optional. When true, return only installed actions. When false, return only custom actions. Returns all actions by default.
+	Installed *bool `json:"-" url:"installed,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListActionsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetTriggerID sets the TriggerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetTriggerID(triggerID *ActionTriggerTypeEnum) {
+	l.TriggerID = triggerID
+	l.require(listActionsRequestParametersFieldTriggerID)
+}
+
+// SetActionName sets the ActionName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetActionName(actionName *string) {
+	l.ActionName = actionName
+	l.require(listActionsRequestParametersFieldActionName)
+}
+
+// SetDeployed sets the Deployed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetDeployed(deployed *bool) {
+	l.Deployed = deployed
+	l.require(listActionsRequestParametersFieldDeployed)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listActionsRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listActionsRequestParametersFieldPerPage)
+}
+
+// SetInstalled sets the Installed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListActionsRequestParameters) SetInstalled(installed *bool) {
+	l.Installed = installed
+	l.require(listActionsRequestParametersFieldInstalled)
+}
+
+var (
+	listClientsRequestParametersFieldFields                   = big.NewInt(1 << 0)
+	listClientsRequestParametersFieldIncludeFields            = big.NewInt(1 << 1)
+	listClientsRequestParametersFieldPage                     = big.NewInt(1 << 2)
+	listClientsRequestParametersFieldPerPage                  = big.NewInt(1 << 3)
+	listClientsRequestParametersFieldIncludeTotals            = big.NewInt(1 << 4)
+	listClientsRequestParametersFieldIsGlobal                 = big.NewInt(1 << 5)
+	listClientsRequestParametersFieldIsFirstParty             = big.NewInt(1 << 6)
+	listClientsRequestParametersFieldAppType                  = big.NewInt(1 << 7)
+	listClientsRequestParametersFieldExternalClientID         = big.NewInt(1 << 8)
+	listClientsRequestParametersFieldAgentID                  = big.NewInt(1 << 9)
+	listClientsRequestParametersFieldWorkloadIdentityIssuerID = big.NewInt(1 << 10)
+	listClientsRequestParametersFieldQ                        = big.NewInt(1 << 11)
 )
 
 type ListClientsRequestParameters struct {
@@ -11013,6 +11504,8 @@ type ListClientsRequestParameters struct {
 	ExternalClientID *string `json:"-" url:"external_client_id,omitempty"`
 	// Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
 	AgentID *string `json:"-" url:"agent_id,omitempty"`
+	// Optional filter by the workload identity issuer associated with the client.
+	WorkloadIdentityIssuerID *string `json:"-" url:"workload_identity_issuer_id,omitempty"`
 	// Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
 	Q *string `json:"-" url:"q,omitempty"`
 
@@ -11099,11 +11592,490 @@ func (l *ListClientsRequestParameters) SetAgentID(agentID *string) {
 	l.require(listClientsRequestParametersFieldAgentID)
 }
 
+// SetWorkloadIdentityIssuerID sets the WorkloadIdentityIssuerID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientsRequestParameters) SetWorkloadIdentityIssuerID(workloadIdentityIssuerID *string) {
+	l.WorkloadIdentityIssuerID = workloadIdentityIssuerID
+	l.require(listClientsRequestParametersFieldWorkloadIdentityIssuerID)
+}
+
 // SetQ sets the Q field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListClientsRequestParameters) SetQ(q *string) {
 	l.Q = q
 	l.require(listClientsRequestParametersFieldQ)
+}
+
+var (
+	listDirectoryProvisioningsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listDirectoryProvisioningsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListDirectoryProvisioningsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListDirectoryProvisioningsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDirectoryProvisioningsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listDirectoryProvisioningsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDirectoryProvisioningsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listDirectoryProvisioningsRequestParametersFieldTake)
+}
+
+var (
+	listOrganizationClientGrantsRequestParametersFieldAudience      = big.NewInt(1 << 0)
+	listOrganizationClientGrantsRequestParametersFieldClientID      = big.NewInt(1 << 1)
+	listOrganizationClientGrantsRequestParametersFieldGrantIDs      = big.NewInt(1 << 2)
+	listOrganizationClientGrantsRequestParametersFieldPage          = big.NewInt(1 << 3)
+	listOrganizationClientGrantsRequestParametersFieldPerPage       = big.NewInt(1 << 4)
+	listOrganizationClientGrantsRequestParametersFieldIncludeTotals = big.NewInt(1 << 5)
+)
+
+type ListOrganizationClientGrantsRequestParameters struct {
+	// Optional filter on audience of the client grant.
+	Audience *string `json:"-" url:"audience,omitempty"`
+	// Optional filter on client_id of the client grant.
+	ClientID *string `json:"-" url:"client_id,omitempty"`
+	// Optional filter on the ID of the client grant. Must be URL encoded and may be specified multiple times (max 10).<br /><b>e.g.</b> <i>../client-grants?grant_ids=id1&grant_ids=id2</i>
+	GrantIDs []*string `json:"-" url:"grant_ids,omitempty"`
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Number of results per page. Defaults to 50.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationClientGrantsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetAudience sets the Audience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetAudience(audience *string) {
+	l.Audience = audience
+	l.require(listOrganizationClientGrantsRequestParametersFieldAudience)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetClientID(clientID *string) {
+	l.ClientID = clientID
+	l.require(listOrganizationClientGrantsRequestParametersFieldClientID)
+}
+
+// SetGrantIDs sets the GrantIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetGrantIDs(grantIDs []*string) {
+	l.GrantIDs = grantIDs
+	l.require(listOrganizationClientGrantsRequestParametersFieldGrantIDs)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listOrganizationClientGrantsRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listOrganizationClientGrantsRequestParametersFieldPerPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientGrantsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listOrganizationClientGrantsRequestParametersFieldIncludeTotals)
+}
+
+var (
+	getRefreshTokensRequestParametersFieldUserID        = big.NewInt(1 << 0)
+	getRefreshTokensRequestParametersFieldClientID      = big.NewInt(1 << 1)
+	getRefreshTokensRequestParametersFieldFrom          = big.NewInt(1 << 2)
+	getRefreshTokensRequestParametersFieldTake          = big.NewInt(1 << 3)
+	getRefreshTokensRequestParametersFieldFields        = big.NewInt(1 << 4)
+	getRefreshTokensRequestParametersFieldIncludeFields = big.NewInt(1 << 5)
+)
+
+type GetRefreshTokensRequestParameters struct {
+	// ID of the user whose refresh tokens to retrieve. Required.
+	UserID string `json:"-" url:"user_id"`
+	// Filter results by client ID. Only valid when user_id is provided.
+	ClientID *string `json:"-" url:"client_id,omitempty"`
+	// An opaque cursor from which to start the selection (exclusive). Expires after 24 hours. Obtained from the next property of a previous response.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// Whether specified fields are to be included (true) or excluded (false).
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetRefreshTokensRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
+	}
+	next.Or(next, field)
+	g.explicitFields = next
+}
+
+// SetUserID sets the UserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetUserID(userID string) {
+	g.UserID = userID
+	g.require(getRefreshTokensRequestParametersFieldUserID)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetClientID(clientID *string) {
+	g.ClientID = clientID
+	g.require(getRefreshTokensRequestParametersFieldClientID)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetFrom(from *string) {
+	g.From = from
+	g.require(getRefreshTokensRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetTake(take *int) {
+	g.Take = take
+	g.require(getRefreshTokensRequestParametersFieldTake)
+}
+
+// SetFields sets the Fields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetFields(fields *string) {
+	g.Fields = fields
+	g.require(getRefreshTokensRequestParametersFieldFields)
+}
+
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetRefreshTokensRequestParameters) SetIncludeFields(includeFields *bool) {
+	g.IncludeFields = includeFields
+	g.require(getRefreshTokensRequestParametersFieldIncludeFields)
+}
+
+var (
+	listOrganizationClientsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationClientsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListOrganizationClientsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50. Values greater than the maximum of 100 are capped at 100.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationClientsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationClientsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationClientsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationClientsRequestParametersFieldTake)
+}
+
+var (
+	listSCIMConfigurationsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listSCIMConfigurationsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListSCIMConfigurationsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListSCIMConfigurationsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSCIMConfigurationsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listSCIMConfigurationsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSCIMConfigurationsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listSCIMConfigurationsRequestParametersFieldTake)
+}
+
+var (
+	listClientProfilesRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listClientProfilesRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListClientProfilesRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListClientProfilesRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientProfilesRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listClientProfilesRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListClientProfilesRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listClientProfilesRequestParametersFieldTake)
+}
+
+var (
+	listRateLimitPoliciesRequestParametersFieldResource         = big.NewInt(1 << 0)
+	listRateLimitPoliciesRequestParametersFieldConsumer         = big.NewInt(1 << 1)
+	listRateLimitPoliciesRequestParametersFieldConsumerSelector = big.NewInt(1 << 2)
+	listRateLimitPoliciesRequestParametersFieldTake             = big.NewInt(1 << 3)
+	listRateLimitPoliciesRequestParametersFieldFrom             = big.NewInt(1 << 4)
+)
+
+type ListRateLimitPoliciesRequestParameters struct {
+	// The API protected by the Rate Limit Policy.
+	Resource *RateLimitPolicyResourceEnum `json:"-" url:"resource,omitempty"`
+	// The consumer to which the rate limit policy applies.
+	Consumer *RateLimitPolicyConsumerEnum `json:"-" url:"consumer,omitempty"`
+	// Identifier or category within the consumer to which the policy applies. Supported values: `client_id:<client_id>` to target a specific client by ID, `client_id:<cimd_uri>` to target a CIMD client by URI, `cimd_clients` to target all CIMD clients, `third_party_clients` to target all third-party clients, or `default` to apply the policy to any consumer identifier not otherwise explicitly targeted.
+	ConsumerSelector *string `json:"-" url:"consumer_selector,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Cursor for pagination.
+	From *string `json:"-" url:"from,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListRateLimitPoliciesRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetResource sets the Resource field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRateLimitPoliciesRequestParameters) SetResource(resource *RateLimitPolicyResourceEnum) {
+	l.Resource = resource
+	l.require(listRateLimitPoliciesRequestParametersFieldResource)
+}
+
+// SetConsumer sets the Consumer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRateLimitPoliciesRequestParameters) SetConsumer(consumer *RateLimitPolicyConsumerEnum) {
+	l.Consumer = consumer
+	l.require(listRateLimitPoliciesRequestParametersFieldConsumer)
+}
+
+// SetConsumerSelector sets the ConsumerSelector field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRateLimitPoliciesRequestParameters) SetConsumerSelector(consumerSelector *string) {
+	l.ConsumerSelector = consumerSelector
+	l.require(listRateLimitPoliciesRequestParametersFieldConsumerSelector)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRateLimitPoliciesRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listRateLimitPoliciesRequestParametersFieldTake)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRateLimitPoliciesRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listRateLimitPoliciesRequestParametersFieldFrom)
+}
+
+var (
+	listOrganizationAllConnectionsRequestParametersFieldPage          = big.NewInt(1 << 0)
+	listOrganizationAllConnectionsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
+	listOrganizationAllConnectionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
+	listOrganizationAllConnectionsRequestParametersFieldIsEnabled     = big.NewInt(1 << 3)
+)
+
+type ListOrganizationAllConnectionsRequestParameters struct {
+	// Page index of the results to return. First page is 0.
+	Page *int `json:"-" url:"page,omitempty"`
+	// Number of results per page. Defaults to 50.
+	PerPage *int `json:"-" url:"per_page,omitempty"`
+	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
+	// Filter connections by enabled status.
+	IsEnabled *bool `json:"-" url:"is_enabled,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationAllConnectionsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationAllConnectionsRequestParameters) SetPage(page *int) {
+	l.Page = page
+	l.require(listOrganizationAllConnectionsRequestParametersFieldPage)
+}
+
+// SetPerPage sets the PerPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationAllConnectionsRequestParameters) SetPerPage(perPage *int) {
+	l.PerPage = perPage
+	l.require(listOrganizationAllConnectionsRequestParametersFieldPerPage)
+}
+
+// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationAllConnectionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
+	l.IncludeTotals = includeTotals
+	l.require(listOrganizationAllConnectionsRequestParametersFieldIncludeTotals)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationAllConnectionsRequestParameters) SetIsEnabled(isEnabled *bool) {
+	l.IsEnabled = isEnabled
+	l.require(listOrganizationAllConnectionsRequestParametersFieldIsEnabled)
+}
+
+var (
+	listOrganizationDiscoveryDomainsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listOrganizationDiscoveryDomainsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListOrganizationDiscoveryDomainsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListOrganizationDiscoveryDomainsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationDiscoveryDomainsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listOrganizationDiscoveryDomainsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListOrganizationDiscoveryDomainsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listOrganizationDiscoveryDomainsRequestParametersFieldTake)
 }
 
 var (
@@ -11205,718 +12177,6 @@ func (l *ListAculsRequestParameters) SetRenderingMode(renderingMode *AculRenderi
 }
 
 var (
-	listOrganizationMemberEffectiveRolesRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listOrganizationMemberEffectiveRolesRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListOrganizationMemberEffectiveRolesRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationMemberEffectiveRolesRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberEffectiveRolesRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationMemberEffectiveRolesRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberEffectiveRolesRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationMemberEffectiveRolesRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationClientGrantsRequestParametersFieldAudience      = big.NewInt(1 << 0)
-	listOrganizationClientGrantsRequestParametersFieldClientID      = big.NewInt(1 << 1)
-	listOrganizationClientGrantsRequestParametersFieldGrantIDs      = big.NewInt(1 << 2)
-	listOrganizationClientGrantsRequestParametersFieldPage          = big.NewInt(1 << 3)
-	listOrganizationClientGrantsRequestParametersFieldPerPage       = big.NewInt(1 << 4)
-	listOrganizationClientGrantsRequestParametersFieldIncludeTotals = big.NewInt(1 << 5)
-)
-
-type ListOrganizationClientGrantsRequestParameters struct {
-	// Optional filter on audience of the client grant.
-	Audience *string `json:"-" url:"audience,omitempty"`
-	// Optional filter on client_id of the client grant.
-	ClientID *string `json:"-" url:"client_id,omitempty"`
-	// Optional filter on the ID of the client grant. Must be URL encoded and may be specified multiple times (max 10).<br /><b>e.g.</b> <i>../client-grants?grant_ids=id1&grant_ids=id2</i>
-	GrantIDs []*string `json:"-" url:"grant_ids,omitempty"`
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationClientGrantsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetAudience sets the Audience field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetAudience(audience *string) {
-	l.Audience = audience
-	l.require(listOrganizationClientGrantsRequestParametersFieldAudience)
-}
-
-// SetClientID sets the ClientID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetClientID(clientID *string) {
-	l.ClientID = clientID
-	l.require(listOrganizationClientGrantsRequestParametersFieldClientID)
-}
-
-// SetGrantIDs sets the GrantIDs field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetGrantIDs(grantIDs []*string) {
-	l.GrantIDs = grantIDs
-	l.require(listOrganizationClientGrantsRequestParametersFieldGrantIDs)
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listOrganizationClientGrantsRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listOrganizationClientGrantsRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientGrantsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listOrganizationClientGrantsRequestParametersFieldIncludeTotals)
-}
-
-var (
-	listActionsRequestParametersFieldTriggerID  = big.NewInt(1 << 0)
-	listActionsRequestParametersFieldActionName = big.NewInt(1 << 1)
-	listActionsRequestParametersFieldDeployed   = big.NewInt(1 << 2)
-	listActionsRequestParametersFieldPage       = big.NewInt(1 << 3)
-	listActionsRequestParametersFieldPerPage    = big.NewInt(1 << 4)
-	listActionsRequestParametersFieldInstalled  = big.NewInt(1 << 5)
-)
-
-type ListActionsRequestParameters struct {
-	// An actions extensibility point.
-	TriggerID *ActionTriggerTypeEnum `json:"-" url:"triggerId,omitempty"`
-	// The name of the action to retrieve.
-	ActionName *string `json:"-" url:"actionName,omitempty"`
-	// Optional filter to only retrieve actions that are deployed.
-	Deployed *bool `json:"-" url:"deployed,omitempty"`
-	// Use this field to request a specific page of the list results.
-	Page *int `json:"-" url:"page,omitempty"`
-	// The maximum number of results to be returned by the server in single response. 20 by default
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Optional. When true, return only installed actions. When false, return only custom actions. Returns all actions by default.
-	Installed *bool `json:"-" url:"installed,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListActionsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetTriggerID sets the TriggerID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetTriggerID(triggerID *ActionTriggerTypeEnum) {
-	l.TriggerID = triggerID
-	l.require(listActionsRequestParametersFieldTriggerID)
-}
-
-// SetActionName sets the ActionName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetActionName(actionName *string) {
-	l.ActionName = actionName
-	l.require(listActionsRequestParametersFieldActionName)
-}
-
-// SetDeployed sets the Deployed field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetDeployed(deployed *bool) {
-	l.Deployed = deployed
-	l.require(listActionsRequestParametersFieldDeployed)
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listActionsRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listActionsRequestParametersFieldPerPage)
-}
-
-// SetInstalled sets the Installed field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListActionsRequestParameters) SetInstalled(installed *bool) {
-	l.Installed = installed
-	l.require(listActionsRequestParametersFieldInstalled)
-}
-
-var (
-	listOrganizationClientsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listOrganizationClientsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListOrganizationClientsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50. Values greater than the maximum of 100 are capped at 100.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationClientsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationClientsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationClientsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationClientsRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationRoleMembersRequestParametersFieldFrom          = big.NewInt(1 << 0)
-	listOrganizationRoleMembersRequestParametersFieldTake          = big.NewInt(1 << 1)
-	listOrganizationRoleMembersRequestParametersFieldFields        = big.NewInt(1 << 2)
-	listOrganizationRoleMembersRequestParametersFieldIncludeFields = big.NewInt(1 << 3)
-)
-
-type ListOrganizationRoleMembersRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50. Values above the maximum permitted size are capped.
-	Take *int `json:"-" url:"take,omitempty"`
-	// Comma-separated list of fields to include or exclude (based on value provided for include_fields) in the result. Leave empty to retrieve all fields.
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// Whether specified fields are to be included (true) or excluded (false). Defaults to true.
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationRoleMembersRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleMembersRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationRoleMembersRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleMembersRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationRoleMembersRequestParametersFieldTake)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleMembersRequestParameters) SetFields(fields *string) {
-	l.Fields = fields
-	l.require(listOrganizationRoleMembersRequestParametersFieldFields)
-}
-
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleMembersRequestParameters) SetIncludeFields(includeFields *bool) {
-	l.IncludeFields = includeFields
-	l.require(listOrganizationRoleMembersRequestParametersFieldIncludeFields)
-}
-
-var (
-	listSCIMConfigurationsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listSCIMConfigurationsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListSCIMConfigurationsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListSCIMConfigurationsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListSCIMConfigurationsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listSCIMConfigurationsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListSCIMConfigurationsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listSCIMConfigurationsRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationRoleGroupsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listOrganizationRoleGroupsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListOrganizationRoleGroupsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationRoleGroupsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleGroupsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationRoleGroupsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationRoleGroupsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationRoleGroupsRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationAllConnectionsRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listOrganizationAllConnectionsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listOrganizationAllConnectionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-	listOrganizationAllConnectionsRequestParametersFieldIsEnabled     = big.NewInt(1 << 3)
-)
-
-type ListOrganizationAllConnectionsRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// Filter connections by enabled status.
-	IsEnabled *bool `json:"-" url:"is_enabled,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationAllConnectionsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationAllConnectionsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listOrganizationAllConnectionsRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationAllConnectionsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listOrganizationAllConnectionsRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationAllConnectionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listOrganizationAllConnectionsRequestParametersFieldIncludeTotals)
-}
-
-// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationAllConnectionsRequestParameters) SetIsEnabled(isEnabled *bool) {
-	l.IsEnabled = isEnabled
-	l.require(listOrganizationAllConnectionsRequestParametersFieldIsEnabled)
-}
-
-var (
-	listFlowsRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listFlowsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listFlowsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-	listFlowsRequestParametersFieldHydrate       = big.NewInt(1 << 3)
-	listFlowsRequestParametersFieldSynchronous   = big.NewInt(1 << 4)
-)
-
-type ListFlowsRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-	// hydration param
-	Hydrate []*ListFlowsRequestParametersHydrateEnum `json:"-" url:"hydrate,omitempty"`
-	// flag to filter by sync/async flows
-	Synchronous *bool `json:"-" url:"synchronous,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListFlowsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListFlowsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listFlowsRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListFlowsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listFlowsRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListFlowsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listFlowsRequestParametersFieldIncludeTotals)
-}
-
-// SetHydrate sets the Hydrate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListFlowsRequestParameters) SetHydrate(hydrate []*ListFlowsRequestParametersHydrateEnum) {
-	l.Hydrate = hydrate
-	l.require(listFlowsRequestParametersFieldHydrate)
-}
-
-// SetSynchronous sets the Synchronous field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListFlowsRequestParameters) SetSynchronous(synchronous *bool) {
-	l.Synchronous = synchronous
-	l.require(listFlowsRequestParametersFieldSynchronous)
-}
-
-var (
-	listOrganizationMemberRolesRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listOrganizationMemberRolesRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listOrganizationMemberRolesRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-)
-
-type ListOrganizationMemberRolesRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationMemberRolesRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRolesRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listOrganizationMemberRolesRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRolesRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listOrganizationMemberRolesRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRolesRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listOrganizationMemberRolesRequestParametersFieldIncludeTotals)
-}
-
-var (
-	listOrganizationDiscoveryDomainsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listOrganizationDiscoveryDomainsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListOrganizationDiscoveryDomainsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationDiscoveryDomainsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationDiscoveryDomainsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationDiscoveryDomainsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationDiscoveryDomainsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationDiscoveryDomainsRequestParametersFieldTake)
-}
-
-var (
-	listDirectoryProvisioningsRequestParametersFieldFrom = big.NewInt(1 << 0)
-	listDirectoryProvisioningsRequestParametersFieldTake = big.NewInt(1 << 1)
-)
-
-type ListDirectoryProvisioningsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListDirectoryProvisioningsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListDirectoryProvisioningsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listDirectoryProvisioningsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListDirectoryProvisioningsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listDirectoryProvisioningsRequestParametersFieldTake)
-}
-
-var (
-	listOrganizationMemberRoleSourceGroupsRequestParametersFieldFrom   = big.NewInt(1 << 0)
-	listOrganizationMemberRoleSourceGroupsRequestParametersFieldTake   = big.NewInt(1 << 1)
-	listOrganizationMemberRoleSourceGroupsRequestParametersFieldRoleID = big.NewInt(1 << 2)
-)
-
-type ListOrganizationMemberRoleSourceGroupsRequestParameters struct {
-	// Optional Id from which to start selection.
-	From *string `json:"-" url:"from,omitempty"`
-	// Number of results per page. Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-	// The role ID to get group sources for.
-	RoleID string `json:"-" url:"role_id"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetFrom(from *string) {
-	l.From = from
-	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldFrom)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetTake(take *int) {
-	l.Take = take
-	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldTake)
-}
-
-// SetRoleID sets the RoleID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationMemberRoleSourceGroupsRequestParameters) SetRoleID(roleID string) {
-	l.RoleID = roleID
-	l.require(listOrganizationMemberRoleSourceGroupsRequestParametersFieldRoleID)
-}
-
-var (
-	listOrganizationConnectionsRequestParametersFieldPage          = big.NewInt(1 << 0)
-	listOrganizationConnectionsRequestParametersFieldPerPage       = big.NewInt(1 << 1)
-	listOrganizationConnectionsRequestParametersFieldIncludeTotals = big.NewInt(1 << 2)
-)
-
-type ListOrganizationConnectionsRequestParameters struct {
-	// Page index of the results to return. First page is 0.
-	Page *int `json:"-" url:"page,omitempty"`
-	// Number of results per page. Defaults to 50.
-	PerPage *int `json:"-" url:"per_page,omitempty"`
-	// Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
-	IncludeTotals *bool `json:"-" url:"include_totals,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (l *ListOrganizationConnectionsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationConnectionsRequestParameters) SetPage(page *int) {
-	l.Page = page
-	l.require(listOrganizationConnectionsRequestParametersFieldPage)
-}
-
-// SetPerPage sets the PerPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationConnectionsRequestParameters) SetPerPage(perPage *int) {
-	l.PerPage = perPage
-	l.require(listOrganizationConnectionsRequestParametersFieldPerPage)
-}
-
-// SetIncludeTotals sets the IncludeTotals field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListOrganizationConnectionsRequestParameters) SetIncludeTotals(includeTotals *bool) {
-	l.IncludeTotals = includeTotals
-	l.require(listOrganizationConnectionsRequestParametersFieldIncludeTotals)
-}
-
-var (
 	getActionModuleActionsRequestParametersFieldPage    = big.NewInt(1 << 0)
 	getActionModuleActionsRequestParametersFieldPerPage = big.NewInt(1 << 1)
 )
@@ -11991,6 +12251,44 @@ func (l *ListUserBlocksByIdentifierRequestParameters) SetIdentifier(identifier s
 func (l *ListUserBlocksByIdentifierRequestParameters) SetConsiderBruteForceEnablement(considerBruteForceEnablement *bool) {
 	l.ConsiderBruteForceEnablement = considerBruteForceEnablement
 	l.require(listUserBlocksByIdentifierRequestParametersFieldConsiderBruteForceEnablement)
+}
+
+var (
+	listTemplateOrganizationsRequestParametersFieldFrom = big.NewInt(1 << 0)
+	listTemplateOrganizationsRequestParametersFieldTake = big.NewInt(1 << 1)
+)
+
+type ListTemplateOrganizationsRequestParameters struct {
+	// Optional Id from which to start selection.
+	From *string `json:"-" url:"from,omitempty"`
+	// Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
+	Take *int `json:"-" url:"take,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListTemplateOrganizationsRequestParameters) require(field *big.Int) {
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
+	}
+	next.Or(next, field)
+	l.explicitFields = next
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListTemplateOrganizationsRequestParameters) SetFrom(from *string) {
+	l.From = from
+	l.require(listTemplateOrganizationsRequestParametersFieldFrom)
+}
+
+// SetTake sets the Take field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListTemplateOrganizationsRequestParameters) SetTake(take *int) {
+	l.Take = take
+	l.require(listTemplateOrganizationsRequestParametersFieldTake)
 }
 
 var (
@@ -12090,6 +12388,54 @@ func (l *ListUsersByEmailRequestParameters) SetEmail(email string) {
 }
 
 var (
+	patchPhoneProviderProtectionRequestContentFieldType = big.NewInt(1 << 0)
+)
+
+type PatchPhoneProviderProtectionRequestContent struct {
+	Type PhoneProviderProtectionBackoffStrategyEnum `json:"type" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PatchPhoneProviderProtectionRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PatchPhoneProviderProtectionRequestContent) SetType(type_ PhoneProviderProtectionBackoffStrategyEnum) {
+	p.Type = type_
+	p.require(patchPhoneProviderProtectionRequestContentFieldType)
+}
+
+func (p *PatchPhoneProviderProtectionRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler PatchPhoneProviderProtectionRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PatchPhoneProviderProtectionRequestContent(body)
+	return nil
+}
+
+func (p *PatchPhoneProviderProtectionRequestContent) MarshalJSON() ([]byte, error) {
+	type embed PatchPhoneProviderProtectionRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	updateSupplementalSignalsRequestContentFieldAkamaiEnabled = big.NewInt(1 << 0)
 )
 
@@ -12135,54 +12481,6 @@ func (u *UpdateSupplementalSignalsRequestContent) MarshalJSON() ([]byte, error) 
 		embed: embed(*u),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	patchPhoneProviderProtectionRequestContentFieldType = big.NewInt(1 << 0)
-)
-
-type PatchPhoneProviderProtectionRequestContent struct {
-	Type PhoneProviderProtectionBackoffStrategyEnum `json:"type" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (p *PatchPhoneProviderProtectionRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchPhoneProviderProtectionRequestContent) SetType(type_ PhoneProviderProtectionBackoffStrategyEnum) {
-	p.Type = type_
-	p.require(patchPhoneProviderProtectionRequestContentFieldType)
-}
-
-func (p *PatchPhoneProviderProtectionRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler PatchPhoneProviderProtectionRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*p = PatchPhoneProviderProtectionRequestContent(body)
-	return nil
-}
-
-func (p *PatchPhoneProviderProtectionRequestContent) MarshalJSON() ([]byte, error) {
-	type embed PatchPhoneProviderProtectionRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*p),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
@@ -12282,6 +12580,21 @@ func (r *RegisterCimdClientRequestContent) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+type ResetPhoneTemplateRequestContent struct {
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *ResetPhoneTemplateRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
+	}
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 var (
@@ -12469,94 +12782,6 @@ func (r *RollbackActionModuleRequestParameters) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
 	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	searchClientsRequestParametersFieldQ             = big.NewInt(1 << 0)
-	searchClientsRequestParametersFieldParser        = big.NewInt(1 << 1)
-	searchClientsRequestParametersFieldFields        = big.NewInt(1 << 2)
-	searchClientsRequestParametersFieldIncludeFields = big.NewInt(1 << 3)
-	searchClientsRequestParametersFieldTake          = big.NewInt(1 << 4)
-	searchClientsRequestParametersFieldFrom          = big.NewInt(1 << 5)
-	searchClientsRequestParametersFieldSort          = big.NewInt(1 << 6)
-)
-
-type SearchClientsRequestParameters struct {
-	// Filter expression in SCIM or Lucene syntax (depending on parser parameter). SCIM examples: `name eq "Auth0"`, `name sw "auth" and app_type eq "spa"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<br /><ul><li><i>client_id</i> - Auth0 client ID (case-sensitive, exact match)</li><li><i>external_client_id</i> - URL of the Client ID Metadata Document (CIMD); case-sensitive, exact match</li><li><i>name</i> - Client name (supports contains, starts-with, ends-with operators; sortable)</li><li><i>app_type</i> - Application type (e.g. "spa", "native", "non_interactive")</li><li><i>is_first_party</i> - Whether the client is first-party (boolean)</li><li><i>updated_at</i> - Last update timestamp (supports date range operators; sortable)</li><li><i>metadata.{key}</i> - Filter by client metadata key-value pairs (max 2-level key depth, values indexed up to 64 characters)</li><li><i>client_grant.organization_id</i> - Filter by associated organization ID</li><li><i>client_grant.allow_any_organization</i> - Filter by allow any organization setting</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
-	Q *string `json:"-" url:"q,omitempty"`
-	// Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
-	Parser *SearchParserEnum `json:"-" url:"parser,omitempty"`
-	// Comma-separated list of fields to include or exclude in the response. Works with the include_fields parameter to control projection mode. Maximum 50 fields.
-	Fields *string `json:"-" url:"fields,omitempty"`
-	// Controls field projection mode. Set to true to include only fields specified in the fields parameter. Set to false to exclude fields specified in the fields parameter. Defaults to true if not specified.
-	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
-	// Maximum number of results to return per page (1-100). Defaults to 50.
-	Take *int `json:"-" url:"take,omitempty"`
-	// Cursor for the next page of results. Use the value from the next field in the previous response.
-	From *string `json:"-" url:"from,omitempty"`
-	// Field name to sort results by in ascending order. Defaults to insertion order (oldest first) if not provided.
-	Sort *ClientSortFieldEnum `json:"-" url:"sort,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SearchClientsRequestParameters) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetQ sets the Q field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetQ(q *string) {
-	s.Q = q
-	s.require(searchClientsRequestParametersFieldQ)
-}
-
-// SetParser sets the Parser field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetParser(parser *SearchParserEnum) {
-	s.Parser = parser
-	s.require(searchClientsRequestParametersFieldParser)
-}
-
-// SetFields sets the Fields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetFields(fields *string) {
-	s.Fields = fields
-	s.require(searchClientsRequestParametersFieldFields)
-}
-
-// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetIncludeFields(includeFields *bool) {
-	s.IncludeFields = includeFields
-	s.require(searchClientsRequestParametersFieldIncludeFields)
-}
-
-// SetTake sets the Take field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetTake(take *int) {
-	s.Take = take
-	s.require(searchClientsRequestParametersFieldTake)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetFrom(from *string) {
-	s.From = from
-	s.require(searchClientsRequestParametersFieldFrom)
-}
-
-// SetSort sets the Sort field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SearchClientsRequestParameters) SetSort(sort *ClientSortFieldEnum) {
-	s.Sort = sort
-	s.require(searchClientsRequestParametersFieldSort)
 }
 
 var (
@@ -12804,74 +13029,36 @@ func (s *SearchOrganizationsRequestParameters) SetSort(sort *OrganizationSortFie
 }
 
 var (
-	replaceSynchronizedGroupsRequestContentFieldGroups = big.NewInt(1 << 0)
+	searchClientsRequestParametersFieldQ             = big.NewInt(1 << 0)
+	searchClientsRequestParametersFieldParser        = big.NewInt(1 << 1)
+	searchClientsRequestParametersFieldFields        = big.NewInt(1 << 2)
+	searchClientsRequestParametersFieldIncludeFields = big.NewInt(1 << 3)
+	searchClientsRequestParametersFieldTake          = big.NewInt(1 << 4)
+	searchClientsRequestParametersFieldFrom          = big.NewInt(1 << 5)
+	searchClientsRequestParametersFieldSort          = big.NewInt(1 << 6)
 )
 
-type ReplaceSynchronizedGroupsRequestContent struct {
-	// Array of Google Workspace Directory group objects to synchronize.
-	Groups []*SynchronizedGroupPayload `json:"groups" url:"-"`
+type SearchClientsRequestParameters struct {
+	// Filter expression in SCIM or Lucene syntax (depending on parser parameter). SCIM examples: `name eq "Auth0"`, `name sw "auth" and app_type eq "spa"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<br /><ul><li><i>client_id</i> - Auth0 client ID (case-sensitive, exact match)</li><li><i>external_client_id</i> - URL of the Client ID Metadata Document (CIMD); case-sensitive, exact match</li><li><i>name</i> - Client name (supports contains, starts-with, ends-with operators; sortable)</li><li><i>app_type</i> - Application type (e.g. "spa", "native", "non_interactive")</li><li><i>is_first_party</i> - Whether the client is first-party (boolean)</li><li><i>updated_at</i> - Last update timestamp (supports date range operators; sortable)</li><li><i>metadata.{key}</i> - Filter by client metadata key-value pairs (max 2-level key depth, values indexed up to 64 characters)</li><li><i>client_grant.organization_id</i> - Filter by associated organization ID</li><li><i>client_grant.allow_any_organization</i> - Filter by allow any organization setting</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
+	Q *string `json:"-" url:"q,omitempty"`
+	// Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
+	Parser *SearchParserEnum `json:"-" url:"parser,omitempty"`
+	// Comma-separated list of fields to include or exclude in the response. Works with the include_fields parameter to control projection mode. Maximum 50 fields.
+	Fields *string `json:"-" url:"fields,omitempty"`
+	// Controls field projection mode. Set to true to include only fields specified in the fields parameter. Set to false to exclude fields specified in the fields parameter. Defaults to true if not specified.
+	IncludeFields *bool `json:"-" url:"include_fields,omitempty"`
+	// Maximum number of results to return per page (1-100). Defaults to 50.
+	Take *int `json:"-" url:"take,omitempty"`
+	// Cursor for the next page of results. Use the value from the next field in the previous response.
+	From *string `json:"-" url:"from,omitempty"`
+	// Field name to sort results by in ascending order. Defaults to insertion order (oldest first) if not provided.
+	Sort *ClientSortFieldEnum `json:"-" url:"sort,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (r *ReplaceSynchronizedGroupsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if r.explicitFields != nil {
-		next.Set(r.explicitFields)
-	}
-	next.Or(next, field)
-	r.explicitFields = next
-}
-
-// SetGroups sets the Groups field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (r *ReplaceSynchronizedGroupsRequestContent) SetGroups(groups []*SynchronizedGroupPayload) {
-	r.Groups = groups
-	r.require(replaceSynchronizedGroupsRequestContentFieldGroups)
-}
-
-func (r *ReplaceSynchronizedGroupsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler ReplaceSynchronizedGroupsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*r = ReplaceSynchronizedGroupsRequestContent(body)
-	return nil
-}
-
-func (r *ReplaceSynchronizedGroupsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed ReplaceSynchronizedGroupsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*r),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	setNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
-	setNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
-	setNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
-	setNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
-)
-
-type SetNetworkACLRequestContent struct {
-	Description string `json:"description" url:"-"`
-	// Indicates whether or not this access control list is actively being used
-	Active bool `json:"active" url:"-"`
-	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
-	Priority *float64        `json:"priority,omitempty" url:"-"`
-	Rule     *NetworkACLRule `json:"rule" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetNetworkACLRequestContent) require(field *big.Int) {
+func (s *SearchClientsRequestParameters) require(field *big.Int) {
 	next := new(big.Int)
 	if s.explicitFields != nil {
 		next.Set(s.explicitFields)
@@ -12880,112 +13067,53 @@ func (s *SetNetworkACLRequestContent) require(field *big.Int) {
 	s.explicitFields = next
 }
 
-// SetDescription sets the Description field and marks it as non-optional;
+// SetQ sets the Q field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetNetworkACLRequestContent) SetDescription(description string) {
-	s.Description = description
-	s.require(setNetworkACLRequestContentFieldDescription)
+func (s *SearchClientsRequestParameters) SetQ(q *string) {
+	s.Q = q
+	s.require(searchClientsRequestParametersFieldQ)
 }
 
-// SetActive sets the Active field and marks it as non-optional;
+// SetParser sets the Parser field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetNetworkACLRequestContent) SetActive(active bool) {
-	s.Active = active
-	s.require(setNetworkACLRequestContentFieldActive)
+func (s *SearchClientsRequestParameters) SetParser(parser *SearchParserEnum) {
+	s.Parser = parser
+	s.require(searchClientsRequestParametersFieldParser)
 }
 
-// SetPriority sets the Priority field and marks it as non-optional;
+// SetFields sets the Fields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetNetworkACLRequestContent) SetPriority(priority *float64) {
-	s.Priority = priority
-	s.require(setNetworkACLRequestContentFieldPriority)
+func (s *SearchClientsRequestParameters) SetFields(fields *string) {
+	s.Fields = fields
+	s.require(searchClientsRequestParametersFieldFields)
 }
 
-// SetRule sets the Rule field and marks it as non-optional;
+// SetIncludeFields sets the IncludeFields field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
-	s.Rule = rule
-	s.require(setNetworkACLRequestContentFieldRule)
+func (s *SearchClientsRequestParameters) SetIncludeFields(includeFields *bool) {
+	s.IncludeFields = includeFields
+	s.require(searchClientsRequestParametersFieldIncludeFields)
 }
 
-func (s *SetNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetNetworkACLRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetNetworkACLRequestContent(body)
-	return nil
-}
-
-func (s *SetNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetNetworkACLRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	setEmailFactorSettingsRequestContentFieldOtpLength         = big.NewInt(1 << 0)
-	setEmailFactorSettingsRequestContentFieldOtpExpirationTime = big.NewInt(1 << 1)
-)
-
-type SetEmailFactorSettingsRequestContent struct {
-	// The length of the OTP code.
-	OtpLength int `json:"otp_length" url:"-"`
-	// The OTP expiration time in seconds.
-	OtpExpirationTime int `json:"otp_expiration_time" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetEmailFactorSettingsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetOtpLength sets the OtpLength field and marks it as non-optional;
+// SetTake sets the Take field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetEmailFactorSettingsRequestContent) SetOtpLength(otpLength int) {
-	s.OtpLength = otpLength
-	s.require(setEmailFactorSettingsRequestContentFieldOtpLength)
+func (s *SearchClientsRequestParameters) SetTake(take *int) {
+	s.Take = take
+	s.require(searchClientsRequestParametersFieldTake)
 }
 
-// SetOtpExpirationTime sets the OtpExpirationTime field and marks it as non-optional;
+// SetFrom sets the From field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetEmailFactorSettingsRequestContent) SetOtpExpirationTime(otpExpirationTime int) {
-	s.OtpExpirationTime = otpExpirationTime
-	s.require(setEmailFactorSettingsRequestContentFieldOtpExpirationTime)
+func (s *SearchClientsRequestParameters) SetFrom(from *string) {
+	s.From = from
+	s.require(searchClientsRequestParametersFieldFrom)
 }
 
-func (s *SetEmailFactorSettingsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetEmailFactorSettingsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetEmailFactorSettingsRequestContent(body)
-	return nil
-}
-
-func (s *SetEmailFactorSettingsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetEmailFactorSettingsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
+// SetSort sets the Sort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SearchClientsRequestParameters) SetSort(sort *ClientSortFieldEnum) {
+	s.Sort = sort
+	s.require(searchClientsRequestParametersFieldSort)
 }
 
 var (
@@ -13038,51 +13166,51 @@ func (s *SetCustomSigningKeysRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	setRulesConfigRequestContentFieldValue = big.NewInt(1 << 0)
+	replaceSynchronizedGroupsRequestContentFieldGroups = big.NewInt(1 << 0)
 )
 
-type SetRulesConfigRequestContent struct {
-	// Value for a rules config variable.
-	Value string `json:"value" url:"-"`
+type ReplaceSynchronizedGroupsRequestContent struct {
+	// Array of Google Workspace Directory group objects to synchronize.
+	Groups []*SynchronizedGroupPayload `json:"groups" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (s *SetRulesConfigRequestContent) require(field *big.Int) {
+func (r *ReplaceSynchronizedGroupsRequestContent) require(field *big.Int) {
 	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
 	next.Or(next, field)
-	s.explicitFields = next
+	r.explicitFields = next
 }
 
-// SetValue sets the Value field and marks it as non-optional;
+// SetGroups sets the Groups field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetRulesConfigRequestContent) SetValue(value string) {
-	s.Value = value
-	s.require(setRulesConfigRequestContentFieldValue)
+func (r *ReplaceSynchronizedGroupsRequestContent) SetGroups(groups []*SynchronizedGroupPayload) {
+	r.Groups = groups
+	r.require(replaceSynchronizedGroupsRequestContentFieldGroups)
 }
 
-func (s *SetRulesConfigRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetRulesConfigRequestContent
+func (r *ReplaceSynchronizedGroupsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler ReplaceSynchronizedGroupsRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*s = SetRulesConfigRequestContent(body)
+	*r = ReplaceSynchronizedGroupsRequestContent(body)
 	return nil
 }
 
-func (s *SetRulesConfigRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetRulesConfigRequestContent
+func (r *ReplaceSynchronizedGroupsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed ReplaceSynchronizedGroupsRequestContent
 	var marshaler = struct {
 		embed
 	}{
-		embed: embed(*s),
+		embed: embed(*r),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
@@ -13215,131 +13343,6 @@ func (s *SetEmailTemplateRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	setPhoneFactorSettingsRequestContentFieldOtpLength         = big.NewInt(1 << 0)
-	setPhoneFactorSettingsRequestContentFieldOtpExpirationTime = big.NewInt(1 << 1)
-)
-
-type SetPhoneFactorSettingsRequestContent struct {
-	// The length of the OTP code.
-	OtpLength int `json:"otp_length" url:"-"`
-	// The OTP expiration time in seconds.
-	OtpExpirationTime int `json:"otp_expiration_time" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetPhoneFactorSettingsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetOtpLength sets the OtpLength field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetPhoneFactorSettingsRequestContent) SetOtpLength(otpLength int) {
-	s.OtpLength = otpLength
-	s.require(setPhoneFactorSettingsRequestContentFieldOtpLength)
-}
-
-// SetOtpExpirationTime sets the OtpExpirationTime field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetPhoneFactorSettingsRequestContent) SetOtpExpirationTime(otpExpirationTime int) {
-	s.OtpExpirationTime = otpExpirationTime
-	s.require(setPhoneFactorSettingsRequestContentFieldOtpExpirationTime)
-}
-
-func (s *SetPhoneFactorSettingsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetPhoneFactorSettingsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetPhoneFactorSettingsRequestContent(body)
-	return nil
-}
-
-func (s *SetPhoneFactorSettingsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetPhoneFactorSettingsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	setGuardianFactorDuoSettingsRequestContentFieldIkey = big.NewInt(1 << 0)
-	setGuardianFactorDuoSettingsRequestContentFieldSkey = big.NewInt(1 << 1)
-	setGuardianFactorDuoSettingsRequestContentFieldHost = big.NewInt(1 << 2)
-)
-
-type SetGuardianFactorDuoSettingsRequestContent struct {
-	Ikey *string `json:"ikey,omitempty" url:"-"`
-	Skey *string `json:"skey,omitempty" url:"-"`
-	Host *string `json:"host,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetGuardianFactorDuoSettingsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetIkey sets the Ikey field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorDuoSettingsRequestContent) SetIkey(ikey *string) {
-	s.Ikey = ikey
-	s.require(setGuardianFactorDuoSettingsRequestContentFieldIkey)
-}
-
-// SetSkey sets the Skey field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorDuoSettingsRequestContent) SetSkey(skey *string) {
-	s.Skey = skey
-	s.require(setGuardianFactorDuoSettingsRequestContentFieldSkey)
-}
-
-// SetHost sets the Host field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorDuoSettingsRequestContent) SetHost(host *string) {
-	s.Host = host
-	s.require(setGuardianFactorDuoSettingsRequestContentFieldHost)
-}
-
-func (s *SetGuardianFactorDuoSettingsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetGuardianFactorDuoSettingsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetGuardianFactorDuoSettingsRequestContent(body)
-	return nil
-}
-
-func (s *SetGuardianFactorDuoSettingsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetGuardianFactorDuoSettingsRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	setGuardianSettingsRequestContentFieldDisplayRememberMeCheckbox   = big.NewInt(1 << 0)
 	setGuardianSettingsRequestContentFieldRememberMeDefaultValue      = big.NewInt(1 << 1)
 	setGuardianSettingsRequestContentFieldMfaSessionInactivityTimeout = big.NewInt(1 << 2)
@@ -13419,6 +13422,83 @@ func (s *SetGuardianSettingsRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	setNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
+	setNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
+	setNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
+	setNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
+)
+
+type SetNetworkACLRequestContent struct {
+	Description string `json:"description" url:"-"`
+	// Indicates whether or not this access control list is actively being used
+	Active bool `json:"active" url:"-"`
+	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
+	Priority *float64        `json:"priority,omitempty" url:"-"`
+	Rule     *NetworkACLRule `json:"rule" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetNetworkACLRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetNetworkACLRequestContent) SetDescription(description string) {
+	s.Description = description
+	s.require(setNetworkACLRequestContentFieldDescription)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetNetworkACLRequestContent) SetActive(active bool) {
+	s.Active = active
+	s.require(setNetworkACLRequestContentFieldActive)
+}
+
+// SetPriority sets the Priority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetNetworkACLRequestContent) SetPriority(priority *float64) {
+	s.Priority = priority
+	s.require(setNetworkACLRequestContentFieldPriority)
+}
+
+// SetRule sets the Rule field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
+	s.Rule = rule
+	s.require(setNetworkACLRequestContentFieldRule)
+}
+
+func (s *SetNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetNetworkACLRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetNetworkACLRequestContent(body)
+	return nil
+}
+
+func (s *SetNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetNetworkACLRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	setGuardianFactorRequestContentFieldEnabled = big.NewInt(1 << 0)
 )
 
@@ -13458,6 +13538,239 @@ func (s *SetGuardianFactorRequestContent) UnmarshalJSON(data []byte) error {
 
 func (s *SetGuardianFactorRequestContent) MarshalJSON() ([]byte, error) {
 	type embed SetGuardianFactorRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setGuardianFactorDuoSettingsRequestContentFieldIkey = big.NewInt(1 << 0)
+	setGuardianFactorDuoSettingsRequestContentFieldSkey = big.NewInt(1 << 1)
+	setGuardianFactorDuoSettingsRequestContentFieldHost = big.NewInt(1 << 2)
+)
+
+type SetGuardianFactorDuoSettingsRequestContent struct {
+	Ikey *string `json:"ikey,omitempty" url:"-"`
+	Skey *string `json:"skey,omitempty" url:"-"`
+	Host *string `json:"host,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetGuardianFactorDuoSettingsRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetIkey sets the Ikey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorDuoSettingsRequestContent) SetIkey(ikey *string) {
+	s.Ikey = ikey
+	s.require(setGuardianFactorDuoSettingsRequestContentFieldIkey)
+}
+
+// SetSkey sets the Skey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorDuoSettingsRequestContent) SetSkey(skey *string) {
+	s.Skey = skey
+	s.require(setGuardianFactorDuoSettingsRequestContentFieldSkey)
+}
+
+// SetHost sets the Host field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorDuoSettingsRequestContent) SetHost(host *string) {
+	s.Host = host
+	s.require(setGuardianFactorDuoSettingsRequestContentFieldHost)
+}
+
+func (s *SetGuardianFactorDuoSettingsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetGuardianFactorDuoSettingsRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetGuardianFactorDuoSettingsRequestContent(body)
+	return nil
+}
+
+func (s *SetGuardianFactorDuoSettingsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetGuardianFactorDuoSettingsRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setEmailFactorSettingsRequestContentFieldOtpLength         = big.NewInt(1 << 0)
+	setEmailFactorSettingsRequestContentFieldOtpExpirationTime = big.NewInt(1 << 1)
+)
+
+type SetEmailFactorSettingsRequestContent struct {
+	// The length of the OTP code.
+	OtpLength int `json:"otp_length" url:"-"`
+	// The OTP expiration time in seconds.
+	OtpExpirationTime int `json:"otp_expiration_time" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetEmailFactorSettingsRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetOtpLength sets the OtpLength field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetEmailFactorSettingsRequestContent) SetOtpLength(otpLength int) {
+	s.OtpLength = otpLength
+	s.require(setEmailFactorSettingsRequestContentFieldOtpLength)
+}
+
+// SetOtpExpirationTime sets the OtpExpirationTime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetEmailFactorSettingsRequestContent) SetOtpExpirationTime(otpExpirationTime int) {
+	s.OtpExpirationTime = otpExpirationTime
+	s.require(setEmailFactorSettingsRequestContentFieldOtpExpirationTime)
+}
+
+func (s *SetEmailFactorSettingsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetEmailFactorSettingsRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetEmailFactorSettingsRequestContent(body)
+	return nil
+}
+
+func (s *SetEmailFactorSettingsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetEmailFactorSettingsRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setRulesConfigRequestContentFieldValue = big.NewInt(1 << 0)
+)
+
+type SetRulesConfigRequestContent struct {
+	// Value for a rules config variable.
+	Value string `json:"value" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetRulesConfigRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetRulesConfigRequestContent) SetValue(value string) {
+	s.Value = value
+	s.require(setRulesConfigRequestContentFieldValue)
+}
+
+func (s *SetRulesConfigRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetRulesConfigRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetRulesConfigRequestContent(body)
+	return nil
+}
+
+func (s *SetRulesConfigRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetRulesConfigRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setPhoneFactorSettingsRequestContentFieldOtpLength         = big.NewInt(1 << 0)
+	setPhoneFactorSettingsRequestContentFieldOtpExpirationTime = big.NewInt(1 << 1)
+)
+
+type SetPhoneFactorSettingsRequestContent struct {
+	// The length of the OTP code.
+	OtpLength int `json:"otp_length" url:"-"`
+	// The OTP expiration time in seconds.
+	OtpExpirationTime int `json:"otp_expiration_time" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetPhoneFactorSettingsRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetOtpLength sets the OtpLength field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetPhoneFactorSettingsRequestContent) SetOtpLength(otpLength int) {
+	s.OtpLength = otpLength
+	s.require(setPhoneFactorSettingsRequestContentFieldOtpLength)
+}
+
+// SetOtpExpirationTime sets the OtpExpirationTime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetPhoneFactorSettingsRequestContent) SetOtpExpirationTime(otpExpirationTime int) {
+	s.OtpExpirationTime = otpExpirationTime
+	s.require(setPhoneFactorSettingsRequestContentFieldOtpExpirationTime)
+}
+
+func (s *SetPhoneFactorSettingsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetPhoneFactorSettingsRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetPhoneFactorSettingsRequestContent(body)
+	return nil
+}
+
+func (s *SetPhoneFactorSettingsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetPhoneFactorSettingsRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -13728,6 +14041,54 @@ func (s *SetGuardianFactorPhoneMessageTypesRequestContent) MarshalJSON() ([]byte
 }
 
 var (
+	setGuardianFactorsProviderPushNotificationRequestContentFieldProvider = big.NewInt(1 << 0)
+)
+
+type SetGuardianFactorsProviderPushNotificationRequestContent struct {
+	Provider GuardianFactorsProviderPushNotificationProviderDataEnum `json:"provider" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetGuardianFactorsProviderPushNotificationRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetProvider sets the Provider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorsProviderPushNotificationRequestContent) SetProvider(provider GuardianFactorsProviderPushNotificationProviderDataEnum) {
+	s.Provider = provider
+	s.require(setGuardianFactorsProviderPushNotificationRequestContentFieldProvider)
+}
+
+func (s *SetGuardianFactorsProviderPushNotificationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetGuardianFactorsProviderPushNotificationRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetGuardianFactorsProviderPushNotificationRequestContent(body)
+	return nil
+}
+
+func (s *SetGuardianFactorsProviderPushNotificationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetGuardianFactorsProviderPushNotificationRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	setGuardianFactorsProviderPhoneRequestContentFieldProvider = big.NewInt(1 << 0)
 )
 
@@ -13824,54 +14185,6 @@ func (s *SetGuardianFactorsProviderSmsRequestContent) MarshalJSON() ([]byte, err
 }
 
 var (
-	setGuardianFactorsProviderPushNotificationRequestContentFieldProvider = big.NewInt(1 << 0)
-)
-
-type SetGuardianFactorsProviderPushNotificationRequestContent struct {
-	Provider GuardianFactorsProviderPushNotificationProviderDataEnum `json:"provider" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetGuardianFactorsProviderPushNotificationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetProvider sets the Provider field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorsProviderPushNotificationRequestContent) SetProvider(provider GuardianFactorsProviderPushNotificationProviderDataEnum) {
-	s.Provider = provider
-	s.require(setGuardianFactorsProviderPushNotificationRequestContentFieldProvider)
-}
-
-func (s *SetGuardianFactorsProviderPushNotificationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetGuardianFactorsProviderPushNotificationRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetGuardianFactorsProviderPushNotificationRequestContent(body)
-	return nil
-}
-
-func (s *SetGuardianFactorsProviderPushNotificationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetGuardianFactorsProviderPushNotificationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	setGuardianFactorsProviderPushNotificationSnsRequestContentFieldAwsAccessKeyID                = big.NewInt(1 << 0)
 	setGuardianFactorsProviderPushNotificationSnsRequestContentFieldAwsSecretAccessKey            = big.NewInt(1 << 1)
 	setGuardianFactorsProviderPushNotificationSnsRequestContentFieldAwsRegion                     = big.NewInt(1 << 2)
@@ -13956,65 +14269,6 @@ func (s *SetGuardianFactorsProviderPushNotificationSnsRequestContent) MarshalJSO
 }
 
 var (
-	setGuardianFactorSmsTemplatesRequestContentFieldEnrollmentMessage   = big.NewInt(1 << 0)
-	setGuardianFactorSmsTemplatesRequestContentFieldVerificationMessage = big.NewInt(1 << 1)
-)
-
-type SetGuardianFactorSmsTemplatesRequestContent struct {
-	// Message sent to the user when they are invited to enroll with a phone number.
-	EnrollmentMessage string `json:"enrollment_message" url:"-"`
-	// Message sent to the user when they are prompted to verify their account.
-	VerificationMessage string `json:"verification_message" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (s *SetGuardianFactorSmsTemplatesRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if s.explicitFields != nil {
-		next.Set(s.explicitFields)
-	}
-	next.Or(next, field)
-	s.explicitFields = next
-}
-
-// SetEnrollmentMessage sets the EnrollmentMessage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorSmsTemplatesRequestContent) SetEnrollmentMessage(enrollmentMessage string) {
-	s.EnrollmentMessage = enrollmentMessage
-	s.require(setGuardianFactorSmsTemplatesRequestContentFieldEnrollmentMessage)
-}
-
-// SetVerificationMessage sets the VerificationMessage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetGuardianFactorSmsTemplatesRequestContent) SetVerificationMessage(verificationMessage string) {
-	s.VerificationMessage = verificationMessage
-	s.require(setGuardianFactorSmsTemplatesRequestContentFieldVerificationMessage)
-}
-
-func (s *SetGuardianFactorSmsTemplatesRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler SetGuardianFactorSmsTemplatesRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*s = SetGuardianFactorSmsTemplatesRequestContent(body)
-	return nil
-}
-
-func (s *SetGuardianFactorSmsTemplatesRequestContent) MarshalJSON() ([]byte, error) {
-	type embed SetGuardianFactorSmsTemplatesRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	setGuardianFactorPhoneTemplatesRequestContentFieldEnrollmentMessage   = big.NewInt(1 << 0)
 	setGuardianFactorPhoneTemplatesRequestContentFieldVerificationMessage = big.NewInt(1 << 1)
 )
@@ -14064,6 +14318,65 @@ func (s *SetGuardianFactorPhoneTemplatesRequestContent) UnmarshalJSON(data []byt
 
 func (s *SetGuardianFactorPhoneTemplatesRequestContent) MarshalJSON() ([]byte, error) {
 	type embed SetGuardianFactorPhoneTemplatesRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setGuardianFactorSmsTemplatesRequestContentFieldEnrollmentMessage   = big.NewInt(1 << 0)
+	setGuardianFactorSmsTemplatesRequestContentFieldVerificationMessage = big.NewInt(1 << 1)
+)
+
+type SetGuardianFactorSmsTemplatesRequestContent struct {
+	// Message sent to the user when they are invited to enroll with a phone number.
+	EnrollmentMessage string `json:"enrollment_message" url:"-"`
+	// Message sent to the user when they are prompted to verify their account.
+	VerificationMessage string `json:"verification_message" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetGuardianFactorSmsTemplatesRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetEnrollmentMessage sets the EnrollmentMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorSmsTemplatesRequestContent) SetEnrollmentMessage(enrollmentMessage string) {
+	s.EnrollmentMessage = enrollmentMessage
+	s.require(setGuardianFactorSmsTemplatesRequestContentFieldEnrollmentMessage)
+}
+
+// SetVerificationMessage sets the VerificationMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetGuardianFactorSmsTemplatesRequestContent) SetVerificationMessage(verificationMessage string) {
+	s.VerificationMessage = verificationMessage
+	s.require(setGuardianFactorSmsTemplatesRequestContentFieldVerificationMessage)
+}
+
+func (s *SetGuardianFactorSmsTemplatesRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetGuardianFactorSmsTemplatesRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetGuardianFactorSmsTemplatesRequestContent(body)
+	return nil
+}
+
+func (s *SetGuardianFactorSmsTemplatesRequestContent) MarshalJSON() ([]byte, error) {
+	type embed SetGuardianFactorSmsTemplatesRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -14280,20 +14593,21 @@ func (s *SubscribeEventsRequestParameters) SetEventType(eventType []*EventStream
 }
 
 var (
-	createPhoneProviderSendTestRequestContentFieldTo             = big.NewInt(1 << 0)
-	createPhoneProviderSendTestRequestContentFieldDeliveryMethod = big.NewInt(1 << 1)
+	createPhoneTemplateTestNotificationRequestContentFieldTo             = big.NewInt(1 << 0)
+	createPhoneTemplateTestNotificationRequestContentFieldDeliveryMethod = big.NewInt(1 << 1)
 )
 
-type CreatePhoneProviderSendTestRequestContent struct {
-	// The recipient phone number to receive a given notification.
-	To             string                           `json:"to" url:"-"`
+type CreatePhoneTemplateTestNotificationRequestContent struct {
+	// Destination of the testing phone notification
+	To string `json:"to" url:"-"`
+	// Medium to use to send the notification
 	DeliveryMethod *PhoneProviderDeliveryMethodEnum `json:"delivery_method,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreatePhoneProviderSendTestRequestContent) require(field *big.Int) {
+func (c *CreatePhoneTemplateTestNotificationRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -14304,30 +14618,30 @@ func (c *CreatePhoneProviderSendTestRequestContent) require(field *big.Int) {
 
 // SetTo sets the To field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePhoneProviderSendTestRequestContent) SetTo(to string) {
+func (c *CreatePhoneTemplateTestNotificationRequestContent) SetTo(to string) {
 	c.To = to
-	c.require(createPhoneProviderSendTestRequestContentFieldTo)
+	c.require(createPhoneTemplateTestNotificationRequestContentFieldTo)
 }
 
 // SetDeliveryMethod sets the DeliveryMethod field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePhoneProviderSendTestRequestContent) SetDeliveryMethod(deliveryMethod *PhoneProviderDeliveryMethodEnum) {
+func (c *CreatePhoneTemplateTestNotificationRequestContent) SetDeliveryMethod(deliveryMethod *PhoneProviderDeliveryMethodEnum) {
 	c.DeliveryMethod = deliveryMethod
-	c.require(createPhoneProviderSendTestRequestContentFieldDeliveryMethod)
+	c.require(createPhoneTemplateTestNotificationRequestContentFieldDeliveryMethod)
 }
 
-func (c *CreatePhoneProviderSendTestRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreatePhoneProviderSendTestRequestContent
+func (c *CreatePhoneTemplateTestNotificationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePhoneTemplateTestNotificationRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*c = CreatePhoneProviderSendTestRequestContent(body)
+	*c = CreatePhoneTemplateTestNotificationRequestContent(body)
 	return nil
 }
 
-func (c *CreatePhoneProviderSendTestRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreatePhoneProviderSendTestRequestContent
+func (c *CreatePhoneTemplateTestNotificationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreatePhoneTemplateTestNotificationRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -14395,6 +14709,64 @@ func (c *CreateEventStreamTestEventRequestContent) MarshalJSON() ([]byte, error)
 }
 
 var (
+	createPhoneProviderSendTestRequestContentFieldTo             = big.NewInt(1 << 0)
+	createPhoneProviderSendTestRequestContentFieldDeliveryMethod = big.NewInt(1 << 1)
+)
+
+type CreatePhoneProviderSendTestRequestContent struct {
+	// The recipient phone number to receive a given notification.
+	To             string                           `json:"to" url:"-"`
+	DeliveryMethod *PhoneProviderDeliveryMethodEnum `json:"delivery_method,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreatePhoneProviderSendTestRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetTo sets the To field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePhoneProviderSendTestRequestContent) SetTo(to string) {
+	c.To = to
+	c.require(createPhoneProviderSendTestRequestContentFieldTo)
+}
+
+// SetDeliveryMethod sets the DeliveryMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePhoneProviderSendTestRequestContent) SetDeliveryMethod(deliveryMethod *PhoneProviderDeliveryMethodEnum) {
+	c.DeliveryMethod = deliveryMethod
+	c.require(createPhoneProviderSendTestRequestContentFieldDeliveryMethod)
+}
+
+func (c *CreatePhoneProviderSendTestRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePhoneProviderSendTestRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreatePhoneProviderSendTestRequestContent(body)
+	return nil
+}
+
+func (c *CreatePhoneProviderSendTestRequestContent) MarshalJSON() ([]byte, error) {
+	type embed CreatePhoneProviderSendTestRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	testActionRequestContentFieldPayload = big.NewInt(1 << 0)
 )
 
@@ -14443,84 +14815,18 @@ func (t *TestActionRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	createPhoneTemplateTestNotificationRequestContentFieldTo             = big.NewInt(1 << 0)
-	createPhoneTemplateTestNotificationRequestContentFieldDeliveryMethod = big.NewInt(1 << 1)
+	updateRiskAssessmentsSettingsRequestContentFieldEnabled = big.NewInt(1 << 0)
 )
 
-type CreatePhoneTemplateTestNotificationRequestContent struct {
-	// Destination of the testing phone notification
-	To string `json:"to" url:"-"`
-	// Medium to use to send the notification
-	DeliveryMethod *PhoneProviderDeliveryMethodEnum `json:"delivery_method,omitempty" url:"-"`
+type UpdateRiskAssessmentsSettingsRequestContent struct {
+	// Whether or not risk assessment is enabled.
+	Enabled bool `json:"enabled" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (c *CreatePhoneTemplateTestNotificationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetTo sets the To field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePhoneTemplateTestNotificationRequestContent) SetTo(to string) {
-	c.To = to
-	c.require(createPhoneTemplateTestNotificationRequestContentFieldTo)
-}
-
-// SetDeliveryMethod sets the DeliveryMethod field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreatePhoneTemplateTestNotificationRequestContent) SetDeliveryMethod(deliveryMethod *PhoneProviderDeliveryMethodEnum) {
-	c.DeliveryMethod = deliveryMethod
-	c.require(createPhoneTemplateTestNotificationRequestContentFieldDeliveryMethod)
-}
-
-func (c *CreatePhoneTemplateTestNotificationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreatePhoneTemplateTestNotificationRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreatePhoneTemplateTestNotificationRequestContent(body)
-	return nil
-}
-
-func (c *CreatePhoneTemplateTestNotificationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed CreatePhoneTemplateTestNotificationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateCustomDomainRequestContentFieldTLSPolicy              = big.NewInt(1 << 0)
-	updateCustomDomainRequestContentFieldCustomClientIPHeader   = big.NewInt(1 << 1)
-	updateCustomDomainRequestContentFieldDomainMetadata         = big.NewInt(1 << 2)
-	updateCustomDomainRequestContentFieldRelyingPartyIdentifier = big.NewInt(1 << 3)
-)
-
-type UpdateCustomDomainRequestContent struct {
-	// recommended includes TLS 1.2
-	TLSPolicy            *CustomDomainTLSPolicyEnum        `json:"tls_policy,omitempty" url:"-"`
-	CustomClientIPHeader *CustomDomainCustomClientIPHeader `json:"custom_client_ip_header,omitempty" url:"-"`
-	DomainMetadata       *DomainMetadata                   `json:"domain_metadata,omitempty" url:"-"`
-	// Relying Party ID (rpId) to be used for Passkeys on this custom domain. Set to null to remove the rpId and fall back to using the full domain.
-	RelyingPartyIdentifier *string `json:"relying_party_identifier,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateCustomDomainRequestContent) require(field *big.Int) {
+func (u *UpdateRiskAssessmentsSettingsRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -14529,46 +14835,25 @@ func (u *UpdateCustomDomainRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetTLSPolicy sets the TLSPolicy field and marks it as non-optional;
+// SetEnabled sets the Enabled field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCustomDomainRequestContent) SetTLSPolicy(tlsPolicy *CustomDomainTLSPolicyEnum) {
-	u.TLSPolicy = tlsPolicy
-	u.require(updateCustomDomainRequestContentFieldTLSPolicy)
+func (u *UpdateRiskAssessmentsSettingsRequestContent) SetEnabled(enabled bool) {
+	u.Enabled = enabled
+	u.require(updateRiskAssessmentsSettingsRequestContentFieldEnabled)
 }
 
-// SetCustomClientIPHeader sets the CustomClientIPHeader field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCustomDomainRequestContent) SetCustomClientIPHeader(customClientIPHeader *CustomDomainCustomClientIPHeader) {
-	u.CustomClientIPHeader = customClientIPHeader
-	u.require(updateCustomDomainRequestContentFieldCustomClientIPHeader)
-}
-
-// SetDomainMetadata sets the DomainMetadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCustomDomainRequestContent) SetDomainMetadata(domainMetadata *DomainMetadata) {
-	u.DomainMetadata = domainMetadata
-	u.require(updateCustomDomainRequestContentFieldDomainMetadata)
-}
-
-// SetRelyingPartyIdentifier sets the RelyingPartyIdentifier field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCustomDomainRequestContent) SetRelyingPartyIdentifier(relyingPartyIdentifier *string) {
-	u.RelyingPartyIdentifier = relyingPartyIdentifier
-	u.require(updateCustomDomainRequestContentFieldRelyingPartyIdentifier)
-}
-
-func (u *UpdateCustomDomainRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateCustomDomainRequestContent
+func (u *UpdateRiskAssessmentsSettingsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateRiskAssessmentsSettingsRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateCustomDomainRequestContent(body)
+	*u = UpdateRiskAssessmentsSettingsRequestContent(body)
 	return nil
 }
 
-func (u *UpdateCustomDomainRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateCustomDomainRequestContent
+func (u *UpdateRiskAssessmentsSettingsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateRiskAssessmentsSettingsRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -14638,30 +14923,25 @@ func (p *PatchAgentRequestParameters) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateBrandingThemeRequestContentFieldBorders        = big.NewInt(1 << 0)
-	updateBrandingThemeRequestContentFieldColors         = big.NewInt(1 << 1)
-	updateBrandingThemeRequestContentFieldDisplayName    = big.NewInt(1 << 2)
-	updateBrandingThemeRequestContentFieldFonts          = big.NewInt(1 << 3)
-	updateBrandingThemeRequestContentFieldIdentifiers    = big.NewInt(1 << 4)
-	updateBrandingThemeRequestContentFieldPageBackground = big.NewInt(1 << 5)
-	updateBrandingThemeRequestContentFieldWidget         = big.NewInt(1 << 6)
+	updateMetricStreamRequestContentFieldName          = big.NewInt(1 << 0)
+	updateMetricStreamRequestContentFieldSubscriptions = big.NewInt(1 << 1)
+	updateMetricStreamRequestContentFieldStatus        = big.NewInt(1 << 2)
+	updateMetricStreamRequestContentFieldDestination   = big.NewInt(1 << 3)
 )
 
-type UpdateBrandingThemeRequestContent struct {
-	Borders *BrandingThemeBorders `json:"borders" url:"-"`
-	Colors  *BrandingThemeColors  `json:"colors" url:"-"`
-	// Display Name
-	DisplayName    *string                      `json:"displayName,omitempty" url:"-"`
-	Fonts          *BrandingThemeFonts          `json:"fonts" url:"-"`
-	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"-"`
-	PageBackground *BrandingThemePageBackground `json:"page_background" url:"-"`
-	Widget         *BrandingThemeWidget         `json:"widget" url:"-"`
+type UpdateMetricStreamRequestContent struct {
+	// Name of the metric stream.
+	Name *string `json:"name,omitempty" url:"-"`
+	// List of metric types subscribed to in this stream.
+	Subscriptions []*MetricTypes                `json:"subscriptions,omitempty" url:"-"`
+	Status        *MetricStreamStatusEnum       `json:"status,omitempty" url:"-"`
+	Destination   *MetricStreamDestinationPatch `json:"destination,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateBrandingThemeRequestContent) require(field *big.Int) {
+func (u *UpdateMetricStreamRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -14670,67 +14950,201 @@ func (u *UpdateBrandingThemeRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetBorders sets the Borders field and marks it as non-optional;
+// SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetBorders(borders *BrandingThemeBorders) {
-	u.Borders = borders
-	u.require(updateBrandingThemeRequestContentFieldBorders)
+func (u *UpdateMetricStreamRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateMetricStreamRequestContentFieldName)
 }
 
-// SetColors sets the Colors field and marks it as non-optional;
+// SetSubscriptions sets the Subscriptions field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetColors(colors *BrandingThemeColors) {
-	u.Colors = colors
-	u.require(updateBrandingThemeRequestContentFieldColors)
+func (u *UpdateMetricStreamRequestContent) SetSubscriptions(subscriptions []*MetricTypes) {
+	u.Subscriptions = subscriptions
+	u.require(updateMetricStreamRequestContentFieldSubscriptions)
 }
 
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetDisplayName(displayName *string) {
-	u.DisplayName = displayName
-	u.require(updateBrandingThemeRequestContentFieldDisplayName)
+func (u *UpdateMetricStreamRequestContent) SetStatus(status *MetricStreamStatusEnum) {
+	u.Status = status
+	u.require(updateMetricStreamRequestContentFieldStatus)
 }
 
-// SetFonts sets the Fonts field and marks it as non-optional;
+// SetDestination sets the Destination field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetFonts(fonts *BrandingThemeFonts) {
-	u.Fonts = fonts
-	u.require(updateBrandingThemeRequestContentFieldFonts)
+func (u *UpdateMetricStreamRequestContent) SetDestination(destination *MetricStreamDestinationPatch) {
+	u.Destination = destination
+	u.require(updateMetricStreamRequestContentFieldDestination)
 }
 
-// SetIdentifiers sets the Identifiers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetIdentifiers(identifiers *BrandingThemeIdentifiers) {
-	u.Identifiers = identifiers
-	u.require(updateBrandingThemeRequestContentFieldIdentifiers)
-}
-
-// SetPageBackground sets the PageBackground field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetPageBackground(pageBackground *BrandingThemePageBackground) {
-	u.PageBackground = pageBackground
-	u.require(updateBrandingThemeRequestContentFieldPageBackground)
-}
-
-// SetWidget sets the Widget field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeRequestContent) SetWidget(widget *BrandingThemeWidget) {
-	u.Widget = widget
-	u.require(updateBrandingThemeRequestContentFieldWidget)
-}
-
-func (u *UpdateBrandingThemeRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateBrandingThemeRequestContent
+func (u *UpdateMetricStreamRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateMetricStreamRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateBrandingThemeRequestContent(body)
+	*u = UpdateMetricStreamRequestContent(body)
 	return nil
 }
 
-func (u *UpdateBrandingThemeRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateBrandingThemeRequestContent
+func (u *UpdateMetricStreamRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateMetricStreamRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateLogStreamRequestContentFieldName       = big.NewInt(1 << 0)
+	updateLogStreamRequestContentFieldStatus     = big.NewInt(1 << 1)
+	updateLogStreamRequestContentFieldIsPriority = big.NewInt(1 << 2)
+	updateLogStreamRequestContentFieldFilters    = big.NewInt(1 << 3)
+	updateLogStreamRequestContentFieldPiiConfig  = big.NewInt(1 << 4)
+	updateLogStreamRequestContentFieldSink       = big.NewInt(1 << 5)
+)
+
+type UpdateLogStreamRequestContent struct {
+	// log stream name
+	Name   *string              `json:"name,omitempty" url:"-"`
+	Status *LogStreamStatusEnum `json:"status,omitempty" url:"-"`
+	// True for priority log streams, false for non-priority
+	IsPriority *bool `json:"isPriority,omitempty" url:"-"`
+	// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered.
+	Filters   []*LogStreamFilter  `json:"filters,omitempty" url:"-"`
+	PiiConfig *LogStreamPiiConfig `json:"pii_config,omitempty" url:"-"`
+	Sink      *LogStreamSinkPatch `json:"sink,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateLogStreamRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateLogStreamRequestContentFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetStatus(status *LogStreamStatusEnum) {
+	u.Status = status
+	u.require(updateLogStreamRequestContentFieldStatus)
+}
+
+// SetIsPriority sets the IsPriority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetIsPriority(isPriority *bool) {
+	u.IsPriority = isPriority
+	u.require(updateLogStreamRequestContentFieldIsPriority)
+}
+
+// SetFilters sets the Filters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetFilters(filters []*LogStreamFilter) {
+	u.Filters = filters
+	u.require(updateLogStreamRequestContentFieldFilters)
+}
+
+// SetPiiConfig sets the PiiConfig field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetPiiConfig(piiConfig *LogStreamPiiConfig) {
+	u.PiiConfig = piiConfig
+	u.require(updateLogStreamRequestContentFieldPiiConfig)
+}
+
+// SetSink sets the Sink field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLogStreamRequestContent) SetSink(sink *LogStreamSinkPatch) {
+	u.Sink = sink
+	u.require(updateLogStreamRequestContentFieldSink)
+}
+
+func (u *UpdateLogStreamRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateLogStreamRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateLogStreamRequestContent(body)
+	return nil
+}
+
+func (u *UpdateLogStreamRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateLogStreamRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateRoleRequestContentFieldName        = big.NewInt(1 << 0)
+	updateRoleRequestContentFieldDescription = big.NewInt(1 << 1)
+)
+
+type UpdateRoleRequestContent struct {
+	// Name of this role.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Description of this role.
+	Description *string `json:"description,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateRoleRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRoleRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateRoleRequestContentFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRoleRequestContent) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateRoleRequestContentFieldDescription)
+}
+
+func (u *UpdateRoleRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateRoleRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateRoleRequestContent(body)
+	return nil
+}
+
+func (u *UpdateRoleRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateRoleRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -14789,6 +15203,220 @@ func (u *UpdatePhoneTemplateRequestContent) UnmarshalJSON(data []byte) error {
 
 func (u *UpdatePhoneTemplateRequestContent) MarshalJSON() ([]byte, error) {
 	type embed UpdatePhoneTemplateRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateEmailTemplateRequestContentFieldTemplate               = big.NewInt(1 << 0)
+	updateEmailTemplateRequestContentFieldBody                   = big.NewInt(1 << 1)
+	updateEmailTemplateRequestContentFieldFrom                   = big.NewInt(1 << 2)
+	updateEmailTemplateRequestContentFieldResultURL              = big.NewInt(1 << 3)
+	updateEmailTemplateRequestContentFieldSubject                = big.NewInt(1 << 4)
+	updateEmailTemplateRequestContentFieldSyntax                 = big.NewInt(1 << 5)
+	updateEmailTemplateRequestContentFieldURLLifetimeInSeconds   = big.NewInt(1 << 6)
+	updateEmailTemplateRequestContentFieldIncludeEmailInRedirect = big.NewInt(1 << 7)
+	updateEmailTemplateRequestContentFieldEnabled                = big.NewInt(1 << 8)
+)
+
+type UpdateEmailTemplateRequestContent struct {
+	Template *EmailTemplateNameEnum `json:"template,omitempty" url:"-"`
+	// Body of the email template.
+	Body *string `json:"body,omitempty" url:"-"`
+	// Senders `from` email address.
+	From *string `json:"from,omitempty" url:"-"`
+	// URL to redirect the user to after a successful action.
+	ResultURL *string `json:"resultUrl,omitempty" url:"-"`
+	// Subject line of the email.
+	Subject *string `json:"subject,omitempty" url:"-"`
+	// Syntax of the template body.
+	Syntax *string `json:"syntax,omitempty" url:"-"`
+	// Lifetime in seconds that the link within the email will be valid for.
+	URLLifetimeInSeconds *float64 `json:"urlLifetimeInSeconds,omitempty" url:"-"`
+	// Whether the `reset_email` and `verify_email` templates should include the user's email address as the `email` parameter in the returnUrl (true) or whether no email address should be included in the redirect (false). Defaults to true.
+	IncludeEmailInRedirect *bool `json:"includeEmailInRedirect,omitempty" url:"-"`
+	// Whether the template is enabled (true) or disabled (false).
+	Enabled *bool `json:"enabled,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateEmailTemplateRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetTemplate sets the Template field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetTemplate(template *EmailTemplateNameEnum) {
+	u.Template = template
+	u.require(updateEmailTemplateRequestContentFieldTemplate)
+}
+
+// SetBody sets the Body field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetBody(body *string) {
+	u.Body = body
+	u.require(updateEmailTemplateRequestContentFieldBody)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetFrom(from *string) {
+	u.From = from
+	u.require(updateEmailTemplateRequestContentFieldFrom)
+}
+
+// SetResultURL sets the ResultURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetResultURL(resultURL *string) {
+	u.ResultURL = resultURL
+	u.require(updateEmailTemplateRequestContentFieldResultURL)
+}
+
+// SetSubject sets the Subject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetSubject(subject *string) {
+	u.Subject = subject
+	u.require(updateEmailTemplateRequestContentFieldSubject)
+}
+
+// SetSyntax sets the Syntax field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetSyntax(syntax *string) {
+	u.Syntax = syntax
+	u.require(updateEmailTemplateRequestContentFieldSyntax)
+}
+
+// SetURLLifetimeInSeconds sets the URLLifetimeInSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetURLLifetimeInSeconds(urlLifetimeInSeconds *float64) {
+	u.URLLifetimeInSeconds = urlLifetimeInSeconds
+	u.require(updateEmailTemplateRequestContentFieldURLLifetimeInSeconds)
+}
+
+// SetIncludeEmailInRedirect sets the IncludeEmailInRedirect field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetIncludeEmailInRedirect(includeEmailInRedirect *bool) {
+	u.IncludeEmailInRedirect = includeEmailInRedirect
+	u.require(updateEmailTemplateRequestContentFieldIncludeEmailInRedirect)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailTemplateRequestContent) SetEnabled(enabled *bool) {
+	u.Enabled = enabled
+	u.require(updateEmailTemplateRequestContentFieldEnabled)
+}
+
+func (u *UpdateEmailTemplateRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateEmailTemplateRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateEmailTemplateRequestContent(body)
+	return nil
+}
+
+func (u *UpdateEmailTemplateRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateEmailTemplateRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateEmailProviderRequestContentFieldName               = big.NewInt(1 << 0)
+	updateEmailProviderRequestContentFieldEnabled            = big.NewInt(1 << 1)
+	updateEmailProviderRequestContentFieldDefaultFromAddress = big.NewInt(1 << 2)
+	updateEmailProviderRequestContentFieldCredentials        = big.NewInt(1 << 3)
+	updateEmailProviderRequestContentFieldSettings           = big.NewInt(1 << 4)
+)
+
+type UpdateEmailProviderRequestContent struct {
+	Name *EmailProviderNameEnum `json:"name,omitempty" url:"-"`
+	// Whether the provider is enabled (true) or disabled (false).
+	Enabled *bool `json:"enabled,omitempty" url:"-"`
+	// Email address to use as "from" when no other address specified.
+	DefaultFromAddress *string                                                `json:"default_from_address,omitempty" url:"-"`
+	Credentials        *EmailProviderCredentialsSchema                        `json:"credentials,omitempty" url:"-"`
+	Settings           *EmailSpecificProviderSettingsWithAdditionalProperties `json:"settings,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateEmailProviderRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailProviderRequestContent) SetName(name *EmailProviderNameEnum) {
+	u.Name = name
+	u.require(updateEmailProviderRequestContentFieldName)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailProviderRequestContent) SetEnabled(enabled *bool) {
+	u.Enabled = enabled
+	u.require(updateEmailProviderRequestContentFieldEnabled)
+}
+
+// SetDefaultFromAddress sets the DefaultFromAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailProviderRequestContent) SetDefaultFromAddress(defaultFromAddress *string) {
+	u.DefaultFromAddress = defaultFromAddress
+	u.require(updateEmailProviderRequestContentFieldDefaultFromAddress)
+}
+
+// SetCredentials sets the Credentials field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailProviderRequestContent) SetCredentials(credentials *EmailProviderCredentialsSchema) {
+	u.Credentials = credentials
+	u.require(updateEmailProviderRequestContentFieldCredentials)
+}
+
+// SetSettings sets the Settings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEmailProviderRequestContent) SetSettings(settings *EmailSpecificProviderSettingsWithAdditionalProperties) {
+	u.Settings = settings
+	u.require(updateEmailProviderRequestContentFieldSettings)
+}
+
+func (u *UpdateEmailProviderRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateEmailProviderRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateEmailProviderRequestContent(body)
+	return nil
+}
+
+func (u *UpdateEmailProviderRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateEmailProviderRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -14876,26 +15504,25 @@ func (u *UpdateEventStreamRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateHookRequestContentFieldName         = big.NewInt(1 << 0)
-	updateHookRequestContentFieldScript       = big.NewInt(1 << 1)
-	updateHookRequestContentFieldEnabled      = big.NewInt(1 << 2)
-	updateHookRequestContentFieldDependencies = big.NewInt(1 << 3)
+	updateCustomDomainRequestContentFieldTLSPolicy              = big.NewInt(1 << 0)
+	updateCustomDomainRequestContentFieldCustomClientIPHeader   = big.NewInt(1 << 1)
+	updateCustomDomainRequestContentFieldDomainMetadata         = big.NewInt(1 << 2)
+	updateCustomDomainRequestContentFieldRelyingPartyIdentifier = big.NewInt(1 << 3)
 )
 
-type UpdateHookRequestContent struct {
-	// Name of this hook.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Code to be executed when this hook runs.
-	Script *string `json:"script,omitempty" url:"-"`
-	// Whether this hook will be executed (true) or ignored (false).
-	Enabled      *bool             `json:"enabled,omitempty" url:"-"`
-	Dependencies *HookDependencies `json:"dependencies,omitempty" url:"-"`
+type UpdateCustomDomainRequestContent struct {
+	// recommended includes TLS 1.2
+	TLSPolicy            *CustomDomainTLSPolicyEnum        `json:"tls_policy,omitempty" url:"-"`
+	CustomClientIPHeader *CustomDomainCustomClientIPHeader `json:"custom_client_ip_header,omitempty" url:"-"`
+	DomainMetadata       *DomainMetadata                   `json:"domain_metadata,omitempty" url:"-"`
+	// Relying Party ID (rpId) to be used for Passkeys on this custom domain. Set to null to remove the rpId and fall back to using the full domain.
+	RelyingPartyIdentifier *string `json:"relying_party_identifier,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateHookRequestContent) require(field *big.Int) {
+func (u *UpdateCustomDomainRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -14904,193 +15531,46 @@ func (u *UpdateHookRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetTLSPolicy sets the TLSPolicy field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateHookRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateHookRequestContentFieldName)
+func (u *UpdateCustomDomainRequestContent) SetTLSPolicy(tlsPolicy *CustomDomainTLSPolicyEnum) {
+	u.TLSPolicy = tlsPolicy
+	u.require(updateCustomDomainRequestContentFieldTLSPolicy)
 }
 
-// SetScript sets the Script field and marks it as non-optional;
+// SetCustomClientIPHeader sets the CustomClientIPHeader field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateHookRequestContent) SetScript(script *string) {
-	u.Script = script
-	u.require(updateHookRequestContentFieldScript)
+func (u *UpdateCustomDomainRequestContent) SetCustomClientIPHeader(customClientIPHeader *CustomDomainCustomClientIPHeader) {
+	u.CustomClientIPHeader = customClientIPHeader
+	u.require(updateCustomDomainRequestContentFieldCustomClientIPHeader)
 }
 
-// SetEnabled sets the Enabled field and marks it as non-optional;
+// SetDomainMetadata sets the DomainMetadata field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateHookRequestContent) SetEnabled(enabled *bool) {
-	u.Enabled = enabled
-	u.require(updateHookRequestContentFieldEnabled)
+func (u *UpdateCustomDomainRequestContent) SetDomainMetadata(domainMetadata *DomainMetadata) {
+	u.DomainMetadata = domainMetadata
+	u.require(updateCustomDomainRequestContentFieldDomainMetadata)
 }
 
-// SetDependencies sets the Dependencies field and marks it as non-optional;
+// SetRelyingPartyIdentifier sets the RelyingPartyIdentifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateHookRequestContent) SetDependencies(dependencies *HookDependencies) {
-	u.Dependencies = dependencies
-	u.require(updateHookRequestContentFieldDependencies)
+func (u *UpdateCustomDomainRequestContent) SetRelyingPartyIdentifier(relyingPartyIdentifier *string) {
+	u.RelyingPartyIdentifier = relyingPartyIdentifier
+	u.require(updateCustomDomainRequestContentFieldRelyingPartyIdentifier)
 }
 
-func (u *UpdateHookRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateHookRequestContent
+func (u *UpdateCustomDomainRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateCustomDomainRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateHookRequestContent(body)
+	*u = UpdateCustomDomainRequestContent(body)
 	return nil
 }
 
-func (u *UpdateHookRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateHookRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateRoleRequestContentFieldName        = big.NewInt(1 << 0)
-	updateRoleRequestContentFieldDescription = big.NewInt(1 << 1)
-)
-
-type UpdateRoleRequestContent struct {
-	// Name of this role.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Description of this role.
-	Description *string `json:"description,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateRoleRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateRoleRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateRoleRequestContentFieldName)
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateRoleRequestContent) SetDescription(description *string) {
-	u.Description = description
-	u.require(updateRoleRequestContentFieldDescription)
-}
-
-func (u *UpdateRoleRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateRoleRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateRoleRequestContent(body)
-	return nil
-}
-
-func (u *UpdateRoleRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateRoleRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateClientGrantRequestContentFieldScope                     = big.NewInt(1 << 0)
-	updateClientGrantRequestContentFieldOrganizationUsage         = big.NewInt(1 << 1)
-	updateClientGrantRequestContentFieldAllowAnyOrganization      = big.NewInt(1 << 2)
-	updateClientGrantRequestContentFieldAuthorizationDetailsTypes = big.NewInt(1 << 3)
-	updateClientGrantRequestContentFieldAllowAllScopes            = big.NewInt(1 << 4)
-)
-
-type UpdateClientGrantRequestContent struct {
-	// Scopes allowed for this client grant.
-	Scope             []string                                  `json:"scope,omitempty" url:"-"`
-	OrganizationUsage *ClientGrantOrganizationNullableUsageEnum `json:"organization_usage,omitempty" url:"-"`
-	// Controls allowing any organization to be used with this grant
-	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"-"`
-	// Types of authorization_details allowed for this client grant.
-	AuthorizationDetailsTypes []string `json:"authorization_details_types,omitempty" url:"-"`
-	// If enabled, all scopes configured on the resource server are allowed for this grant.
-	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateClientGrantRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetScope sets the Scope field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientGrantRequestContent) SetScope(scope []string) {
-	u.Scope = scope
-	u.require(updateClientGrantRequestContentFieldScope)
-}
-
-// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientGrantRequestContent) SetOrganizationUsage(organizationUsage *ClientGrantOrganizationNullableUsageEnum) {
-	u.OrganizationUsage = organizationUsage
-	u.require(updateClientGrantRequestContentFieldOrganizationUsage)
-}
-
-// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientGrantRequestContent) SetAllowAnyOrganization(allowAnyOrganization *bool) {
-	u.AllowAnyOrganization = allowAnyOrganization
-	u.require(updateClientGrantRequestContentFieldAllowAnyOrganization)
-}
-
-// SetAuthorizationDetailsTypes sets the AuthorizationDetailsTypes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientGrantRequestContent) SetAuthorizationDetailsTypes(authorizationDetailsTypes []string) {
-	u.AuthorizationDetailsTypes = authorizationDetailsTypes
-	u.require(updateClientGrantRequestContentFieldAuthorizationDetailsTypes)
-}
-
-// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientGrantRequestContent) SetAllowAllScopes(allowAllScopes *bool) {
-	u.AllowAllScopes = allowAllScopes
-	u.require(updateClientGrantRequestContentFieldAllowAllScopes)
-}
-
-func (u *UpdateClientGrantRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateClientGrantRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateClientGrantRequestContent(body)
-	return nil
-}
-
-func (u *UpdateClientGrantRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateClientGrantRequestContent
+func (u *UpdateCustomDomainRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateCustomDomainRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -15256,134 +15736,6 @@ func (u *UpdateRuleRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateEmailTemplateRequestContentFieldTemplate               = big.NewInt(1 << 0)
-	updateEmailTemplateRequestContentFieldBody                   = big.NewInt(1 << 1)
-	updateEmailTemplateRequestContentFieldFrom                   = big.NewInt(1 << 2)
-	updateEmailTemplateRequestContentFieldResultURL              = big.NewInt(1 << 3)
-	updateEmailTemplateRequestContentFieldSubject                = big.NewInt(1 << 4)
-	updateEmailTemplateRequestContentFieldSyntax                 = big.NewInt(1 << 5)
-	updateEmailTemplateRequestContentFieldURLLifetimeInSeconds   = big.NewInt(1 << 6)
-	updateEmailTemplateRequestContentFieldIncludeEmailInRedirect = big.NewInt(1 << 7)
-	updateEmailTemplateRequestContentFieldEnabled                = big.NewInt(1 << 8)
-)
-
-type UpdateEmailTemplateRequestContent struct {
-	Template *EmailTemplateNameEnum `json:"template,omitempty" url:"-"`
-	// Body of the email template.
-	Body *string `json:"body,omitempty" url:"-"`
-	// Senders `from` email address.
-	From *string `json:"from,omitempty" url:"-"`
-	// URL to redirect the user to after a successful action.
-	ResultURL *string `json:"resultUrl,omitempty" url:"-"`
-	// Subject line of the email.
-	Subject *string `json:"subject,omitempty" url:"-"`
-	// Syntax of the template body.
-	Syntax *string `json:"syntax,omitempty" url:"-"`
-	// Lifetime in seconds that the link within the email will be valid for.
-	URLLifetimeInSeconds *float64 `json:"urlLifetimeInSeconds,omitempty" url:"-"`
-	// Whether the `reset_email` and `verify_email` templates should include the user's email address as the `email` parameter in the returnUrl (true) or whether no email address should be included in the redirect (false). Defaults to true.
-	IncludeEmailInRedirect *bool `json:"includeEmailInRedirect,omitempty" url:"-"`
-	// Whether the template is enabled (true) or disabled (false).
-	Enabled *bool `json:"enabled,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateEmailTemplateRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetTemplate sets the Template field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetTemplate(template *EmailTemplateNameEnum) {
-	u.Template = template
-	u.require(updateEmailTemplateRequestContentFieldTemplate)
-}
-
-// SetBody sets the Body field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetBody(body *string) {
-	u.Body = body
-	u.require(updateEmailTemplateRequestContentFieldBody)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetFrom(from *string) {
-	u.From = from
-	u.require(updateEmailTemplateRequestContentFieldFrom)
-}
-
-// SetResultURL sets the ResultURL field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetResultURL(resultURL *string) {
-	u.ResultURL = resultURL
-	u.require(updateEmailTemplateRequestContentFieldResultURL)
-}
-
-// SetSubject sets the Subject field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetSubject(subject *string) {
-	u.Subject = subject
-	u.require(updateEmailTemplateRequestContentFieldSubject)
-}
-
-// SetSyntax sets the Syntax field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetSyntax(syntax *string) {
-	u.Syntax = syntax
-	u.require(updateEmailTemplateRequestContentFieldSyntax)
-}
-
-// SetURLLifetimeInSeconds sets the URLLifetimeInSeconds field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetURLLifetimeInSeconds(urlLifetimeInSeconds *float64) {
-	u.URLLifetimeInSeconds = urlLifetimeInSeconds
-	u.require(updateEmailTemplateRequestContentFieldURLLifetimeInSeconds)
-}
-
-// SetIncludeEmailInRedirect sets the IncludeEmailInRedirect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetIncludeEmailInRedirect(includeEmailInRedirect *bool) {
-	u.IncludeEmailInRedirect = includeEmailInRedirect
-	u.require(updateEmailTemplateRequestContentFieldIncludeEmailInRedirect)
-}
-
-// SetEnabled sets the Enabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailTemplateRequestContent) SetEnabled(enabled *bool) {
-	u.Enabled = enabled
-	u.require(updateEmailTemplateRequestContentFieldEnabled)
-}
-
-func (u *UpdateEmailTemplateRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateEmailTemplateRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateEmailTemplateRequestContent(body)
-	return nil
-}
-
-func (u *UpdateEmailTemplateRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateEmailTemplateRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	updateRiskAssessmentsSettingsNewDeviceRequestContentFieldRememberFor = big.NewInt(1 << 0)
 )
 
@@ -15433,18 +15785,26 @@ func (u *UpdateRiskAssessmentsSettingsNewDeviceRequestContent) MarshalJSON() ([]
 }
 
 var (
-	updateRiskAssessmentsSettingsRequestContentFieldEnabled = big.NewInt(1 << 0)
+	updateHookRequestContentFieldName         = big.NewInt(1 << 0)
+	updateHookRequestContentFieldScript       = big.NewInt(1 << 1)
+	updateHookRequestContentFieldEnabled      = big.NewInt(1 << 2)
+	updateHookRequestContentFieldDependencies = big.NewInt(1 << 3)
 )
 
-type UpdateRiskAssessmentsSettingsRequestContent struct {
-	// Whether or not risk assessment is enabled.
-	Enabled bool `json:"enabled" url:"-"`
+type UpdateHookRequestContent struct {
+	// Name of this hook.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Code to be executed when this hook runs.
+	Script *string `json:"script,omitempty" url:"-"`
+	// Whether this hook will be executed (true) or ignored (false).
+	Enabled      *bool             `json:"enabled,omitempty" url:"-"`
+	Dependencies *HookDependencies `json:"dependencies,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateRiskAssessmentsSettingsRequestContent) require(field *big.Int) {
+func (u *UpdateHookRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -15453,25 +15813,686 @@ func (u *UpdateRiskAssessmentsSettingsRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetEnabled sets the Enabled field and marks it as non-optional;
+// SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateRiskAssessmentsSettingsRequestContent) SetEnabled(enabled bool) {
-	u.Enabled = enabled
-	u.require(updateRiskAssessmentsSettingsRequestContentFieldEnabled)
+func (u *UpdateHookRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateHookRequestContentFieldName)
 }
 
-func (u *UpdateRiskAssessmentsSettingsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateRiskAssessmentsSettingsRequestContent
+// SetScript sets the Script field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHookRequestContent) SetScript(script *string) {
+	u.Script = script
+	u.require(updateHookRequestContentFieldScript)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHookRequestContent) SetEnabled(enabled *bool) {
+	u.Enabled = enabled
+	u.require(updateHookRequestContentFieldEnabled)
+}
+
+// SetDependencies sets the Dependencies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateHookRequestContent) SetDependencies(dependencies *HookDependencies) {
+	u.Dependencies = dependencies
+	u.require(updateHookRequestContentFieldDependencies)
+}
+
+func (u *UpdateHookRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateHookRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateRiskAssessmentsSettingsRequestContent(body)
+	*u = UpdateHookRequestContent(body)
 	return nil
 }
 
-func (u *UpdateRiskAssessmentsSettingsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateRiskAssessmentsSettingsRequestContent
+func (u *UpdateHookRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateHookRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateClientRequestContentFieldName                                           = big.NewInt(1 << 0)
+	updateClientRequestContentFieldDescription                                    = big.NewInt(1 << 1)
+	updateClientRequestContentFieldClientSecret                                   = big.NewInt(1 << 2)
+	updateClientRequestContentFieldLogoURI                                        = big.NewInt(1 << 3)
+	updateClientRequestContentFieldCallbacks                                      = big.NewInt(1 << 4)
+	updateClientRequestContentFieldOidcLogout                                     = big.NewInt(1 << 5)
+	updateClientRequestContentFieldOidcBackchannelLogout                          = big.NewInt(1 << 6)
+	updateClientRequestContentFieldSessionTransfer                                = big.NewInt(1 << 7)
+	updateClientRequestContentFieldAllowedOrigins                                 = big.NewInt(1 << 8)
+	updateClientRequestContentFieldWebOrigins                                     = big.NewInt(1 << 9)
+	updateClientRequestContentFieldGrantTypes                                     = big.NewInt(1 << 10)
+	updateClientRequestContentFieldClientAliases                                  = big.NewInt(1 << 11)
+	updateClientRequestContentFieldAllowedClients                                 = big.NewInt(1 << 12)
+	updateClientRequestContentFieldAllowedLogoutURLs                              = big.NewInt(1 << 13)
+	updateClientRequestContentFieldJwtConfiguration                               = big.NewInt(1 << 14)
+	updateClientRequestContentFieldEncryptionKey                                  = big.NewInt(1 << 15)
+	updateClientRequestContentFieldSSO                                            = big.NewInt(1 << 16)
+	updateClientRequestContentFieldCrossOriginAuthentication                      = big.NewInt(1 << 17)
+	updateClientRequestContentFieldCrossOriginLoc                                 = big.NewInt(1 << 18)
+	updateClientRequestContentFieldSSODisabled                                    = big.NewInt(1 << 19)
+	updateClientRequestContentFieldCustomLoginPageOn                              = big.NewInt(1 << 20)
+	updateClientRequestContentFieldTokenEndpointAuthMethod                        = big.NewInt(1 << 21)
+	updateClientRequestContentFieldIsTokenEndpointIPHeaderTrusted                 = big.NewInt(1 << 22)
+	updateClientRequestContentFieldAppType                                        = big.NewInt(1 << 23)
+	updateClientRequestContentFieldIsFirstParty                                   = big.NewInt(1 << 24)
+	updateClientRequestContentFieldOidcConformant                                 = big.NewInt(1 << 25)
+	updateClientRequestContentFieldCustomLoginPage                                = big.NewInt(1 << 26)
+	updateClientRequestContentFieldCustomLoginPagePreview                         = big.NewInt(1 << 27)
+	updateClientRequestContentFieldTokenQuota                                     = big.NewInt(1 << 28)
+	updateClientRequestContentFieldIdentityAssertionAuthorizationGrant            = big.NewInt(1 << 29)
+	updateClientRequestContentFieldAnonymousSessions                              = big.NewInt(1 << 30)
+	updateClientRequestContentFieldEnforceAnonSessionTransferNetworkBinding       = big.NewInt(1 << 31)
+	updateClientRequestContentFieldFormTemplate                                   = big.NewInt(1 << 32)
+	updateClientRequestContentFieldAddons                                         = big.NewInt(1 << 33)
+	updateClientRequestContentFieldClientMetadata                                 = big.NewInt(1 << 34)
+	updateClientRequestContentFieldMobile                                         = big.NewInt(1 << 35)
+	updateClientRequestContentFieldInitiateLoginURI                               = big.NewInt(1 << 36)
+	updateClientRequestContentFieldNativeSocialLogin                              = big.NewInt(1 << 37)
+	updateClientRequestContentFieldFedcmLogin                                     = big.NewInt(1 << 38)
+	updateClientRequestContentFieldRefreshToken                                   = big.NewInt(1 << 39)
+	updateClientRequestContentFieldDefaultOrganization                            = big.NewInt(1 << 40)
+	updateClientRequestContentFieldOrganizationUsage                              = big.NewInt(1 << 41)
+	updateClientRequestContentFieldOrganizationRequireBehavior                    = big.NewInt(1 << 42)
+	updateClientRequestContentFieldOrganizationDiscoveryMethods                   = big.NewInt(1 << 43)
+	updateClientRequestContentFieldClientAuthenticationMethods                    = big.NewInt(1 << 44)
+	updateClientRequestContentFieldRequirePushedAuthorizationRequests             = big.NewInt(1 << 45)
+	updateClientRequestContentFieldRequireProofOfPossession                       = big.NewInt(1 << 46)
+	updateClientRequestContentFieldAllowPersonalAgentBrowserJoin                  = big.NewInt(1 << 47)
+	updateClientRequestContentFieldSignedRequestObject                            = big.NewInt(1 << 48)
+	updateClientRequestContentFieldTokenVaultPrivilegedAccess                     = big.NewInt(1 << 49)
+	updateClientRequestContentFieldComplianceLevel                                = big.NewInt(1 << 50)
+	updateClientRequestContentFieldSkipNonVerifiableCallbackURIConfirmationPrompt = big.NewInt(1 << 51)
+	updateClientRequestContentFieldTokenExchange                                  = big.NewInt(1 << 52)
+	updateClientRequestContentFieldParRequestExpiry                               = big.NewInt(1 << 53)
+	updateClientRequestContentFieldExpressConfiguration                           = big.NewInt(1 << 54)
+	updateClientRequestContentFieldB2BIntegrationConfiguration                    = big.NewInt(1 << 55)
+	updateClientRequestContentFieldMyOrganizationConfiguration                    = big.NewInt(1 << 56)
+	updateClientRequestContentFieldGoogleAccountLinking                           = big.NewInt(1 << 57)
+	updateClientRequestContentFieldAsyncApprovalNotificationChannels              = big.NewInt(1 << 58)
+	updateClientRequestContentFieldThirdPartySecurityMode                         = big.NewInt(1 << 59)
+	updateClientRequestContentFieldRedirectionPolicy                              = big.NewInt(1 << 60)
+	updateClientRequestContentFieldAgentID                                        = big.NewInt(1 << 61)
+	updateClientRequestContentFieldOidcSupport                                    = big.NewInt(1 << 62)
+)
+
+type UpdateClientRequestContent struct {
+	// The name of the client. Must contain at least one character. Does not allow '<' or '>'.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Free text description of the purpose of the Client. (Max character length: <code>140</code>)
+	Description *string `json:"description,omitempty" url:"-"`
+	// The secret used to sign tokens for the client
+	ClientSecret *string `json:"client_secret,omitempty" url:"-"`
+	// The URL of the client logo (recommended size: 150x150)
+	LogoURI *string `json:"logo_uri,omitempty" url:"-"`
+	// A set of URLs that are valid to call back from Auth0 when authenticating users
+	Callbacks  []string                             `json:"callbacks,omitempty" url:"-"`
+	OidcLogout *ClientOidcBackchannelLogoutSettings `json:"oidc_logout,omitempty" url:"-"`
+	// Configuration for OIDC backchannel logout (deprecated, in favor of oidc_logout)
+	OidcBackchannelLogout *ClientOidcBackchannelLogoutSettings `json:"oidc_backchannel_logout,omitempty" url:"-"`
+	SessionTransfer       *ClientSessionTransferConfiguration  `json:"session_transfer,omitempty" url:"-"`
+	// A set of URLs that represents valid origins for CORS
+	AllowedOrigins []string `json:"allowed_origins,omitempty" url:"-"`
+	// A set of URLs that represents valid web origins for use with web message response mode
+	WebOrigins []string `json:"web_origins,omitempty" url:"-"`
+	// A set of grant types that the client is authorized to use. Can include `authorization_code`, `implicit`, `refresh_token`, `client_credentials`, `password`, `http://auth0.com/oauth/grant-type/password-realm`, `http://auth0.com/oauth/grant-type/mfa-oob`, `http://auth0.com/oauth/grant-type/mfa-otp`, `http://auth0.com/oauth/grant-type/mfa-recovery-code`, `urn:openid:params:grant-type:ciba`, `urn:ietf:params:oauth:grant-type:device_code`, and `urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token`.
+	GrantTypes []string `json:"grant_types,omitempty" url:"-"`
+	// List of audiences for SAML protocol
+	ClientAliases []string `json:"client_aliases,omitempty" url:"-"`
+	// Ids of clients that will be allowed to perform delegation requests. Clients that will be allowed to make delegation request. By default, all your clients will be allowed. This field allows you to specify specific clients
+	AllowedClients []string `json:"allowed_clients,omitempty" url:"-"`
+	// URLs that are valid to redirect to after logout from Auth0
+	AllowedLogoutURLs []string `json:"allowed_logout_urls,omitempty" url:"-"`
+	// An object that holds settings related to how JWTs are created
+	JwtConfiguration *ClientJwtConfiguration `json:"jwt_configuration,omitempty" url:"-"`
+	// The client's encryption key
+	EncryptionKey *ClientEncryptionKey `json:"encryption_key,omitempty" url:"-"`
+	// <code>true</code> to use Auth0 instead of the IdP to do Single Sign On, <code>false</code> otherwise (default: <code>false</code>)
+	SSO *bool `json:"sso,omitempty" url:"-"`
+	// <code>true</code> if this client can be used to make cross-origin authentication requests, <code>false</code> otherwise if cross origin is disabled
+	CrossOriginAuthentication *bool `json:"cross_origin_authentication,omitempty" url:"-"`
+	// URL for the location in your site where the cross origin verification takes place for the cross-origin auth flow when performing Auth in your own domain instead of Auth0 hosted login page.
+	CrossOriginLoc *string `json:"cross_origin_loc,omitempty" url:"-"`
+	// <code>true</code> to disable Single Sign On, <code>false</code> otherwise (default: <code>false</code>)
+	SSODisabled *bool `json:"sso_disabled,omitempty" url:"-"`
+	// <code>true</code> if the custom login page is to be used, <code>false</code> otherwise.
+	CustomLoginPageOn       *bool                                    `json:"custom_login_page_on,omitempty" url:"-"`
+	TokenEndpointAuthMethod *ClientTokenEndpointAuthMethodOrNullEnum `json:"token_endpoint_auth_method,omitempty" url:"-"`
+	// If true, trust that the IP specified in the `auth0-forwarded-for` header is the end-user's IP for brute-force-protection on token endpoint.
+	IsTokenEndpointIPHeaderTrusted *bool              `json:"is_token_endpoint_ip_header_trusted,omitempty" url:"-"`
+	AppType                        *ClientAppTypeEnum `json:"app_type,omitempty" url:"-"`
+	// Whether this client a first party client or not
+	IsFirstParty *bool `json:"is_first_party,omitempty" url:"-"`
+	// Whether this client will conform to strict OIDC specifications
+	OidcConformant *bool `json:"oidc_conformant,omitempty" url:"-"`
+	// The content (HTML, CSS, JS) of the custom login page
+	CustomLoginPage                          *string                                           `json:"custom_login_page,omitempty" url:"-"`
+	CustomLoginPagePreview                   *string                                           `json:"custom_login_page_preview,omitempty" url:"-"`
+	TokenQuota                               *UpdateTokenQuota                                 `json:"token_quota,omitempty" url:"-"`
+	IdentityAssertionAuthorizationGrant      *UpdateIdentityAssertionAuthorizationGrant        `json:"identity_assertion_authorization_grant,omitempty" url:"-"`
+	AnonymousSessions                        *UpdateAnonymousSessions                          `json:"anonymous_sessions,omitempty" url:"-"`
+	EnforceAnonSessionTransferNetworkBinding *ClientAnonymousSessionTransferNetworkBindingEnum `json:"enforce_anon_session_transfer_network_binding,omitempty" url:"-"`
+	// Form template for WS-Federation protocol
+	FormTemplate   *string         `json:"form_template,omitempty" url:"-"`
+	Addons         *ClientAddons   `json:"addons,omitempty" url:"-"`
+	ClientMetadata *ClientMetadata `json:"client_metadata,omitempty" url:"-"`
+	// Configuration related to native mobile apps
+	Mobile *ClientMobile `json:"mobile,omitempty" url:"-"`
+	// Initiate login uri, must be https
+	InitiateLoginURI            *string                                     `json:"initiate_login_uri,omitempty" url:"-"`
+	NativeSocialLogin           *NativeSocialLoginPatch                     `json:"native_social_login,omitempty" url:"-"`
+	FedcmLogin                  *FedCmLoginPatch                            `json:"fedcm_login,omitempty" url:"-"`
+	RefreshToken                *ClientRefreshTokenConfiguration            `json:"refresh_token,omitempty" url:"-"`
+	DefaultOrganization         *ClientDefaultOrganization                  `json:"default_organization,omitempty" url:"-"`
+	OrganizationUsage           *ClientOrganizationUsagePatchEnum           `json:"organization_usage,omitempty" url:"-"`
+	OrganizationRequireBehavior *ClientOrganizationRequireBehaviorPatchEnum `json:"organization_require_behavior,omitempty" url:"-"`
+	// Defines the available methods for organization discovery during the `pre_login_prompt`. Users can discover their organization either by `email`, `organization_name` or both.
+	OrganizationDiscoveryMethods []ClientOrganizationDiscoveryEnum `json:"organization_discovery_methods,omitempty" url:"-"`
+	ClientAuthenticationMethods  *ClientAuthenticationMethod       `json:"client_authentication_methods,omitempty" url:"-"`
+	// Makes the use of Pushed Authorization Requests mandatory for this client
+	RequirePushedAuthorizationRequests *bool `json:"require_pushed_authorization_requests,omitempty" url:"-"`
+	// Makes the use of Proof-of-Possession mandatory for this client
+	RequireProofOfPossession      *bool                                             `json:"require_proof_of_possession,omitempty" url:"-"`
+	AllowPersonalAgentBrowserJoin *ClientAllowPersonalAgentBrowserJoinOrNull        `json:"allow_personal_agent_browser_join,omitempty" url:"-"`
+	SignedRequestObject           *ClientSignedRequestObjectWithCredentialID        `json:"signed_request_object,omitempty" url:"-"`
+	TokenVaultPrivilegedAccess    *ClientTokenVaultPrivilegedAccessWithCredentialID `json:"token_vault_privileged_access,omitempty" url:"-"`
+	ComplianceLevel               *ClientComplianceLevelEnum                        `json:"compliance_level,omitempty" url:"-"`
+	// Controls whether a confirmation prompt is shown during login flows when the redirect URI uses non-verifiable callback URIs (for example, a custom URI schema such as `myapp://`, or `localhost`).
+	// If set to true, a confirmation prompt will not be shown. We recommend that this is set to false for improved protection from malicious apps.
+	// See https://auth0.com/docs/secure/security-guidance/measures-against-app-impersonation for more information.
+	SkipNonVerifiableCallbackURIConfirmationPrompt *bool                                   `json:"skip_non_verifiable_callback_uri_confirmation_prompt,omitempty" url:"-"`
+	TokenExchange                                  *ClientTokenExchangeConfigurationOrNull `json:"token_exchange,omitempty" url:"-"`
+	// Specifies how long, in seconds, a Pushed Authorization Request URI remains valid
+	ParRequestExpiry                  *int                                                           `json:"par_request_expiry,omitempty" url:"-"`
+	ExpressConfiguration              *ExpressConfigurationOrNull                                    `json:"express_configuration,omitempty" url:"-"`
+	B2BIntegrationConfiguration       *B2BIntegrationConfiguration                                   `json:"b2b_integration_configuration,omitempty" url:"-"`
+	MyOrganizationConfiguration       *ClientMyOrganizationPatchConfiguration                        `json:"my_organization_configuration,omitempty" url:"-"`
+	GoogleAccountLinking              *GoogleAccountLinkingConfigurationOrNull                       `json:"google_account_linking,omitempty" url:"-"`
+	AsyncApprovalNotificationChannels *ClientAsyncApprovalNotificationsChannelsAPIPatchConfiguration `json:"async_approval_notification_channels,omitempty" url:"-"`
+	ThirdPartySecurityMode            *ClientThirdPartySecurityModeEnum                              `json:"third_party_security_mode,omitempty" url:"-"`
+	RedirectionPolicy                 *ClientRedirectionPolicyEnum                                   `json:"redirection_policy,omitempty" url:"-"`
+	// ID of the agent to associate with this client, or null to remove the association.
+	AgentID     *string                 `json:"agent_id,omitempty" url:"-"`
+	OidcSupport *ClientOidcSupportPatch `json:"oidc_support,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateClientRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateClientRequestContentFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateClientRequestContentFieldDescription)
+}
+
+// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetClientSecret(clientSecret *string) {
+	u.ClientSecret = clientSecret
+	u.require(updateClientRequestContentFieldClientSecret)
+}
+
+// SetLogoURI sets the LogoURI field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetLogoURI(logoURI *string) {
+	u.LogoURI = logoURI
+	u.require(updateClientRequestContentFieldLogoURI)
+}
+
+// SetCallbacks sets the Callbacks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCallbacks(callbacks []string) {
+	u.Callbacks = callbacks
+	u.require(updateClientRequestContentFieldCallbacks)
+}
+
+// SetOidcLogout sets the OidcLogout field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOidcLogout(oidcLogout *ClientOidcBackchannelLogoutSettings) {
+	u.OidcLogout = oidcLogout
+	u.require(updateClientRequestContentFieldOidcLogout)
+}
+
+// SetOidcBackchannelLogout sets the OidcBackchannelLogout field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOidcBackchannelLogout(oidcBackchannelLogout *ClientOidcBackchannelLogoutSettings) {
+	u.OidcBackchannelLogout = oidcBackchannelLogout
+	u.require(updateClientRequestContentFieldOidcBackchannelLogout)
+}
+
+// SetSessionTransfer sets the SessionTransfer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetSessionTransfer(sessionTransfer *ClientSessionTransferConfiguration) {
+	u.SessionTransfer = sessionTransfer
+	u.require(updateClientRequestContentFieldSessionTransfer)
+}
+
+// SetAllowedOrigins sets the AllowedOrigins field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAllowedOrigins(allowedOrigins []string) {
+	u.AllowedOrigins = allowedOrigins
+	u.require(updateClientRequestContentFieldAllowedOrigins)
+}
+
+// SetWebOrigins sets the WebOrigins field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetWebOrigins(webOrigins []string) {
+	u.WebOrigins = webOrigins
+	u.require(updateClientRequestContentFieldWebOrigins)
+}
+
+// SetGrantTypes sets the GrantTypes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetGrantTypes(grantTypes []string) {
+	u.GrantTypes = grantTypes
+	u.require(updateClientRequestContentFieldGrantTypes)
+}
+
+// SetClientAliases sets the ClientAliases field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetClientAliases(clientAliases []string) {
+	u.ClientAliases = clientAliases
+	u.require(updateClientRequestContentFieldClientAliases)
+}
+
+// SetAllowedClients sets the AllowedClients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAllowedClients(allowedClients []string) {
+	u.AllowedClients = allowedClients
+	u.require(updateClientRequestContentFieldAllowedClients)
+}
+
+// SetAllowedLogoutURLs sets the AllowedLogoutURLs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAllowedLogoutURLs(allowedLogoutURLs []string) {
+	u.AllowedLogoutURLs = allowedLogoutURLs
+	u.require(updateClientRequestContentFieldAllowedLogoutURLs)
+}
+
+// SetJwtConfiguration sets the JwtConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetJwtConfiguration(jwtConfiguration *ClientJwtConfiguration) {
+	u.JwtConfiguration = jwtConfiguration
+	u.require(updateClientRequestContentFieldJwtConfiguration)
+}
+
+// SetEncryptionKey sets the EncryptionKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetEncryptionKey(encryptionKey *ClientEncryptionKey) {
+	u.EncryptionKey = encryptionKey
+	u.require(updateClientRequestContentFieldEncryptionKey)
+}
+
+// SetSSO sets the SSO field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetSSO(sso *bool) {
+	u.SSO = sso
+	u.require(updateClientRequestContentFieldSSO)
+}
+
+// SetCrossOriginAuthentication sets the CrossOriginAuthentication field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCrossOriginAuthentication(crossOriginAuthentication *bool) {
+	u.CrossOriginAuthentication = crossOriginAuthentication
+	u.require(updateClientRequestContentFieldCrossOriginAuthentication)
+}
+
+// SetCrossOriginLoc sets the CrossOriginLoc field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCrossOriginLoc(crossOriginLoc *string) {
+	u.CrossOriginLoc = crossOriginLoc
+	u.require(updateClientRequestContentFieldCrossOriginLoc)
+}
+
+// SetSSODisabled sets the SSODisabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetSSODisabled(ssoDisabled *bool) {
+	u.SSODisabled = ssoDisabled
+	u.require(updateClientRequestContentFieldSSODisabled)
+}
+
+// SetCustomLoginPageOn sets the CustomLoginPageOn field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCustomLoginPageOn(customLoginPageOn *bool) {
+	u.CustomLoginPageOn = customLoginPageOn
+	u.require(updateClientRequestContentFieldCustomLoginPageOn)
+}
+
+// SetTokenEndpointAuthMethod sets the TokenEndpointAuthMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetTokenEndpointAuthMethod(tokenEndpointAuthMethod *ClientTokenEndpointAuthMethodOrNullEnum) {
+	u.TokenEndpointAuthMethod = tokenEndpointAuthMethod
+	u.require(updateClientRequestContentFieldTokenEndpointAuthMethod)
+}
+
+// SetIsTokenEndpointIPHeaderTrusted sets the IsTokenEndpointIPHeaderTrusted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetIsTokenEndpointIPHeaderTrusted(isTokenEndpointIPHeaderTrusted *bool) {
+	u.IsTokenEndpointIPHeaderTrusted = isTokenEndpointIPHeaderTrusted
+	u.require(updateClientRequestContentFieldIsTokenEndpointIPHeaderTrusted)
+}
+
+// SetAppType sets the AppType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAppType(appType *ClientAppTypeEnum) {
+	u.AppType = appType
+	u.require(updateClientRequestContentFieldAppType)
+}
+
+// SetIsFirstParty sets the IsFirstParty field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetIsFirstParty(isFirstParty *bool) {
+	u.IsFirstParty = isFirstParty
+	u.require(updateClientRequestContentFieldIsFirstParty)
+}
+
+// SetOidcConformant sets the OidcConformant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOidcConformant(oidcConformant *bool) {
+	u.OidcConformant = oidcConformant
+	u.require(updateClientRequestContentFieldOidcConformant)
+}
+
+// SetCustomLoginPage sets the CustomLoginPage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCustomLoginPage(customLoginPage *string) {
+	u.CustomLoginPage = customLoginPage
+	u.require(updateClientRequestContentFieldCustomLoginPage)
+}
+
+// SetCustomLoginPagePreview sets the CustomLoginPagePreview field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetCustomLoginPagePreview(customLoginPagePreview *string) {
+	u.CustomLoginPagePreview = customLoginPagePreview
+	u.require(updateClientRequestContentFieldCustomLoginPagePreview)
+}
+
+// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetTokenQuota(tokenQuota *UpdateTokenQuota) {
+	u.TokenQuota = tokenQuota
+	u.require(updateClientRequestContentFieldTokenQuota)
+}
+
+// SetIdentityAssertionAuthorizationGrant sets the IdentityAssertionAuthorizationGrant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetIdentityAssertionAuthorizationGrant(identityAssertionAuthorizationGrant *UpdateIdentityAssertionAuthorizationGrant) {
+	u.IdentityAssertionAuthorizationGrant = identityAssertionAuthorizationGrant
+	u.require(updateClientRequestContentFieldIdentityAssertionAuthorizationGrant)
+}
+
+// SetAnonymousSessions sets the AnonymousSessions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAnonymousSessions(anonymousSessions *UpdateAnonymousSessions) {
+	u.AnonymousSessions = anonymousSessions
+	u.require(updateClientRequestContentFieldAnonymousSessions)
+}
+
+// SetEnforceAnonSessionTransferNetworkBinding sets the EnforceAnonSessionTransferNetworkBinding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetEnforceAnonSessionTransferNetworkBinding(enforceAnonSessionTransferNetworkBinding *ClientAnonymousSessionTransferNetworkBindingEnum) {
+	u.EnforceAnonSessionTransferNetworkBinding = enforceAnonSessionTransferNetworkBinding
+	u.require(updateClientRequestContentFieldEnforceAnonSessionTransferNetworkBinding)
+}
+
+// SetFormTemplate sets the FormTemplate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetFormTemplate(formTemplate *string) {
+	u.FormTemplate = formTemplate
+	u.require(updateClientRequestContentFieldFormTemplate)
+}
+
+// SetAddons sets the Addons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAddons(addons *ClientAddons) {
+	u.Addons = addons
+	u.require(updateClientRequestContentFieldAddons)
+}
+
+// SetClientMetadata sets the ClientMetadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetClientMetadata(clientMetadata *ClientMetadata) {
+	u.ClientMetadata = clientMetadata
+	u.require(updateClientRequestContentFieldClientMetadata)
+}
+
+// SetMobile sets the Mobile field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetMobile(mobile *ClientMobile) {
+	u.Mobile = mobile
+	u.require(updateClientRequestContentFieldMobile)
+}
+
+// SetInitiateLoginURI sets the InitiateLoginURI field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetInitiateLoginURI(initiateLoginURI *string) {
+	u.InitiateLoginURI = initiateLoginURI
+	u.require(updateClientRequestContentFieldInitiateLoginURI)
+}
+
+// SetNativeSocialLogin sets the NativeSocialLogin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetNativeSocialLogin(nativeSocialLogin *NativeSocialLoginPatch) {
+	u.NativeSocialLogin = nativeSocialLogin
+	u.require(updateClientRequestContentFieldNativeSocialLogin)
+}
+
+// SetFedcmLogin sets the FedcmLogin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetFedcmLogin(fedcmLogin *FedCmLoginPatch) {
+	u.FedcmLogin = fedcmLogin
+	u.require(updateClientRequestContentFieldFedcmLogin)
+}
+
+// SetRefreshToken sets the RefreshToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetRefreshToken(refreshToken *ClientRefreshTokenConfiguration) {
+	u.RefreshToken = refreshToken
+	u.require(updateClientRequestContentFieldRefreshToken)
+}
+
+// SetDefaultOrganization sets the DefaultOrganization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetDefaultOrganization(defaultOrganization *ClientDefaultOrganization) {
+	u.DefaultOrganization = defaultOrganization
+	u.require(updateClientRequestContentFieldDefaultOrganization)
+}
+
+// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOrganizationUsage(organizationUsage *ClientOrganizationUsagePatchEnum) {
+	u.OrganizationUsage = organizationUsage
+	u.require(updateClientRequestContentFieldOrganizationUsage)
+}
+
+// SetOrganizationRequireBehavior sets the OrganizationRequireBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOrganizationRequireBehavior(organizationRequireBehavior *ClientOrganizationRequireBehaviorPatchEnum) {
+	u.OrganizationRequireBehavior = organizationRequireBehavior
+	u.require(updateClientRequestContentFieldOrganizationRequireBehavior)
+}
+
+// SetOrganizationDiscoveryMethods sets the OrganizationDiscoveryMethods field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOrganizationDiscoveryMethods(organizationDiscoveryMethods []ClientOrganizationDiscoveryEnum) {
+	u.OrganizationDiscoveryMethods = organizationDiscoveryMethods
+	u.require(updateClientRequestContentFieldOrganizationDiscoveryMethods)
+}
+
+// SetClientAuthenticationMethods sets the ClientAuthenticationMethods field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetClientAuthenticationMethods(clientAuthenticationMethods *ClientAuthenticationMethod) {
+	u.ClientAuthenticationMethods = clientAuthenticationMethods
+	u.require(updateClientRequestContentFieldClientAuthenticationMethods)
+}
+
+// SetRequirePushedAuthorizationRequests sets the RequirePushedAuthorizationRequests field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetRequirePushedAuthorizationRequests(requirePushedAuthorizationRequests *bool) {
+	u.RequirePushedAuthorizationRequests = requirePushedAuthorizationRequests
+	u.require(updateClientRequestContentFieldRequirePushedAuthorizationRequests)
+}
+
+// SetRequireProofOfPossession sets the RequireProofOfPossession field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetRequireProofOfPossession(requireProofOfPossession *bool) {
+	u.RequireProofOfPossession = requireProofOfPossession
+	u.require(updateClientRequestContentFieldRequireProofOfPossession)
+}
+
+// SetAllowPersonalAgentBrowserJoin sets the AllowPersonalAgentBrowserJoin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAllowPersonalAgentBrowserJoin(allowPersonalAgentBrowserJoin *ClientAllowPersonalAgentBrowserJoinOrNull) {
+	u.AllowPersonalAgentBrowserJoin = allowPersonalAgentBrowserJoin
+	u.require(updateClientRequestContentFieldAllowPersonalAgentBrowserJoin)
+}
+
+// SetSignedRequestObject sets the SignedRequestObject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetSignedRequestObject(signedRequestObject *ClientSignedRequestObjectWithCredentialID) {
+	u.SignedRequestObject = signedRequestObject
+	u.require(updateClientRequestContentFieldSignedRequestObject)
+}
+
+// SetTokenVaultPrivilegedAccess sets the TokenVaultPrivilegedAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetTokenVaultPrivilegedAccess(tokenVaultPrivilegedAccess *ClientTokenVaultPrivilegedAccessWithCredentialID) {
+	u.TokenVaultPrivilegedAccess = tokenVaultPrivilegedAccess
+	u.require(updateClientRequestContentFieldTokenVaultPrivilegedAccess)
+}
+
+// SetComplianceLevel sets the ComplianceLevel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetComplianceLevel(complianceLevel *ClientComplianceLevelEnum) {
+	u.ComplianceLevel = complianceLevel
+	u.require(updateClientRequestContentFieldComplianceLevel)
+}
+
+// SetSkipNonVerifiableCallbackURIConfirmationPrompt sets the SkipNonVerifiableCallbackURIConfirmationPrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetSkipNonVerifiableCallbackURIConfirmationPrompt(skipNonVerifiableCallbackURIConfirmationPrompt *bool) {
+	u.SkipNonVerifiableCallbackURIConfirmationPrompt = skipNonVerifiableCallbackURIConfirmationPrompt
+	u.require(updateClientRequestContentFieldSkipNonVerifiableCallbackURIConfirmationPrompt)
+}
+
+// SetTokenExchange sets the TokenExchange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetTokenExchange(tokenExchange *ClientTokenExchangeConfigurationOrNull) {
+	u.TokenExchange = tokenExchange
+	u.require(updateClientRequestContentFieldTokenExchange)
+}
+
+// SetParRequestExpiry sets the ParRequestExpiry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetParRequestExpiry(parRequestExpiry *int) {
+	u.ParRequestExpiry = parRequestExpiry
+	u.require(updateClientRequestContentFieldParRequestExpiry)
+}
+
+// SetExpressConfiguration sets the ExpressConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetExpressConfiguration(expressConfiguration *ExpressConfigurationOrNull) {
+	u.ExpressConfiguration = expressConfiguration
+	u.require(updateClientRequestContentFieldExpressConfiguration)
+}
+
+// SetB2BIntegrationConfiguration sets the B2BIntegrationConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetB2BIntegrationConfiguration(b2BIntegrationConfiguration *B2BIntegrationConfiguration) {
+	u.B2BIntegrationConfiguration = b2BIntegrationConfiguration
+	u.require(updateClientRequestContentFieldB2BIntegrationConfiguration)
+}
+
+// SetMyOrganizationConfiguration sets the MyOrganizationConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetMyOrganizationConfiguration(myOrganizationConfiguration *ClientMyOrganizationPatchConfiguration) {
+	u.MyOrganizationConfiguration = myOrganizationConfiguration
+	u.require(updateClientRequestContentFieldMyOrganizationConfiguration)
+}
+
+// SetGoogleAccountLinking sets the GoogleAccountLinking field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetGoogleAccountLinking(googleAccountLinking *GoogleAccountLinkingConfigurationOrNull) {
+	u.GoogleAccountLinking = googleAccountLinking
+	u.require(updateClientRequestContentFieldGoogleAccountLinking)
+}
+
+// SetAsyncApprovalNotificationChannels sets the AsyncApprovalNotificationChannels field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAsyncApprovalNotificationChannels(asyncApprovalNotificationChannels *ClientAsyncApprovalNotificationsChannelsAPIPatchConfiguration) {
+	u.AsyncApprovalNotificationChannels = asyncApprovalNotificationChannels
+	u.require(updateClientRequestContentFieldAsyncApprovalNotificationChannels)
+}
+
+// SetThirdPartySecurityMode sets the ThirdPartySecurityMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetThirdPartySecurityMode(thirdPartySecurityMode *ClientThirdPartySecurityModeEnum) {
+	u.ThirdPartySecurityMode = thirdPartySecurityMode
+	u.require(updateClientRequestContentFieldThirdPartySecurityMode)
+}
+
+// SetRedirectionPolicy sets the RedirectionPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetRedirectionPolicy(redirectionPolicy *ClientRedirectionPolicyEnum) {
+	u.RedirectionPolicy = redirectionPolicy
+	u.require(updateClientRequestContentFieldRedirectionPolicy)
+}
+
+// SetAgentID sets the AgentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetAgentID(agentID *string) {
+	u.AgentID = agentID
+	u.require(updateClientRequestContentFieldAgentID)
+}
+
+// SetOidcSupport sets the OidcSupport field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientRequestContent) SetOidcSupport(oidcSupport *ClientOidcSupportPatch) {
+	u.OidcSupport = oidcSupport
+	u.require(updateClientRequestContentFieldOidcSupport)
+}
+
+func (u *UpdateClientRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateClientRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateClientRequestContent(body)
+	return nil
+}
+
+func (u *UpdateClientRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateClientRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -16040,30 +17061,29 @@ func (u *UpdateResourceServerRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateLogStreamRequestContentFieldName       = big.NewInt(1 << 0)
-	updateLogStreamRequestContentFieldStatus     = big.NewInt(1 << 1)
-	updateLogStreamRequestContentFieldIsPriority = big.NewInt(1 << 2)
-	updateLogStreamRequestContentFieldFilters    = big.NewInt(1 << 3)
-	updateLogStreamRequestContentFieldPiiConfig  = big.NewInt(1 << 4)
-	updateLogStreamRequestContentFieldSink       = big.NewInt(1 << 5)
+	updateClientGrantRequestContentFieldScope                     = big.NewInt(1 << 0)
+	updateClientGrantRequestContentFieldOrganizationUsage         = big.NewInt(1 << 1)
+	updateClientGrantRequestContentFieldAllowAnyOrganization      = big.NewInt(1 << 2)
+	updateClientGrantRequestContentFieldAuthorizationDetailsTypes = big.NewInt(1 << 3)
+	updateClientGrantRequestContentFieldAllowAllScopes            = big.NewInt(1 << 4)
 )
 
-type UpdateLogStreamRequestContent struct {
-	// log stream name
-	Name   *string              `json:"name,omitempty" url:"-"`
-	Status *LogStreamStatusEnum `json:"status,omitempty" url:"-"`
-	// True for priority log streams, false for non-priority
-	IsPriority *bool `json:"isPriority,omitempty" url:"-"`
-	// Only logs events matching these filters will be delivered by the stream. If omitted or empty, all events will be delivered.
-	Filters   []*LogStreamFilter  `json:"filters,omitempty" url:"-"`
-	PiiConfig *LogStreamPiiConfig `json:"pii_config,omitempty" url:"-"`
-	Sink      *LogStreamSinkPatch `json:"sink,omitempty" url:"-"`
+type UpdateClientGrantRequestContent struct {
+	// Scopes allowed for this client grant.
+	Scope             []string                                  `json:"scope,omitempty" url:"-"`
+	OrganizationUsage *ClientGrantOrganizationNullableUsageEnum `json:"organization_usage,omitempty" url:"-"`
+	// Controls allowing any organization to be used with this grant
+	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"-"`
+	// Types of authorization_details allowed for this client grant.
+	AuthorizationDetailsTypes []string `json:"authorization_details_types,omitempty" url:"-"`
+	// If enabled, all scopes configured on the resource server are allowed for this grant.
+	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateLogStreamRequestContent) require(field *big.Int) {
+func (u *UpdateClientGrantRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -16072,60 +17092,53 @@ func (u *UpdateLogStreamRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetScope sets the Scope field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateLogStreamRequestContentFieldName)
+func (u *UpdateClientGrantRequestContent) SetScope(scope []string) {
+	u.Scope = scope
+	u.require(updateClientGrantRequestContentFieldScope)
 }
 
-// SetStatus sets the Status field and marks it as non-optional;
+// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetStatus(status *LogStreamStatusEnum) {
-	u.Status = status
-	u.require(updateLogStreamRequestContentFieldStatus)
+func (u *UpdateClientGrantRequestContent) SetOrganizationUsage(organizationUsage *ClientGrantOrganizationNullableUsageEnum) {
+	u.OrganizationUsage = organizationUsage
+	u.require(updateClientGrantRequestContentFieldOrganizationUsage)
 }
 
-// SetIsPriority sets the IsPriority field and marks it as non-optional;
+// SetAllowAnyOrganization sets the AllowAnyOrganization field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetIsPriority(isPriority *bool) {
-	u.IsPriority = isPriority
-	u.require(updateLogStreamRequestContentFieldIsPriority)
+func (u *UpdateClientGrantRequestContent) SetAllowAnyOrganization(allowAnyOrganization *bool) {
+	u.AllowAnyOrganization = allowAnyOrganization
+	u.require(updateClientGrantRequestContentFieldAllowAnyOrganization)
 }
 
-// SetFilters sets the Filters field and marks it as non-optional;
+// SetAuthorizationDetailsTypes sets the AuthorizationDetailsTypes field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetFilters(filters []*LogStreamFilter) {
-	u.Filters = filters
-	u.require(updateLogStreamRequestContentFieldFilters)
+func (u *UpdateClientGrantRequestContent) SetAuthorizationDetailsTypes(authorizationDetailsTypes []string) {
+	u.AuthorizationDetailsTypes = authorizationDetailsTypes
+	u.require(updateClientGrantRequestContentFieldAuthorizationDetailsTypes)
 }
 
-// SetPiiConfig sets the PiiConfig field and marks it as non-optional;
+// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetPiiConfig(piiConfig *LogStreamPiiConfig) {
-	u.PiiConfig = piiConfig
-	u.require(updateLogStreamRequestContentFieldPiiConfig)
+func (u *UpdateClientGrantRequestContent) SetAllowAllScopes(allowAllScopes *bool) {
+	u.AllowAllScopes = allowAllScopes
+	u.require(updateClientGrantRequestContentFieldAllowAllScopes)
 }
 
-// SetSink sets the Sink field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateLogStreamRequestContent) SetSink(sink *LogStreamSinkPatch) {
-	u.Sink = sink
-	u.require(updateLogStreamRequestContentFieldSink)
-}
-
-func (u *UpdateLogStreamRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateLogStreamRequestContent
+func (u *UpdateClientGrantRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateClientGrantRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateLogStreamRequestContent(body)
+	*u = UpdateClientGrantRequestContent(body)
 	return nil
 }
 
-func (u *UpdateLogStreamRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateLogStreamRequestContent
+func (u *UpdateClientGrantRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateClientGrantRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -16632,27 +17645,23 @@ func (u *UpdateTenantSettingsRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateVerifiableCredentialTemplateRequestContentFieldName                    = big.NewInt(1 << 0)
-	updateVerifiableCredentialTemplateRequestContentFieldType                    = big.NewInt(1 << 1)
-	updateVerifiableCredentialTemplateRequestContentFieldDialect                 = big.NewInt(1 << 2)
-	updateVerifiableCredentialTemplateRequestContentFieldPresentation            = big.NewInt(1 << 3)
-	updateVerifiableCredentialTemplateRequestContentFieldWellKnownTrustedIssuers = big.NewInt(1 << 4)
-	updateVerifiableCredentialTemplateRequestContentFieldVersion                 = big.NewInt(1 << 5)
+	updateWorkloadIdentityIssuerRequestContentFieldDisplayName = big.NewInt(1 << 0)
+	updateWorkloadIdentityIssuerRequestContentFieldIssuer      = big.NewInt(1 << 1)
+	updateWorkloadIdentityIssuerRequestContentFieldJwksURI     = big.NewInt(1 << 2)
+	updateWorkloadIdentityIssuerRequestContentFieldMappings    = big.NewInt(1 << 3)
 )
 
-type UpdateVerifiableCredentialTemplateRequestContent struct {
-	Name                    *string                 `json:"name,omitempty" url:"-"`
-	Type                    *string                 `json:"type,omitempty" url:"-"`
-	Dialect                 *string                 `json:"dialect,omitempty" url:"-"`
-	Presentation            *MdlPresentationRequest `json:"presentation,omitempty" url:"-"`
-	WellKnownTrustedIssuers *string                 `json:"well_known_trusted_issuers,omitempty" url:"-"`
-	Version                 *float64                `json:"version,omitempty" url:"-"`
+type UpdateWorkloadIdentityIssuerRequestContent struct {
+	DisplayName *WorkloadIdentityIssuerDisplayNameNullable     `json:"display_name,omitempty" url:"-"`
+	Issuer      *WorkloadIdentityIssuerURL                     `json:"issuer,omitempty" url:"-"`
+	JwksURI     *WorkloadIdentityIssuerJwksURI                 `json:"jwks_uri,omitempty" url:"-"`
+	Mappings    *WorkloadIdentityIssuerRequestMappingsNullable `json:"mappings,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateVerifiableCredentialTemplateRequestContent) require(field *big.Int) {
+func (u *UpdateWorkloadIdentityIssuerRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -16661,60 +17670,46 @@ func (u *UpdateVerifiableCredentialTemplateRequestContent) require(field *big.In
 	u.explicitFields = next
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldName)
+func (u *UpdateWorkloadIdentityIssuerRequestContent) SetDisplayName(displayName *WorkloadIdentityIssuerDisplayNameNullable) {
+	u.DisplayName = displayName
+	u.require(updateWorkloadIdentityIssuerRequestContentFieldDisplayName)
 }
 
-// SetType sets the Type field and marks it as non-optional;
+// SetIssuer sets the Issuer field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetType(type_ *string) {
-	u.Type = type_
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldType)
+func (u *UpdateWorkloadIdentityIssuerRequestContent) SetIssuer(issuer *WorkloadIdentityIssuerURL) {
+	u.Issuer = issuer
+	u.require(updateWorkloadIdentityIssuerRequestContentFieldIssuer)
 }
 
-// SetDialect sets the Dialect field and marks it as non-optional;
+// SetJwksURI sets the JwksURI field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetDialect(dialect *string) {
-	u.Dialect = dialect
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldDialect)
+func (u *UpdateWorkloadIdentityIssuerRequestContent) SetJwksURI(jwksURI *WorkloadIdentityIssuerJwksURI) {
+	u.JwksURI = jwksURI
+	u.require(updateWorkloadIdentityIssuerRequestContentFieldJwksURI)
 }
 
-// SetPresentation sets the Presentation field and marks it as non-optional;
+// SetMappings sets the Mappings field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetPresentation(presentation *MdlPresentationRequest) {
-	u.Presentation = presentation
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldPresentation)
+func (u *UpdateWorkloadIdentityIssuerRequestContent) SetMappings(mappings *WorkloadIdentityIssuerRequestMappingsNullable) {
+	u.Mappings = mappings
+	u.require(updateWorkloadIdentityIssuerRequestContentFieldMappings)
 }
 
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	u.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldWellKnownTrustedIssuers)
-}
-
-// SetVersion sets the Version field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateRequestContent) SetVersion(version *float64) {
-	u.Version = version
-	u.require(updateVerifiableCredentialTemplateRequestContentFieldVersion)
-}
-
-func (u *UpdateVerifiableCredentialTemplateRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateVerifiableCredentialTemplateRequestContent
+func (u *UpdateWorkloadIdentityIssuerRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateWorkloadIdentityIssuerRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateVerifiableCredentialTemplateRequestContent(body)
+	*u = UpdateWorkloadIdentityIssuerRequestContent(body)
 	return nil
 }
 
-func (u *UpdateVerifiableCredentialTemplateRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateVerifiableCredentialTemplateRequestContent
+func (u *UpdateWorkloadIdentityIssuerRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateWorkloadIdentityIssuerRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -16836,36 +17831,25 @@ func (u *UpdateAttackProtectionCaptchaRequestContent) MarshalJSON() ([]byte, err
 }
 
 var (
-	updateActionRequestContentFieldName              = big.NewInt(1 << 0)
-	updateActionRequestContentFieldSupportedTriggers = big.NewInt(1 << 1)
-	updateActionRequestContentFieldCode              = big.NewInt(1 << 2)
-	updateActionRequestContentFieldDependencies      = big.NewInt(1 << 3)
-	updateActionRequestContentFieldRuntime           = big.NewInt(1 << 4)
-	updateActionRequestContentFieldSecrets           = big.NewInt(1 << 5)
-	updateActionRequestContentFieldModules           = big.NewInt(1 << 6)
+	updateNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
+	updateNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
+	updateNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
+	updateNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
 )
 
-type UpdateActionRequestContent struct {
-	// The name of an action.
-	Name *string `json:"name,omitempty" url:"-"`
-	// The list of triggers that this action supports. At this time, an action can only target a single trigger at a time.
-	SupportedTriggers []*ActionTrigger `json:"supported_triggers,omitempty" url:"-"`
-	// The source code of the action.
-	Code *string `json:"code,omitempty" url:"-"`
-	// The list of third party npm modules, and their versions, that this action depends on.
-	Dependencies []*ActionVersionDependency `json:"dependencies,omitempty" url:"-"`
-	// The Node runtime. For example: `node22`, defaults to `node22`
-	Runtime *string `json:"runtime,omitempty" url:"-"`
-	// The list of secrets that are included in an action or a version of an action.
-	Secrets []*ActionSecretRequest `json:"secrets,omitempty" url:"-"`
-	// The list of action modules and their versions used by this action.
-	Modules []*ActionModuleReference `json:"modules,omitempty" url:"-"`
+type UpdateNetworkACLRequestContent struct {
+	Description *string `json:"description,omitempty" url:"-"`
+	// Indicates whether or not this access control list is actively being used
+	Active *bool `json:"active,omitempty" url:"-"`
+	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
+	Priority *float64        `json:"priority,omitempty" url:"-"`
+	Rule     *NetworkACLRule `json:"rule,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateActionRequestContent) require(field *big.Int) {
+func (u *UpdateNetworkACLRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -16874,67 +17858,46 @@ func (u *UpdateActionRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateActionRequestContentFieldName)
+func (u *UpdateNetworkACLRequestContent) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateNetworkACLRequestContentFieldDescription)
 }
 
-// SetSupportedTriggers sets the SupportedTriggers field and marks it as non-optional;
+// SetActive sets the Active field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetSupportedTriggers(supportedTriggers []*ActionTrigger) {
-	u.SupportedTriggers = supportedTriggers
-	u.require(updateActionRequestContentFieldSupportedTriggers)
+func (u *UpdateNetworkACLRequestContent) SetActive(active *bool) {
+	u.Active = active
+	u.require(updateNetworkACLRequestContentFieldActive)
 }
 
-// SetCode sets the Code field and marks it as non-optional;
+// SetPriority sets the Priority field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetCode(code *string) {
-	u.Code = code
-	u.require(updateActionRequestContentFieldCode)
+func (u *UpdateNetworkACLRequestContent) SetPriority(priority *float64) {
+	u.Priority = priority
+	u.require(updateNetworkACLRequestContentFieldPriority)
 }
 
-// SetDependencies sets the Dependencies field and marks it as non-optional;
+// SetRule sets the Rule field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetDependencies(dependencies []*ActionVersionDependency) {
-	u.Dependencies = dependencies
-	u.require(updateActionRequestContentFieldDependencies)
+func (u *UpdateNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
+	u.Rule = rule
+	u.require(updateNetworkACLRequestContentFieldRule)
 }
 
-// SetRuntime sets the Runtime field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetRuntime(runtime *string) {
-	u.Runtime = runtime
-	u.require(updateActionRequestContentFieldRuntime)
-}
-
-// SetSecrets sets the Secrets field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetSecrets(secrets []*ActionSecretRequest) {
-	u.Secrets = secrets
-	u.require(updateActionRequestContentFieldSecrets)
-}
-
-// SetModules sets the Modules field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateActionRequestContent) SetModules(modules []*ActionModuleReference) {
-	u.Modules = modules
-	u.require(updateActionRequestContentFieldModules)
-}
-
-func (u *UpdateActionRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateActionRequestContent
+func (u *UpdateNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateNetworkACLRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateActionRequestContent(body)
+	*u = UpdateNetworkACLRequestContent(body)
 	return nil
 }
 
-func (u *UpdateActionRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateActionRequestContent
+func (u *UpdateNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateNetworkACLRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -17103,31 +18066,50 @@ func (u *UpdateTokenExchangeProfileRequestContent) MarshalJSON() ([]byte, error)
 }
 
 var (
-	updateConnectionProfileRequestContentFieldName                         = big.NewInt(1 << 0)
-	updateConnectionProfileRequestContentFieldOrganization                 = big.NewInt(1 << 1)
-	updateConnectionProfileRequestContentFieldConnectionNamePrefixTemplate = big.NewInt(1 << 2)
-	updateConnectionProfileRequestContentFieldEnabledFeatures              = big.NewInt(1 << 3)
-	updateConnectionProfileRequestContentFieldConnectionConfig             = big.NewInt(1 << 4)
-	updateConnectionProfileRequestContentFieldStrategyOverrides            = big.NewInt(1 << 5)
-	updateConnectionProfileRequestContentFieldProvisioning                 = big.NewInt(1 << 6)
-	updateConnectionProfileRequestContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 7)
+	updateOrganizationTemplateRequestContentFieldName                             = big.NewInt(1 << 0)
+	updateOrganizationTemplateRequestContentFieldIsDefault                        = big.NewInt(1 << 1)
+	updateOrganizationTemplateRequestContentFieldOrganizationDeletionBehavior     = big.NewInt(1 << 2)
+	updateOrganizationTemplateRequestContentFieldConnectionDeletionBehavior       = big.NewInt(1 << 3)
+	updateOrganizationTemplateRequestContentFieldEnforcePermissionCeiling         = big.NewInt(1 << 4)
+	updateOrganizationTemplateRequestContentFieldEnforceSelfAssignmentRestriction = big.NewInt(1 << 5)
+	updateOrganizationTemplateRequestContentFieldConnectionProfileID              = big.NewInt(1 << 6)
+	updateOrganizationTemplateRequestContentFieldUserAttributeProfileID           = big.NewInt(1 << 7)
+	updateOrganizationTemplateRequestContentFieldAllowedStrategies                = big.NewInt(1 << 8)
+	updateOrganizationTemplateRequestContentFieldInvitationLandingClientID        = big.NewInt(1 << 9)
+	updateOrganizationTemplateRequestContentFieldAdminRolesAssignment             = big.NewInt(1 << 10)
+	updateOrganizationTemplateRequestContentFieldUseForOrganizationDiscovery      = big.NewInt(1 << 11)
+	updateOrganizationTemplateRequestContentFieldThirdPartyClientAccess           = big.NewInt(1 << 12)
 )
 
-type UpdateConnectionProfileRequestContent struct {
-	Name                         *ConnectionProfileName                      `json:"name,omitempty" url:"-"`
-	Organization                 *ConnectionProfileOrganization              `json:"organization,omitempty" url:"-"`
-	ConnectionNamePrefixTemplate *ConnectionNamePrefixTemplate               `json:"connection_name_prefix_template,omitempty" url:"-"`
-	EnabledFeatures              *ConnectionProfileEnabledFeatures           `json:"enabled_features,omitempty" url:"-"`
-	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"-"`
-	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"-"`
-	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"-"`
-	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"-"`
+type UpdateOrganizationTemplateRequestContent struct {
+	// The name of the organization template.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Whether this is the default template applied to new organizations.
+	IsDefault                    *bool                             `json:"is_default,omitempty" url:"-"`
+	OrganizationDeletionBehavior *OrganizationDeletionBehaviorEnum `json:"organization_deletion_behavior,omitempty" url:"-"`
+	ConnectionDeletionBehavior   *ConnectionDeletionBehaviorEnum   `json:"connection_deletion_behavior,omitempty" url:"-"`
+	// Whether to enforce permission ceiling for organizations using this template.
+	EnforcePermissionCeiling *bool `json:"enforce_permission_ceiling,omitempty" url:"-"`
+	// Whether to enforce self-assignment restrictions for organizations using this template.
+	EnforceSelfAssignmentRestriction *bool `json:"enforce_self_assignment_restriction,omitempty" url:"-"`
+	// The connection profile to apply to new connections.
+	ConnectionProfileID *string `json:"connection_profile_id,omitempty" url:"-"`
+	// The user attribute profile to apply to organizations.
+	UserAttributeProfileID *string `json:"user_attribute_profile_id,omitempty" url:"-"`
+	// List of allowed connection strategies for this template.
+	AllowedStrategies []OrganizationTemplateAllowedStrategyEnum `json:"allowed_strategies,omitempty" url:"-"`
+	// The client ID for the invitation landing page.
+	InvitationLandingClientID *string `json:"invitation_landing_client_id,omitempty" url:"-"`
+	// Default admin roles to assign to organization creators.
+	AdminRolesAssignment        []string                                         `json:"admin_roles_assignment,omitempty" url:"-"`
+	UseForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery `json:"use_for_organization_discovery,omitempty" url:"-"`
+	ThirdPartyClientAccess      *OrganizationTemplateThirdPartyClientAccess      `json:"third_party_client_access,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateConnectionProfileRequestContent) require(field *big.Int) {
+func (u *UpdateOrganizationTemplateRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -17138,72 +18120,107 @@ func (u *UpdateConnectionProfileRequestContent) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetName(name *ConnectionProfileName) {
+func (u *UpdateOrganizationTemplateRequestContent) SetName(name *string) {
 	u.Name = name
-	u.require(updateConnectionProfileRequestContentFieldName)
+	u.require(updateOrganizationTemplateRequestContentFieldName)
 }
 
-// SetOrganization sets the Organization field and marks it as non-optional;
+// SetIsDefault sets the IsDefault field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetOrganization(organization *ConnectionProfileOrganization) {
-	u.Organization = organization
-	u.require(updateConnectionProfileRequestContentFieldOrganization)
+func (u *UpdateOrganizationTemplateRequestContent) SetIsDefault(isDefault *bool) {
+	u.IsDefault = isDefault
+	u.require(updateOrganizationTemplateRequestContentFieldIsDefault)
 }
 
-// SetConnectionNamePrefixTemplate sets the ConnectionNamePrefixTemplate field and marks it as non-optional;
+// SetOrganizationDeletionBehavior sets the OrganizationDeletionBehavior field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetConnectionNamePrefixTemplate(connectionNamePrefixTemplate *ConnectionNamePrefixTemplate) {
-	u.ConnectionNamePrefixTemplate = connectionNamePrefixTemplate
-	u.require(updateConnectionProfileRequestContentFieldConnectionNamePrefixTemplate)
+func (u *UpdateOrganizationTemplateRequestContent) SetOrganizationDeletionBehavior(organizationDeletionBehavior *OrganizationDeletionBehaviorEnum) {
+	u.OrganizationDeletionBehavior = organizationDeletionBehavior
+	u.require(updateOrganizationTemplateRequestContentFieldOrganizationDeletionBehavior)
 }
 
-// SetEnabledFeatures sets the EnabledFeatures field and marks it as non-optional;
+// SetConnectionDeletionBehavior sets the ConnectionDeletionBehavior field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetEnabledFeatures(enabledFeatures *ConnectionProfileEnabledFeatures) {
-	u.EnabledFeatures = enabledFeatures
-	u.require(updateConnectionProfileRequestContentFieldEnabledFeatures)
+func (u *UpdateOrganizationTemplateRequestContent) SetConnectionDeletionBehavior(connectionDeletionBehavior *ConnectionDeletionBehaviorEnum) {
+	u.ConnectionDeletionBehavior = connectionDeletionBehavior
+	u.require(updateOrganizationTemplateRequestContentFieldConnectionDeletionBehavior)
 }
 
-// SetConnectionConfig sets the ConnectionConfig field and marks it as non-optional;
+// SetEnforcePermissionCeiling sets the EnforcePermissionCeiling field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetConnectionConfig(connectionConfig *ConnectionProfileConfig) {
-	u.ConnectionConfig = connectionConfig
-	u.require(updateConnectionProfileRequestContentFieldConnectionConfig)
+func (u *UpdateOrganizationTemplateRequestContent) SetEnforcePermissionCeiling(enforcePermissionCeiling *bool) {
+	u.EnforcePermissionCeiling = enforcePermissionCeiling
+	u.require(updateOrganizationTemplateRequestContentFieldEnforcePermissionCeiling)
 }
 
-// SetStrategyOverrides sets the StrategyOverrides field and marks it as non-optional;
+// SetEnforceSelfAssignmentRestriction sets the EnforceSelfAssignmentRestriction field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetStrategyOverrides(strategyOverrides *ConnectionProfileStrategyOverrides) {
-	u.StrategyOverrides = strategyOverrides
-	u.require(updateConnectionProfileRequestContentFieldStrategyOverrides)
+func (u *UpdateOrganizationTemplateRequestContent) SetEnforceSelfAssignmentRestriction(enforceSelfAssignmentRestriction *bool) {
+	u.EnforceSelfAssignmentRestriction = enforceSelfAssignmentRestriction
+	u.require(updateOrganizationTemplateRequestContentFieldEnforceSelfAssignmentRestriction)
 }
 
-// SetProvisioning sets the Provisioning field and marks it as non-optional;
+// SetConnectionProfileID sets the ConnectionProfileID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
-	u.Provisioning = provisioning
-	u.require(updateConnectionProfileRequestContentFieldProvisioning)
+func (u *UpdateOrganizationTemplateRequestContent) SetConnectionProfileID(connectionProfileID *string) {
+	u.ConnectionProfileID = connectionProfileID
+	u.require(updateOrganizationTemplateRequestContentFieldConnectionProfileID)
 }
 
-// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
+// SetUserAttributeProfileID sets the UserAttributeProfileID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionProfileRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp) {
-	u.CrossAppAccessResourceApp = crossAppAccessResourceApp
-	u.require(updateConnectionProfileRequestContentFieldCrossAppAccessResourceApp)
+func (u *UpdateOrganizationTemplateRequestContent) SetUserAttributeProfileID(userAttributeProfileID *string) {
+	u.UserAttributeProfileID = userAttributeProfileID
+	u.require(updateOrganizationTemplateRequestContentFieldUserAttributeProfileID)
 }
 
-func (u *UpdateConnectionProfileRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateConnectionProfileRequestContent
+// SetAllowedStrategies sets the AllowedStrategies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationTemplateRequestContent) SetAllowedStrategies(allowedStrategies []OrganizationTemplateAllowedStrategyEnum) {
+	u.AllowedStrategies = allowedStrategies
+	u.require(updateOrganizationTemplateRequestContentFieldAllowedStrategies)
+}
+
+// SetInvitationLandingClientID sets the InvitationLandingClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationTemplateRequestContent) SetInvitationLandingClientID(invitationLandingClientID *string) {
+	u.InvitationLandingClientID = invitationLandingClientID
+	u.require(updateOrganizationTemplateRequestContentFieldInvitationLandingClientID)
+}
+
+// SetAdminRolesAssignment sets the AdminRolesAssignment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationTemplateRequestContent) SetAdminRolesAssignment(adminRolesAssignment []string) {
+	u.AdminRolesAssignment = adminRolesAssignment
+	u.require(updateOrganizationTemplateRequestContentFieldAdminRolesAssignment)
+}
+
+// SetUseForOrganizationDiscovery sets the UseForOrganizationDiscovery field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationTemplateRequestContent) SetUseForOrganizationDiscovery(useForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery) {
+	u.UseForOrganizationDiscovery = useForOrganizationDiscovery
+	u.require(updateOrganizationTemplateRequestContentFieldUseForOrganizationDiscovery)
+}
+
+// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationTemplateRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationTemplateThirdPartyClientAccess) {
+	u.ThirdPartyClientAccess = thirdPartyClientAccess
+	u.require(updateOrganizationTemplateRequestContentFieldThirdPartyClientAccess)
+}
+
+func (u *UpdateOrganizationTemplateRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateOrganizationTemplateRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateConnectionProfileRequestContent(body)
+	*u = UpdateOrganizationTemplateRequestContent(body)
 	return nil
 }
 
-func (u *UpdateConnectionProfileRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateConnectionProfileRequestContent
+func (u *UpdateOrganizationTemplateRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateOrganizationTemplateRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -17371,27 +18388,36 @@ func (u *UpdateUserAttributeProfileRequestContent) MarshalJSON() ([]byte, error)
 }
 
 var (
-	updateSegmentRequestContentFieldName        = big.NewInt(1 << 0)
-	updateSegmentRequestContentFieldDescription = big.NewInt(1 << 1)
-	updateSegmentRequestContentFieldRules       = big.NewInt(1 << 2)
-	updateSegmentRequestContentFieldStatus      = big.NewInt(1 << 3)
+	updateActionRequestContentFieldName              = big.NewInt(1 << 0)
+	updateActionRequestContentFieldSupportedTriggers = big.NewInt(1 << 1)
+	updateActionRequestContentFieldCode              = big.NewInt(1 << 2)
+	updateActionRequestContentFieldDependencies      = big.NewInt(1 << 3)
+	updateActionRequestContentFieldRuntime           = big.NewInt(1 << 4)
+	updateActionRequestContentFieldSecrets           = big.NewInt(1 << 5)
+	updateActionRequestContentFieldModules           = big.NewInt(1 << 6)
 )
 
-type UpdateSegmentRequestContent struct {
-	// A human-readable name for the segment
+type UpdateActionRequestContent struct {
+	// The name of an action.
 	Name *string `json:"name,omitempty" url:"-"`
-	// A description of the segment
-	Description *string `json:"description,omitempty" url:"-"`
-	// Replaces the entire rules array. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
-	Rules []*SegmentRule `json:"rules,omitempty" url:"-"`
-	// Target lifecycle status. Archiving removes the segment from the active pool and is terminal (an archived segment cannot return to active). When combined with field edits, the edits apply first and the transition follows.
-	Status *SegmentStatusEnum `json:"status,omitempty" url:"-"`
+	// The list of triggers that this action supports. At this time, an action can only target a single trigger at a time.
+	SupportedTriggers []*ActionTrigger `json:"supported_triggers,omitempty" url:"-"`
+	// The source code of the action.
+	Code *string `json:"code,omitempty" url:"-"`
+	// The list of third party npm modules, and their versions, that this action depends on.
+	Dependencies []*ActionVersionDependency `json:"dependencies,omitempty" url:"-"`
+	// The Node runtime. For example: `node22`, defaults to `node22`
+	Runtime *string `json:"runtime,omitempty" url:"-"`
+	// The list of secrets that are included in an action or a version of an action.
+	Secrets []*ActionSecretRequest `json:"secrets,omitempty" url:"-"`
+	// The list of action modules and their versions used by this action.
+	Modules []*ActionModuleReference `json:"modules,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateSegmentRequestContent) require(field *big.Int) {
+func (u *UpdateActionRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -17402,44 +18428,65 @@ func (u *UpdateSegmentRequestContent) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSegmentRequestContent) SetName(name *string) {
+func (u *UpdateActionRequestContent) SetName(name *string) {
 	u.Name = name
-	u.require(updateSegmentRequestContentFieldName)
+	u.require(updateActionRequestContentFieldName)
 }
 
-// SetDescription sets the Description field and marks it as non-optional;
+// SetSupportedTriggers sets the SupportedTriggers field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSegmentRequestContent) SetDescription(description *string) {
-	u.Description = description
-	u.require(updateSegmentRequestContentFieldDescription)
+func (u *UpdateActionRequestContent) SetSupportedTriggers(supportedTriggers []*ActionTrigger) {
+	u.SupportedTriggers = supportedTriggers
+	u.require(updateActionRequestContentFieldSupportedTriggers)
 }
 
-// SetRules sets the Rules field and marks it as non-optional;
+// SetCode sets the Code field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSegmentRequestContent) SetRules(rules []*SegmentRule) {
-	u.Rules = rules
-	u.require(updateSegmentRequestContentFieldRules)
+func (u *UpdateActionRequestContent) SetCode(code *string) {
+	u.Code = code
+	u.require(updateActionRequestContentFieldCode)
 }
 
-// SetStatus sets the Status field and marks it as non-optional;
+// SetDependencies sets the Dependencies field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSegmentRequestContent) SetStatus(status *SegmentStatusEnum) {
-	u.Status = status
-	u.require(updateSegmentRequestContentFieldStatus)
+func (u *UpdateActionRequestContent) SetDependencies(dependencies []*ActionVersionDependency) {
+	u.Dependencies = dependencies
+	u.require(updateActionRequestContentFieldDependencies)
 }
 
-func (u *UpdateSegmentRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateSegmentRequestContent
+// SetRuntime sets the Runtime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateActionRequestContent) SetRuntime(runtime *string) {
+	u.Runtime = runtime
+	u.require(updateActionRequestContentFieldRuntime)
+}
+
+// SetSecrets sets the Secrets field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateActionRequestContent) SetSecrets(secrets []*ActionSecretRequest) {
+	u.Secrets = secrets
+	u.require(updateActionRequestContentFieldSecrets)
+}
+
+// SetModules sets the Modules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateActionRequestContent) SetModules(modules []*ActionModuleReference) {
+	u.Modules = modules
+	u.require(updateActionRequestContentFieldModules)
+}
+
+func (u *UpdateActionRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateActionRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateSegmentRequestContent(body)
+	*u = UpdateActionRequestContent(body)
 	return nil
 }
 
-func (u *UpdateSegmentRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateSegmentRequestContent
+func (u *UpdateActionRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateActionRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -17592,6 +18639,293 @@ func (u *UpdateRefreshTokenRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	updateSegmentRequestContentFieldName        = big.NewInt(1 << 0)
+	updateSegmentRequestContentFieldDescription = big.NewInt(1 << 1)
+	updateSegmentRequestContentFieldRules       = big.NewInt(1 << 2)
+	updateSegmentRequestContentFieldStatus      = big.NewInt(1 << 3)
+)
+
+type UpdateSegmentRequestContent struct {
+	// A human-readable name for the segment
+	Name *string `json:"name,omitempty" url:"-"`
+	// A description of the segment
+	Description *string `json:"description,omitempty" url:"-"`
+	// Replaces the entire rules array. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
+	Rules []*SegmentRule `json:"rules,omitempty" url:"-"`
+	// Target lifecycle status. Archiving removes the segment from the active pool and is terminal (an archived segment cannot return to active). When combined with field edits, the edits apply first and the transition follows.
+	Status *SegmentStatusEnum `json:"status,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateSegmentRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSegmentRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateSegmentRequestContentFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSegmentRequestContent) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateSegmentRequestContentFieldDescription)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSegmentRequestContent) SetRules(rules []*SegmentRule) {
+	u.Rules = rules
+	u.require(updateSegmentRequestContentFieldRules)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSegmentRequestContent) SetStatus(status *SegmentStatusEnum) {
+	u.Status = status
+	u.require(updateSegmentRequestContentFieldStatus)
+}
+
+func (u *UpdateSegmentRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateSegmentRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateSegmentRequestContent(body)
+	return nil
+}
+
+func (u *UpdateSegmentRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateSegmentRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateBrandingThemeRequestContentFieldBorders        = big.NewInt(1 << 0)
+	updateBrandingThemeRequestContentFieldColors         = big.NewInt(1 << 1)
+	updateBrandingThemeRequestContentFieldDisplayName    = big.NewInt(1 << 2)
+	updateBrandingThemeRequestContentFieldFonts          = big.NewInt(1 << 3)
+	updateBrandingThemeRequestContentFieldIdentifiers    = big.NewInt(1 << 4)
+	updateBrandingThemeRequestContentFieldPageBackground = big.NewInt(1 << 5)
+	updateBrandingThemeRequestContentFieldWidget         = big.NewInt(1 << 6)
+)
+
+type UpdateBrandingThemeRequestContent struct {
+	Borders *BrandingThemeBorders `json:"borders" url:"-"`
+	Colors  *BrandingThemeColors  `json:"colors" url:"-"`
+	// Display Name
+	DisplayName    *string                      `json:"displayName,omitempty" url:"-"`
+	Fonts          *BrandingThemeFonts          `json:"fonts" url:"-"`
+	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"-"`
+	PageBackground *BrandingThemePageBackground `json:"page_background" url:"-"`
+	Widget         *BrandingThemeWidget         `json:"widget" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateBrandingThemeRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetBorders sets the Borders field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetBorders(borders *BrandingThemeBorders) {
+	u.Borders = borders
+	u.require(updateBrandingThemeRequestContentFieldBorders)
+}
+
+// SetColors sets the Colors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetColors(colors *BrandingThemeColors) {
+	u.Colors = colors
+	u.require(updateBrandingThemeRequestContentFieldColors)
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetDisplayName(displayName *string) {
+	u.DisplayName = displayName
+	u.require(updateBrandingThemeRequestContentFieldDisplayName)
+}
+
+// SetFonts sets the Fonts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetFonts(fonts *BrandingThemeFonts) {
+	u.Fonts = fonts
+	u.require(updateBrandingThemeRequestContentFieldFonts)
+}
+
+// SetIdentifiers sets the Identifiers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetIdentifiers(identifiers *BrandingThemeIdentifiers) {
+	u.Identifiers = identifiers
+	u.require(updateBrandingThemeRequestContentFieldIdentifiers)
+}
+
+// SetPageBackground sets the PageBackground field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetPageBackground(pageBackground *BrandingThemePageBackground) {
+	u.PageBackground = pageBackground
+	u.require(updateBrandingThemeRequestContentFieldPageBackground)
+}
+
+// SetWidget sets the Widget field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateBrandingThemeRequestContent) SetWidget(widget *BrandingThemeWidget) {
+	u.Widget = widget
+	u.require(updateBrandingThemeRequestContentFieldWidget)
+}
+
+func (u *UpdateBrandingThemeRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateBrandingThemeRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateBrandingThemeRequestContent(body)
+	return nil
+}
+
+func (u *UpdateBrandingThemeRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateBrandingThemeRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateOrganizationRequestContentFieldDisplayName            = big.NewInt(1 << 0)
+	updateOrganizationRequestContentFieldName                   = big.NewInt(1 << 1)
+	updateOrganizationRequestContentFieldBranding               = big.NewInt(1 << 2)
+	updateOrganizationRequestContentFieldMetadata               = big.NewInt(1 << 3)
+	updateOrganizationRequestContentFieldTokenQuota             = big.NewInt(1 << 4)
+	updateOrganizationRequestContentFieldThirdPartyClientAccess = big.NewInt(1 << 5)
+	updateOrganizationRequestContentFieldIsAppEntitlementActive = big.NewInt(1 << 6)
+)
+
+type UpdateOrganizationRequestContent struct {
+	// Friendly name of this organization.
+	DisplayName *string `json:"display_name,omitempty" url:"-"`
+	// The name of this organization.
+	Name                   *string                                 `json:"name,omitempty" url:"-"`
+	Branding               *OrganizationBranding                   `json:"branding,omitempty" url:"-"`
+	Metadata               *OrganizationMetadata                   `json:"metadata,omitempty" url:"-"`
+	TokenQuota             *UpdateTokenQuota                       `json:"token_quota,omitempty" url:"-"`
+	ThirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty" url:"-"`
+	// Whether app entitlement is active for this organization.
+	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateOrganizationRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetDisplayName(displayName *string) {
+	u.DisplayName = displayName
+	u.require(updateOrganizationRequestContentFieldDisplayName)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateOrganizationRequestContentFieldName)
+}
+
+// SetBranding sets the Branding field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetBranding(branding *OrganizationBranding) {
+	u.Branding = branding
+	u.require(updateOrganizationRequestContentFieldBranding)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetMetadata(metadata *OrganizationMetadata) {
+	u.Metadata = metadata
+	u.require(updateOrganizationRequestContentFieldMetadata)
+}
+
+// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetTokenQuota(tokenQuota *UpdateTokenQuota) {
+	u.TokenQuota = tokenQuota
+	u.require(updateOrganizationRequestContentFieldTokenQuota)
+}
+
+// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum) {
+	u.ThirdPartyClientAccess = thirdPartyClientAccess
+	u.require(updateOrganizationRequestContentFieldThirdPartyClientAccess)
+}
+
+// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationRequestContent) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
+	u.IsAppEntitlementActive = isAppEntitlementActive
+	u.require(updateOrganizationRequestContentFieldIsAppEntitlementActive)
+}
+
+func (u *UpdateOrganizationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateOrganizationRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateOrganizationRequestContent(body)
+	return nil
+}
+
+func (u *UpdateOrganizationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateOrganizationRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	updateFlowRequestContentFieldName    = big.NewInt(1 << 0)
 	updateFlowRequestContentFieldActions = big.NewInt(1 << 1)
 )
@@ -17649,27 +18983,21 @@ func (u *UpdateFlowRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateEmailProviderRequestContentFieldName               = big.NewInt(1 << 0)
-	updateEmailProviderRequestContentFieldEnabled            = big.NewInt(1 << 1)
-	updateEmailProviderRequestContentFieldDefaultFromAddress = big.NewInt(1 << 2)
-	updateEmailProviderRequestContentFieldCredentials        = big.NewInt(1 << 3)
-	updateEmailProviderRequestContentFieldSettings           = big.NewInt(1 << 4)
+	updateSCIMConfigurationRequestContentFieldUserIDAttribute = big.NewInt(1 << 0)
+	updateSCIMConfigurationRequestContentFieldMapping         = big.NewInt(1 << 1)
 )
 
-type UpdateEmailProviderRequestContent struct {
-	Name *EmailProviderNameEnum `json:"name,omitempty" url:"-"`
-	// Whether the provider is enabled (true) or disabled (false).
-	Enabled *bool `json:"enabled,omitempty" url:"-"`
-	// Email address to use as "from" when no other address specified.
-	DefaultFromAddress *string                                                `json:"default_from_address,omitempty" url:"-"`
-	Credentials        *EmailProviderCredentialsSchema                        `json:"credentials,omitempty" url:"-"`
-	Settings           *EmailSpecificProviderSettingsWithAdditionalProperties `json:"settings,omitempty" url:"-"`
+type UpdateSCIMConfigurationRequestContent struct {
+	// User ID attribute for generating unique user ids
+	UserIDAttribute string `json:"user_id_attribute" url:"-"`
+	// The mapping between auth0 and SCIM
+	Mapping []*SCIMMappingItem `json:"mapping" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateEmailProviderRequestContent) require(field *big.Int) {
+func (u *UpdateSCIMConfigurationRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -17678,53 +19006,32 @@ func (u *UpdateEmailProviderRequestContent) require(field *big.Int) {
 	u.explicitFields = next
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetUserIDAttribute sets the UserIDAttribute field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailProviderRequestContent) SetName(name *EmailProviderNameEnum) {
-	u.Name = name
-	u.require(updateEmailProviderRequestContentFieldName)
+func (u *UpdateSCIMConfigurationRequestContent) SetUserIDAttribute(userIDAttribute string) {
+	u.UserIDAttribute = userIDAttribute
+	u.require(updateSCIMConfigurationRequestContentFieldUserIDAttribute)
 }
 
-// SetEnabled sets the Enabled field and marks it as non-optional;
+// SetMapping sets the Mapping field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailProviderRequestContent) SetEnabled(enabled *bool) {
-	u.Enabled = enabled
-	u.require(updateEmailProviderRequestContentFieldEnabled)
+func (u *UpdateSCIMConfigurationRequestContent) SetMapping(mapping []*SCIMMappingItem) {
+	u.Mapping = mapping
+	u.require(updateSCIMConfigurationRequestContentFieldMapping)
 }
 
-// SetDefaultFromAddress sets the DefaultFromAddress field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailProviderRequestContent) SetDefaultFromAddress(defaultFromAddress *string) {
-	u.DefaultFromAddress = defaultFromAddress
-	u.require(updateEmailProviderRequestContentFieldDefaultFromAddress)
-}
-
-// SetCredentials sets the Credentials field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailProviderRequestContent) SetCredentials(credentials *EmailProviderCredentialsSchema) {
-	u.Credentials = credentials
-	u.require(updateEmailProviderRequestContentFieldCredentials)
-}
-
-// SetSettings sets the Settings field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateEmailProviderRequestContent) SetSettings(settings *EmailSpecificProviderSettingsWithAdditionalProperties) {
-	u.Settings = settings
-	u.require(updateEmailProviderRequestContentFieldSettings)
-}
-
-func (u *UpdateEmailProviderRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateEmailProviderRequestContent
+func (u *UpdateSCIMConfigurationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateSCIMConfigurationRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateEmailProviderRequestContent(body)
+	*u = UpdateSCIMConfigurationRequestContent(body)
 	return nil
 }
 
-func (u *UpdateEmailProviderRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateEmailProviderRequestContent
+func (u *UpdateSCIMConfigurationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateSCIMConfigurationRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -17735,17 +19042,18 @@ func (u *UpdateEmailProviderRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	patchRateLimitPolicyRequestContentFieldConfiguration = big.NewInt(1 << 0)
+	patchClientCredentialRequestContentFieldExpiresAt = big.NewInt(1 << 0)
 )
 
-type PatchRateLimitPolicyRequestContent struct {
-	Configuration *PatchRateLimitPolicyConfigurationRequestContent `json:"configuration" url:"-"`
+type PatchClientCredentialRequestContent struct {
+	// The ISO 8601 formatted date representing the expiration of the credential.
+	ExpiresAt *time.Time `json:"expires_at,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (p *PatchRateLimitPolicyRequestContent) require(field *big.Int) {
+func (p *PatchClientCredentialRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if p.explicitFields != nil {
 		next.Set(p.explicitFields)
@@ -17754,326 +19062,39 @@ func (p *PatchRateLimitPolicyRequestContent) require(field *big.Int) {
 	p.explicitFields = next
 }
 
-// SetConfiguration sets the Configuration field and marks it as non-optional;
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchRateLimitPolicyRequestContent) SetConfiguration(configuration *PatchRateLimitPolicyConfigurationRequestContent) {
-	p.Configuration = configuration
-	p.require(patchRateLimitPolicyRequestContentFieldConfiguration)
+func (p *PatchClientCredentialRequestContent) SetExpiresAt(expiresAt *time.Time) {
+	p.ExpiresAt = expiresAt
+	p.require(patchClientCredentialRequestContentFieldExpiresAt)
 }
 
-func (p *PatchRateLimitPolicyRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler PatchRateLimitPolicyRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*p = PatchRateLimitPolicyRequestContent(body)
-	return nil
-}
-
-func (p *PatchRateLimitPolicyRequestContent) MarshalJSON() ([]byte, error) {
-	type embed PatchRateLimitPolicyRequestContent
-	var marshaler = struct {
+func (p *PatchClientCredentialRequestContent) UnmarshalJSON(data []byte) error {
+	type embed PatchClientCredentialRequestContent
+	var body = struct {
 		embed
+		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
 	}{
 		embed: embed(*p),
 	}
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PatchClientCredentialRequestContent(body.embed)
+	p.ExpiresAt = body.ExpiresAt.TimePtr()
+	return nil
+}
+
+func (p *PatchClientCredentialRequestContent) MarshalJSON() ([]byte, error) {
+	type embed PatchClientCredentialRequestContent
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
+	}{
+		embed:     embed(*p),
+		ExpiresAt: internal.NewOptionalDateTime(p.ExpiresAt),
+	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateConnectionRequestContentFieldDisplayName                 = big.NewInt(1 << 0)
-	updateConnectionRequestContentFieldOptions                     = big.NewInt(1 << 1)
-	updateConnectionRequestContentFieldEnabledClients              = big.NewInt(1 << 2)
-	updateConnectionRequestContentFieldIsDomainConnection          = big.NewInt(1 << 3)
-	updateConnectionRequestContentFieldShowAsButton                = big.NewInt(1 << 4)
-	updateConnectionRequestContentFieldRealms                      = big.NewInt(1 << 5)
-	updateConnectionRequestContentFieldMetadata                    = big.NewInt(1 << 6)
-	updateConnectionRequestContentFieldAuthentication              = big.NewInt(1 << 7)
-	updateConnectionRequestContentFieldConnectedAccounts           = big.NewInt(1 << 8)
-	updateConnectionRequestContentFieldCrossAppAccessRequestingApp = big.NewInt(1 << 9)
-	updateConnectionRequestContentFieldCrossAppAccessResourceApp   = big.NewInt(1 << 10)
-)
-
-type UpdateConnectionRequestContent struct {
-	// The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
-	DisplayName *string                  `json:"display_name,omitempty" url:"-"`
-	Options     *UpdateConnectionOptions `json:"options,omitempty" url:"-"`
-	// DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
-	EnabledClients []string `json:"enabled_clients,omitempty" url:"-"`
-	// <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-	IsDomainConnection *bool `json:"is_domain_connection,omitempty" url:"-"`
-	// Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-	ShowAsButton *bool `json:"show_as_button,omitempty" url:"-"`
-	// Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-	Realms                      []string                            `json:"realms,omitempty" url:"-"`
-	Metadata                    *ConnectionsMetadata                `json:"metadata,omitempty" url:"-"`
-	Authentication              *ConnectionAuthenticationPurpose    `json:"authentication,omitempty" url:"-"`
-	ConnectedAccounts           *ConnectionConnectedAccountsPurpose `json:"connected_accounts,omitempty" url:"-"`
-	CrossAppAccessRequestingApp *CrossAppAccessRequestingApp        `json:"cross_app_access_requesting_app,omitempty" url:"-"`
-	CrossAppAccessResourceApp   *UpdateCrossAppAccessResourceApp    `json:"cross_app_access_resource_app,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateConnectionRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetDisplayName(displayName *string) {
-	u.DisplayName = displayName
-	u.require(updateConnectionRequestContentFieldDisplayName)
-}
-
-// SetOptions sets the Options field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetOptions(options *UpdateConnectionOptions) {
-	u.Options = options
-	u.require(updateConnectionRequestContentFieldOptions)
-}
-
-// SetEnabledClients sets the EnabledClients field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetEnabledClients(enabledClients []string) {
-	u.EnabledClients = enabledClients
-	u.require(updateConnectionRequestContentFieldEnabledClients)
-}
-
-// SetIsDomainConnection sets the IsDomainConnection field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetIsDomainConnection(isDomainConnection *bool) {
-	u.IsDomainConnection = isDomainConnection
-	u.require(updateConnectionRequestContentFieldIsDomainConnection)
-}
-
-// SetShowAsButton sets the ShowAsButton field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetShowAsButton(showAsButton *bool) {
-	u.ShowAsButton = showAsButton
-	u.require(updateConnectionRequestContentFieldShowAsButton)
-}
-
-// SetRealms sets the Realms field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetRealms(realms []string) {
-	u.Realms = realms
-	u.require(updateConnectionRequestContentFieldRealms)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetMetadata(metadata *ConnectionsMetadata) {
-	u.Metadata = metadata
-	u.require(updateConnectionRequestContentFieldMetadata)
-}
-
-// SetAuthentication sets the Authentication field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetAuthentication(authentication *ConnectionAuthenticationPurpose) {
-	u.Authentication = authentication
-	u.require(updateConnectionRequestContentFieldAuthentication)
-}
-
-// SetConnectedAccounts sets the ConnectedAccounts field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetConnectedAccounts(connectedAccounts *ConnectionConnectedAccountsPurpose) {
-	u.ConnectedAccounts = connectedAccounts
-	u.require(updateConnectionRequestContentFieldConnectedAccounts)
-}
-
-// SetCrossAppAccessRequestingApp sets the CrossAppAccessRequestingApp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetCrossAppAccessRequestingApp(crossAppAccessRequestingApp *CrossAppAccessRequestingApp) {
-	u.CrossAppAccessRequestingApp = crossAppAccessRequestingApp
-	u.require(updateConnectionRequestContentFieldCrossAppAccessRequestingApp)
-}
-
-// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateConnectionRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *UpdateCrossAppAccessResourceApp) {
-	u.CrossAppAccessResourceApp = crossAppAccessResourceApp
-	u.require(updateConnectionRequestContentFieldCrossAppAccessResourceApp)
-}
-
-func (u *UpdateConnectionRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateConnectionRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateConnectionRequestContent(body)
-	return nil
-}
-
-func (u *UpdateConnectionRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateConnectionRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateClientProfileRequestContentFieldName                = big.NewInt(1 << 0)
-	updateClientProfileRequestContentFieldDescription         = big.NewInt(1 << 1)
-	updateClientProfileRequestContentFieldClientConfiguration = big.NewInt(1 << 2)
-	updateClientProfileRequestContentFieldApplyPolicy         = big.NewInt(1 << 3)
-)
-
-type UpdateClientProfileRequestContent struct {
-	Name                *ClientProfileName                `json:"name,omitempty" url:"-"`
-	Description         *ClientProfileDescription         `json:"description,omitempty" url:"-"`
-	ClientConfiguration *ClientProfileClientConfiguration `json:"client_configuration,omitempty" url:"-"`
-	ApplyPolicy         *ClientProfileApplyPolicy         `json:"apply_policy,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateClientProfileRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientProfileRequestContent) SetName(name *ClientProfileName) {
-	u.Name = name
-	u.require(updateClientProfileRequestContentFieldName)
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientProfileRequestContent) SetDescription(description *ClientProfileDescription) {
-	u.Description = description
-	u.require(updateClientProfileRequestContentFieldDescription)
-}
-
-// SetClientConfiguration sets the ClientConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientProfileRequestContent) SetClientConfiguration(clientConfiguration *ClientProfileClientConfiguration) {
-	u.ClientConfiguration = clientConfiguration
-	u.require(updateClientProfileRequestContentFieldClientConfiguration)
-}
-
-// SetApplyPolicy sets the ApplyPolicy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientProfileRequestContent) SetApplyPolicy(applyPolicy *ClientProfileApplyPolicy) {
-	u.ApplyPolicy = applyPolicy
-	u.require(updateClientProfileRequestContentFieldApplyPolicy)
-}
-
-func (u *UpdateClientProfileRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateClientProfileRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateClientProfileRequestContent(body)
-	return nil
-}
-
-func (u *UpdateClientProfileRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateClientProfileRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateNetworkACLRequestContentFieldDescription = big.NewInt(1 << 0)
-	updateNetworkACLRequestContentFieldActive      = big.NewInt(1 << 1)
-	updateNetworkACLRequestContentFieldPriority    = big.NewInt(1 << 2)
-	updateNetworkACLRequestContentFieldRule        = big.NewInt(1 << 3)
-)
-
-type UpdateNetworkACLRequestContent struct {
-	Description *string `json:"description,omitempty" url:"-"`
-	// Indicates whether or not this access control list is actively being used
-	Active *bool `json:"active,omitempty" url:"-"`
-	// Indicates the order in which the ACL will be evaluated relative to other ACL rules.
-	Priority *float64        `json:"priority,omitempty" url:"-"`
-	Rule     *NetworkACLRule `json:"rule,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateNetworkACLRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateNetworkACLRequestContent) SetDescription(description *string) {
-	u.Description = description
-	u.require(updateNetworkACLRequestContentFieldDescription)
-}
-
-// SetActive sets the Active field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateNetworkACLRequestContent) SetActive(active *bool) {
-	u.Active = active
-	u.require(updateNetworkACLRequestContentFieldActive)
-}
-
-// SetPriority sets the Priority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateNetworkACLRequestContent) SetPriority(priority *float64) {
-	u.Priority = priority
-	u.require(updateNetworkACLRequestContentFieldPriority)
-}
-
-// SetRule sets the Rule field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateNetworkACLRequestContent) SetRule(rule *NetworkACLRule) {
-	u.Rule = rule
-	u.require(updateNetworkACLRequestContentFieldRule)
-}
-
-func (u *UpdateNetworkACLRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateNetworkACLRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateNetworkACLRequestContent(body)
-	return nil
-}
-
-func (u *UpdateNetworkACLRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateNetworkACLRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
@@ -18297,6 +19318,220 @@ func (u *UpdateUserRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	patchRateLimitPolicyRequestContentFieldConfiguration = big.NewInt(1 << 0)
+)
+
+type PatchRateLimitPolicyRequestContent struct {
+	Configuration *PatchRateLimitPolicyConfigurationRequestContent `json:"configuration" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PatchRateLimitPolicyRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetConfiguration sets the Configuration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PatchRateLimitPolicyRequestContent) SetConfiguration(configuration *PatchRateLimitPolicyConfigurationRequestContent) {
+	p.Configuration = configuration
+	p.require(patchRateLimitPolicyRequestContentFieldConfiguration)
+}
+
+func (p *PatchRateLimitPolicyRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler PatchRateLimitPolicyRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PatchRateLimitPolicyRequestContent(body)
+	return nil
+}
+
+func (p *PatchRateLimitPolicyRequestContent) MarshalJSON() ([]byte, error) {
+	type embed PatchRateLimitPolicyRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateOrganizationClientRequestContentFieldUseForMemberAccess = big.NewInt(1 << 0)
+)
+
+type UpdateOrganizationClientRequestContent struct {
+	// Whether this client is used for member access to the organization.
+	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateOrganizationClientRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateOrganizationClientRequestContent) SetUseForMemberAccess(useForMemberAccess *bool) {
+	u.UseForMemberAccess = useForMemberAccess
+	u.require(updateOrganizationClientRequestContentFieldUseForMemberAccess)
+}
+
+func (u *UpdateOrganizationClientRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateOrganizationClientRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateOrganizationClientRequestContent(body)
+	return nil
+}
+
+func (u *UpdateOrganizationClientRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateOrganizationClientRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateFlowsVaultConnectionRequestContentFieldName  = big.NewInt(1 << 0)
+	updateFlowsVaultConnectionRequestContentFieldSetup = big.NewInt(1 << 1)
+)
+
+type UpdateFlowsVaultConnectionRequestContent struct {
+	// Flows Vault Connection name.
+	Name  *string                          `json:"name,omitempty" url:"-"`
+	Setup *UpdateFlowsVaultConnectionSetup `json:"setup,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateFlowsVaultConnectionRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateFlowsVaultConnectionRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateFlowsVaultConnectionRequestContentFieldName)
+}
+
+// SetSetup sets the Setup field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateFlowsVaultConnectionRequestContent) SetSetup(setup *UpdateFlowsVaultConnectionSetup) {
+	u.Setup = setup
+	u.require(updateFlowsVaultConnectionRequestContentFieldSetup)
+}
+
+func (u *UpdateFlowsVaultConnectionRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateFlowsVaultConnectionRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateFlowsVaultConnectionRequestContent(body)
+	return nil
+}
+
+func (u *UpdateFlowsVaultConnectionRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateFlowsVaultConnectionRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateUserAuthenticationMethodRequestContentFieldName                          = big.NewInt(1 << 0)
+	updateUserAuthenticationMethodRequestContentFieldPreferredAuthenticationMethod = big.NewInt(1 << 1)
+)
+
+type UpdateUserAuthenticationMethodRequestContent struct {
+	// A human-readable label to identify the authentication method.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Preferred phone authentication method
+	PreferredAuthenticationMethod *PreferredAuthenticationMethodEnum `json:"preferred_authentication_method,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateUserAuthenticationMethodRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateUserAuthenticationMethodRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateUserAuthenticationMethodRequestContentFieldName)
+}
+
+// SetPreferredAuthenticationMethod sets the PreferredAuthenticationMethod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateUserAuthenticationMethodRequestContent) SetPreferredAuthenticationMethod(preferredAuthenticationMethod *PreferredAuthenticationMethodEnum) {
+	u.PreferredAuthenticationMethod = preferredAuthenticationMethod
+	u.require(updateUserAuthenticationMethodRequestContentFieldPreferredAuthenticationMethod)
+}
+
+func (u *UpdateUserAuthenticationMethodRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateUserAuthenticationMethodRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateUserAuthenticationMethodRequestContent(body)
+	return nil
+}
+
+func (u *UpdateUserAuthenticationMethodRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateUserAuthenticationMethodRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	updateAculRequestContentFieldRenderingMode           = big.NewInt(1 << 0)
 	updateAculRequestContentFieldContextConfiguration    = big.NewInt(1 << 1)
 	updateAculRequestContentFieldDefaultHeadTagsDisabled = big.NewInt(1 << 2)
@@ -18394,20 +19629,23 @@ func (u *UpdateAculRequestContent) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	updateFlowsVaultConnectionRequestContentFieldName  = big.NewInt(1 << 0)
-	updateFlowsVaultConnectionRequestContentFieldSetup = big.NewInt(1 << 1)
+	updateClientProfileRequestContentFieldName                = big.NewInt(1 << 0)
+	updateClientProfileRequestContentFieldDescription         = big.NewInt(1 << 1)
+	updateClientProfileRequestContentFieldClientConfiguration = big.NewInt(1 << 2)
+	updateClientProfileRequestContentFieldApplyPolicy         = big.NewInt(1 << 3)
 )
 
-type UpdateFlowsVaultConnectionRequestContent struct {
-	// Flows Vault Connection name.
-	Name  *string                          `json:"name,omitempty" url:"-"`
-	Setup *UpdateFlowsVaultConnectionSetup `json:"setup,omitempty" url:"-"`
+type UpdateClientProfileRequestContent struct {
+	Name                *ClientProfileName                `json:"name,omitempty" url:"-"`
+	Description         *ClientProfileDescription         `json:"description,omitempty" url:"-"`
+	ClientConfiguration *ClientProfileClientConfiguration `json:"client_configuration,omitempty" url:"-"`
+	ApplyPolicy         *ClientProfileApplyPolicy         `json:"apply_policy,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateFlowsVaultConnectionRequestContent) require(field *big.Int) {
+func (u *UpdateClientProfileRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -18418,529 +19656,44 @@ func (u *UpdateFlowsVaultConnectionRequestContent) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateFlowsVaultConnectionRequestContent) SetName(name *string) {
+func (u *UpdateClientProfileRequestContent) SetName(name *ClientProfileName) {
 	u.Name = name
-	u.require(updateFlowsVaultConnectionRequestContentFieldName)
-}
-
-// SetSetup sets the Setup field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateFlowsVaultConnectionRequestContent) SetSetup(setup *UpdateFlowsVaultConnectionSetup) {
-	u.Setup = setup
-	u.require(updateFlowsVaultConnectionRequestContentFieldSetup)
-}
-
-func (u *UpdateFlowsVaultConnectionRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateFlowsVaultConnectionRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateFlowsVaultConnectionRequestContent(body)
-	return nil
-}
-
-func (u *UpdateFlowsVaultConnectionRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateFlowsVaultConnectionRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateVariationRequestContentFieldName        = big.NewInt(1 << 0)
-	updateVariationRequestContentFieldDescription = big.NewInt(1 << 1)
-	updateVariationRequestContentFieldOverrides   = big.NewInt(1 << 2)
-)
-
-type UpdateVariationRequestContent struct {
-	// A human-readable name for the variation
-	Name *string `json:"name,omitempty" url:"-"`
-	// A description of what this variation controls
-	Description *string                      `json:"description,omitempty" url:"-"`
-	Overrides   *UpdateVariationOverridesMap `json:"overrides,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateVariationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVariationRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateVariationRequestContentFieldName)
+	u.require(updateClientProfileRequestContentFieldName)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVariationRequestContent) SetDescription(description *string) {
+func (u *UpdateClientProfileRequestContent) SetDescription(description *ClientProfileDescription) {
 	u.Description = description
-	u.require(updateVariationRequestContentFieldDescription)
+	u.require(updateClientProfileRequestContentFieldDescription)
 }
 
-// SetOverrides sets the Overrides field and marks it as non-optional;
+// SetClientConfiguration sets the ClientConfiguration field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVariationRequestContent) SetOverrides(overrides *UpdateVariationOverridesMap) {
-	u.Overrides = overrides
-	u.require(updateVariationRequestContentFieldOverrides)
+func (u *UpdateClientProfileRequestContent) SetClientConfiguration(clientConfiguration *ClientProfileClientConfiguration) {
+	u.ClientConfiguration = clientConfiguration
+	u.require(updateClientProfileRequestContentFieldClientConfiguration)
 }
 
-func (u *UpdateVariationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateVariationRequestContent
+// SetApplyPolicy sets the ApplyPolicy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateClientProfileRequestContent) SetApplyPolicy(applyPolicy *ClientProfileApplyPolicy) {
+	u.ApplyPolicy = applyPolicy
+	u.require(updateClientProfileRequestContentFieldApplyPolicy)
+}
+
+func (u *UpdateClientProfileRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateClientProfileRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateVariationRequestContent(body)
+	*u = UpdateClientProfileRequestContent(body)
 	return nil
 }
 
-func (u *UpdateVariationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateVariationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateUserAuthenticationMethodRequestContentFieldName                          = big.NewInt(1 << 0)
-	updateUserAuthenticationMethodRequestContentFieldPreferredAuthenticationMethod = big.NewInt(1 << 1)
-)
-
-type UpdateUserAuthenticationMethodRequestContent struct {
-	// A human-readable label to identify the authentication method.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Preferred phone authentication method
-	PreferredAuthenticationMethod *PreferredAuthenticationMethodEnum `json:"preferred_authentication_method,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateUserAuthenticationMethodRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateUserAuthenticationMethodRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateUserAuthenticationMethodRequestContentFieldName)
-}
-
-// SetPreferredAuthenticationMethod sets the PreferredAuthenticationMethod field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateUserAuthenticationMethodRequestContent) SetPreferredAuthenticationMethod(preferredAuthenticationMethod *PreferredAuthenticationMethodEnum) {
-	u.PreferredAuthenticationMethod = preferredAuthenticationMethod
-	u.require(updateUserAuthenticationMethodRequestContentFieldPreferredAuthenticationMethod)
-}
-
-func (u *UpdateUserAuthenticationMethodRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateUserAuthenticationMethodRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateUserAuthenticationMethodRequestContent(body)
-	return nil
-}
-
-func (u *UpdateUserAuthenticationMethodRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateUserAuthenticationMethodRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updatePortalRequestContentFieldSlug       = big.NewInt(1 << 0)
-	updatePortalRequestContentFieldName       = big.NewInt(1 << 1)
-	updatePortalRequestContentFieldClient     = big.NewInt(1 << 2)
-	updatePortalRequestContentFieldNavigation = big.NewInt(1 << 3)
-	updatePortalRequestContentFieldPages      = big.NewInt(1 << 4)
-	updatePortalRequestContentFieldCustomCode = big.NewInt(1 << 5)
-)
-
-type UpdatePortalRequestContent struct {
-	Slug       *PortalSlug                    `json:"slug,omitempty" url:"-"`
-	Name       *PortalName                    `json:"name,omitempty" url:"-"`
-	Client     *PortalClientSecretPostRequest `json:"client,omitempty" url:"-"`
-	Navigation *PortalNavigationNullable      `json:"navigation,omitempty" url:"-"`
-	Pages      *PortalPagesByTypeNullable     `json:"pages,omitempty" url:"-"`
-	CustomCode *PortalCustomCodeNullable      `json:"custom_code,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdatePortalRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetSlug sets the Slug field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetSlug(slug *PortalSlug) {
-	u.Slug = slug
-	u.require(updatePortalRequestContentFieldSlug)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetName(name *PortalName) {
-	u.Name = name
-	u.require(updatePortalRequestContentFieldName)
-}
-
-// SetClient sets the Client field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetClient(client *PortalClientSecretPostRequest) {
-	u.Client = client
-	u.require(updatePortalRequestContentFieldClient)
-}
-
-// SetNavigation sets the Navigation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetNavigation(navigation *PortalNavigationNullable) {
-	u.Navigation = navigation
-	u.require(updatePortalRequestContentFieldNavigation)
-}
-
-// SetPages sets the Pages field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetPages(pages *PortalPagesByTypeNullable) {
-	u.Pages = pages
-	u.require(updatePortalRequestContentFieldPages)
-}
-
-// SetCustomCode sets the CustomCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdatePortalRequestContent) SetCustomCode(customCode *PortalCustomCodeNullable) {
-	u.CustomCode = customCode
-	u.require(updatePortalRequestContentFieldCustomCode)
-}
-
-func (u *UpdatePortalRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdatePortalRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdatePortalRequestContent(body)
-	return nil
-}
-
-func (u *UpdatePortalRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdatePortalRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateOrganizationRequestContentFieldDisplayName            = big.NewInt(1 << 0)
-	updateOrganizationRequestContentFieldName                   = big.NewInt(1 << 1)
-	updateOrganizationRequestContentFieldBranding               = big.NewInt(1 << 2)
-	updateOrganizationRequestContentFieldMetadata               = big.NewInt(1 << 3)
-	updateOrganizationRequestContentFieldTokenQuota             = big.NewInt(1 << 4)
-	updateOrganizationRequestContentFieldThirdPartyClientAccess = big.NewInt(1 << 5)
-	updateOrganizationRequestContentFieldIsAppEntitlementActive = big.NewInt(1 << 6)
-)
-
-type UpdateOrganizationRequestContent struct {
-	// Friendly name of this organization.
-	DisplayName *string `json:"display_name,omitempty" url:"-"`
-	// The name of this organization.
-	Name                   *string                                 `json:"name,omitempty" url:"-"`
-	Branding               *OrganizationBranding                   `json:"branding,omitempty" url:"-"`
-	Metadata               *OrganizationMetadata                   `json:"metadata,omitempty" url:"-"`
-	TokenQuota             *UpdateTokenQuota                       `json:"token_quota,omitempty" url:"-"`
-	ThirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum `json:"third_party_client_access,omitempty" url:"-"`
-	// Whether app entitlement is active for this organization.
-	IsAppEntitlementActive *bool `json:"is_app_entitlement_active,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateOrganizationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetDisplayName(displayName *string) {
-	u.DisplayName = displayName
-	u.require(updateOrganizationRequestContentFieldDisplayName)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateOrganizationRequestContentFieldName)
-}
-
-// SetBranding sets the Branding field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetBranding(branding *OrganizationBranding) {
-	u.Branding = branding
-	u.require(updateOrganizationRequestContentFieldBranding)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetMetadata(metadata *OrganizationMetadata) {
-	u.Metadata = metadata
-	u.require(updateOrganizationRequestContentFieldMetadata)
-}
-
-// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetTokenQuota(tokenQuota *UpdateTokenQuota) {
-	u.TokenQuota = tokenQuota
-	u.require(updateOrganizationRequestContentFieldTokenQuota)
-}
-
-// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationThirdPartyClientAccessEnum) {
-	u.ThirdPartyClientAccess = thirdPartyClientAccess
-	u.require(updateOrganizationRequestContentFieldThirdPartyClientAccess)
-}
-
-// SetIsAppEntitlementActive sets the IsAppEntitlementActive field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationRequestContent) SetIsAppEntitlementActive(isAppEntitlementActive *bool) {
-	u.IsAppEntitlementActive = isAppEntitlementActive
-	u.require(updateOrganizationRequestContentFieldIsAppEntitlementActive)
-}
-
-func (u *UpdateOrganizationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateOrganizationRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateOrganizationRequestContent(body)
-	return nil
-}
-
-func (u *UpdateOrganizationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateOrganizationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateSCIMConfigurationRequestContentFieldUserIDAttribute = big.NewInt(1 << 0)
-	updateSCIMConfigurationRequestContentFieldMapping         = big.NewInt(1 << 1)
-)
-
-type UpdateSCIMConfigurationRequestContent struct {
-	// User ID attribute for generating unique user ids
-	UserIDAttribute string `json:"user_id_attribute" url:"-"`
-	// The mapping between auth0 and SCIM
-	Mapping []*SCIMMappingItem `json:"mapping" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateSCIMConfigurationRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetUserIDAttribute sets the UserIDAttribute field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSCIMConfigurationRequestContent) SetUserIDAttribute(userIDAttribute string) {
-	u.UserIDAttribute = userIDAttribute
-	u.require(updateSCIMConfigurationRequestContentFieldUserIDAttribute)
-}
-
-// SetMapping sets the Mapping field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateSCIMConfigurationRequestContent) SetMapping(mapping []*SCIMMappingItem) {
-	u.Mapping = mapping
-	u.require(updateSCIMConfigurationRequestContentFieldMapping)
-}
-
-func (u *UpdateSCIMConfigurationRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateSCIMConfigurationRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateSCIMConfigurationRequestContent(body)
-	return nil
-}
-
-func (u *UpdateSCIMConfigurationRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateSCIMConfigurationRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateOrganizationClientRequestContentFieldUseForMemberAccess = big.NewInt(1 << 0)
-)
-
-type UpdateOrganizationClientRequestContent struct {
-	// Whether this client is used for member access to the organization.
-	UseForMemberAccess *bool `json:"use_for_member_access,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateOrganizationClientRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetUseForMemberAccess sets the UseForMemberAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateOrganizationClientRequestContent) SetUseForMemberAccess(useForMemberAccess *bool) {
-	u.UseForMemberAccess = useForMemberAccess
-	u.require(updateOrganizationClientRequestContentFieldUseForMemberAccess)
-}
-
-func (u *UpdateOrganizationClientRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateOrganizationClientRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateOrganizationClientRequestContent(body)
-	return nil
-}
-
-func (u *UpdateOrganizationClientRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateOrganizationClientRequestContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	updateGuardianFactorDuoSettingsRequestContentFieldIkey = big.NewInt(1 << 0)
-	updateGuardianFactorDuoSettingsRequestContentFieldSkey = big.NewInt(1 << 1)
-	updateGuardianFactorDuoSettingsRequestContentFieldHost = big.NewInt(1 << 2)
-)
-
-type UpdateGuardianFactorDuoSettingsRequestContent struct {
-	Ikey *string `json:"ikey,omitempty" url:"-"`
-	Skey *string `json:"skey,omitempty" url:"-"`
-	Host *string `json:"host,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetIkey sets the Ikey field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetIkey(ikey *string) {
-	u.Ikey = ikey
-	u.require(updateGuardianFactorDuoSettingsRequestContentFieldIkey)
-}
-
-// SetSkey sets the Skey field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetSkey(skey *string) {
-	u.Skey = skey
-	u.require(updateGuardianFactorDuoSettingsRequestContentFieldSkey)
-}
-
-// SetHost sets the Host field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetHost(host *string) {
-	u.Host = host
-	u.require(updateGuardianFactorDuoSettingsRequestContentFieldHost)
-}
-
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateGuardianFactorDuoSettingsRequestContent
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*u = UpdateGuardianFactorDuoSettingsRequestContent(body)
-	return nil
-}
-
-func (u *UpdateGuardianFactorDuoSettingsRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateGuardianFactorDuoSettingsRequestContent
+func (u *UpdateClientProfileRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateClientProfileRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -19058,6 +19811,233 @@ func (u *UpdateOrganizationConnectionRequestParameters) MarshalJSON() ([]byte, e
 }
 
 var (
+	updateVariationRequestContentFieldName        = big.NewInt(1 << 0)
+	updateVariationRequestContentFieldDescription = big.NewInt(1 << 1)
+	updateVariationRequestContentFieldOverrides   = big.NewInt(1 << 2)
+)
+
+type UpdateVariationRequestContent struct {
+	// A human-readable name for the variation
+	Name *string `json:"name,omitempty" url:"-"`
+	// A description of what this variation controls
+	Description *string                      `json:"description,omitempty" url:"-"`
+	Overrides   *UpdateVariationOverridesMap `json:"overrides,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateVariationRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVariationRequestContent) SetName(name *string) {
+	u.Name = name
+	u.require(updateVariationRequestContentFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVariationRequestContent) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateVariationRequestContentFieldDescription)
+}
+
+// SetOverrides sets the Overrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateVariationRequestContent) SetOverrides(overrides *UpdateVariationOverridesMap) {
+	u.Overrides = overrides
+	u.require(updateVariationRequestContentFieldOverrides)
+}
+
+func (u *UpdateVariationRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateVariationRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateVariationRequestContent(body)
+	return nil
+}
+
+func (u *UpdateVariationRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateVariationRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updatePortalRequestContentFieldSlug       = big.NewInt(1 << 0)
+	updatePortalRequestContentFieldName       = big.NewInt(1 << 1)
+	updatePortalRequestContentFieldClient     = big.NewInt(1 << 2)
+	updatePortalRequestContentFieldNavigation = big.NewInt(1 << 3)
+	updatePortalRequestContentFieldPages      = big.NewInt(1 << 4)
+	updatePortalRequestContentFieldCustomCode = big.NewInt(1 << 5)
+)
+
+type UpdatePortalRequestContent struct {
+	Slug       *PortalSlug                    `json:"slug,omitempty" url:"-"`
+	Name       *PortalName                    `json:"name,omitempty" url:"-"`
+	Client     *PortalClientSecretPostRequest `json:"client,omitempty" url:"-"`
+	Navigation *PortalNavigationNullable      `json:"navigation,omitempty" url:"-"`
+	Pages      *PortalPagesByTypeNullable     `json:"pages,omitempty" url:"-"`
+	CustomCode *PortalCustomCodeNullable      `json:"custom_code,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdatePortalRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetSlug sets the Slug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetSlug(slug *PortalSlug) {
+	u.Slug = slug
+	u.require(updatePortalRequestContentFieldSlug)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetName(name *PortalName) {
+	u.Name = name
+	u.require(updatePortalRequestContentFieldName)
+}
+
+// SetClient sets the Client field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetClient(client *PortalClientSecretPostRequest) {
+	u.Client = client
+	u.require(updatePortalRequestContentFieldClient)
+}
+
+// SetNavigation sets the Navigation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetNavigation(navigation *PortalNavigationNullable) {
+	u.Navigation = navigation
+	u.require(updatePortalRequestContentFieldNavigation)
+}
+
+// SetPages sets the Pages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetPages(pages *PortalPagesByTypeNullable) {
+	u.Pages = pages
+	u.require(updatePortalRequestContentFieldPages)
+}
+
+// SetCustomCode sets the CustomCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePortalRequestContent) SetCustomCode(customCode *PortalCustomCodeNullable) {
+	u.CustomCode = customCode
+	u.require(updatePortalRequestContentFieldCustomCode)
+}
+
+func (u *UpdatePortalRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePortalRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdatePortalRequestContent(body)
+	return nil
+}
+
+func (u *UpdatePortalRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdatePortalRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateGuardianFactorDuoSettingsRequestContentFieldIkey = big.NewInt(1 << 0)
+	updateGuardianFactorDuoSettingsRequestContentFieldSkey = big.NewInt(1 << 1)
+	updateGuardianFactorDuoSettingsRequestContentFieldHost = big.NewInt(1 << 2)
+)
+
+type UpdateGuardianFactorDuoSettingsRequestContent struct {
+	Ikey *string `json:"ikey,omitempty" url:"-"`
+	Skey *string `json:"skey,omitempty" url:"-"`
+	Host *string `json:"host,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetIkey sets the Ikey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetIkey(ikey *string) {
+	u.Ikey = ikey
+	u.require(updateGuardianFactorDuoSettingsRequestContentFieldIkey)
+}
+
+// SetSkey sets the Skey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetSkey(skey *string) {
+	u.Skey = skey
+	u.require(updateGuardianFactorDuoSettingsRequestContentFieldSkey)
+}
+
+// SetHost sets the Host field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) SetHost(host *string) {
+	u.Host = host
+	u.require(updateGuardianFactorDuoSettingsRequestContentFieldHost)
+}
+
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateGuardianFactorDuoSettingsRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateGuardianFactorDuoSettingsRequestContent(body)
+	return nil
+}
+
+func (u *UpdateGuardianFactorDuoSettingsRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateGuardianFactorDuoSettingsRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	updateOrganizationDiscoveryDomainRequestContentFieldStatus                      = big.NewInt(1 << 0)
 	updateOrganizationDiscoveryDomainRequestContentFieldUseForOrganizationDiscovery = big.NewInt(1 << 1)
 )
@@ -19106,6 +20086,149 @@ func (u *UpdateOrganizationDiscoveryDomainRequestContent) UnmarshalJSON(data []b
 
 func (u *UpdateOrganizationDiscoveryDomainRequestContent) MarshalJSON() ([]byte, error) {
 	type embed UpdateOrganizationDiscoveryDomainRequestContent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateConnectionRequestContentFieldDisplayName                 = big.NewInt(1 << 0)
+	updateConnectionRequestContentFieldOptions                     = big.NewInt(1 << 1)
+	updateConnectionRequestContentFieldEnabledClients              = big.NewInt(1 << 2)
+	updateConnectionRequestContentFieldIsDomainConnection          = big.NewInt(1 << 3)
+	updateConnectionRequestContentFieldShowAsButton                = big.NewInt(1 << 4)
+	updateConnectionRequestContentFieldRealms                      = big.NewInt(1 << 5)
+	updateConnectionRequestContentFieldMetadata                    = big.NewInt(1 << 6)
+	updateConnectionRequestContentFieldAuthentication              = big.NewInt(1 << 7)
+	updateConnectionRequestContentFieldConnectedAccounts           = big.NewInt(1 << 8)
+	updateConnectionRequestContentFieldCrossAppAccessRequestingApp = big.NewInt(1 << 9)
+	updateConnectionRequestContentFieldCrossAppAccessResourceApp   = big.NewInt(1 << 10)
+)
+
+type UpdateConnectionRequestContent struct {
+	// The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
+	DisplayName *string                  `json:"display_name,omitempty" url:"-"`
+	Options     *UpdateConnectionOptions `json:"options,omitempty" url:"-"`
+	// DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
+	EnabledClients []string `json:"enabled_clients,omitempty" url:"-"`
+	// <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
+	IsDomainConnection *bool `json:"is_domain_connection,omitempty" url:"-"`
+	// Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
+	ShowAsButton *bool `json:"show_as_button,omitempty" url:"-"`
+	// Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
+	Realms                      []string                            `json:"realms,omitempty" url:"-"`
+	Metadata                    *ConnectionsMetadata                `json:"metadata,omitempty" url:"-"`
+	Authentication              *ConnectionAuthenticationPurpose    `json:"authentication,omitempty" url:"-"`
+	ConnectedAccounts           *ConnectionConnectedAccountsPurpose `json:"connected_accounts,omitempty" url:"-"`
+	CrossAppAccessRequestingApp *CrossAppAccessRequestingApp        `json:"cross_app_access_requesting_app,omitempty" url:"-"`
+	CrossAppAccessResourceApp   *UpdateCrossAppAccessResourceApp    `json:"cross_app_access_resource_app,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateConnectionRequestContent) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetDisplayName sets the DisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetDisplayName(displayName *string) {
+	u.DisplayName = displayName
+	u.require(updateConnectionRequestContentFieldDisplayName)
+}
+
+// SetOptions sets the Options field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetOptions(options *UpdateConnectionOptions) {
+	u.Options = options
+	u.require(updateConnectionRequestContentFieldOptions)
+}
+
+// SetEnabledClients sets the EnabledClients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetEnabledClients(enabledClients []string) {
+	u.EnabledClients = enabledClients
+	u.require(updateConnectionRequestContentFieldEnabledClients)
+}
+
+// SetIsDomainConnection sets the IsDomainConnection field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetIsDomainConnection(isDomainConnection *bool) {
+	u.IsDomainConnection = isDomainConnection
+	u.require(updateConnectionRequestContentFieldIsDomainConnection)
+}
+
+// SetShowAsButton sets the ShowAsButton field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetShowAsButton(showAsButton *bool) {
+	u.ShowAsButton = showAsButton
+	u.require(updateConnectionRequestContentFieldShowAsButton)
+}
+
+// SetRealms sets the Realms field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetRealms(realms []string) {
+	u.Realms = realms
+	u.require(updateConnectionRequestContentFieldRealms)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetMetadata(metadata *ConnectionsMetadata) {
+	u.Metadata = metadata
+	u.require(updateConnectionRequestContentFieldMetadata)
+}
+
+// SetAuthentication sets the Authentication field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetAuthentication(authentication *ConnectionAuthenticationPurpose) {
+	u.Authentication = authentication
+	u.require(updateConnectionRequestContentFieldAuthentication)
+}
+
+// SetConnectedAccounts sets the ConnectedAccounts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetConnectedAccounts(connectedAccounts *ConnectionConnectedAccountsPurpose) {
+	u.ConnectedAccounts = connectedAccounts
+	u.require(updateConnectionRequestContentFieldConnectedAccounts)
+}
+
+// SetCrossAppAccessRequestingApp sets the CrossAppAccessRequestingApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetCrossAppAccessRequestingApp(crossAppAccessRequestingApp *CrossAppAccessRequestingApp) {
+	u.CrossAppAccessRequestingApp = crossAppAccessRequestingApp
+	u.require(updateConnectionRequestContentFieldCrossAppAccessRequestingApp)
+}
+
+// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *UpdateCrossAppAccessResourceApp) {
+	u.CrossAppAccessResourceApp = crossAppAccessResourceApp
+	u.require(updateConnectionRequestContentFieldCrossAppAccessResourceApp)
+}
+
+func (u *UpdateConnectionRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateConnectionRequestContent
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateConnectionRequestContent(body)
+	return nil
+}
+
+func (u *UpdateConnectionRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateConnectionRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -19185,173 +20308,33 @@ func (u *UpdateOrganizationConnectionRequestContent) MarshalJSON() ([]byte, erro
 }
 
 var (
-	updateClientRequestContentFieldName                                           = big.NewInt(1 << 0)
-	updateClientRequestContentFieldDescription                                    = big.NewInt(1 << 1)
-	updateClientRequestContentFieldClientSecret                                   = big.NewInt(1 << 2)
-	updateClientRequestContentFieldLogoURI                                        = big.NewInt(1 << 3)
-	updateClientRequestContentFieldCallbacks                                      = big.NewInt(1 << 4)
-	updateClientRequestContentFieldOidcLogout                                     = big.NewInt(1 << 5)
-	updateClientRequestContentFieldOidcBackchannelLogout                          = big.NewInt(1 << 6)
-	updateClientRequestContentFieldSessionTransfer                                = big.NewInt(1 << 7)
-	updateClientRequestContentFieldAllowedOrigins                                 = big.NewInt(1 << 8)
-	updateClientRequestContentFieldWebOrigins                                     = big.NewInt(1 << 9)
-	updateClientRequestContentFieldGrantTypes                                     = big.NewInt(1 << 10)
-	updateClientRequestContentFieldClientAliases                                  = big.NewInt(1 << 11)
-	updateClientRequestContentFieldAllowedClients                                 = big.NewInt(1 << 12)
-	updateClientRequestContentFieldAllowedLogoutURLs                              = big.NewInt(1 << 13)
-	updateClientRequestContentFieldJwtConfiguration                               = big.NewInt(1 << 14)
-	updateClientRequestContentFieldEncryptionKey                                  = big.NewInt(1 << 15)
-	updateClientRequestContentFieldSSO                                            = big.NewInt(1 << 16)
-	updateClientRequestContentFieldCrossOriginAuthentication                      = big.NewInt(1 << 17)
-	updateClientRequestContentFieldCrossOriginLoc                                 = big.NewInt(1 << 18)
-	updateClientRequestContentFieldSSODisabled                                    = big.NewInt(1 << 19)
-	updateClientRequestContentFieldCustomLoginPageOn                              = big.NewInt(1 << 20)
-	updateClientRequestContentFieldTokenEndpointAuthMethod                        = big.NewInt(1 << 21)
-	updateClientRequestContentFieldIsTokenEndpointIPHeaderTrusted                 = big.NewInt(1 << 22)
-	updateClientRequestContentFieldAppType                                        = big.NewInt(1 << 23)
-	updateClientRequestContentFieldIsFirstParty                                   = big.NewInt(1 << 24)
-	updateClientRequestContentFieldOidcConformant                                 = big.NewInt(1 << 25)
-	updateClientRequestContentFieldCustomLoginPage                                = big.NewInt(1 << 26)
-	updateClientRequestContentFieldCustomLoginPagePreview                         = big.NewInt(1 << 27)
-	updateClientRequestContentFieldTokenQuota                                     = big.NewInt(1 << 28)
-	updateClientRequestContentFieldIdentityAssertionAuthorizationGrant            = big.NewInt(1 << 29)
-	updateClientRequestContentFieldAnonymousSessions                              = big.NewInt(1 << 30)
-	updateClientRequestContentFieldEnforceAnonSessionTransferNetworkBinding       = big.NewInt(1 << 31)
-	updateClientRequestContentFieldFormTemplate                                   = big.NewInt(1 << 32)
-	updateClientRequestContentFieldAddons                                         = big.NewInt(1 << 33)
-	updateClientRequestContentFieldClientMetadata                                 = big.NewInt(1 << 34)
-	updateClientRequestContentFieldMobile                                         = big.NewInt(1 << 35)
-	updateClientRequestContentFieldInitiateLoginURI                               = big.NewInt(1 << 36)
-	updateClientRequestContentFieldNativeSocialLogin                              = big.NewInt(1 << 37)
-	updateClientRequestContentFieldFedcmLogin                                     = big.NewInt(1 << 38)
-	updateClientRequestContentFieldRefreshToken                                   = big.NewInt(1 << 39)
-	updateClientRequestContentFieldDefaultOrganization                            = big.NewInt(1 << 40)
-	updateClientRequestContentFieldOrganizationUsage                              = big.NewInt(1 << 41)
-	updateClientRequestContentFieldOrganizationRequireBehavior                    = big.NewInt(1 << 42)
-	updateClientRequestContentFieldOrganizationDiscoveryMethods                   = big.NewInt(1 << 43)
-	updateClientRequestContentFieldClientAuthenticationMethods                    = big.NewInt(1 << 44)
-	updateClientRequestContentFieldRequirePushedAuthorizationRequests             = big.NewInt(1 << 45)
-	updateClientRequestContentFieldRequireProofOfPossession                       = big.NewInt(1 << 46)
-	updateClientRequestContentFieldAllowPersonalAgentBrowserJoin                  = big.NewInt(1 << 47)
-	updateClientRequestContentFieldSignedRequestObject                            = big.NewInt(1 << 48)
-	updateClientRequestContentFieldTokenVaultPrivilegedAccess                     = big.NewInt(1 << 49)
-	updateClientRequestContentFieldComplianceLevel                                = big.NewInt(1 << 50)
-	updateClientRequestContentFieldSkipNonVerifiableCallbackURIConfirmationPrompt = big.NewInt(1 << 51)
-	updateClientRequestContentFieldTokenExchange                                  = big.NewInt(1 << 52)
-	updateClientRequestContentFieldParRequestExpiry                               = big.NewInt(1 << 53)
-	updateClientRequestContentFieldExpressConfiguration                           = big.NewInt(1 << 54)
-	updateClientRequestContentFieldB2BIntegrationConfiguration                    = big.NewInt(1 << 55)
-	updateClientRequestContentFieldMyOrganizationConfiguration                    = big.NewInt(1 << 56)
-	updateClientRequestContentFieldAsyncApprovalNotificationChannels              = big.NewInt(1 << 57)
-	updateClientRequestContentFieldThirdPartySecurityMode                         = big.NewInt(1 << 58)
-	updateClientRequestContentFieldRedirectionPolicy                              = big.NewInt(1 << 59)
-	updateClientRequestContentFieldAgentID                                        = big.NewInt(1 << 60)
-	updateClientRequestContentFieldOidcSupport                                    = big.NewInt(1 << 61)
+	updateConnectionProfileRequestContentFieldName                         = big.NewInt(1 << 0)
+	updateConnectionProfileRequestContentFieldOrganization                 = big.NewInt(1 << 1)
+	updateConnectionProfileRequestContentFieldConnectionNamePrefixTemplate = big.NewInt(1 << 2)
+	updateConnectionProfileRequestContentFieldEnabledFeatures              = big.NewInt(1 << 3)
+	updateConnectionProfileRequestContentFieldConnectionConfig             = big.NewInt(1 << 4)
+	updateConnectionProfileRequestContentFieldStrategyOverrides            = big.NewInt(1 << 5)
+	updateConnectionProfileRequestContentFieldProvisioning                 = big.NewInt(1 << 6)
+	updateConnectionProfileRequestContentFieldDomainAliasesConfig          = big.NewInt(1 << 7)
+	updateConnectionProfileRequestContentFieldCrossAppAccessResourceApp    = big.NewInt(1 << 8)
 )
 
-type UpdateClientRequestContent struct {
-	// The name of the client. Must contain at least one character. Does not allow '<' or '>'.
-	Name *string `json:"name,omitempty" url:"-"`
-	// Free text description of the purpose of the Client. (Max character length: <code>140</code>)
-	Description *string `json:"description,omitempty" url:"-"`
-	// The secret used to sign tokens for the client
-	ClientSecret *string `json:"client_secret,omitempty" url:"-"`
-	// The URL of the client logo (recommended size: 150x150)
-	LogoURI *string `json:"logo_uri,omitempty" url:"-"`
-	// A set of URLs that are valid to call back from Auth0 when authenticating users
-	Callbacks  []string                             `json:"callbacks,omitempty" url:"-"`
-	OidcLogout *ClientOidcBackchannelLogoutSettings `json:"oidc_logout,omitempty" url:"-"`
-	// Configuration for OIDC backchannel logout (deprecated, in favor of oidc_logout)
-	OidcBackchannelLogout *ClientOidcBackchannelLogoutSettings `json:"oidc_backchannel_logout,omitempty" url:"-"`
-	SessionTransfer       *ClientSessionTransferConfiguration  `json:"session_transfer,omitempty" url:"-"`
-	// A set of URLs that represents valid origins for CORS
-	AllowedOrigins []string `json:"allowed_origins,omitempty" url:"-"`
-	// A set of URLs that represents valid web origins for use with web message response mode
-	WebOrigins []string `json:"web_origins,omitempty" url:"-"`
-	// A set of grant types that the client is authorized to use. Can include `authorization_code`, `implicit`, `refresh_token`, `client_credentials`, `password`, `http://auth0.com/oauth/grant-type/password-realm`, `http://auth0.com/oauth/grant-type/mfa-oob`, `http://auth0.com/oauth/grant-type/mfa-otp`, `http://auth0.com/oauth/grant-type/mfa-recovery-code`, `urn:openid:params:grant-type:ciba`, `urn:ietf:params:oauth:grant-type:device_code`, and `urn:auth0:params:oauth:grant-type:token-exchange:federated-connection-access-token`.
-	GrantTypes []string `json:"grant_types,omitempty" url:"-"`
-	// List of audiences for SAML protocol
-	ClientAliases []string `json:"client_aliases,omitempty" url:"-"`
-	// Ids of clients that will be allowed to perform delegation requests. Clients that will be allowed to make delegation request. By default, all your clients will be allowed. This field allows you to specify specific clients
-	AllowedClients []string `json:"allowed_clients,omitempty" url:"-"`
-	// URLs that are valid to redirect to after logout from Auth0
-	AllowedLogoutURLs []string `json:"allowed_logout_urls,omitempty" url:"-"`
-	// An object that holds settings related to how JWTs are created
-	JwtConfiguration *ClientJwtConfiguration `json:"jwt_configuration,omitempty" url:"-"`
-	// The client's encryption key
-	EncryptionKey *ClientEncryptionKey `json:"encryption_key,omitempty" url:"-"`
-	// <code>true</code> to use Auth0 instead of the IdP to do Single Sign On, <code>false</code> otherwise (default: <code>false</code>)
-	SSO *bool `json:"sso,omitempty" url:"-"`
-	// <code>true</code> if this client can be used to make cross-origin authentication requests, <code>false</code> otherwise if cross origin is disabled
-	CrossOriginAuthentication *bool `json:"cross_origin_authentication,omitempty" url:"-"`
-	// URL for the location in your site where the cross origin verification takes place for the cross-origin auth flow when performing Auth in your own domain instead of Auth0 hosted login page.
-	CrossOriginLoc *string `json:"cross_origin_loc,omitempty" url:"-"`
-	// <code>true</code> to disable Single Sign On, <code>false</code> otherwise (default: <code>false</code>)
-	SSODisabled *bool `json:"sso_disabled,omitempty" url:"-"`
-	// <code>true</code> if the custom login page is to be used, <code>false</code> otherwise.
-	CustomLoginPageOn       *bool                                    `json:"custom_login_page_on,omitempty" url:"-"`
-	TokenEndpointAuthMethod *ClientTokenEndpointAuthMethodOrNullEnum `json:"token_endpoint_auth_method,omitempty" url:"-"`
-	// If true, trust that the IP specified in the `auth0-forwarded-for` header is the end-user's IP for brute-force-protection on token endpoint.
-	IsTokenEndpointIPHeaderTrusted *bool              `json:"is_token_endpoint_ip_header_trusted,omitempty" url:"-"`
-	AppType                        *ClientAppTypeEnum `json:"app_type,omitempty" url:"-"`
-	// Whether this client a first party client or not
-	IsFirstParty *bool `json:"is_first_party,omitempty" url:"-"`
-	// Whether this client will conform to strict OIDC specifications
-	OidcConformant *bool `json:"oidc_conformant,omitempty" url:"-"`
-	// The content (HTML, CSS, JS) of the custom login page
-	CustomLoginPage                          *string                                           `json:"custom_login_page,omitempty" url:"-"`
-	CustomLoginPagePreview                   *string                                           `json:"custom_login_page_preview,omitempty" url:"-"`
-	TokenQuota                               *UpdateTokenQuota                                 `json:"token_quota,omitempty" url:"-"`
-	IdentityAssertionAuthorizationGrant      *UpdateIdentityAssertionAuthorizationGrant        `json:"identity_assertion_authorization_grant,omitempty" url:"-"`
-	AnonymousSessions                        *UpdateAnonymousSessions                          `json:"anonymous_sessions,omitempty" url:"-"`
-	EnforceAnonSessionTransferNetworkBinding *ClientAnonymousSessionTransferNetworkBindingEnum `json:"enforce_anon_session_transfer_network_binding,omitempty" url:"-"`
-	// Form template for WS-Federation protocol
-	FormTemplate   *string         `json:"form_template,omitempty" url:"-"`
-	Addons         *ClientAddons   `json:"addons,omitempty" url:"-"`
-	ClientMetadata *ClientMetadata `json:"client_metadata,omitempty" url:"-"`
-	// Configuration related to native mobile apps
-	Mobile *ClientMobile `json:"mobile,omitempty" url:"-"`
-	// Initiate login uri, must be https
-	InitiateLoginURI            *string                                     `json:"initiate_login_uri,omitempty" url:"-"`
-	NativeSocialLogin           *NativeSocialLoginPatch                     `json:"native_social_login,omitempty" url:"-"`
-	FedcmLogin                  *FedCmLoginPatch                            `json:"fedcm_login,omitempty" url:"-"`
-	RefreshToken                *ClientRefreshTokenConfiguration            `json:"refresh_token,omitempty" url:"-"`
-	DefaultOrganization         *ClientDefaultOrganization                  `json:"default_organization,omitempty" url:"-"`
-	OrganizationUsage           *ClientOrganizationUsagePatchEnum           `json:"organization_usage,omitempty" url:"-"`
-	OrganizationRequireBehavior *ClientOrganizationRequireBehaviorPatchEnum `json:"organization_require_behavior,omitempty" url:"-"`
-	// Defines the available methods for organization discovery during the `pre_login_prompt`. Users can discover their organization either by `email`, `organization_name` or both.
-	OrganizationDiscoveryMethods []ClientOrganizationDiscoveryEnum `json:"organization_discovery_methods,omitempty" url:"-"`
-	ClientAuthenticationMethods  *ClientAuthenticationMethod       `json:"client_authentication_methods,omitempty" url:"-"`
-	// Makes the use of Pushed Authorization Requests mandatory for this client
-	RequirePushedAuthorizationRequests *bool `json:"require_pushed_authorization_requests,omitempty" url:"-"`
-	// Makes the use of Proof-of-Possession mandatory for this client
-	RequireProofOfPossession      *bool                                             `json:"require_proof_of_possession,omitempty" url:"-"`
-	AllowPersonalAgentBrowserJoin *ClientAllowPersonalAgentBrowserJoinOrNull        `json:"allow_personal_agent_browser_join,omitempty" url:"-"`
-	SignedRequestObject           *ClientSignedRequestObjectWithCredentialID        `json:"signed_request_object,omitempty" url:"-"`
-	TokenVaultPrivilegedAccess    *ClientTokenVaultPrivilegedAccessWithCredentialID `json:"token_vault_privileged_access,omitempty" url:"-"`
-	ComplianceLevel               *ClientComplianceLevelEnum                        `json:"compliance_level,omitempty" url:"-"`
-	// Controls whether a confirmation prompt is shown during login flows when the redirect URI uses non-verifiable callback URIs (for example, a custom URI schema such as `myapp://`, or `localhost`).
-	// If set to true, a confirmation prompt will not be shown. We recommend that this is set to false for improved protection from malicious apps.
-	// See https://auth0.com/docs/secure/security-guidance/measures-against-app-impersonation for more information.
-	SkipNonVerifiableCallbackURIConfirmationPrompt *bool                                   `json:"skip_non_verifiable_callback_uri_confirmation_prompt,omitempty" url:"-"`
-	TokenExchange                                  *ClientTokenExchangeConfigurationOrNull `json:"token_exchange,omitempty" url:"-"`
-	// Specifies how long, in seconds, a Pushed Authorization Request URI remains valid
-	ParRequestExpiry                  *int                                                           `json:"par_request_expiry,omitempty" url:"-"`
-	ExpressConfiguration              *ExpressConfigurationOrNull                                    `json:"express_configuration,omitempty" url:"-"`
-	B2BIntegrationConfiguration       *B2BIntegrationConfiguration                                   `json:"b2b_integration_configuration,omitempty" url:"-"`
-	MyOrganizationConfiguration       *ClientMyOrganizationPatchConfiguration                        `json:"my_organization_configuration,omitempty" url:"-"`
-	AsyncApprovalNotificationChannels *ClientAsyncApprovalNotificationsChannelsAPIPatchConfiguration `json:"async_approval_notification_channels,omitempty" url:"-"`
-	ThirdPartySecurityMode            *ClientThirdPartySecurityModeEnum                              `json:"third_party_security_mode,omitempty" url:"-"`
-	RedirectionPolicy                 *ClientRedirectionPolicyEnum                                   `json:"redirection_policy,omitempty" url:"-"`
-	// ID of the agent to associate with this client, or null to remove the association.
-	AgentID     *string                 `json:"agent_id,omitempty" url:"-"`
-	OidcSupport *ClientOidcSupportPatch `json:"oidc_support,omitempty" url:"-"`
+type UpdateConnectionProfileRequestContent struct {
+	Name                         *ConnectionProfileName                      `json:"name,omitempty" url:"-"`
+	Organization                 *ConnectionProfileOrganization              `json:"organization,omitempty" url:"-"`
+	ConnectionNamePrefixTemplate *ConnectionNamePrefixTemplate               `json:"connection_name_prefix_template,omitempty" url:"-"`
+	EnabledFeatures              *ConnectionProfileEnabledFeatures           `json:"enabled_features,omitempty" url:"-"`
+	ConnectionConfig             *ConnectionProfileConfig                    `json:"connection_config,omitempty" url:"-"`
+	StrategyOverrides            *ConnectionProfileStrategyOverrides         `json:"strategy_overrides,omitempty" url:"-"`
+	Provisioning                 *ConnectionProfileProvisioning              `json:"provisioning,omitempty" url:"-"`
+	DomainAliasesConfig          *ConnectionProfileDomainAliasesConfig       `json:"domain_aliases_config,omitempty" url:"-"`
+	CrossAppAccessResourceApp    *ConnectionProfileCrossAppAccessResourceApp `json:"cross_app_access_resource_app,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateClientRequestContent) require(field *big.Int) {
+func (u *UpdateConnectionProfileRequestContent) require(field *big.Int) {
 	next := new(big.Int)
 	if u.explicitFields != nil {
 		next.Set(u.explicitFields)
@@ -19362,450 +20345,79 @@ func (u *UpdateClientRequestContent) require(field *big.Int) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetName(name *string) {
+func (u *UpdateConnectionProfileRequestContent) SetName(name *ConnectionProfileName) {
 	u.Name = name
-	u.require(updateClientRequestContentFieldName)
+	u.require(updateConnectionProfileRequestContentFieldName)
 }
 
-// SetDescription sets the Description field and marks it as non-optional;
+// SetOrganization sets the Organization field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetDescription(description *string) {
-	u.Description = description
-	u.require(updateClientRequestContentFieldDescription)
+func (u *UpdateConnectionProfileRequestContent) SetOrganization(organization *ConnectionProfileOrganization) {
+	u.Organization = organization
+	u.require(updateConnectionProfileRequestContentFieldOrganization)
 }
 
-// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// SetConnectionNamePrefixTemplate sets the ConnectionNamePrefixTemplate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetClientSecret(clientSecret *string) {
-	u.ClientSecret = clientSecret
-	u.require(updateClientRequestContentFieldClientSecret)
+func (u *UpdateConnectionProfileRequestContent) SetConnectionNamePrefixTemplate(connectionNamePrefixTemplate *ConnectionNamePrefixTemplate) {
+	u.ConnectionNamePrefixTemplate = connectionNamePrefixTemplate
+	u.require(updateConnectionProfileRequestContentFieldConnectionNamePrefixTemplate)
 }
 
-// SetLogoURI sets the LogoURI field and marks it as non-optional;
+// SetEnabledFeatures sets the EnabledFeatures field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetLogoURI(logoURI *string) {
-	u.LogoURI = logoURI
-	u.require(updateClientRequestContentFieldLogoURI)
+func (u *UpdateConnectionProfileRequestContent) SetEnabledFeatures(enabledFeatures *ConnectionProfileEnabledFeatures) {
+	u.EnabledFeatures = enabledFeatures
+	u.require(updateConnectionProfileRequestContentFieldEnabledFeatures)
 }
 
-// SetCallbacks sets the Callbacks field and marks it as non-optional;
+// SetConnectionConfig sets the ConnectionConfig field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCallbacks(callbacks []string) {
-	u.Callbacks = callbacks
-	u.require(updateClientRequestContentFieldCallbacks)
+func (u *UpdateConnectionProfileRequestContent) SetConnectionConfig(connectionConfig *ConnectionProfileConfig) {
+	u.ConnectionConfig = connectionConfig
+	u.require(updateConnectionProfileRequestContentFieldConnectionConfig)
 }
 
-// SetOidcLogout sets the OidcLogout field and marks it as non-optional;
+// SetStrategyOverrides sets the StrategyOverrides field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOidcLogout(oidcLogout *ClientOidcBackchannelLogoutSettings) {
-	u.OidcLogout = oidcLogout
-	u.require(updateClientRequestContentFieldOidcLogout)
+func (u *UpdateConnectionProfileRequestContent) SetStrategyOverrides(strategyOverrides *ConnectionProfileStrategyOverrides) {
+	u.StrategyOverrides = strategyOverrides
+	u.require(updateConnectionProfileRequestContentFieldStrategyOverrides)
 }
 
-// SetOidcBackchannelLogout sets the OidcBackchannelLogout field and marks it as non-optional;
+// SetProvisioning sets the Provisioning field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOidcBackchannelLogout(oidcBackchannelLogout *ClientOidcBackchannelLogoutSettings) {
-	u.OidcBackchannelLogout = oidcBackchannelLogout
-	u.require(updateClientRequestContentFieldOidcBackchannelLogout)
+func (u *UpdateConnectionProfileRequestContent) SetProvisioning(provisioning *ConnectionProfileProvisioning) {
+	u.Provisioning = provisioning
+	u.require(updateConnectionProfileRequestContentFieldProvisioning)
 }
 
-// SetSessionTransfer sets the SessionTransfer field and marks it as non-optional;
+// SetDomainAliasesConfig sets the DomainAliasesConfig field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetSessionTransfer(sessionTransfer *ClientSessionTransferConfiguration) {
-	u.SessionTransfer = sessionTransfer
-	u.require(updateClientRequestContentFieldSessionTransfer)
+func (u *UpdateConnectionProfileRequestContent) SetDomainAliasesConfig(domainAliasesConfig *ConnectionProfileDomainAliasesConfig) {
+	u.DomainAliasesConfig = domainAliasesConfig
+	u.require(updateConnectionProfileRequestContentFieldDomainAliasesConfig)
 }
 
-// SetAllowedOrigins sets the AllowedOrigins field and marks it as non-optional;
+// SetCrossAppAccessResourceApp sets the CrossAppAccessResourceApp field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAllowedOrigins(allowedOrigins []string) {
-	u.AllowedOrigins = allowedOrigins
-	u.require(updateClientRequestContentFieldAllowedOrigins)
+func (u *UpdateConnectionProfileRequestContent) SetCrossAppAccessResourceApp(crossAppAccessResourceApp *ConnectionProfileCrossAppAccessResourceApp) {
+	u.CrossAppAccessResourceApp = crossAppAccessResourceApp
+	u.require(updateConnectionProfileRequestContentFieldCrossAppAccessResourceApp)
 }
 
-// SetWebOrigins sets the WebOrigins field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetWebOrigins(webOrigins []string) {
-	u.WebOrigins = webOrigins
-	u.require(updateClientRequestContentFieldWebOrigins)
-}
-
-// SetGrantTypes sets the GrantTypes field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetGrantTypes(grantTypes []string) {
-	u.GrantTypes = grantTypes
-	u.require(updateClientRequestContentFieldGrantTypes)
-}
-
-// SetClientAliases sets the ClientAliases field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetClientAliases(clientAliases []string) {
-	u.ClientAliases = clientAliases
-	u.require(updateClientRequestContentFieldClientAliases)
-}
-
-// SetAllowedClients sets the AllowedClients field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAllowedClients(allowedClients []string) {
-	u.AllowedClients = allowedClients
-	u.require(updateClientRequestContentFieldAllowedClients)
-}
-
-// SetAllowedLogoutURLs sets the AllowedLogoutURLs field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAllowedLogoutURLs(allowedLogoutURLs []string) {
-	u.AllowedLogoutURLs = allowedLogoutURLs
-	u.require(updateClientRequestContentFieldAllowedLogoutURLs)
-}
-
-// SetJwtConfiguration sets the JwtConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetJwtConfiguration(jwtConfiguration *ClientJwtConfiguration) {
-	u.JwtConfiguration = jwtConfiguration
-	u.require(updateClientRequestContentFieldJwtConfiguration)
-}
-
-// SetEncryptionKey sets the EncryptionKey field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetEncryptionKey(encryptionKey *ClientEncryptionKey) {
-	u.EncryptionKey = encryptionKey
-	u.require(updateClientRequestContentFieldEncryptionKey)
-}
-
-// SetSSO sets the SSO field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetSSO(sso *bool) {
-	u.SSO = sso
-	u.require(updateClientRequestContentFieldSSO)
-}
-
-// SetCrossOriginAuthentication sets the CrossOriginAuthentication field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCrossOriginAuthentication(crossOriginAuthentication *bool) {
-	u.CrossOriginAuthentication = crossOriginAuthentication
-	u.require(updateClientRequestContentFieldCrossOriginAuthentication)
-}
-
-// SetCrossOriginLoc sets the CrossOriginLoc field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCrossOriginLoc(crossOriginLoc *string) {
-	u.CrossOriginLoc = crossOriginLoc
-	u.require(updateClientRequestContentFieldCrossOriginLoc)
-}
-
-// SetSSODisabled sets the SSODisabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetSSODisabled(ssoDisabled *bool) {
-	u.SSODisabled = ssoDisabled
-	u.require(updateClientRequestContentFieldSSODisabled)
-}
-
-// SetCustomLoginPageOn sets the CustomLoginPageOn field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCustomLoginPageOn(customLoginPageOn *bool) {
-	u.CustomLoginPageOn = customLoginPageOn
-	u.require(updateClientRequestContentFieldCustomLoginPageOn)
-}
-
-// SetTokenEndpointAuthMethod sets the TokenEndpointAuthMethod field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetTokenEndpointAuthMethod(tokenEndpointAuthMethod *ClientTokenEndpointAuthMethodOrNullEnum) {
-	u.TokenEndpointAuthMethod = tokenEndpointAuthMethod
-	u.require(updateClientRequestContentFieldTokenEndpointAuthMethod)
-}
-
-// SetIsTokenEndpointIPHeaderTrusted sets the IsTokenEndpointIPHeaderTrusted field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetIsTokenEndpointIPHeaderTrusted(isTokenEndpointIPHeaderTrusted *bool) {
-	u.IsTokenEndpointIPHeaderTrusted = isTokenEndpointIPHeaderTrusted
-	u.require(updateClientRequestContentFieldIsTokenEndpointIPHeaderTrusted)
-}
-
-// SetAppType sets the AppType field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAppType(appType *ClientAppTypeEnum) {
-	u.AppType = appType
-	u.require(updateClientRequestContentFieldAppType)
-}
-
-// SetIsFirstParty sets the IsFirstParty field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetIsFirstParty(isFirstParty *bool) {
-	u.IsFirstParty = isFirstParty
-	u.require(updateClientRequestContentFieldIsFirstParty)
-}
-
-// SetOidcConformant sets the OidcConformant field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOidcConformant(oidcConformant *bool) {
-	u.OidcConformant = oidcConformant
-	u.require(updateClientRequestContentFieldOidcConformant)
-}
-
-// SetCustomLoginPage sets the CustomLoginPage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCustomLoginPage(customLoginPage *string) {
-	u.CustomLoginPage = customLoginPage
-	u.require(updateClientRequestContentFieldCustomLoginPage)
-}
-
-// SetCustomLoginPagePreview sets the CustomLoginPagePreview field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetCustomLoginPagePreview(customLoginPagePreview *string) {
-	u.CustomLoginPagePreview = customLoginPagePreview
-	u.require(updateClientRequestContentFieldCustomLoginPagePreview)
-}
-
-// SetTokenQuota sets the TokenQuota field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetTokenQuota(tokenQuota *UpdateTokenQuota) {
-	u.TokenQuota = tokenQuota
-	u.require(updateClientRequestContentFieldTokenQuota)
-}
-
-// SetIdentityAssertionAuthorizationGrant sets the IdentityAssertionAuthorizationGrant field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetIdentityAssertionAuthorizationGrant(identityAssertionAuthorizationGrant *UpdateIdentityAssertionAuthorizationGrant) {
-	u.IdentityAssertionAuthorizationGrant = identityAssertionAuthorizationGrant
-	u.require(updateClientRequestContentFieldIdentityAssertionAuthorizationGrant)
-}
-
-// SetAnonymousSessions sets the AnonymousSessions field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAnonymousSessions(anonymousSessions *UpdateAnonymousSessions) {
-	u.AnonymousSessions = anonymousSessions
-	u.require(updateClientRequestContentFieldAnonymousSessions)
-}
-
-// SetEnforceAnonSessionTransferNetworkBinding sets the EnforceAnonSessionTransferNetworkBinding field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetEnforceAnonSessionTransferNetworkBinding(enforceAnonSessionTransferNetworkBinding *ClientAnonymousSessionTransferNetworkBindingEnum) {
-	u.EnforceAnonSessionTransferNetworkBinding = enforceAnonSessionTransferNetworkBinding
-	u.require(updateClientRequestContentFieldEnforceAnonSessionTransferNetworkBinding)
-}
-
-// SetFormTemplate sets the FormTemplate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetFormTemplate(formTemplate *string) {
-	u.FormTemplate = formTemplate
-	u.require(updateClientRequestContentFieldFormTemplate)
-}
-
-// SetAddons sets the Addons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAddons(addons *ClientAddons) {
-	u.Addons = addons
-	u.require(updateClientRequestContentFieldAddons)
-}
-
-// SetClientMetadata sets the ClientMetadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetClientMetadata(clientMetadata *ClientMetadata) {
-	u.ClientMetadata = clientMetadata
-	u.require(updateClientRequestContentFieldClientMetadata)
-}
-
-// SetMobile sets the Mobile field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetMobile(mobile *ClientMobile) {
-	u.Mobile = mobile
-	u.require(updateClientRequestContentFieldMobile)
-}
-
-// SetInitiateLoginURI sets the InitiateLoginURI field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetInitiateLoginURI(initiateLoginURI *string) {
-	u.InitiateLoginURI = initiateLoginURI
-	u.require(updateClientRequestContentFieldInitiateLoginURI)
-}
-
-// SetNativeSocialLogin sets the NativeSocialLogin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetNativeSocialLogin(nativeSocialLogin *NativeSocialLoginPatch) {
-	u.NativeSocialLogin = nativeSocialLogin
-	u.require(updateClientRequestContentFieldNativeSocialLogin)
-}
-
-// SetFedcmLogin sets the FedcmLogin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetFedcmLogin(fedcmLogin *FedCmLoginPatch) {
-	u.FedcmLogin = fedcmLogin
-	u.require(updateClientRequestContentFieldFedcmLogin)
-}
-
-// SetRefreshToken sets the RefreshToken field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetRefreshToken(refreshToken *ClientRefreshTokenConfiguration) {
-	u.RefreshToken = refreshToken
-	u.require(updateClientRequestContentFieldRefreshToken)
-}
-
-// SetDefaultOrganization sets the DefaultOrganization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetDefaultOrganization(defaultOrganization *ClientDefaultOrganization) {
-	u.DefaultOrganization = defaultOrganization
-	u.require(updateClientRequestContentFieldDefaultOrganization)
-}
-
-// SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOrganizationUsage(organizationUsage *ClientOrganizationUsagePatchEnum) {
-	u.OrganizationUsage = organizationUsage
-	u.require(updateClientRequestContentFieldOrganizationUsage)
-}
-
-// SetOrganizationRequireBehavior sets the OrganizationRequireBehavior field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOrganizationRequireBehavior(organizationRequireBehavior *ClientOrganizationRequireBehaviorPatchEnum) {
-	u.OrganizationRequireBehavior = organizationRequireBehavior
-	u.require(updateClientRequestContentFieldOrganizationRequireBehavior)
-}
-
-// SetOrganizationDiscoveryMethods sets the OrganizationDiscoveryMethods field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOrganizationDiscoveryMethods(organizationDiscoveryMethods []ClientOrganizationDiscoveryEnum) {
-	u.OrganizationDiscoveryMethods = organizationDiscoveryMethods
-	u.require(updateClientRequestContentFieldOrganizationDiscoveryMethods)
-}
-
-// SetClientAuthenticationMethods sets the ClientAuthenticationMethods field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetClientAuthenticationMethods(clientAuthenticationMethods *ClientAuthenticationMethod) {
-	u.ClientAuthenticationMethods = clientAuthenticationMethods
-	u.require(updateClientRequestContentFieldClientAuthenticationMethods)
-}
-
-// SetRequirePushedAuthorizationRequests sets the RequirePushedAuthorizationRequests field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetRequirePushedAuthorizationRequests(requirePushedAuthorizationRequests *bool) {
-	u.RequirePushedAuthorizationRequests = requirePushedAuthorizationRequests
-	u.require(updateClientRequestContentFieldRequirePushedAuthorizationRequests)
-}
-
-// SetRequireProofOfPossession sets the RequireProofOfPossession field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetRequireProofOfPossession(requireProofOfPossession *bool) {
-	u.RequireProofOfPossession = requireProofOfPossession
-	u.require(updateClientRequestContentFieldRequireProofOfPossession)
-}
-
-// SetAllowPersonalAgentBrowserJoin sets the AllowPersonalAgentBrowserJoin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAllowPersonalAgentBrowserJoin(allowPersonalAgentBrowserJoin *ClientAllowPersonalAgentBrowserJoinOrNull) {
-	u.AllowPersonalAgentBrowserJoin = allowPersonalAgentBrowserJoin
-	u.require(updateClientRequestContentFieldAllowPersonalAgentBrowserJoin)
-}
-
-// SetSignedRequestObject sets the SignedRequestObject field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetSignedRequestObject(signedRequestObject *ClientSignedRequestObjectWithCredentialID) {
-	u.SignedRequestObject = signedRequestObject
-	u.require(updateClientRequestContentFieldSignedRequestObject)
-}
-
-// SetTokenVaultPrivilegedAccess sets the TokenVaultPrivilegedAccess field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetTokenVaultPrivilegedAccess(tokenVaultPrivilegedAccess *ClientTokenVaultPrivilegedAccessWithCredentialID) {
-	u.TokenVaultPrivilegedAccess = tokenVaultPrivilegedAccess
-	u.require(updateClientRequestContentFieldTokenVaultPrivilegedAccess)
-}
-
-// SetComplianceLevel sets the ComplianceLevel field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetComplianceLevel(complianceLevel *ClientComplianceLevelEnum) {
-	u.ComplianceLevel = complianceLevel
-	u.require(updateClientRequestContentFieldComplianceLevel)
-}
-
-// SetSkipNonVerifiableCallbackURIConfirmationPrompt sets the SkipNonVerifiableCallbackURIConfirmationPrompt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetSkipNonVerifiableCallbackURIConfirmationPrompt(skipNonVerifiableCallbackURIConfirmationPrompt *bool) {
-	u.SkipNonVerifiableCallbackURIConfirmationPrompt = skipNonVerifiableCallbackURIConfirmationPrompt
-	u.require(updateClientRequestContentFieldSkipNonVerifiableCallbackURIConfirmationPrompt)
-}
-
-// SetTokenExchange sets the TokenExchange field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetTokenExchange(tokenExchange *ClientTokenExchangeConfigurationOrNull) {
-	u.TokenExchange = tokenExchange
-	u.require(updateClientRequestContentFieldTokenExchange)
-}
-
-// SetParRequestExpiry sets the ParRequestExpiry field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetParRequestExpiry(parRequestExpiry *int) {
-	u.ParRequestExpiry = parRequestExpiry
-	u.require(updateClientRequestContentFieldParRequestExpiry)
-}
-
-// SetExpressConfiguration sets the ExpressConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetExpressConfiguration(expressConfiguration *ExpressConfigurationOrNull) {
-	u.ExpressConfiguration = expressConfiguration
-	u.require(updateClientRequestContentFieldExpressConfiguration)
-}
-
-// SetB2BIntegrationConfiguration sets the B2BIntegrationConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetB2BIntegrationConfiguration(b2BIntegrationConfiguration *B2BIntegrationConfiguration) {
-	u.B2BIntegrationConfiguration = b2BIntegrationConfiguration
-	u.require(updateClientRequestContentFieldB2BIntegrationConfiguration)
-}
-
-// SetMyOrganizationConfiguration sets the MyOrganizationConfiguration field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetMyOrganizationConfiguration(myOrganizationConfiguration *ClientMyOrganizationPatchConfiguration) {
-	u.MyOrganizationConfiguration = myOrganizationConfiguration
-	u.require(updateClientRequestContentFieldMyOrganizationConfiguration)
-}
-
-// SetAsyncApprovalNotificationChannels sets the AsyncApprovalNotificationChannels field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAsyncApprovalNotificationChannels(asyncApprovalNotificationChannels *ClientAsyncApprovalNotificationsChannelsAPIPatchConfiguration) {
-	u.AsyncApprovalNotificationChannels = asyncApprovalNotificationChannels
-	u.require(updateClientRequestContentFieldAsyncApprovalNotificationChannels)
-}
-
-// SetThirdPartySecurityMode sets the ThirdPartySecurityMode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetThirdPartySecurityMode(thirdPartySecurityMode *ClientThirdPartySecurityModeEnum) {
-	u.ThirdPartySecurityMode = thirdPartySecurityMode
-	u.require(updateClientRequestContentFieldThirdPartySecurityMode)
-}
-
-// SetRedirectionPolicy sets the RedirectionPolicy field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetRedirectionPolicy(redirectionPolicy *ClientRedirectionPolicyEnum) {
-	u.RedirectionPolicy = redirectionPolicy
-	u.require(updateClientRequestContentFieldRedirectionPolicy)
-}
-
-// SetAgentID sets the AgentID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetAgentID(agentID *string) {
-	u.AgentID = agentID
-	u.require(updateClientRequestContentFieldAgentID)
-}
-
-// SetOidcSupport sets the OidcSupport field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateClientRequestContent) SetOidcSupport(oidcSupport *ClientOidcSupportPatch) {
-	u.OidcSupport = oidcSupport
-	u.require(updateClientRequestContentFieldOidcSupport)
-}
-
-func (u *UpdateClientRequestContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateClientRequestContent
+func (u *UpdateConnectionProfileRequestContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateConnectionProfileRequestContent
 	var body unmarshaler
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateClientRequestContent(body)
+	*u = UpdateConnectionProfileRequestContent(body)
 	return nil
 }
 
-func (u *UpdateClientRequestContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateClientRequestContent
+func (u *UpdateConnectionProfileRequestContent) MarshalJSON() ([]byte, error) {
+	type embed UpdateConnectionProfileRequestContent
 	var marshaler = struct {
 		embed
 	}{
@@ -19920,63 +20532,6 @@ func (u *UpdateExperimentRequestParameters) MarshalJSON() ([]byte, error) {
 		embed: embed(*u),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
-	patchClientCredentialRequestContentFieldExpiresAt = big.NewInt(1 << 0)
-)
-
-type PatchClientCredentialRequestContent struct {
-	// The ISO 8601 formatted date representing the expiration of the credential.
-	ExpiresAt *time.Time `json:"expires_at,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (p *PatchClientCredentialRequestContent) require(field *big.Int) {
-	next := new(big.Int)
-	if p.explicitFields != nil {
-		next.Set(p.explicitFields)
-	}
-	next.Or(next, field)
-	p.explicitFields = next
-}
-
-// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchClientCredentialRequestContent) SetExpiresAt(expiresAt *time.Time) {
-	p.ExpiresAt = expiresAt
-	p.require(patchClientCredentialRequestContentFieldExpiresAt)
-}
-
-func (p *PatchClientCredentialRequestContent) UnmarshalJSON(data []byte) error {
-	type embed PatchClientCredentialRequestContent
-	var body = struct {
-		embed
-		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
-	}{
-		embed: embed(*p),
-	}
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*p = PatchClientCredentialRequestContent(body.embed)
-	p.ExpiresAt = body.ExpiresAt.TimePtr()
-	return nil
-}
-
-func (p *PatchClientCredentialRequestContent) MarshalJSON() ([]byte, error) {
-	type embed PatchClientCredentialRequestContent
-	var marshaler = struct {
-		embed
-		ExpiresAt *internal.DateTime `json:"expires_at,omitempty"`
-	}{
-		embed:     embed(*p),
-		ExpiresAt: internal.NewOptionalDateTime(p.ExpiresAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 

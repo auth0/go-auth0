@@ -6405,17 +6405,19 @@ func (a AssessorsTypeEnum) Ptr() *AssessorsTypeEnum {
 }
 
 var (
-	associateOrganizationClientGrantResponseContentFieldID                   = big.NewInt(1 << 0)
+	associateOrganizationClientGrantResponseContentFieldGrantID              = big.NewInt(1 << 0)
 	associateOrganizationClientGrantResponseContentFieldClientID             = big.NewInt(1 << 1)
 	associateOrganizationClientGrantResponseContentFieldAudience             = big.NewInt(1 << 2)
 	associateOrganizationClientGrantResponseContentFieldScope                = big.NewInt(1 << 3)
 	associateOrganizationClientGrantResponseContentFieldOrganizationUsage    = big.NewInt(1 << 4)
 	associateOrganizationClientGrantResponseContentFieldAllowAnyOrganization = big.NewInt(1 << 5)
+	associateOrganizationClientGrantResponseContentFieldSubjectType          = big.NewInt(1 << 6)
+	associateOrganizationClientGrantResponseContentFieldAllowAllScopes       = big.NewInt(1 << 7)
 )
 
 type AssociateOrganizationClientGrantResponseContent struct {
 	// ID of the client grant.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	GrantID *string `json:"grant_id,omitempty" url:"grant_id,omitempty"`
 	// ID of the client.
 	ClientID *string `json:"client_id,omitempty" url:"client_id,omitempty"`
 	// The audience (API identifier) of this client grant
@@ -6424,7 +6426,10 @@ type AssociateOrganizationClientGrantResponseContent struct {
 	Scope             []string               `json:"scope,omitempty" url:"scope,omitempty"`
 	OrganizationUsage *OrganizationUsageEnum `json:"organization_usage,omitempty" url:"organization_usage,omitempty"`
 	// If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.
-	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"allow_any_organization,omitempty"`
+	AllowAnyOrganization *bool                      `json:"allow_any_organization,omitempty" url:"allow_any_organization,omitempty"`
+	SubjectType          ClientGrantSubjectTypeEnum `json:"subject_type" url:"subject_type"`
+	// If enabled, all scopes configured on the resource server are allowed for this grant.
+	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"allow_all_scopes,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6433,11 +6438,11 @@ type AssociateOrganizationClientGrantResponseContent struct {
 	rawJSON         json.RawMessage
 }
 
-func (a *AssociateOrganizationClientGrantResponseContent) GetID() string {
-	if a == nil || a.ID == nil {
+func (a *AssociateOrganizationClientGrantResponseContent) GetGrantID() string {
+	if a == nil || a.GrantID == nil {
 		return ""
 	}
-	return *a.ID
+	return *a.GrantID
 }
 
 func (a *AssociateOrganizationClientGrantResponseContent) GetClientID() string {
@@ -6475,6 +6480,20 @@ func (a *AssociateOrganizationClientGrantResponseContent) GetAllowAnyOrganizatio
 	return *a.AllowAnyOrganization
 }
 
+func (a *AssociateOrganizationClientGrantResponseContent) GetSubjectType() ClientGrantSubjectTypeEnum {
+	if a == nil {
+		return ""
+	}
+	return a.SubjectType
+}
+
+func (a *AssociateOrganizationClientGrantResponseContent) GetAllowAllScopes() bool {
+	if a == nil || a.AllowAllScopes == nil {
+		return false
+	}
+	return *a.AllowAllScopes
+}
+
 func (a *AssociateOrganizationClientGrantResponseContent) GetExtraProperties() map[string]interface{} {
 	if a == nil {
 		return nil
@@ -6491,11 +6510,11 @@ func (a *AssociateOrganizationClientGrantResponseContent) require(field *big.Int
 	a.explicitFields = next
 }
 
-// SetID sets the ID field and marks it as non-optional;
+// SetGrantID sets the GrantID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AssociateOrganizationClientGrantResponseContent) SetID(id *string) {
-	a.ID = id
-	a.require(associateOrganizationClientGrantResponseContentFieldID)
+func (a *AssociateOrganizationClientGrantResponseContent) SetGrantID(grantID *string) {
+	a.GrantID = grantID
+	a.require(associateOrganizationClientGrantResponseContentFieldGrantID)
 }
 
 // SetClientID sets the ClientID field and marks it as non-optional;
@@ -6531,6 +6550,20 @@ func (a *AssociateOrganizationClientGrantResponseContent) SetOrganizationUsage(o
 func (a *AssociateOrganizationClientGrantResponseContent) SetAllowAnyOrganization(allowAnyOrganization *bool) {
 	a.AllowAnyOrganization = allowAnyOrganization
 	a.require(associateOrganizationClientGrantResponseContentFieldAllowAnyOrganization)
+}
+
+// SetSubjectType sets the SubjectType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssociateOrganizationClientGrantResponseContent) SetSubjectType(subjectType ClientGrantSubjectTypeEnum) {
+	a.SubjectType = subjectType
+	a.require(associateOrganizationClientGrantResponseContentFieldSubjectType)
+}
+
+// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssociateOrganizationClientGrantResponseContent) SetAllowAllScopes(allowAllScopes *bool) {
+	a.AllowAllScopes = allowAllScopes
+	a.require(associateOrganizationClientGrantResponseContentFieldAllowAllScopes)
 }
 
 func (a *AssociateOrganizationClientGrantResponseContent) UnmarshalJSON(data []byte) error {
@@ -11405,6 +11438,32 @@ func (c ClientCredentialTypeEnum) Ptr() *ClientCredentialTypeEnum {
 	return &c
 }
 
+// The type of application access the client grant allows.
+type ClientGrantSubjectTypeEnum string
+
+const (
+	ClientGrantSubjectTypeEnumClient        ClientGrantSubjectTypeEnum = "client"
+	ClientGrantSubjectTypeEnumUser          ClientGrantSubjectTypeEnum = "user"
+	ClientGrantSubjectTypeEnumAnonymousUser ClientGrantSubjectTypeEnum = "anonymous_user"
+)
+
+func NewClientGrantSubjectTypeEnumFromString(s string) (ClientGrantSubjectTypeEnum, error) {
+	switch s {
+	case "client":
+		return ClientGrantSubjectTypeEnumClient, nil
+	case "user":
+		return ClientGrantSubjectTypeEnumUser, nil
+	case "anonymous_user":
+		return ClientGrantSubjectTypeEnumAnonymousUser, nil
+	}
+	var t ClientGrantSubjectTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ClientGrantSubjectTypeEnum) Ptr() *ClientGrantSubjectTypeEnum {
+	return &c
+}
+
 var (
 	conflictSchemaFieldMessage    = big.NewInt(1 << 0)
 	conflictSchemaFieldStatusCode = big.NewInt(1 << 1)
@@ -11821,7 +11880,7 @@ type ConnectionAgentModeAd = bool
 // Version identifier of the installed AD connector agent software (managed by the AD Connector agent).
 type ConnectionAgentVersionAd = string
 
-// List of allowed audiences in the ID token for Google Native Social Login
+// Additional Google client IDs accepted as the `aud` (audience) of Google ID tokens, used by Google native login and Google Streamlined Linking.
 type ConnectionAllowedAudiencesGoogleOAuth2 = []string
 
 type ConnectionAPIEnableGroups = bool
@@ -13100,6 +13159,29 @@ func (c *ConnectionDecryptionKeySAMLCert) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// Controls whether connections created from this template can be deleted.
+type ConnectionDeletionBehaviorEnum string
+
+const (
+	ConnectionDeletionBehaviorEnumAllow        ConnectionDeletionBehaviorEnum = "allow"
+	ConnectionDeletionBehaviorEnumAllowIfEmpty ConnectionDeletionBehaviorEnum = "allow_if_empty"
+)
+
+func NewConnectionDeletionBehaviorEnumFromString(s string) (ConnectionDeletionBehaviorEnum, error) {
+	switch s {
+	case "allow":
+		return ConnectionDeletionBehaviorEnumAllow, nil
+	case "allow_if_empty":
+		return ConnectionDeletionBehaviorEnumAllowIfEmpty, nil
+	}
+	var t ConnectionDeletionBehaviorEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionDeletionBehaviorEnum) Ptr() *ConnectionDeletionBehaviorEnum {
+	return &c
+}
+
 // The URL where Auth0 will send SAML authentication requests (the Identity Provider's SSO URL). Must be a valid HTTPS URL.
 type ConnectionDestinationUrlSaml = ConnectionHttpsUrlWithHttpFallback255
 
@@ -14060,7 +14142,7 @@ type ConnectionIconUrlSaml = ConnectionIconURL
 // The connection's identifier
 type ConnectionID = string
 
-// Key-management algorithm the upstream IdP uses to encrypt the ID token. Also the algorithm of the encryption keys Auth0 creates or rotates when no algorithm is selected.
+// Key-management algorithm the upstream IdP uses to encrypt the ID token. Also the algorithm of the encryption keys Auth0 creates or rotates when no algorithm is selected. Applicable when strategy=oidc or okta.
 type ConnectionIDTokenEncryptedResponseAlgEnum string
 
 const (
@@ -51128,7 +51210,7 @@ type CreateBrandingThemeResponseContent struct {
 	Borders *BrandingThemeBorders `json:"borders" url:"borders"`
 	Colors  *BrandingThemeColors  `json:"colors" url:"colors"`
 	// Display Name
-	DisplayName    string                       `json:"displayName" url:"displayName"`
+	DisplayName    *string                      `json:"displayName,omitempty" url:"displayName,omitempty"`
 	Fonts          *BrandingThemeFonts          `json:"fonts" url:"fonts"`
 	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"identifiers,omitempty"`
 	PageBackground *BrandingThemePageBackground `json:"page_background" url:"page_background"`
@@ -51158,10 +51240,10 @@ func (c *CreateBrandingThemeResponseContent) GetColors() *BrandingThemeColors {
 }
 
 func (c *CreateBrandingThemeResponseContent) GetDisplayName() string {
-	if c == nil {
+	if c == nil || c.DisplayName == nil {
 		return ""
 	}
-	return c.DisplayName
+	return *c.DisplayName
 }
 
 func (c *CreateBrandingThemeResponseContent) GetFonts() *BrandingThemeFonts {
@@ -51231,7 +51313,7 @@ func (c *CreateBrandingThemeResponseContent) SetColors(colors *BrandingThemeColo
 
 // SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateBrandingThemeResponseContent) SetDisplayName(displayName string) {
+func (c *CreateBrandingThemeResponseContent) SetDisplayName(displayName *string) {
 	c.DisplayName = displayName
 	c.require(createBrandingThemeResponseContentFieldDisplayName)
 }
@@ -75167,6 +75249,8 @@ var (
 	createPhoneTemplateResponseContentFieldContent      = big.NewInt(1 << 4)
 	createPhoneTemplateResponseContentFieldType         = big.NewInt(1 << 5)
 	createPhoneTemplateResponseContentFieldDisabled     = big.NewInt(1 << 6)
+	createPhoneTemplateResponseContentFieldCreatedAt    = big.NewInt(1 << 7)
+	createPhoneTemplateResponseContentFieldUpdatedAt    = big.NewInt(1 << 8)
 )
 
 type CreatePhoneTemplateResponseContent struct {
@@ -75178,6 +75262,10 @@ type CreatePhoneTemplateResponseContent struct {
 	Type         PhoneTemplateNotificationTypeEnum `json:"type" url:"type"`
 	// Whether the template is enabled (false) or disabled (true).
 	Disabled bool `json:"disabled" url:"disabled"`
+	// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	UpdatedAt time.Time `json:"updated_at" url:"updated_at"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -75233,6 +75321,20 @@ func (c *CreatePhoneTemplateResponseContent) GetDisabled() bool {
 		return false
 	}
 	return c.Disabled
+}
+
+func (c *CreatePhoneTemplateResponseContent) GetCreatedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.CreatedAt
+}
+
+func (c *CreatePhoneTemplateResponseContent) GetUpdatedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.UpdatedAt
 }
 
 func (c *CreatePhoneTemplateResponseContent) GetExtraProperties() map[string]interface{} {
@@ -75300,13 +75402,35 @@ func (c *CreatePhoneTemplateResponseContent) SetDisabled(disabled bool) {
 	c.require(createPhoneTemplateResponseContentFieldDisabled)
 }
 
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePhoneTemplateResponseContent) SetCreatedAt(createdAt time.Time) {
+	c.CreatedAt = createdAt
+	c.require(createPhoneTemplateResponseContentFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePhoneTemplateResponseContent) SetUpdatedAt(updatedAt time.Time) {
+	c.UpdatedAt = updatedAt
+	c.require(createPhoneTemplateResponseContentFieldUpdatedAt)
+}
+
 func (c *CreatePhoneTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreatePhoneTemplateResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed CreatePhoneTemplateResponseContent
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*c = CreatePhoneTemplateResponseContent(value)
+	*c = CreatePhoneTemplateResponseContent(unmarshaler.embed)
+	c.CreatedAt = unmarshaler.CreatedAt.Time()
+	c.UpdatedAt = unmarshaler.UpdatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -75320,8 +75444,12 @@ func (c *CreatePhoneTemplateResponseContent) MarshalJSON() ([]byte, error) {
 	type embed CreatePhoneTemplateResponseContent
 	var marshaler = struct {
 		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
 	}{
-		embed: embed(*c),
+		embed:     embed(*c),
+		CreatedAt: internal.NewDateTime(c.CreatedAt),
+		UpdatedAt: internal.NewDateTime(c.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -76872,254 +77000,6 @@ func (c *CreateVariationResponseContent) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateVariationResponseContent) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	createVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	createVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	createVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	createVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	createVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	createVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	createVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// createVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of CreateVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var createVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type CreateVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetID() string {
-	if c == nil || c.ID == nil {
-		return ""
-	}
-	return *c.ID
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetName() string {
-	if c == nil || c.Name == nil {
-		return ""
-	}
-	return *c.Name
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetType() string {
-	if c == nil || c.Type == nil {
-		return ""
-	}
-	return *c.Type
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if c == nil || c.Dialect == nil {
-		return ""
-	}
-	return *c.Dialect
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if c == nil || c.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *c.Presentation
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if c == nil || c.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *c.CustomCertificateAuthority
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if c == nil || c.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *c.WellKnownTrustedIssuers
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if c == nil || c.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *c.CreatedAt
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if c == nil || c.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *c.UpdatedAt
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.ExtraProperties
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	c.ID = id
-	c.require(createVerifiableCredentialTemplateResponseContentFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetName(name *string) {
-	c.Name = name
-	c.require(createVerifiableCredentialTemplateResponseContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	c.Type = type_
-	c.require(createVerifiableCredentialTemplateResponseContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	c.Dialect = dialect
-	c.require(createVerifiableCredentialTemplateResponseContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	c.Presentation = presentation
-	c.require(createVerifiableCredentialTemplateResponseContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	c.CustomCertificateAuthority = customCertificateAuthority
-	c.require(createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	c.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	c.require(createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	c.CreatedAt = createdAt
-	c.require(createVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	c.UpdatedAt = updatedAt
-	c.require(createVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed CreateVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*c),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*c = CreateVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	c.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	c.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		c.require(presentFields)
-	}
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed CreateVerifiableCredentialTemplateResponseContent
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*c),
-		CreatedAt: internal.NewOptionalDateTime(c.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(c.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, c.ExtraProperties)
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -81965,6 +81845,66 @@ func (e EventStreamCloudEventOffsetOnlyMessageTypeEnum) Ptr() *EventStreamCloudE
 }
 
 // The event type (injected from the SSE event field).
+type EventStreamCloudEventOrgClientAddedTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientAddedTypeEnumOrganizationClientAdded EventStreamCloudEventOrgClientAddedTypeEnum = "organization.client.added"
+)
+
+func NewEventStreamCloudEventOrgClientAddedTypeEnumFromString(s string) (EventStreamCloudEventOrgClientAddedTypeEnum, error) {
+	switch s {
+	case "organization.client.added":
+		return EventStreamCloudEventOrgClientAddedTypeEnumOrganizationClientAdded, nil
+	}
+	var t EventStreamCloudEventOrgClientAddedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientAddedTypeEnum) Ptr() *EventStreamCloudEventOrgClientAddedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventOrgClientRemovedTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientRemovedTypeEnumOrganizationClientRemoved EventStreamCloudEventOrgClientRemovedTypeEnum = "organization.client.removed"
+)
+
+func NewEventStreamCloudEventOrgClientRemovedTypeEnumFromString(s string) (EventStreamCloudEventOrgClientRemovedTypeEnum, error) {
+	switch s {
+	case "organization.client.removed":
+		return EventStreamCloudEventOrgClientRemovedTypeEnumOrganizationClientRemoved, nil
+	}
+	var t EventStreamCloudEventOrgClientRemovedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientRemovedTypeEnum) Ptr() *EventStreamCloudEventOrgClientRemovedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventOrgClientUpdatedTypeEnum string
+
+const (
+	EventStreamCloudEventOrgClientUpdatedTypeEnumOrganizationClientUpdated EventStreamCloudEventOrgClientUpdatedTypeEnum = "organization.client.updated"
+)
+
+func NewEventStreamCloudEventOrgClientUpdatedTypeEnumFromString(s string) (EventStreamCloudEventOrgClientUpdatedTypeEnum, error) {
+	switch s {
+	case "organization.client.updated":
+		return EventStreamCloudEventOrgClientUpdatedTypeEnumOrganizationClientUpdated, nil
+	}
+	var t EventStreamCloudEventOrgClientUpdatedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventOrgClientUpdatedTypeEnum) Ptr() *EventStreamCloudEventOrgClientUpdatedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
 type EventStreamCloudEventOrgConnectionAddedTypeEnum string
 
 const (
@@ -82205,6 +82145,66 @@ func (e EventStreamCloudEventOrgUpdatedTypeEnum) Ptr() *EventStreamCloudEventOrg
 }
 
 // The event type (injected from the SSE event field).
+type EventStreamCloudEventRoleCreatedTypeEnum string
+
+const (
+	EventStreamCloudEventRoleCreatedTypeEnumRoleCreated EventStreamCloudEventRoleCreatedTypeEnum = "role.created"
+)
+
+func NewEventStreamCloudEventRoleCreatedTypeEnumFromString(s string) (EventStreamCloudEventRoleCreatedTypeEnum, error) {
+	switch s {
+	case "role.created":
+		return EventStreamCloudEventRoleCreatedTypeEnumRoleCreated, nil
+	}
+	var t EventStreamCloudEventRoleCreatedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleCreatedTypeEnum) Ptr() *EventStreamCloudEventRoleCreatedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventRoleDeletedTypeEnum string
+
+const (
+	EventStreamCloudEventRoleDeletedTypeEnumRoleDeleted EventStreamCloudEventRoleDeletedTypeEnum = "role.deleted"
+)
+
+func NewEventStreamCloudEventRoleDeletedTypeEnumFromString(s string) (EventStreamCloudEventRoleDeletedTypeEnum, error) {
+	switch s {
+	case "role.deleted":
+		return EventStreamCloudEventRoleDeletedTypeEnumRoleDeleted, nil
+	}
+	var t EventStreamCloudEventRoleDeletedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleDeletedTypeEnum) Ptr() *EventStreamCloudEventRoleDeletedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventRoleUpdatedTypeEnum string
+
+const (
+	EventStreamCloudEventRoleUpdatedTypeEnumRoleUpdated EventStreamCloudEventRoleUpdatedTypeEnum = "role.updated"
+)
+
+func NewEventStreamCloudEventRoleUpdatedTypeEnumFromString(s string) (EventStreamCloudEventRoleUpdatedTypeEnum, error) {
+	switch s {
+	case "role.updated":
+		return EventStreamCloudEventRoleUpdatedTypeEnumRoleUpdated, nil
+	}
+	var t EventStreamCloudEventRoleUpdatedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventRoleUpdatedTypeEnum) Ptr() *EventStreamCloudEventRoleUpdatedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
 type EventStreamCloudEventUserCreatedTypeEnum string
 
 const (
@@ -82241,6 +82241,46 @@ func NewEventStreamCloudEventUserDeletedTypeEnumFromString(s string) (EventStrea
 }
 
 func (e EventStreamCloudEventUserDeletedTypeEnum) Ptr() *EventStreamCloudEventUserDeletedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventUserRoleAssignedTypeEnum string
+
+const (
+	EventStreamCloudEventUserRoleAssignedTypeEnumUserRoleAssigned EventStreamCloudEventUserRoleAssignedTypeEnum = "user.role.assigned"
+)
+
+func NewEventStreamCloudEventUserRoleAssignedTypeEnumFromString(s string) (EventStreamCloudEventUserRoleAssignedTypeEnum, error) {
+	switch s {
+	case "user.role.assigned":
+		return EventStreamCloudEventUserRoleAssignedTypeEnumUserRoleAssigned, nil
+	}
+	var t EventStreamCloudEventUserRoleAssignedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventUserRoleAssignedTypeEnum) Ptr() *EventStreamCloudEventUserRoleAssignedTypeEnum {
+	return &e
+}
+
+// The event type (injected from the SSE event field).
+type EventStreamCloudEventUserRoleDeletedTypeEnum string
+
+const (
+	EventStreamCloudEventUserRoleDeletedTypeEnumUserRoleDeleted EventStreamCloudEventUserRoleDeletedTypeEnum = "user.role.deleted"
+)
+
+func NewEventStreamCloudEventUserRoleDeletedTypeEnumFromString(s string) (EventStreamCloudEventUserRoleDeletedTypeEnum, error) {
+	switch s {
+	case "user.role.deleted":
+		return EventStreamCloudEventUserRoleDeletedTypeEnumUserRoleDeleted, nil
+	}
+	var t EventStreamCloudEventUserRoleDeletedTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EventStreamCloudEventUserRoleDeletedTypeEnum) Ptr() *EventStreamCloudEventUserRoleDeletedTypeEnum {
 	return &e
 }
 
@@ -82593,6 +82633,9 @@ const (
 	EventStreamDeliveryEventTypeEnumGroupRoleAssigned              EventStreamDeliveryEventTypeEnum = "group.role.assigned"
 	EventStreamDeliveryEventTypeEnumGroupRoleDeleted               EventStreamDeliveryEventTypeEnum = "group.role.deleted"
 	EventStreamDeliveryEventTypeEnumGroupUpdated                   EventStreamDeliveryEventTypeEnum = "group.updated"
+	EventStreamDeliveryEventTypeEnumOrganizationClientAdded        EventStreamDeliveryEventTypeEnum = "organization.client.added"
+	EventStreamDeliveryEventTypeEnumOrganizationClientRemoved      EventStreamDeliveryEventTypeEnum = "organization.client.removed"
+	EventStreamDeliveryEventTypeEnumOrganizationClientUpdated      EventStreamDeliveryEventTypeEnum = "organization.client.updated"
 	EventStreamDeliveryEventTypeEnumOrganizationConnectionAdded    EventStreamDeliveryEventTypeEnum = "organization.connection.added"
 	EventStreamDeliveryEventTypeEnumOrganizationConnectionRemoved  EventStreamDeliveryEventTypeEnum = "organization.connection.removed"
 	EventStreamDeliveryEventTypeEnumOrganizationConnectionUpdated  EventStreamDeliveryEventTypeEnum = "organization.connection.updated"
@@ -82605,8 +82648,13 @@ const (
 	EventStreamDeliveryEventTypeEnumOrganizationMemberRoleAssigned EventStreamDeliveryEventTypeEnum = "organization.member.role.assigned"
 	EventStreamDeliveryEventTypeEnumOrganizationMemberRoleDeleted  EventStreamDeliveryEventTypeEnum = "organization.member.role.deleted"
 	EventStreamDeliveryEventTypeEnumOrganizationUpdated            EventStreamDeliveryEventTypeEnum = "organization.updated"
+	EventStreamDeliveryEventTypeEnumRoleCreated                    EventStreamDeliveryEventTypeEnum = "role.created"
+	EventStreamDeliveryEventTypeEnumRoleDeleted                    EventStreamDeliveryEventTypeEnum = "role.deleted"
+	EventStreamDeliveryEventTypeEnumRoleUpdated                    EventStreamDeliveryEventTypeEnum = "role.updated"
 	EventStreamDeliveryEventTypeEnumUserCreated                    EventStreamDeliveryEventTypeEnum = "user.created"
 	EventStreamDeliveryEventTypeEnumUserDeleted                    EventStreamDeliveryEventTypeEnum = "user.deleted"
+	EventStreamDeliveryEventTypeEnumUserRoleAssigned               EventStreamDeliveryEventTypeEnum = "user.role.assigned"
+	EventStreamDeliveryEventTypeEnumUserRoleDeleted                EventStreamDeliveryEventTypeEnum = "user.role.deleted"
 	EventStreamDeliveryEventTypeEnumUserUpdated                    EventStreamDeliveryEventTypeEnum = "user.updated"
 )
 
@@ -82632,6 +82680,12 @@ func NewEventStreamDeliveryEventTypeEnumFromString(s string) (EventStreamDeliver
 		return EventStreamDeliveryEventTypeEnumGroupRoleDeleted, nil
 	case "group.updated":
 		return EventStreamDeliveryEventTypeEnumGroupUpdated, nil
+	case "organization.client.added":
+		return EventStreamDeliveryEventTypeEnumOrganizationClientAdded, nil
+	case "organization.client.removed":
+		return EventStreamDeliveryEventTypeEnumOrganizationClientRemoved, nil
+	case "organization.client.updated":
+		return EventStreamDeliveryEventTypeEnumOrganizationClientUpdated, nil
 	case "organization.connection.added":
 		return EventStreamDeliveryEventTypeEnumOrganizationConnectionAdded, nil
 	case "organization.connection.removed":
@@ -82656,10 +82710,20 @@ func NewEventStreamDeliveryEventTypeEnumFromString(s string) (EventStreamDeliver
 		return EventStreamDeliveryEventTypeEnumOrganizationMemberRoleDeleted, nil
 	case "organization.updated":
 		return EventStreamDeliveryEventTypeEnumOrganizationUpdated, nil
+	case "role.created":
+		return EventStreamDeliveryEventTypeEnumRoleCreated, nil
+	case "role.deleted":
+		return EventStreamDeliveryEventTypeEnumRoleDeleted, nil
+	case "role.updated":
+		return EventStreamDeliveryEventTypeEnumRoleUpdated, nil
 	case "user.created":
 		return EventStreamDeliveryEventTypeEnumUserCreated, nil
 	case "user.deleted":
 		return EventStreamDeliveryEventTypeEnumUserDeleted, nil
+	case "user.role.assigned":
+		return EventStreamDeliveryEventTypeEnumUserRoleAssigned, nil
+	case "user.role.deleted":
+		return EventStreamDeliveryEventTypeEnumUserRoleDeleted, nil
 	case "user.updated":
 		return EventStreamDeliveryEventTypeEnumUserUpdated, nil
 	}
@@ -82704,6 +82768,9 @@ const (
 	EventStreamEventTypeEnumGroupRoleAssigned              EventStreamEventTypeEnum = "group.role.assigned"
 	EventStreamEventTypeEnumGroupRoleDeleted               EventStreamEventTypeEnum = "group.role.deleted"
 	EventStreamEventTypeEnumGroupUpdated                   EventStreamEventTypeEnum = "group.updated"
+	EventStreamEventTypeEnumOrganizationClientAdded        EventStreamEventTypeEnum = "organization.client.added"
+	EventStreamEventTypeEnumOrganizationClientRemoved      EventStreamEventTypeEnum = "organization.client.removed"
+	EventStreamEventTypeEnumOrganizationClientUpdated      EventStreamEventTypeEnum = "organization.client.updated"
 	EventStreamEventTypeEnumOrganizationConnectionAdded    EventStreamEventTypeEnum = "organization.connection.added"
 	EventStreamEventTypeEnumOrganizationConnectionRemoved  EventStreamEventTypeEnum = "organization.connection.removed"
 	EventStreamEventTypeEnumOrganizationConnectionUpdated  EventStreamEventTypeEnum = "organization.connection.updated"
@@ -82716,8 +82783,13 @@ const (
 	EventStreamEventTypeEnumOrganizationMemberRoleAssigned EventStreamEventTypeEnum = "organization.member.role.assigned"
 	EventStreamEventTypeEnumOrganizationMemberRoleDeleted  EventStreamEventTypeEnum = "organization.member.role.deleted"
 	EventStreamEventTypeEnumOrganizationUpdated            EventStreamEventTypeEnum = "organization.updated"
+	EventStreamEventTypeEnumRoleCreated                    EventStreamEventTypeEnum = "role.created"
+	EventStreamEventTypeEnumRoleDeleted                    EventStreamEventTypeEnum = "role.deleted"
+	EventStreamEventTypeEnumRoleUpdated                    EventStreamEventTypeEnum = "role.updated"
 	EventStreamEventTypeEnumUserCreated                    EventStreamEventTypeEnum = "user.created"
 	EventStreamEventTypeEnumUserDeleted                    EventStreamEventTypeEnum = "user.deleted"
+	EventStreamEventTypeEnumUserRoleAssigned               EventStreamEventTypeEnum = "user.role.assigned"
+	EventStreamEventTypeEnumUserRoleDeleted                EventStreamEventTypeEnum = "user.role.deleted"
 	EventStreamEventTypeEnumUserUpdated                    EventStreamEventTypeEnum = "user.updated"
 )
 
@@ -82743,6 +82815,12 @@ func NewEventStreamEventTypeEnumFromString(s string) (EventStreamEventTypeEnum, 
 		return EventStreamEventTypeEnumGroupRoleDeleted, nil
 	case "group.updated":
 		return EventStreamEventTypeEnumGroupUpdated, nil
+	case "organization.client.added":
+		return EventStreamEventTypeEnumOrganizationClientAdded, nil
+	case "organization.client.removed":
+		return EventStreamEventTypeEnumOrganizationClientRemoved, nil
+	case "organization.client.updated":
+		return EventStreamEventTypeEnumOrganizationClientUpdated, nil
 	case "organization.connection.added":
 		return EventStreamEventTypeEnumOrganizationConnectionAdded, nil
 	case "organization.connection.removed":
@@ -82767,10 +82845,20 @@ func NewEventStreamEventTypeEnumFromString(s string) (EventStreamEventTypeEnum, 
 		return EventStreamEventTypeEnumOrganizationMemberRoleDeleted, nil
 	case "organization.updated":
 		return EventStreamEventTypeEnumOrganizationUpdated, nil
+	case "role.created":
+		return EventStreamEventTypeEnumRoleCreated, nil
+	case "role.deleted":
+		return EventStreamEventTypeEnumRoleDeleted, nil
+	case "role.updated":
+		return EventStreamEventTypeEnumRoleUpdated, nil
 	case "user.created":
 		return EventStreamEventTypeEnumUserCreated, nil
 	case "user.deleted":
 		return EventStreamEventTypeEnumUserDeleted, nil
+	case "user.role.assigned":
+		return EventStreamEventTypeEnumUserRoleAssigned, nil
+	case "user.role.deleted":
+		return EventStreamEventTypeEnumUserRoleDeleted, nil
 	case "user.updated":
 		return EventStreamEventTypeEnumUserUpdated, nil
 	}
@@ -89212,7 +89300,7 @@ type GetBrandingDefaultThemeResponseContent struct {
 	Borders *BrandingThemeBorders `json:"borders" url:"borders"`
 	Colors  *BrandingThemeColors  `json:"colors" url:"colors"`
 	// Display Name
-	DisplayName    string                       `json:"displayName" url:"displayName"`
+	DisplayName    *string                      `json:"displayName,omitempty" url:"displayName,omitempty"`
 	Fonts          *BrandingThemeFonts          `json:"fonts" url:"fonts"`
 	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"identifiers,omitempty"`
 	PageBackground *BrandingThemePageBackground `json:"page_background" url:"page_background"`
@@ -89242,10 +89330,10 @@ func (g *GetBrandingDefaultThemeResponseContent) GetColors() *BrandingThemeColor
 }
 
 func (g *GetBrandingDefaultThemeResponseContent) GetDisplayName() string {
-	if g == nil {
+	if g == nil || g.DisplayName == nil {
 		return ""
 	}
-	return g.DisplayName
+	return *g.DisplayName
 }
 
 func (g *GetBrandingDefaultThemeResponseContent) GetFonts() *BrandingThemeFonts {
@@ -89315,7 +89403,7 @@ func (g *GetBrandingDefaultThemeResponseContent) SetColors(colors *BrandingTheme
 
 // SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetBrandingDefaultThemeResponseContent) SetDisplayName(displayName string) {
+func (g *GetBrandingDefaultThemeResponseContent) SetDisplayName(displayName *string) {
 	g.DisplayName = displayName
 	g.require(getBrandingDefaultThemeResponseContentFieldDisplayName)
 }
@@ -89627,7 +89715,7 @@ type GetBrandingThemeResponseContent struct {
 	Borders *BrandingThemeBorders `json:"borders" url:"borders"`
 	Colors  *BrandingThemeColors  `json:"colors" url:"colors"`
 	// Display Name
-	DisplayName    string                       `json:"displayName" url:"displayName"`
+	DisplayName    *string                      `json:"displayName,omitempty" url:"displayName,omitempty"`
 	Fonts          *BrandingThemeFonts          `json:"fonts" url:"fonts"`
 	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"identifiers,omitempty"`
 	PageBackground *BrandingThemePageBackground `json:"page_background" url:"page_background"`
@@ -89657,10 +89745,10 @@ func (g *GetBrandingThemeResponseContent) GetColors() *BrandingThemeColors {
 }
 
 func (g *GetBrandingThemeResponseContent) GetDisplayName() string {
-	if g == nil {
+	if g == nil || g.DisplayName == nil {
 		return ""
 	}
-	return g.DisplayName
+	return *g.DisplayName
 }
 
 func (g *GetBrandingThemeResponseContent) GetFonts() *BrandingThemeFonts {
@@ -89730,7 +89818,7 @@ func (g *GetBrandingThemeResponseContent) SetColors(colors *BrandingThemeColors)
 
 // SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetBrandingThemeResponseContent) SetDisplayName(displayName string) {
+func (g *GetBrandingThemeResponseContent) SetDisplayName(displayName *string) {
 	g.DisplayName = displayName
 	g.require(getBrandingThemeResponseContentFieldDisplayName)
 }
@@ -96047,6 +96135,8 @@ var (
 	getPhoneTemplateResponseContentFieldContent      = big.NewInt(1 << 4)
 	getPhoneTemplateResponseContentFieldType         = big.NewInt(1 << 5)
 	getPhoneTemplateResponseContentFieldDisabled     = big.NewInt(1 << 6)
+	getPhoneTemplateResponseContentFieldCreatedAt    = big.NewInt(1 << 7)
+	getPhoneTemplateResponseContentFieldUpdatedAt    = big.NewInt(1 << 8)
 )
 
 type GetPhoneTemplateResponseContent struct {
@@ -96058,6 +96148,10 @@ type GetPhoneTemplateResponseContent struct {
 	Type         PhoneTemplateNotificationTypeEnum `json:"type" url:"type"`
 	// Whether the template is enabled (false) or disabled (true).
 	Disabled bool `json:"disabled" url:"disabled"`
+	// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	UpdatedAt time.Time `json:"updated_at" url:"updated_at"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -96113,6 +96207,20 @@ func (g *GetPhoneTemplateResponseContent) GetDisabled() bool {
 		return false
 	}
 	return g.Disabled
+}
+
+func (g *GetPhoneTemplateResponseContent) GetCreatedAt() time.Time {
+	if g == nil {
+		return time.Time{}
+	}
+	return g.CreatedAt
+}
+
+func (g *GetPhoneTemplateResponseContent) GetUpdatedAt() time.Time {
+	if g == nil {
+		return time.Time{}
+	}
+	return g.UpdatedAt
 }
 
 func (g *GetPhoneTemplateResponseContent) GetExtraProperties() map[string]interface{} {
@@ -96180,13 +96288,35 @@ func (g *GetPhoneTemplateResponseContent) SetDisabled(disabled bool) {
 	g.require(getPhoneTemplateResponseContentFieldDisabled)
 }
 
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetPhoneTemplateResponseContent) SetCreatedAt(createdAt time.Time) {
+	g.CreatedAt = createdAt
+	g.require(getPhoneTemplateResponseContentFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetPhoneTemplateResponseContent) SetUpdatedAt(updatedAt time.Time) {
+	g.UpdatedAt = updatedAt
+	g.require(getPhoneTemplateResponseContentFieldUpdatedAt)
+}
+
 func (g *GetPhoneTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler GetPhoneTemplateResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed GetPhoneTemplateResponseContent
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
+	}{
+		embed: embed(*g),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*g = GetPhoneTemplateResponseContent(value)
+	*g = GetPhoneTemplateResponseContent(unmarshaler.embed)
+	g.CreatedAt = unmarshaler.CreatedAt.Time()
+	g.UpdatedAt = unmarshaler.UpdatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *g)
 	if err != nil {
 		return err
@@ -96200,8 +96330,12 @@ func (g *GetPhoneTemplateResponseContent) MarshalJSON() ([]byte, error) {
 	type embed GetPhoneTemplateResponseContent
 	var marshaler = struct {
 		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
 	}{
-		embed: embed(*g),
+		embed:     embed(*g),
+		CreatedAt: internal.NewDateTime(g.CreatedAt),
+		UpdatedAt: internal.NewDateTime(g.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -99113,121 +99247,90 @@ func (g *GetVariationResponseContent) String() string {
 }
 
 var (
-	getVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	getVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	getVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	getVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	getVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	getVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	getVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
+	getWebtaskResponseContentFieldContainer  = big.NewInt(1 << 0)
+	getWebtaskResponseContentFieldName       = big.NewInt(1 << 1)
+	getWebtaskResponseContentFieldToken      = big.NewInt(1 << 2)
+	getWebtaskResponseContentFieldMeta       = big.NewInt(1 << 3)
+	getWebtaskResponseContentFieldWebtaskURL = big.NewInt(1 << 4)
+	getWebtaskResponseContentFieldCode       = big.NewInt(1 << 5)
+	getWebtaskResponseContentFieldSecrets    = big.NewInt(1 << 6)
 )
 
-// getVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of GetVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var getVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type GetVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+// A webtask in the tenant's container. Code and decrypted secrets are only included when requested.
+type GetWebtaskResponseContent struct {
+	Container  WebtaskContainer    `json:"container" url:"container"`
+	Name       WebtaskName         `json:"name" url:"name"`
+	Token      *WebtaskToken       `json:"token,omitempty" url:"token,omitempty"`
+	Meta       WebtaskResponseMeta `json:"meta" url:"meta"`
+	WebtaskURL *WebtaskURL         `json:"webtask_url,omitempty" url:"webtask_url,omitempty"`
+	// JavaScript code of the webtask. Only returned with <code>fetch_code=true</code>.
+	Code    *string                 `json:"code,omitempty" url:"code,omitempty"`
+	Secrets *WebtaskResponseSecrets `json:"secrets,omitempty" url:"secrets,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) GetID() string {
-	if g == nil || g.ID == nil {
+func (g *GetWebtaskResponseContent) GetContainer() WebtaskContainer {
+	if g == nil {
 		return ""
 	}
-	return *g.ID
+	return g.Container
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) GetName() string {
-	if g == nil || g.Name == nil {
+func (g *GetWebtaskResponseContent) GetName() WebtaskName {
+	if g == nil {
 		return ""
 	}
-	return *g.Name
+	return g.Name
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) GetType() string {
-	if g == nil || g.Type == nil {
+func (g *GetWebtaskResponseContent) GetToken() WebtaskToken {
+	if g == nil || g.Token == nil {
 		return ""
 	}
-	return *g.Type
+	return *g.Token
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if g == nil || g.Dialect == nil {
-		return ""
-	}
-	return *g.Dialect
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if g == nil || g.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *g.Presentation
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if g == nil || g.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *g.CustomCertificateAuthority
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if g == nil || g.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *g.WellKnownTrustedIssuers
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if g == nil || g.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *g.CreatedAt
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if g == nil || g.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *g.UpdatedAt
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
+func (g *GetWebtaskResponseContent) GetMeta() WebtaskResponseMeta {
 	if g == nil {
 		return nil
 	}
-	return g.ExtraProperties
+	return g.Meta
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
+func (g *GetWebtaskResponseContent) GetWebtaskURL() WebtaskURL {
+	if g == nil || g.WebtaskURL == nil {
+		return ""
+	}
+	return *g.WebtaskURL
+}
+
+func (g *GetWebtaskResponseContent) GetCode() string {
+	if g == nil || g.Code == nil {
+		return ""
+	}
+	return *g.Code
+}
+
+func (g *GetWebtaskResponseContent) GetSecrets() WebtaskResponseSecrets {
+	if g == nil || g.Secrets == nil {
+		return nil
+	}
+	return *g.Secrets
+}
+
+func (g *GetWebtaskResponseContent) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetWebtaskResponseContent) require(field *big.Int) {
 	next := new(big.Int)
 	if g.explicitFields != nil {
 		next.Set(g.explicitFields)
@@ -99236,116 +99339,83 @@ func (g *GetVerifiableCredentialTemplateResponseContent) require(field *big.Int)
 	g.explicitFields = next
 }
 
-// SetID sets the ID field and marks it as non-optional;
+// SetContainer sets the Container field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	g.ID = id
-	g.require(getVerifiableCredentialTemplateResponseContentFieldID)
+func (g *GetWebtaskResponseContent) SetContainer(container WebtaskContainer) {
+	g.Container = container
+	g.require(getWebtaskResponseContentFieldContainer)
 }
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetName(name *string) {
+func (g *GetWebtaskResponseContent) SetName(name WebtaskName) {
 	g.Name = name
-	g.require(getVerifiableCredentialTemplateResponseContentFieldName)
+	g.require(getWebtaskResponseContentFieldName)
 }
 
-// SetType sets the Type field and marks it as non-optional;
+// SetToken sets the Token field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	g.Type = type_
-	g.require(getVerifiableCredentialTemplateResponseContentFieldType)
+func (g *GetWebtaskResponseContent) SetToken(token *WebtaskToken) {
+	g.Token = token
+	g.require(getWebtaskResponseContentFieldToken)
 }
 
-// SetDialect sets the Dialect field and marks it as non-optional;
+// SetMeta sets the Meta field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	g.Dialect = dialect
-	g.require(getVerifiableCredentialTemplateResponseContentFieldDialect)
+func (g *GetWebtaskResponseContent) SetMeta(meta WebtaskResponseMeta) {
+	g.Meta = meta
+	g.require(getWebtaskResponseContentFieldMeta)
 }
 
-// SetPresentation sets the Presentation field and marks it as non-optional;
+// SetWebtaskURL sets the WebtaskURL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	g.Presentation = presentation
-	g.require(getVerifiableCredentialTemplateResponseContentFieldPresentation)
+func (g *GetWebtaskResponseContent) SetWebtaskURL(webtaskURL *WebtaskURL) {
+	g.WebtaskURL = webtaskURL
+	g.require(getWebtaskResponseContentFieldWebtaskURL)
 }
 
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
+// SetCode sets the Code field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	g.CustomCertificateAuthority = customCertificateAuthority
-	g.require(getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
+func (g *GetWebtaskResponseContent) SetCode(code *string) {
+	g.Code = code
+	g.require(getWebtaskResponseContentFieldCode)
 }
 
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
+// SetSecrets sets the Secrets field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	g.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	g.require(getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
+func (g *GetWebtaskResponseContent) SetSecrets(secrets *WebtaskResponseSecrets) {
+	g.Secrets = secrets
+	g.require(getWebtaskResponseContentFieldSecrets)
 }
 
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	g.CreatedAt = createdAt
-	g.require(getVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	g.UpdatedAt = updatedAt
-	g.require(getVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed GetVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*g),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+func (g *GetWebtaskResponseContent) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetWebtaskResponseContent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*g = GetVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	g.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	g.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
+	*g = GetWebtaskResponseContent(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *g)
 	if err != nil {
 		return err
 	}
-	g.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, getVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		g.require(presentFields)
-	}
+	g.extraProperties = extraProperties
 	g.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed GetVerifiableCredentialTemplateResponseContent
+func (g *GetWebtaskResponseContent) MarshalJSON() ([]byte, error) {
+	type embed GetWebtaskResponseContent
 	var marshaler = struct {
 		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
 	}{
-		embed:     embed(*g),
-		CreatedAt: internal.NewOptionalDateTime(g.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(g.UpdatedAt),
+		embed: embed(*g),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, g.ExtraProperties)
+	return json.Marshal(explicitMarshaler)
 }
 
-func (g *GetVerifiableCredentialTemplateResponseContent) String() string {
+func (g *GetWebtaskResponseContent) String() string {
 	if g == nil {
 		return "<nil>"
 	}
@@ -107502,121 +107572,6 @@ func (l *ListVariationsResponseContent) String() string {
 }
 
 var (
-	listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext      = big.NewInt(1 << 0)
-	listVerifiableCredentialTemplatesPaginatedResponseContentFieldTemplates = big.NewInt(1 << 1)
-)
-
-// listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields maps the wire names of ListVerifiableCredentialTemplatesPaginatedResponseContent's nullable fields (required or optional) to their field bits.
-var listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields = map[string]*big.Int{
-	"next": listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext,
-}
-
-type ListVerifiableCredentialTemplatesPaginatedResponseContent struct {
-	// Opaque identifier for use with the <i>from</i> query parameter for the next page of results.<br/>This identifier is valid for 24 hours.
-	Next      *string                                 `json:"next,omitempty" url:"next,omitempty"`
-	Templates []*VerifiableCredentialTemplateResponse `json:"templates,omitempty" url:"templates,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetNext() string {
-	if l == nil || l.Next == nil {
-		return ""
-	}
-	return *l.Next
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetTemplates() []*VerifiableCredentialTemplateResponse {
-	if l == nil || l.Templates == nil {
-		return nil
-	}
-	return l.Templates
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetNext sets the Next field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) SetNext(next *string) {
-	l.Next = next
-	l.require(listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext)
-}
-
-// SetTemplates sets the Templates field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) SetTemplates(templates []*VerifiableCredentialTemplateResponse) {
-	l.Templates = templates
-	l.require(listVerifiableCredentialTemplatesPaginatedResponseContentFieldTemplates)
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListVerifiableCredentialTemplatesPaginatedResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListVerifiableCredentialTemplatesPaginatedResponseContent(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		l.require(presentFields)
-	}
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) MarshalJSON() ([]byte, error) {
-	type embed ListVerifiableCredentialTemplatesPaginatedResponseContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-var (
 	logFieldDate            = big.NewInt(1 << 0)
 	logFieldType            = big.NewInt(1 << 1)
 	logFieldDescription     = big.NewInt(1 << 2)
@@ -108445,611 +108400,6 @@ func (l *LogSecurityContext) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
-}
-
-var (
-	mdlPresentationPropertiesFieldFamilyName                  = big.NewInt(1 << 0)
-	mdlPresentationPropertiesFieldGivenName                   = big.NewInt(1 << 1)
-	mdlPresentationPropertiesFieldBirthDate                   = big.NewInt(1 << 2)
-	mdlPresentationPropertiesFieldIssueDate                   = big.NewInt(1 << 3)
-	mdlPresentationPropertiesFieldExpiryDate                  = big.NewInt(1 << 4)
-	mdlPresentationPropertiesFieldIssuingCountry              = big.NewInt(1 << 5)
-	mdlPresentationPropertiesFieldIssuingAuthority            = big.NewInt(1 << 6)
-	mdlPresentationPropertiesFieldPortrait                    = big.NewInt(1 << 7)
-	mdlPresentationPropertiesFieldDrivingPrivileges           = big.NewInt(1 << 8)
-	mdlPresentationPropertiesFieldResidentAddress             = big.NewInt(1 << 9)
-	mdlPresentationPropertiesFieldPortraitCaptureDate         = big.NewInt(1 << 10)
-	mdlPresentationPropertiesFieldAgeInYears                  = big.NewInt(1 << 11)
-	mdlPresentationPropertiesFieldAgeBirthYear                = big.NewInt(1 << 12)
-	mdlPresentationPropertiesFieldIssuingJurisdiction         = big.NewInt(1 << 13)
-	mdlPresentationPropertiesFieldNationality                 = big.NewInt(1 << 14)
-	mdlPresentationPropertiesFieldResidentCity                = big.NewInt(1 << 15)
-	mdlPresentationPropertiesFieldResidentState               = big.NewInt(1 << 16)
-	mdlPresentationPropertiesFieldResidentPostalCode          = big.NewInt(1 << 17)
-	mdlPresentationPropertiesFieldResidentCountry             = big.NewInt(1 << 18)
-	mdlPresentationPropertiesFieldFamilyNameNationalCharacter = big.NewInt(1 << 19)
-	mdlPresentationPropertiesFieldGivenNameNationalCharacter  = big.NewInt(1 << 20)
-)
-
-type MdlPresentationProperties struct {
-	// Family Name
-	FamilyName *bool `json:"family_name,omitempty" url:"family_name,omitempty"`
-	// Given Name
-	GivenName *bool `json:"given_name,omitempty" url:"given_name,omitempty"`
-	// Birth Date
-	BirthDate *bool `json:"birth_date,omitempty" url:"birth_date,omitempty"`
-	// Issue Date
-	IssueDate *bool `json:"issue_date,omitempty" url:"issue_date,omitempty"`
-	// Expiry Date
-	ExpiryDate *bool `json:"expiry_date,omitempty" url:"expiry_date,omitempty"`
-	// Issuing Country
-	IssuingCountry *bool `json:"issuing_country,omitempty" url:"issuing_country,omitempty"`
-	// Issuing Authority
-	IssuingAuthority *bool `json:"issuing_authority,omitempty" url:"issuing_authority,omitempty"`
-	// Portrait
-	Portrait *bool `json:"portrait,omitempty" url:"portrait,omitempty"`
-	// Driving Privileges
-	DrivingPrivileges *bool `json:"driving_privileges,omitempty" url:"driving_privileges,omitempty"`
-	// Resident Address
-	ResidentAddress *bool `json:"resident_address,omitempty" url:"resident_address,omitempty"`
-	// Portrait Capture Date
-	PortraitCaptureDate *bool `json:"portrait_capture_date,omitempty" url:"portrait_capture_date,omitempty"`
-	// Age in Years
-	AgeInYears *bool `json:"age_in_years,omitempty" url:"age_in_years,omitempty"`
-	// Age Birth Year
-	AgeBirthYear *bool `json:"age_birth_year,omitempty" url:"age_birth_year,omitempty"`
-	// Issuing Jurisdiction
-	IssuingJurisdiction *bool `json:"issuing_jurisdiction,omitempty" url:"issuing_jurisdiction,omitempty"`
-	// Nationality
-	Nationality *bool `json:"nationality,omitempty" url:"nationality,omitempty"`
-	// Resident City
-	ResidentCity *bool `json:"resident_city,omitempty" url:"resident_city,omitempty"`
-	// Resident State
-	ResidentState *bool `json:"resident_state,omitempty" url:"resident_state,omitempty"`
-	// Resident Postal Code
-	ResidentPostalCode *bool `json:"resident_postal_code,omitempty" url:"resident_postal_code,omitempty"`
-	// Resident Country
-	ResidentCountry *bool `json:"resident_country,omitempty" url:"resident_country,omitempty"`
-	// Family Name National Character
-	FamilyNameNationalCharacter *bool `json:"family_name_national_character,omitempty" url:"family_name_national_character,omitempty"`
-	// Given Name National Character
-	GivenNameNationalCharacter *bool `json:"given_name_national_character,omitempty" url:"given_name_national_character,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (m *MdlPresentationProperties) GetFamilyName() bool {
-	if m == nil || m.FamilyName == nil {
-		return false
-	}
-	return *m.FamilyName
-}
-
-func (m *MdlPresentationProperties) GetGivenName() bool {
-	if m == nil || m.GivenName == nil {
-		return false
-	}
-	return *m.GivenName
-}
-
-func (m *MdlPresentationProperties) GetBirthDate() bool {
-	if m == nil || m.BirthDate == nil {
-		return false
-	}
-	return *m.BirthDate
-}
-
-func (m *MdlPresentationProperties) GetIssueDate() bool {
-	if m == nil || m.IssueDate == nil {
-		return false
-	}
-	return *m.IssueDate
-}
-
-func (m *MdlPresentationProperties) GetExpiryDate() bool {
-	if m == nil || m.ExpiryDate == nil {
-		return false
-	}
-	return *m.ExpiryDate
-}
-
-func (m *MdlPresentationProperties) GetIssuingCountry() bool {
-	if m == nil || m.IssuingCountry == nil {
-		return false
-	}
-	return *m.IssuingCountry
-}
-
-func (m *MdlPresentationProperties) GetIssuingAuthority() bool {
-	if m == nil || m.IssuingAuthority == nil {
-		return false
-	}
-	return *m.IssuingAuthority
-}
-
-func (m *MdlPresentationProperties) GetPortrait() bool {
-	if m == nil || m.Portrait == nil {
-		return false
-	}
-	return *m.Portrait
-}
-
-func (m *MdlPresentationProperties) GetDrivingPrivileges() bool {
-	if m == nil || m.DrivingPrivileges == nil {
-		return false
-	}
-	return *m.DrivingPrivileges
-}
-
-func (m *MdlPresentationProperties) GetResidentAddress() bool {
-	if m == nil || m.ResidentAddress == nil {
-		return false
-	}
-	return *m.ResidentAddress
-}
-
-func (m *MdlPresentationProperties) GetPortraitCaptureDate() bool {
-	if m == nil || m.PortraitCaptureDate == nil {
-		return false
-	}
-	return *m.PortraitCaptureDate
-}
-
-func (m *MdlPresentationProperties) GetAgeInYears() bool {
-	if m == nil || m.AgeInYears == nil {
-		return false
-	}
-	return *m.AgeInYears
-}
-
-func (m *MdlPresentationProperties) GetAgeBirthYear() bool {
-	if m == nil || m.AgeBirthYear == nil {
-		return false
-	}
-	return *m.AgeBirthYear
-}
-
-func (m *MdlPresentationProperties) GetIssuingJurisdiction() bool {
-	if m == nil || m.IssuingJurisdiction == nil {
-		return false
-	}
-	return *m.IssuingJurisdiction
-}
-
-func (m *MdlPresentationProperties) GetNationality() bool {
-	if m == nil || m.Nationality == nil {
-		return false
-	}
-	return *m.Nationality
-}
-
-func (m *MdlPresentationProperties) GetResidentCity() bool {
-	if m == nil || m.ResidentCity == nil {
-		return false
-	}
-	return *m.ResidentCity
-}
-
-func (m *MdlPresentationProperties) GetResidentState() bool {
-	if m == nil || m.ResidentState == nil {
-		return false
-	}
-	return *m.ResidentState
-}
-
-func (m *MdlPresentationProperties) GetResidentPostalCode() bool {
-	if m == nil || m.ResidentPostalCode == nil {
-		return false
-	}
-	return *m.ResidentPostalCode
-}
-
-func (m *MdlPresentationProperties) GetResidentCountry() bool {
-	if m == nil || m.ResidentCountry == nil {
-		return false
-	}
-	return *m.ResidentCountry
-}
-
-func (m *MdlPresentationProperties) GetFamilyNameNationalCharacter() bool {
-	if m == nil || m.FamilyNameNationalCharacter == nil {
-		return false
-	}
-	return *m.FamilyNameNationalCharacter
-}
-
-func (m *MdlPresentationProperties) GetGivenNameNationalCharacter() bool {
-	if m == nil || m.GivenNameNationalCharacter == nil {
-		return false
-	}
-	return *m.GivenNameNationalCharacter
-}
-
-func (m *MdlPresentationProperties) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.ExtraProperties
-}
-
-func (m *MdlPresentationProperties) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetFamilyName sets the FamilyName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetFamilyName(familyName *bool) {
-	m.FamilyName = familyName
-	m.require(mdlPresentationPropertiesFieldFamilyName)
-}
-
-// SetGivenName sets the GivenName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetGivenName(givenName *bool) {
-	m.GivenName = givenName
-	m.require(mdlPresentationPropertiesFieldGivenName)
-}
-
-// SetBirthDate sets the BirthDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetBirthDate(birthDate *bool) {
-	m.BirthDate = birthDate
-	m.require(mdlPresentationPropertiesFieldBirthDate)
-}
-
-// SetIssueDate sets the IssueDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssueDate(issueDate *bool) {
-	m.IssueDate = issueDate
-	m.require(mdlPresentationPropertiesFieldIssueDate)
-}
-
-// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetExpiryDate(expiryDate *bool) {
-	m.ExpiryDate = expiryDate
-	m.require(mdlPresentationPropertiesFieldExpiryDate)
-}
-
-// SetIssuingCountry sets the IssuingCountry field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingCountry(issuingCountry *bool) {
-	m.IssuingCountry = issuingCountry
-	m.require(mdlPresentationPropertiesFieldIssuingCountry)
-}
-
-// SetIssuingAuthority sets the IssuingAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingAuthority(issuingAuthority *bool) {
-	m.IssuingAuthority = issuingAuthority
-	m.require(mdlPresentationPropertiesFieldIssuingAuthority)
-}
-
-// SetPortrait sets the Portrait field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetPortrait(portrait *bool) {
-	m.Portrait = portrait
-	m.require(mdlPresentationPropertiesFieldPortrait)
-}
-
-// SetDrivingPrivileges sets the DrivingPrivileges field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetDrivingPrivileges(drivingPrivileges *bool) {
-	m.DrivingPrivileges = drivingPrivileges
-	m.require(mdlPresentationPropertiesFieldDrivingPrivileges)
-}
-
-// SetResidentAddress sets the ResidentAddress field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentAddress(residentAddress *bool) {
-	m.ResidentAddress = residentAddress
-	m.require(mdlPresentationPropertiesFieldResidentAddress)
-}
-
-// SetPortraitCaptureDate sets the PortraitCaptureDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetPortraitCaptureDate(portraitCaptureDate *bool) {
-	m.PortraitCaptureDate = portraitCaptureDate
-	m.require(mdlPresentationPropertiesFieldPortraitCaptureDate)
-}
-
-// SetAgeInYears sets the AgeInYears field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetAgeInYears(ageInYears *bool) {
-	m.AgeInYears = ageInYears
-	m.require(mdlPresentationPropertiesFieldAgeInYears)
-}
-
-// SetAgeBirthYear sets the AgeBirthYear field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetAgeBirthYear(ageBirthYear *bool) {
-	m.AgeBirthYear = ageBirthYear
-	m.require(mdlPresentationPropertiesFieldAgeBirthYear)
-}
-
-// SetIssuingJurisdiction sets the IssuingJurisdiction field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingJurisdiction(issuingJurisdiction *bool) {
-	m.IssuingJurisdiction = issuingJurisdiction
-	m.require(mdlPresentationPropertiesFieldIssuingJurisdiction)
-}
-
-// SetNationality sets the Nationality field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetNationality(nationality *bool) {
-	m.Nationality = nationality
-	m.require(mdlPresentationPropertiesFieldNationality)
-}
-
-// SetResidentCity sets the ResidentCity field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentCity(residentCity *bool) {
-	m.ResidentCity = residentCity
-	m.require(mdlPresentationPropertiesFieldResidentCity)
-}
-
-// SetResidentState sets the ResidentState field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentState(residentState *bool) {
-	m.ResidentState = residentState
-	m.require(mdlPresentationPropertiesFieldResidentState)
-}
-
-// SetResidentPostalCode sets the ResidentPostalCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentPostalCode(residentPostalCode *bool) {
-	m.ResidentPostalCode = residentPostalCode
-	m.require(mdlPresentationPropertiesFieldResidentPostalCode)
-}
-
-// SetResidentCountry sets the ResidentCountry field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentCountry(residentCountry *bool) {
-	m.ResidentCountry = residentCountry
-	m.require(mdlPresentationPropertiesFieldResidentCountry)
-}
-
-// SetFamilyNameNationalCharacter sets the FamilyNameNationalCharacter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetFamilyNameNationalCharacter(familyNameNationalCharacter *bool) {
-	m.FamilyNameNationalCharacter = familyNameNationalCharacter
-	m.require(mdlPresentationPropertiesFieldFamilyNameNationalCharacter)
-}
-
-// SetGivenNameNationalCharacter sets the GivenNameNationalCharacter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetGivenNameNationalCharacter(givenNameNationalCharacter *bool) {
-	m.GivenNameNationalCharacter = givenNameNationalCharacter
-	m.require(mdlPresentationPropertiesFieldGivenNameNationalCharacter)
-}
-
-func (m *MdlPresentationProperties) UnmarshalJSON(data []byte) error {
-	type embed MdlPresentationProperties
-	var unmarshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*m = MdlPresentationProperties(unmarshaler.embed)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.ExtraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationProperties) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationProperties
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, m.ExtraProperties)
-}
-
-func (m *MdlPresentationProperties) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
-}
-
-var (
-	mdlPresentationRequestFieldOrgIso1801351MDl = big.NewInt(1 << 0)
-)
-
-// A simplified presentation request
-type MdlPresentationRequest struct {
-	OrgIso1801351MDl *MdlPresentationRequestProperties `json:"org.iso.18013.5.1.mDL" url:"org.iso.18013.5.1.mDL"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (m *MdlPresentationRequest) GetOrgIso1801351MDl() *MdlPresentationRequestProperties {
-	if m == nil {
-		return nil
-	}
-	return m.OrgIso1801351MDl
-}
-
-func (m *MdlPresentationRequest) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.extraProperties
-}
-
-func (m *MdlPresentationRequest) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetOrgIso1801351MDl sets the OrgIso1801351MDl field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationRequest) SetOrgIso1801351MDl(orgIso1801351MDl *MdlPresentationRequestProperties) {
-	m.OrgIso1801351MDl = orgIso1801351MDl
-	m.require(mdlPresentationRequestFieldOrgIso1801351MDl)
-}
-
-func (m *MdlPresentationRequest) UnmarshalJSON(data []byte) error {
-	type unmarshaler MdlPresentationRequest
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*m = MdlPresentationRequest(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.extraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationRequest) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationRequest
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (m *MdlPresentationRequest) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
-}
-
-var (
-	mdlPresentationRequestPropertiesFieldOrgIso1801351 = big.NewInt(1 << 0)
-)
-
-type MdlPresentationRequestProperties struct {
-	OrgIso1801351 *MdlPresentationProperties `json:"org.iso.18013.5.1" url:"org.iso.18013.5.1"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (m *MdlPresentationRequestProperties) GetOrgIso1801351() *MdlPresentationProperties {
-	if m == nil {
-		return nil
-	}
-	return m.OrgIso1801351
-}
-
-func (m *MdlPresentationRequestProperties) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.extraProperties
-}
-
-func (m *MdlPresentationRequestProperties) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetOrgIso1801351 sets the OrgIso1801351 field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationRequestProperties) SetOrgIso1801351(orgIso1801351 *MdlPresentationProperties) {
-	m.OrgIso1801351 = orgIso1801351
-	m.require(mdlPresentationRequestPropertiesFieldOrgIso1801351)
-}
-
-func (m *MdlPresentationRequestProperties) UnmarshalJSON(data []byte) error {
-	type unmarshaler MdlPresentationRequestProperties
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*m = MdlPresentationRequestProperties(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.extraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationRequestProperties) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationRequestProperties
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (m *MdlPresentationRequestProperties) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
 }
 
 // The MFA policy
@@ -110024,14 +109374,6 @@ const (
 	OauthScopeDeleteUsers OauthScope = "delete:users"
 	// Update Users App Metadata
 	OauthScopeUpdateUsersAppMetadata OauthScope = "update:users_app_metadata"
-	// Create Vdcs Templates
-	OauthScopeCreateVdcsTemplates OauthScope = "create:vdcs_templates"
-	// Read Vdcs Templates
-	OauthScopeReadVdcsTemplates OauthScope = "read:vdcs_templates"
-	// Update Vdcs Templates
-	OauthScopeUpdateVdcsTemplates OauthScope = "update:vdcs_templates"
-	// Delete Vdcs Templates
-	OauthScopeDeleteVdcsTemplates OauthScope = "delete:vdcs_templates"
 	// Create Client Profiles
 	OauthScopeCreateClientProfiles OauthScope = "create:client_profiles"
 	// Read Client Profiles
@@ -110040,6 +109382,14 @@ const (
 	OauthScopeUpdateClientProfiles OauthScope = "update:client_profiles"
 	// Delete Client Profiles
 	OauthScopeDeleteClientProfiles OauthScope = "delete:client_profiles"
+	// Create Workload Identity Issuers
+	OauthScopeCreateWorkloadIdentityIssuers OauthScope = "create:workload_identity_issuers"
+	// Read Workload Identity Issuers
+	OauthScopeReadWorkloadIdentityIssuers OauthScope = "read:workload_identity_issuers"
+	// Update Workload Identity Issuers
+	OauthScopeUpdateWorkloadIdentityIssuers OauthScope = "update:workload_identity_issuers"
+	// Delete Workload Identity Issuers
+	OauthScopeDeleteWorkloadIdentityIssuers OauthScope = "delete:workload_identity_issuers"
 	// Create Organization Client Associations
 	OauthScopeCreateOrganizationClients OauthScope = "create:organization_clients"
 	// Read Organization Client Associations
@@ -110048,6 +109398,12 @@ const (
 	OauthScopeUpdateOrganizationClients OauthScope = "update:organization_clients"
 	// Delete Organization Client Associations
 	OauthScopeDeleteOrganizationClients OauthScope = "delete:organization_clients"
+	// Create Organization Templates
+	OauthScopeCreateOrganizationTemplates OauthScope = "create:organization_templates"
+	// Read Organization Templates
+	OauthScopeReadOrganizationTemplates OauthScope = "read:organization_templates"
+	// Update Organization Templates
+	OauthScopeUpdateOrganizationTemplates OauthScope = "update:organization_templates"
 	// Create Universal Portals
 	OauthScopeCreatePortals OauthScope = "create:portals"
 	// Read Universal Portals
@@ -110546,14 +109902,6 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeDeleteUsers, nil
 	case "update:users_app_metadata":
 		return OauthScopeUpdateUsersAppMetadata, nil
-	case "create:vdcs_templates":
-		return OauthScopeCreateVdcsTemplates, nil
-	case "read:vdcs_templates":
-		return OauthScopeReadVdcsTemplates, nil
-	case "update:vdcs_templates":
-		return OauthScopeUpdateVdcsTemplates, nil
-	case "delete:vdcs_templates":
-		return OauthScopeDeleteVdcsTemplates, nil
 	case "create:client_profiles":
 		return OauthScopeCreateClientProfiles, nil
 	case "read:client_profiles":
@@ -110562,6 +109910,14 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeUpdateClientProfiles, nil
 	case "delete:client_profiles":
 		return OauthScopeDeleteClientProfiles, nil
+	case "create:workload_identity_issuers":
+		return OauthScopeCreateWorkloadIdentityIssuers, nil
+	case "read:workload_identity_issuers":
+		return OauthScopeReadWorkloadIdentityIssuers, nil
+	case "update:workload_identity_issuers":
+		return OauthScopeUpdateWorkloadIdentityIssuers, nil
+	case "delete:workload_identity_issuers":
+		return OauthScopeDeleteWorkloadIdentityIssuers, nil
 	case "create:organization_clients":
 		return OauthScopeCreateOrganizationClients, nil
 	case "read:organization_clients":
@@ -110570,6 +109926,12 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeUpdateOrganizationClients, nil
 	case "delete:organization_clients":
 		return OauthScopeDeleteOrganizationClients, nil
+	case "create:organization_templates":
+		return OauthScopeCreateOrganizationTemplates, nil
+	case "read:organization_templates":
+		return OauthScopeReadOrganizationTemplates, nil
+	case "update:organization_templates":
+		return OauthScopeUpdateOrganizationTemplates, nil
 	case "create:portals":
 		return OauthScopeCreatePortals, nil
 	case "read:portals":
@@ -111518,6 +110880,8 @@ var (
 	organizationClientGrantFieldScope                = big.NewInt(1 << 3)
 	organizationClientGrantFieldOrganizationUsage    = big.NewInt(1 << 4)
 	organizationClientGrantFieldAllowAnyOrganization = big.NewInt(1 << 5)
+	organizationClientGrantFieldSubjectType          = big.NewInt(1 << 6)
+	organizationClientGrantFieldAllowAllScopes       = big.NewInt(1 << 7)
 )
 
 type OrganizationClientGrant struct {
@@ -111531,7 +110895,10 @@ type OrganizationClientGrant struct {
 	Scope             []string               `json:"scope,omitempty" url:"scope,omitempty"`
 	OrganizationUsage *OrganizationUsageEnum `json:"organization_usage,omitempty" url:"organization_usage,omitempty"`
 	// If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.
-	AllowAnyOrganization *bool `json:"allow_any_organization,omitempty" url:"allow_any_organization,omitempty"`
+	AllowAnyOrganization *bool                      `json:"allow_any_organization,omitempty" url:"allow_any_organization,omitempty"`
+	SubjectType          ClientGrantSubjectTypeEnum `json:"subject_type" url:"subject_type"`
+	// If enabled, all scopes configured on the resource server are allowed for this grant.
+	AllowAllScopes *bool `json:"allow_all_scopes,omitempty" url:"allow_all_scopes,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -111580,6 +110947,20 @@ func (o *OrganizationClientGrant) GetAllowAnyOrganization() bool {
 		return false
 	}
 	return *o.AllowAnyOrganization
+}
+
+func (o *OrganizationClientGrant) GetSubjectType() ClientGrantSubjectTypeEnum {
+	if o == nil {
+		return ""
+	}
+	return o.SubjectType
+}
+
+func (o *OrganizationClientGrant) GetAllowAllScopes() bool {
+	if o == nil || o.AllowAllScopes == nil {
+		return false
+	}
+	return *o.AllowAllScopes
 }
 
 func (o *OrganizationClientGrant) GetExtraProperties() map[string]interface{} {
@@ -111638,6 +111019,20 @@ func (o *OrganizationClientGrant) SetOrganizationUsage(organizationUsage *Organi
 func (o *OrganizationClientGrant) SetAllowAnyOrganization(allowAnyOrganization *bool) {
 	o.AllowAnyOrganization = allowAnyOrganization
 	o.require(organizationClientGrantFieldAllowAnyOrganization)
+}
+
+// SetSubjectType sets the SubjectType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationClientGrant) SetSubjectType(subjectType ClientGrantSubjectTypeEnum) {
+	o.SubjectType = subjectType
+	o.require(organizationClientGrantFieldSubjectType)
+}
+
+// SetAllowAllScopes sets the AllowAllScopes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationClientGrant) SetAllowAllScopes(allowAllScopes *bool) {
+	o.AllowAllScopes = allowAllScopes
+	o.require(organizationClientGrantFieldAllowAllScopes)
 }
 
 func (o *OrganizationClientGrant) UnmarshalJSON(data []byte) error {
@@ -112153,6 +111548,29 @@ func (o *OrganizationConnectionInformation) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", o)
+}
+
+// Controls whether organizations using this template can be deleted.
+type OrganizationDeletionBehaviorEnum string
+
+const (
+	OrganizationDeletionBehaviorEnumAllow        OrganizationDeletionBehaviorEnum = "allow"
+	OrganizationDeletionBehaviorEnumAllowIfEmpty OrganizationDeletionBehaviorEnum = "allow_if_empty"
+)
+
+func NewOrganizationDeletionBehaviorEnumFromString(s string) (OrganizationDeletionBehaviorEnum, error) {
+	switch s {
+	case "allow":
+		return OrganizationDeletionBehaviorEnumAllow, nil
+	case "allow_if_empty":
+		return OrganizationDeletionBehaviorEnumAllowIfEmpty, nil
+	}
+	var t OrganizationDeletionBehaviorEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OrganizationDeletionBehaviorEnum) Ptr() *OrganizationDeletionBehaviorEnum {
+	return &o
 }
 
 var (
@@ -113300,6 +112718,658 @@ func (o *OrganizationMemberRole) String() string {
 
 // Metadata associated with the organization, in the form of an object with string values (max 255 chars). Maximum of 25 metadata properties allowed.
 type OrganizationMetadata = map[string]*string
+
+var (
+	organizationTemplateFieldID                               = big.NewInt(1 << 0)
+	organizationTemplateFieldName                             = big.NewInt(1 << 1)
+	organizationTemplateFieldIsDefault                        = big.NewInt(1 << 2)
+	organizationTemplateFieldOrganizationDeletionBehavior     = big.NewInt(1 << 3)
+	organizationTemplateFieldConnectionDeletionBehavior       = big.NewInt(1 << 4)
+	organizationTemplateFieldEnforcePermissionCeiling         = big.NewInt(1 << 5)
+	organizationTemplateFieldEnforceSelfAssignmentRestriction = big.NewInt(1 << 6)
+	organizationTemplateFieldConnectionProfileID              = big.NewInt(1 << 7)
+	organizationTemplateFieldUserAttributeProfileID           = big.NewInt(1 << 8)
+	organizationTemplateFieldAllowedStrategies                = big.NewInt(1 << 9)
+	organizationTemplateFieldInvitationLandingClientID        = big.NewInt(1 << 10)
+	organizationTemplateFieldAdminRolesAssignment             = big.NewInt(1 << 11)
+	organizationTemplateFieldUseForOrganizationDiscovery      = big.NewInt(1 << 12)
+	organizationTemplateFieldThirdPartyClientAccess           = big.NewInt(1 << 13)
+	organizationTemplateFieldCreatedAt                        = big.NewInt(1 << 14)
+	organizationTemplateFieldUpdatedAt                        = big.NewInt(1 << 15)
+)
+
+// organizationTemplateNullableFields maps the wire names of OrganizationTemplate's nullable fields (required or optional) to their field bits.
+var organizationTemplateNullableFields = map[string]*big.Int{
+	"use_for_organization_discovery": organizationTemplateFieldUseForOrganizationDiscovery,
+}
+
+type OrganizationTemplate struct {
+	// Organization Template identifier.
+	ID *string `json:"id,omitempty" url:"id,omitempty"`
+	// The name of the organization template.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Whether this is the default template applied to new organizations.
+	IsDefault                    *bool                             `json:"is_default,omitempty" url:"is_default,omitempty"`
+	OrganizationDeletionBehavior *OrganizationDeletionBehaviorEnum `json:"organization_deletion_behavior,omitempty" url:"organization_deletion_behavior,omitempty"`
+	ConnectionDeletionBehavior   *ConnectionDeletionBehaviorEnum   `json:"connection_deletion_behavior,omitempty" url:"connection_deletion_behavior,omitempty"`
+	// Whether to enforce permission ceiling for organizations using this template.
+	EnforcePermissionCeiling *bool `json:"enforce_permission_ceiling,omitempty" url:"enforce_permission_ceiling,omitempty"`
+	// Whether to enforce self-assignment restrictions for organizations using this template.
+	EnforceSelfAssignmentRestriction *bool `json:"enforce_self_assignment_restriction,omitempty" url:"enforce_self_assignment_restriction,omitempty"`
+	// The connection profile to apply to new connections.
+	ConnectionProfileID *string `json:"connection_profile_id,omitempty" url:"connection_profile_id,omitempty"`
+	// The user attribute profile to apply to organizations.
+	UserAttributeProfileID *string `json:"user_attribute_profile_id,omitempty" url:"user_attribute_profile_id,omitempty"`
+	// List of allowed connection strategies for this template.
+	AllowedStrategies []OrganizationTemplateAllowedStrategyEnum `json:"allowed_strategies,omitempty" url:"allowed_strategies,omitempty"`
+	// The client ID for the invitation landing page.
+	InvitationLandingClientID *string `json:"invitation_landing_client_id,omitempty" url:"invitation_landing_client_id,omitempty"`
+	// Default admin roles to assign to organization creators.
+	AdminRolesAssignment        []string                                         `json:"admin_roles_assignment,omitempty" url:"admin_roles_assignment,omitempty"`
+	UseForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery `json:"use_for_organization_discovery,omitempty" url:"use_for_organization_discovery,omitempty"`
+	ThirdPartyClientAccess      *OrganizationTemplateThirdPartyClientAccess      `json:"third_party_client_access,omitempty" url:"third_party_client_access,omitempty"`
+	// The ISO 8601 formatted timestamp representing when the template was created.
+	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
+	// The ISO 8601 formatted timestamp representing when the template was last updated.
+	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *OrganizationTemplate) GetID() string {
+	if o == nil || o.ID == nil {
+		return ""
+	}
+	return *o.ID
+}
+
+func (o *OrganizationTemplate) GetName() string {
+	if o == nil || o.Name == nil {
+		return ""
+	}
+	return *o.Name
+}
+
+func (o *OrganizationTemplate) GetIsDefault() bool {
+	if o == nil || o.IsDefault == nil {
+		return false
+	}
+	return *o.IsDefault
+}
+
+func (o *OrganizationTemplate) GetOrganizationDeletionBehavior() OrganizationDeletionBehaviorEnum {
+	if o == nil || o.OrganizationDeletionBehavior == nil {
+		return ""
+	}
+	return *o.OrganizationDeletionBehavior
+}
+
+func (o *OrganizationTemplate) GetConnectionDeletionBehavior() ConnectionDeletionBehaviorEnum {
+	if o == nil || o.ConnectionDeletionBehavior == nil {
+		return ""
+	}
+	return *o.ConnectionDeletionBehavior
+}
+
+func (o *OrganizationTemplate) GetEnforcePermissionCeiling() bool {
+	if o == nil || o.EnforcePermissionCeiling == nil {
+		return false
+	}
+	return *o.EnforcePermissionCeiling
+}
+
+func (o *OrganizationTemplate) GetEnforceSelfAssignmentRestriction() bool {
+	if o == nil || o.EnforceSelfAssignmentRestriction == nil {
+		return false
+	}
+	return *o.EnforceSelfAssignmentRestriction
+}
+
+func (o *OrganizationTemplate) GetConnectionProfileID() string {
+	if o == nil || o.ConnectionProfileID == nil {
+		return ""
+	}
+	return *o.ConnectionProfileID
+}
+
+func (o *OrganizationTemplate) GetUserAttributeProfileID() string {
+	if o == nil || o.UserAttributeProfileID == nil {
+		return ""
+	}
+	return *o.UserAttributeProfileID
+}
+
+func (o *OrganizationTemplate) GetAllowedStrategies() []OrganizationTemplateAllowedStrategyEnum {
+	if o == nil || o.AllowedStrategies == nil {
+		return nil
+	}
+	return o.AllowedStrategies
+}
+
+func (o *OrganizationTemplate) GetInvitationLandingClientID() string {
+	if o == nil || o.InvitationLandingClientID == nil {
+		return ""
+	}
+	return *o.InvitationLandingClientID
+}
+
+func (o *OrganizationTemplate) GetAdminRolesAssignment() []string {
+	if o == nil || o.AdminRolesAssignment == nil {
+		return nil
+	}
+	return o.AdminRolesAssignment
+}
+
+func (o *OrganizationTemplate) GetUseForOrganizationDiscovery() OrganizationTemplateUseForOrganizationDiscovery {
+	if o == nil || o.UseForOrganizationDiscovery == nil {
+		return OrganizationTemplateUseForOrganizationDiscovery{}
+	}
+	return *o.UseForOrganizationDiscovery
+}
+
+func (o *OrganizationTemplate) GetThirdPartyClientAccess() OrganizationTemplateThirdPartyClientAccess {
+	if o == nil || o.ThirdPartyClientAccess == nil {
+		return OrganizationTemplateThirdPartyClientAccess{}
+	}
+	return *o.ThirdPartyClientAccess
+}
+
+func (o *OrganizationTemplate) GetCreatedAt() time.Time {
+	if o == nil || o.CreatedAt == nil {
+		return time.Time{}
+	}
+	return *o.CreatedAt
+}
+
+func (o *OrganizationTemplate) GetUpdatedAt() time.Time {
+	if o == nil || o.UpdatedAt == nil {
+		return time.Time{}
+	}
+	return *o.UpdatedAt
+}
+
+func (o *OrganizationTemplate) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *OrganizationTemplate) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetID(id *string) {
+	o.ID = id
+	o.require(organizationTemplateFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetName(name *string) {
+	o.Name = name
+	o.require(organizationTemplateFieldName)
+}
+
+// SetIsDefault sets the IsDefault field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetIsDefault(isDefault *bool) {
+	o.IsDefault = isDefault
+	o.require(organizationTemplateFieldIsDefault)
+}
+
+// SetOrganizationDeletionBehavior sets the OrganizationDeletionBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetOrganizationDeletionBehavior(organizationDeletionBehavior *OrganizationDeletionBehaviorEnum) {
+	o.OrganizationDeletionBehavior = organizationDeletionBehavior
+	o.require(organizationTemplateFieldOrganizationDeletionBehavior)
+}
+
+// SetConnectionDeletionBehavior sets the ConnectionDeletionBehavior field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetConnectionDeletionBehavior(connectionDeletionBehavior *ConnectionDeletionBehaviorEnum) {
+	o.ConnectionDeletionBehavior = connectionDeletionBehavior
+	o.require(organizationTemplateFieldConnectionDeletionBehavior)
+}
+
+// SetEnforcePermissionCeiling sets the EnforcePermissionCeiling field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetEnforcePermissionCeiling(enforcePermissionCeiling *bool) {
+	o.EnforcePermissionCeiling = enforcePermissionCeiling
+	o.require(organizationTemplateFieldEnforcePermissionCeiling)
+}
+
+// SetEnforceSelfAssignmentRestriction sets the EnforceSelfAssignmentRestriction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetEnforceSelfAssignmentRestriction(enforceSelfAssignmentRestriction *bool) {
+	o.EnforceSelfAssignmentRestriction = enforceSelfAssignmentRestriction
+	o.require(organizationTemplateFieldEnforceSelfAssignmentRestriction)
+}
+
+// SetConnectionProfileID sets the ConnectionProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetConnectionProfileID(connectionProfileID *string) {
+	o.ConnectionProfileID = connectionProfileID
+	o.require(organizationTemplateFieldConnectionProfileID)
+}
+
+// SetUserAttributeProfileID sets the UserAttributeProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetUserAttributeProfileID(userAttributeProfileID *string) {
+	o.UserAttributeProfileID = userAttributeProfileID
+	o.require(organizationTemplateFieldUserAttributeProfileID)
+}
+
+// SetAllowedStrategies sets the AllowedStrategies field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetAllowedStrategies(allowedStrategies []OrganizationTemplateAllowedStrategyEnum) {
+	o.AllowedStrategies = allowedStrategies
+	o.require(organizationTemplateFieldAllowedStrategies)
+}
+
+// SetInvitationLandingClientID sets the InvitationLandingClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetInvitationLandingClientID(invitationLandingClientID *string) {
+	o.InvitationLandingClientID = invitationLandingClientID
+	o.require(organizationTemplateFieldInvitationLandingClientID)
+}
+
+// SetAdminRolesAssignment sets the AdminRolesAssignment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetAdminRolesAssignment(adminRolesAssignment []string) {
+	o.AdminRolesAssignment = adminRolesAssignment
+	o.require(organizationTemplateFieldAdminRolesAssignment)
+}
+
+// SetUseForOrganizationDiscovery sets the UseForOrganizationDiscovery field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetUseForOrganizationDiscovery(useForOrganizationDiscovery *OrganizationTemplateUseForOrganizationDiscovery) {
+	o.UseForOrganizationDiscovery = useForOrganizationDiscovery
+	o.require(organizationTemplateFieldUseForOrganizationDiscovery)
+}
+
+// SetThirdPartyClientAccess sets the ThirdPartyClientAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetThirdPartyClientAccess(thirdPartyClientAccess *OrganizationTemplateThirdPartyClientAccess) {
+	o.ThirdPartyClientAccess = thirdPartyClientAccess
+	o.require(organizationTemplateFieldThirdPartyClientAccess)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetCreatedAt(createdAt *time.Time) {
+	o.CreatedAt = createdAt
+	o.require(organizationTemplateFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplate) SetUpdatedAt(updatedAt *time.Time) {
+	o.UpdatedAt = updatedAt
+	o.require(organizationTemplateFieldUpdatedAt)
+}
+
+func (o *OrganizationTemplate) UnmarshalJSON(data []byte) error {
+	type embed OrganizationTemplate
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
+		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed: embed(*o),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*o = OrganizationTemplate(unmarshaler.embed)
+	o.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	o.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, organizationTemplateNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		o.require(presentFields)
+	}
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *OrganizationTemplate) MarshalJSON() ([]byte, error) {
+	type embed OrganizationTemplate
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
+		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
+	}{
+		embed:     embed(*o),
+		CreatedAt: internal.NewOptionalDateTime(o.CreatedAt),
+		UpdatedAt: internal.NewOptionalDateTime(o.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *OrganizationTemplate) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
+}
+
+// An allowed enterprise connection strategy.
+type OrganizationTemplateAllowedStrategyEnum string
+
+const (
+	OrganizationTemplateAllowedStrategyEnumAdfs         OrganizationTemplateAllowedStrategyEnum = "adfs"
+	OrganizationTemplateAllowedStrategyEnumGoogleApps   OrganizationTemplateAllowedStrategyEnum = "google-apps"
+	OrganizationTemplateAllowedStrategyEnumOidc         OrganizationTemplateAllowedStrategyEnum = "oidc"
+	OrganizationTemplateAllowedStrategyEnumOkta         OrganizationTemplateAllowedStrategyEnum = "okta"
+	OrganizationTemplateAllowedStrategyEnumPingfederate OrganizationTemplateAllowedStrategyEnum = "pingfederate"
+	OrganizationTemplateAllowedStrategyEnumSamlp        OrganizationTemplateAllowedStrategyEnum = "samlp"
+	OrganizationTemplateAllowedStrategyEnumWaad         OrganizationTemplateAllowedStrategyEnum = "waad"
+)
+
+func NewOrganizationTemplateAllowedStrategyEnumFromString(s string) (OrganizationTemplateAllowedStrategyEnum, error) {
+	switch s {
+	case "adfs":
+		return OrganizationTemplateAllowedStrategyEnumAdfs, nil
+	case "google-apps":
+		return OrganizationTemplateAllowedStrategyEnumGoogleApps, nil
+	case "oidc":
+		return OrganizationTemplateAllowedStrategyEnumOidc, nil
+	case "okta":
+		return OrganizationTemplateAllowedStrategyEnumOkta, nil
+	case "pingfederate":
+		return OrganizationTemplateAllowedStrategyEnumPingfederate, nil
+	case "samlp":
+		return OrganizationTemplateAllowedStrategyEnumSamlp, nil
+	case "waad":
+		return OrganizationTemplateAllowedStrategyEnumWaad, nil
+	}
+	var t OrganizationTemplateAllowedStrategyEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OrganizationTemplateAllowedStrategyEnum) Ptr() *OrganizationTemplateAllowedStrategyEnum {
+	return &o
+}
+
+var (
+	organizationTemplateThirdPartyClientAccessFieldDefaultValue  = big.NewInt(1 << 0)
+	organizationTemplateThirdPartyClientAccessFieldAllowedValues = big.NewInt(1 << 1)
+)
+
+// Controls whether third-party clients can access organizations using this template.
+type OrganizationTemplateThirdPartyClientAccess struct {
+	DefaultValue OrganizationTemplateThirdPartyClientAccessDefaultValueEnum `json:"default_value" url:"default_value"`
+	// The allowed third-party client access values.
+	AllowedValues []OrganizationTemplateThirdPartyClientAccessEnum `json:"allowed_values" url:"allowed_values"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) GetDefaultValue() OrganizationTemplateThirdPartyClientAccessDefaultValueEnum {
+	if o == nil {
+		return ""
+	}
+	return o.DefaultValue
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) GetAllowedValues() []OrganizationTemplateThirdPartyClientAccessEnum {
+	if o == nil {
+		return nil
+	}
+	return o.AllowedValues
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetDefaultValue sets the DefaultValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplateThirdPartyClientAccess) SetDefaultValue(defaultValue OrganizationTemplateThirdPartyClientAccessDefaultValueEnum) {
+	o.DefaultValue = defaultValue
+	o.require(organizationTemplateThirdPartyClientAccessFieldDefaultValue)
+}
+
+// SetAllowedValues sets the AllowedValues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplateThirdPartyClientAccess) SetAllowedValues(allowedValues []OrganizationTemplateThirdPartyClientAccessEnum) {
+	o.AllowedValues = allowedValues
+	o.require(organizationTemplateThirdPartyClientAccessFieldAllowedValues)
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) UnmarshalJSON(data []byte) error {
+	type unmarshaler OrganizationTemplateThirdPartyClientAccess
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*o = OrganizationTemplateThirdPartyClientAccess(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) MarshalJSON() ([]byte, error) {
+	type embed OrganizationTemplateThirdPartyClientAccess
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *OrganizationTemplateThirdPartyClientAccess) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
+}
+
+// The default third-party client access value. Must be one of allowed_values.
+type OrganizationTemplateThirdPartyClientAccessDefaultValueEnum string
+
+const (
+	OrganizationTemplateThirdPartyClientAccessDefaultValueEnumBlock OrganizationTemplateThirdPartyClientAccessDefaultValueEnum = "block"
+)
+
+func NewOrganizationTemplateThirdPartyClientAccessDefaultValueEnumFromString(s string) (OrganizationTemplateThirdPartyClientAccessDefaultValueEnum, error) {
+	switch s {
+	case "block":
+		return OrganizationTemplateThirdPartyClientAccessDefaultValueEnumBlock, nil
+	}
+	var t OrganizationTemplateThirdPartyClientAccessDefaultValueEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OrganizationTemplateThirdPartyClientAccessDefaultValueEnum) Ptr() *OrganizationTemplateThirdPartyClientAccessDefaultValueEnum {
+	return &o
+}
+
+// A third-party client access value.
+type OrganizationTemplateThirdPartyClientAccessEnum string
+
+const (
+	OrganizationTemplateThirdPartyClientAccessEnumAllow OrganizationTemplateThirdPartyClientAccessEnum = "allow"
+	OrganizationTemplateThirdPartyClientAccessEnumBlock OrganizationTemplateThirdPartyClientAccessEnum = "block"
+)
+
+func NewOrganizationTemplateThirdPartyClientAccessEnumFromString(s string) (OrganizationTemplateThirdPartyClientAccessEnum, error) {
+	switch s {
+	case "allow":
+		return OrganizationTemplateThirdPartyClientAccessEnumAllow, nil
+	case "block":
+		return OrganizationTemplateThirdPartyClientAccessEnumBlock, nil
+	}
+	var t OrganizationTemplateThirdPartyClientAccessEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OrganizationTemplateThirdPartyClientAccessEnum) Ptr() *OrganizationTemplateThirdPartyClientAccessEnum {
+	return &o
+}
+
+var (
+	organizationTemplateUseForOrganizationDiscoveryFieldDefaultValue  = big.NewInt(1 << 0)
+	organizationTemplateUseForOrganizationDiscoveryFieldAllowedValues = big.NewInt(1 << 1)
+)
+
+// Controls whether connections from this template are used for organization discovery.
+type OrganizationTemplateUseForOrganizationDiscovery struct {
+	// The default value for organization discovery.
+	DefaultValue bool `json:"default_value" url:"default_value"`
+	// The allowed values for organization discovery.
+	AllowedValues []bool `json:"allowed_values,omitempty" url:"allowed_values,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) GetDefaultValue() bool {
+	if o == nil {
+		return false
+	}
+	return o.DefaultValue
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) GetAllowedValues() []bool {
+	if o == nil || o.AllowedValues == nil {
+		return nil
+	}
+	return o.AllowedValues
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetDefaultValue sets the DefaultValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplateUseForOrganizationDiscovery) SetDefaultValue(defaultValue bool) {
+	o.DefaultValue = defaultValue
+	o.require(organizationTemplateUseForOrganizationDiscoveryFieldDefaultValue)
+}
+
+// SetAllowedValues sets the AllowedValues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OrganizationTemplateUseForOrganizationDiscovery) SetAllowedValues(allowedValues []bool) {
+	o.AllowedValues = allowedValues
+	o.require(organizationTemplateUseForOrganizationDiscoveryFieldAllowedValues)
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) UnmarshalJSON(data []byte) error {
+	type unmarshaler OrganizationTemplateUseForOrganizationDiscovery
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*o = OrganizationTemplateUseForOrganizationDiscovery(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) MarshalJSON() ([]byte, error) {
+	type embed OrganizationTemplateUseForOrganizationDiscovery
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *OrganizationTemplateUseForOrganizationDiscovery) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
+}
 
 // Controls whether this organization can be used in user flows with third-party clients. Defaults to `block`.
 type OrganizationThirdPartyClientAccessEnum string
@@ -114581,6 +114651,8 @@ var (
 	phoneTemplateFieldContent      = big.NewInt(1 << 4)
 	phoneTemplateFieldType         = big.NewInt(1 << 5)
 	phoneTemplateFieldDisabled     = big.NewInt(1 << 6)
+	phoneTemplateFieldCreatedAt    = big.NewInt(1 << 7)
+	phoneTemplateFieldUpdatedAt    = big.NewInt(1 << 8)
 )
 
 type PhoneTemplate struct {
@@ -114592,6 +114664,10 @@ type PhoneTemplate struct {
 	Type         PhoneTemplateNotificationTypeEnum `json:"type" url:"type"`
 	// Whether the template is enabled (false) or disabled (true).
 	Disabled bool `json:"disabled" url:"disabled"`
+	// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	UpdatedAt time.Time `json:"updated_at" url:"updated_at"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -114647,6 +114723,20 @@ func (p *PhoneTemplate) GetDisabled() bool {
 		return false
 	}
 	return p.Disabled
+}
+
+func (p *PhoneTemplate) GetCreatedAt() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.CreatedAt
+}
+
+func (p *PhoneTemplate) GetUpdatedAt() time.Time {
+	if p == nil {
+		return time.Time{}
+	}
+	return p.UpdatedAt
 }
 
 func (p *PhoneTemplate) GetExtraProperties() map[string]interface{} {
@@ -114714,13 +114804,35 @@ func (p *PhoneTemplate) SetDisabled(disabled bool) {
 	p.require(phoneTemplateFieldDisabled)
 }
 
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PhoneTemplate) SetCreatedAt(createdAt time.Time) {
+	p.CreatedAt = createdAt
+	p.require(phoneTemplateFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PhoneTemplate) SetUpdatedAt(updatedAt time.Time) {
+	p.UpdatedAt = updatedAt
+	p.require(phoneTemplateFieldUpdatedAt)
+}
+
 func (p *PhoneTemplate) UnmarshalJSON(data []byte) error {
-	type unmarshaler PhoneTemplate
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed PhoneTemplate
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
+	}{
+		embed: embed(*p),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*p = PhoneTemplate(value)
+	*p = PhoneTemplate(unmarshaler.embed)
+	p.CreatedAt = unmarshaler.CreatedAt.Time()
+	p.UpdatedAt = unmarshaler.UpdatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
 	if err != nil {
 		return err
@@ -114734,8 +114846,12 @@ func (p *PhoneTemplate) MarshalJSON() ([]byte, error) {
 	type embed PhoneTemplate
 	var marshaler = struct {
 		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
 	}{
-		embed: embed(*p),
+		embed:     embed(*p),
+		CreatedAt: internal.NewDateTime(p.CreatedAt),
+		UpdatedAt: internal.NewDateTime(p.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -116773,8 +116889,6 @@ func (r *RefreshTokenResponseContent) String() string {
 // ID of the authenticated session used to obtain this refresh-token
 type RefreshTokenSessionID = *string
 
-type ResetPhoneTemplateRequestContent = any
-
 var (
 	resetPhoneTemplateResponseContentFieldID           = big.NewInt(1 << 0)
 	resetPhoneTemplateResponseContentFieldChannel      = big.NewInt(1 << 1)
@@ -116783,6 +116897,8 @@ var (
 	resetPhoneTemplateResponseContentFieldContent      = big.NewInt(1 << 4)
 	resetPhoneTemplateResponseContentFieldType         = big.NewInt(1 << 5)
 	resetPhoneTemplateResponseContentFieldDisabled     = big.NewInt(1 << 6)
+	resetPhoneTemplateResponseContentFieldCreatedAt    = big.NewInt(1 << 7)
+	resetPhoneTemplateResponseContentFieldUpdatedAt    = big.NewInt(1 << 8)
 )
 
 type ResetPhoneTemplateResponseContent struct {
@@ -116794,6 +116910,10 @@ type ResetPhoneTemplateResponseContent struct {
 	Type         PhoneTemplateNotificationTypeEnum `json:"type" url:"type"`
 	// Whether the template is enabled (false) or disabled (true).
 	Disabled bool `json:"disabled" url:"disabled"`
+	// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	UpdatedAt time.Time `json:"updated_at" url:"updated_at"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -116849,6 +116969,20 @@ func (r *ResetPhoneTemplateResponseContent) GetDisabled() bool {
 		return false
 	}
 	return r.Disabled
+}
+
+func (r *ResetPhoneTemplateResponseContent) GetCreatedAt() time.Time {
+	if r == nil {
+		return time.Time{}
+	}
+	return r.CreatedAt
+}
+
+func (r *ResetPhoneTemplateResponseContent) GetUpdatedAt() time.Time {
+	if r == nil {
+		return time.Time{}
+	}
+	return r.UpdatedAt
 }
 
 func (r *ResetPhoneTemplateResponseContent) GetExtraProperties() map[string]interface{} {
@@ -116916,13 +117050,35 @@ func (r *ResetPhoneTemplateResponseContent) SetDisabled(disabled bool) {
 	r.require(resetPhoneTemplateResponseContentFieldDisabled)
 }
 
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResetPhoneTemplateResponseContent) SetCreatedAt(createdAt time.Time) {
+	r.CreatedAt = createdAt
+	r.require(resetPhoneTemplateResponseContentFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResetPhoneTemplateResponseContent) SetUpdatedAt(updatedAt time.Time) {
+	r.UpdatedAt = updatedAt
+	r.require(resetPhoneTemplateResponseContentFieldUpdatedAt)
+}
+
 func (r *ResetPhoneTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler ResetPhoneTemplateResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed ResetPhoneTemplateResponseContent
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
+	}{
+		embed: embed(*r),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*r = ResetPhoneTemplateResponseContent(value)
+	*r = ResetPhoneTemplateResponseContent(unmarshaler.embed)
+	r.CreatedAt = unmarshaler.CreatedAt.Time()
+	r.UpdatedAt = unmarshaler.UpdatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
 	if err != nil {
 		return err
@@ -116936,8 +117092,12 @@ func (r *ResetPhoneTemplateResponseContent) MarshalJSON() ([]byte, error) {
 	type embed ResetPhoneTemplateResponseContent
 	var marshaler = struct {
 		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
 	}{
-		embed: embed(*r),
+		embed:     embed(*r),
+		CreatedAt: internal.NewDateTime(r.CreatedAt),
+		UpdatedAt: internal.NewDateTime(r.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -122213,6 +122373,94 @@ func NewSelfServiceProfileSSOTicketProvisioningScopeEnumFromString(s string) (Se
 
 func (s SelfServiceProfileSSOTicketProvisioningScopeEnum) Ptr() *SelfServiceProfileSSOTicketProvisioningScopeEnum {
 	return &s
+}
+
+var (
+	selfServiceProfileSSOTicketUniversalLogoutConfigFieldAllowConfiguration = big.NewInt(1 << 0)
+)
+
+// Configuration for the setup of Universal Logout in the Self-Service Enterprise Configuration flow.
+type SelfServiceProfileSSOTicketUniversalLogoutConfig struct {
+	// Whether the end user can set up Universal Logout during the Self-Service Enterprise Configuration flow.
+	AllowConfiguration bool `json:"allow_configuration" url:"allow_configuration"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) GetAllowConfiguration() bool {
+	if s == nil {
+		return false
+	}
+	return s.AllowConfiguration
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetAllowConfiguration sets the AllowConfiguration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) SetAllowConfiguration(allowConfiguration bool) {
+	s.AllowConfiguration = allowConfiguration
+	s.require(selfServiceProfileSSOTicketUniversalLogoutConfigFieldAllowConfiguration)
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler SelfServiceProfileSSOTicketUniversalLogoutConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SelfServiceProfileSSOTicketUniversalLogoutConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) MarshalJSON() ([]byte, error) {
+	type embed SelfServiceProfileSSOTicketUniversalLogoutConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SelfServiceProfileSSOTicketUniversalLogoutConfig) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // Additional property for session actor, can be string, boolean, or number.
@@ -127660,7 +127908,7 @@ type TenantSettingsFlags struct {
 	EnableClientConnections *bool `json:"enable_client_connections,omitempty" url:"enable_client_connections,omitempty"`
 	// Whether advanced API Authorization scenarios are enabled (true) or disabled (false).
 	EnablePipeline2 *bool `json:"enable_pipeline2,omitempty" url:"enable_pipeline2,omitempty"`
-	// If enabled, clients are able to add legacy delegation grants.
+	// DEPRECATED property. If enabled, first-party applications can add the legacy delegation grant types. It does not enable the /delegation endpoint.
 	AllowLegacyDelegationGrantTypes *bool `json:"allow_legacy_delegation_grant_types,omitempty" url:"allow_legacy_delegation_grant_types,omitempty"`
 	// If enabled, clients are able to add legacy RO grants.
 	AllowLegacyRoGrantTypes *bool `json:"allow_legacy_ro_grant_types,omitempty" url:"allow_legacy_ro_grant_types,omitempty"`
@@ -131292,7 +131540,7 @@ type UpdateBrandingThemeResponseContent struct {
 	Borders *BrandingThemeBorders `json:"borders" url:"borders"`
 	Colors  *BrandingThemeColors  `json:"colors" url:"colors"`
 	// Display Name
-	DisplayName    string                       `json:"displayName" url:"displayName"`
+	DisplayName    *string                      `json:"displayName,omitempty" url:"displayName,omitempty"`
 	Fonts          *BrandingThemeFonts          `json:"fonts" url:"fonts"`
 	Identifiers    *BrandingThemeIdentifiers    `json:"identifiers,omitempty" url:"identifiers,omitempty"`
 	PageBackground *BrandingThemePageBackground `json:"page_background" url:"page_background"`
@@ -131322,10 +131570,10 @@ func (u *UpdateBrandingThemeResponseContent) GetColors() *BrandingThemeColors {
 }
 
 func (u *UpdateBrandingThemeResponseContent) GetDisplayName() string {
-	if u == nil {
+	if u == nil || u.DisplayName == nil {
 		return ""
 	}
-	return u.DisplayName
+	return *u.DisplayName
 }
 
 func (u *UpdateBrandingThemeResponseContent) GetFonts() *BrandingThemeFonts {
@@ -131395,7 +131643,7 @@ func (u *UpdateBrandingThemeResponseContent) SetColors(colors *BrandingThemeColo
 
 // SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateBrandingThemeResponseContent) SetDisplayName(displayName string) {
+func (u *UpdateBrandingThemeResponseContent) SetDisplayName(displayName *string) {
 	u.DisplayName = displayName
 	u.require(updateBrandingThemeResponseContentFieldDisplayName)
 }
@@ -143780,6 +144028,8 @@ var (
 	updatePhoneTemplateResponseContentFieldContent      = big.NewInt(1 << 4)
 	updatePhoneTemplateResponseContentFieldType         = big.NewInt(1 << 5)
 	updatePhoneTemplateResponseContentFieldDisabled     = big.NewInt(1 << 6)
+	updatePhoneTemplateResponseContentFieldCreatedAt    = big.NewInt(1 << 7)
+	updatePhoneTemplateResponseContentFieldUpdatedAt    = big.NewInt(1 << 8)
 )
 
 type UpdatePhoneTemplateResponseContent struct {
@@ -143791,6 +144041,10 @@ type UpdatePhoneTemplateResponseContent struct {
 	Type         PhoneTemplateNotificationTypeEnum `json:"type" url:"type"`
 	// Whether the template is enabled (false) or disabled (true).
 	Disabled bool `json:"disabled" url:"disabled"`
+	// The date and time the template was created, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	CreatedAt time.Time `json:"created_at" url:"created_at"`
+	// The date and time the template was last updated, in ISO 8601 format. For a default template (one without an id), this is the time of the request.
+	UpdatedAt time.Time `json:"updated_at" url:"updated_at"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -143846,6 +144100,20 @@ func (u *UpdatePhoneTemplateResponseContent) GetDisabled() bool {
 		return false
 	}
 	return u.Disabled
+}
+
+func (u *UpdatePhoneTemplateResponseContent) GetCreatedAt() time.Time {
+	if u == nil {
+		return time.Time{}
+	}
+	return u.CreatedAt
+}
+
+func (u *UpdatePhoneTemplateResponseContent) GetUpdatedAt() time.Time {
+	if u == nil {
+		return time.Time{}
+	}
+	return u.UpdatedAt
 }
 
 func (u *UpdatePhoneTemplateResponseContent) GetExtraProperties() map[string]interface{} {
@@ -143913,13 +144181,35 @@ func (u *UpdatePhoneTemplateResponseContent) SetDisabled(disabled bool) {
 	u.require(updatePhoneTemplateResponseContentFieldDisabled)
 }
 
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePhoneTemplateResponseContent) SetCreatedAt(createdAt time.Time) {
+	u.CreatedAt = createdAt
+	u.require(updatePhoneTemplateResponseContentFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePhoneTemplateResponseContent) SetUpdatedAt(updatedAt time.Time) {
+	u.UpdatedAt = updatedAt
+	u.require(updatePhoneTemplateResponseContentFieldUpdatedAt)
+}
+
 func (u *UpdatePhoneTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdatePhoneTemplateResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed UpdatePhoneTemplateResponseContent
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
+	}{
+		embed: embed(*u),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*u = UpdatePhoneTemplateResponseContent(value)
+	*u = UpdatePhoneTemplateResponseContent(unmarshaler.embed)
+	u.CreatedAt = unmarshaler.CreatedAt.Time()
+	u.UpdatedAt = unmarshaler.UpdatedAt.Time()
 	extraProperties, err := internal.ExtractExtraProperties(data, *u)
 	if err != nil {
 		return err
@@ -143933,8 +144223,12 @@ func (u *UpdatePhoneTemplateResponseContent) MarshalJSON() ([]byte, error) {
 	type embed UpdatePhoneTemplateResponseContent
 	var marshaler = struct {
 		embed
+		CreatedAt *internal.DateTime `json:"created_at"`
+		UpdatedAt *internal.DateTime `json:"updated_at"`
 	}{
-		embed: embed(*u),
+		embed:     embed(*u),
+		CreatedAt: internal.NewDateTime(u.CreatedAt),
+		UpdatedAt: internal.NewDateTime(u.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -146271,254 +146565,6 @@ func (u *UpdateVariationResponseContent) MarshalJSON() ([]byte, error) {
 }
 
 func (u *UpdateVariationResponseContent) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
-var (
-	updateVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	updateVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	updateVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	updateVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	updateVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	updateVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	updateVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// updateVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of UpdateVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var updateVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type UpdateVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetID() string {
-	if u == nil || u.ID == nil {
-		return ""
-	}
-	return *u.ID
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetName() string {
-	if u == nil || u.Name == nil {
-		return ""
-	}
-	return *u.Name
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetType() string {
-	if u == nil || u.Type == nil {
-		return ""
-	}
-	return *u.Type
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if u == nil || u.Dialect == nil {
-		return ""
-	}
-	return *u.Dialect
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if u == nil || u.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *u.Presentation
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if u == nil || u.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *u.CustomCertificateAuthority
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if u == nil || u.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *u.WellKnownTrustedIssuers
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if u == nil || u.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *u.CreatedAt
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if u == nil || u.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *u.UpdatedAt
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.ExtraProperties
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	u.ID = id
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	u.Type = type_
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	u.Dialect = dialect
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	u.Presentation = presentation
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	u.CustomCertificateAuthority = customCertificateAuthority
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	u.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	u.CreatedAt = createdAt
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	u.UpdatedAt = updatedAt
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed UpdateVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*u),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*u = UpdateVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	u.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	u.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		u.require(presentFields)
-	}
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateVerifiableCredentialTemplateResponseContent
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*u),
-		CreatedAt: internal.NewOptionalDateTime(u.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(u.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, u.ExtraProperties)
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) String() string {
 	if u == nil {
 		return "<nil>"
 	}
@@ -149444,41 +149490,20 @@ func (v *Variation) String() string {
 type VariationOverridesMap = map[string]any
 
 var (
-	verifiableCredentialTemplateResponseFieldID                         = big.NewInt(1 << 0)
-	verifiableCredentialTemplateResponseFieldName                       = big.NewInt(1 << 1)
-	verifiableCredentialTemplateResponseFieldType                       = big.NewInt(1 << 2)
-	verifiableCredentialTemplateResponseFieldDialect                    = big.NewInt(1 << 3)
-	verifiableCredentialTemplateResponseFieldPresentation               = big.NewInt(1 << 4)
-	verifiableCredentialTemplateResponseFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	verifiableCredentialTemplateResponseFieldCreatedAt                  = big.NewInt(1 << 7)
-	verifiableCredentialTemplateResponseFieldUpdatedAt                  = big.NewInt(1 << 8)
+	webtaskFieldContainer  = big.NewInt(1 << 0)
+	webtaskFieldName       = big.NewInt(1 << 1)
+	webtaskFieldToken      = big.NewInt(1 << 2)
+	webtaskFieldMeta       = big.NewInt(1 << 3)
+	webtaskFieldWebtaskURL = big.NewInt(1 << 4)
 )
 
-// verifiableCredentialTemplateResponseNullableFields maps the wire names of VerifiableCredentialTemplateResponse's nullable fields (required or optional) to their field bits.
-var verifiableCredentialTemplateResponseNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": verifiableCredentialTemplateResponseFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers,
-}
-
-type VerifiableCredentialTemplateResponse struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
+// A webtask in the tenant's container.
+type Webtask struct {
+	Container  WebtaskContainer    `json:"container" url:"container"`
+	Name       WebtaskName         `json:"name" url:"name"`
+	Token      *WebtaskToken       `json:"token,omitempty" url:"token,omitempty"`
+	Meta       WebtaskResponseMeta `json:"meta" url:"meta"`
+	WebtaskURL *WebtaskURL         `json:"webtask_url,omitempty" url:"webtask_url,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -149488,208 +149513,155 @@ type VerifiableCredentialTemplateResponse struct {
 	rawJSON json.RawMessage
 }
 
-func (v *VerifiableCredentialTemplateResponse) GetID() string {
-	if v == nil || v.ID == nil {
+func (w *Webtask) GetContainer() WebtaskContainer {
+	if w == nil {
 		return ""
 	}
-	return *v.ID
+	return w.Container
 }
 
-func (v *VerifiableCredentialTemplateResponse) GetName() string {
-	if v == nil || v.Name == nil {
+func (w *Webtask) GetName() WebtaskName {
+	if w == nil {
 		return ""
 	}
-	return *v.Name
+	return w.Name
 }
 
-func (v *VerifiableCredentialTemplateResponse) GetType() string {
-	if v == nil || v.Type == nil {
+func (w *Webtask) GetToken() WebtaskToken {
+	if w == nil || w.Token == nil {
 		return ""
 	}
-	return *v.Type
+	return *w.Token
 }
 
-func (v *VerifiableCredentialTemplateResponse) GetDialect() string {
-	if v == nil || v.Dialect == nil {
-		return ""
-	}
-	return *v.Dialect
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetPresentation() MdlPresentationRequest {
-	if v == nil || v.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *v.Presentation
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetCustomCertificateAuthority() string {
-	if v == nil || v.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *v.CustomCertificateAuthority
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetWellKnownTrustedIssuers() string {
-	if v == nil || v.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *v.WellKnownTrustedIssuers
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetCreatedAt() time.Time {
-	if v == nil || v.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *v.CreatedAt
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetUpdatedAt() time.Time {
-	if v == nil || v.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *v.UpdatedAt
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetExtraProperties() map[string]interface{} {
-	if v == nil {
+func (w *Webtask) GetMeta() WebtaskResponseMeta {
+	if w == nil {
 		return nil
 	}
-	return v.ExtraProperties
+	return w.Meta
 }
 
-func (v *VerifiableCredentialTemplateResponse) require(field *big.Int) {
+func (w *Webtask) GetWebtaskURL() WebtaskURL {
+	if w == nil || w.WebtaskURL == nil {
+		return ""
+	}
+	return *w.WebtaskURL
+}
+
+func (w *Webtask) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.ExtraProperties
+}
+
+func (w *Webtask) require(field *big.Int) {
 	next := new(big.Int)
-	if v.explicitFields != nil {
-		next.Set(v.explicitFields)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
 	next.Or(next, field)
-	v.explicitFields = next
+	w.explicitFields = next
 }
 
-// SetID sets the ID field and marks it as non-optional;
+// SetContainer sets the Container field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetID(id *string) {
-	v.ID = id
-	v.require(verifiableCredentialTemplateResponseFieldID)
+func (w *Webtask) SetContainer(container WebtaskContainer) {
+	w.Container = container
+	w.require(webtaskFieldContainer)
 }
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetName(name *string) {
-	v.Name = name
-	v.require(verifiableCredentialTemplateResponseFieldName)
+func (w *Webtask) SetName(name WebtaskName) {
+	w.Name = name
+	w.require(webtaskFieldName)
 }
 
-// SetType sets the Type field and marks it as non-optional;
+// SetToken sets the Token field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetType(type_ *string) {
-	v.Type = type_
-	v.require(verifiableCredentialTemplateResponseFieldType)
+func (w *Webtask) SetToken(token *WebtaskToken) {
+	w.Token = token
+	w.require(webtaskFieldToken)
 }
 
-// SetDialect sets the Dialect field and marks it as non-optional;
+// SetMeta sets the Meta field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetDialect(dialect *string) {
-	v.Dialect = dialect
-	v.require(verifiableCredentialTemplateResponseFieldDialect)
+func (w *Webtask) SetMeta(meta WebtaskResponseMeta) {
+	w.Meta = meta
+	w.require(webtaskFieldMeta)
 }
 
-// SetPresentation sets the Presentation field and marks it as non-optional;
+// SetWebtaskURL sets the WebtaskURL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetPresentation(presentation *MdlPresentationRequest) {
-	v.Presentation = presentation
-	v.require(verifiableCredentialTemplateResponseFieldPresentation)
+func (w *Webtask) SetWebtaskURL(webtaskURL *WebtaskURL) {
+	w.WebtaskURL = webtaskURL
+	w.require(webtaskFieldWebtaskURL)
 }
 
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	v.CustomCertificateAuthority = customCertificateAuthority
-	v.require(verifiableCredentialTemplateResponseFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	v.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	v.require(verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetCreatedAt(createdAt *time.Time) {
-	v.CreatedAt = createdAt
-	v.require(verifiableCredentialTemplateResponseFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetUpdatedAt(updatedAt *time.Time) {
-	v.UpdatedAt = updatedAt
-	v.require(verifiableCredentialTemplateResponseFieldUpdatedAt)
-}
-
-func (v *VerifiableCredentialTemplateResponse) UnmarshalJSON(data []byte) error {
-	type embed VerifiableCredentialTemplateResponse
+func (w *Webtask) UnmarshalJSON(data []byte) error {
+	type embed Webtask
 	var unmarshaler = struct {
 		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
 	}{
-		embed: embed(*v),
+		embed: embed(*w),
 	}
 	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*v = VerifiableCredentialTemplateResponse(unmarshaler.embed)
-	v.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	v.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	*w = Webtask(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
 	if err != nil {
 		return err
 	}
-	v.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, verifiableCredentialTemplateResponseNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		v.require(presentFields)
-	}
-	v.rawJSON = json.RawMessage(data)
+	w.ExtraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
 	return nil
 }
 
-func (v *VerifiableCredentialTemplateResponse) MarshalJSON() ([]byte, error) {
-	type embed VerifiableCredentialTemplateResponse
+func (w *Webtask) MarshalJSON() ([]byte, error) {
+	type embed Webtask
 	var marshaler = struct {
 		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
 	}{
-		embed:     embed(*v),
-		CreatedAt: internal.NewOptionalDateTime(v.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(v.UpdatedAt),
+		embed: embed(*w),
 	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, v.ExtraProperties)
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, w.ExtraProperties)
 }
 
-func (v *VerifiableCredentialTemplateResponse) String() string {
-	if v == nil {
+func (w *Webtask) String() string {
+	if w == nil {
 		return "<nil>"
 	}
-	if len(v.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
 			return value
 		}
 	}
-	if value, err := internal.StringifyJSON(v); err == nil {
+	if value, err := internal.StringifyJSON(w); err == nil {
 		return value
 	}
-	return fmt.Sprintf("%#v", v)
+	return fmt.Sprintf("%#v", w)
 }
+
+// Webtask container of the tenant. Hooks run in the same container.
+type WebtaskContainer = string
+
+// Name of the webtask. It is part of the webtask URL.
+type WebtaskName = string
+
+// Metadata of the webtask. Values have no length limit, since webtasks written by other tools, such as hooks, are returned too.
+type WebtaskResponseMeta = map[string]string
+
+// Secrets of the webtask, decrypted. Only returned by <code>GET /api/v2/webtasks/{name}</code> with <code>decrypt=true</code>. Values have no length limit, since webtasks written by other tools are returned too.
+type WebtaskResponseSecrets = map[string]string
+
+// Webtask token issued for this webtask.
+type WebtaskToken = string
+
+// URL the webtask runs at.
+type WebtaskURL = string
 
 var (
 	xSSProtectionConfigFieldEnabled   = big.NewInt(1 << 0)

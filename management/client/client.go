@@ -34,9 +34,11 @@ import (
 	keysclient "github.com/auth0/go-auth0/v3/management/keys/client"
 	logs "github.com/auth0/go-auth0/v3/management/logs"
 	logstreams "github.com/auth0/go-auth0/v3/management/logstreams"
+	metricstreams "github.com/auth0/go-auth0/v3/management/metricstreams"
 	networkacls "github.com/auth0/go-auth0/v3/management/networkacls"
 	option "github.com/auth0/go-auth0/v3/management/option"
 	organizationsclient "github.com/auth0/go-auth0/v3/management/organizations/client"
+	organizationtemplates "github.com/auth0/go-auth0/v3/management/organizationtemplates"
 	portals "github.com/auth0/go-auth0/v3/management/portals"
 	promptsclient "github.com/auth0/go-auth0/v3/management/prompts/client"
 	ratelimitpolicies "github.com/auth0/go-auth0/v3/management/ratelimitpolicies"
@@ -57,59 +59,61 @@ import (
 	userblocks "github.com/auth0/go-auth0/v3/management/userblocks"
 	usergrants "github.com/auth0/go-auth0/v3/management/usergrants"
 	usersclient "github.com/auth0/go-auth0/v3/management/users/client"
-	verifiablecredentialsclient "github.com/auth0/go-auth0/v3/management/verifiablecredentials/client"
+	workloadidentityissuers "github.com/auth0/go-auth0/v3/management/workloadidentityissuers"
 )
 
 type Management struct {
-	Actions               *client.Client
-	Agents                *agents.Client
-	Branding              *brandingclient.Client
-	ClientGrants          *clientgrantsclient.Client
-	ClientProfiles        *clientprofiles.Client
-	Clients               *clientsclient.Client
-	ConnectionProfiles    *connectionprofiles.Client
-	Connections           *connectionsclient.Client
-	CustomDomains         *customdomains.Client
-	DeviceCredentials     *devicecredentials.Client
-	EmailTemplates        *emailtemplates.Client
-	EventStreams          *eventstreamsclient.Client
-	Events                *events.Client
-	Flows                 *flowsclient.Client
-	Forms                 *forms.Client
-	UserGrants            *usergrants.Client
-	Groups                *groupsclient.Client
-	Guardian              *guardianclient.Client
-	Hooks                 *hooksclient.Client
-	Jobs                  *jobsclient.Client
-	LogStreams            *logstreams.Client
-	Logs                  *logs.Client
-	NetworkACLs           *networkacls.Client
-	Organizations         *organizationsclient.Client
-	Portals               *portals.Client
-	Prompts               *promptsclient.Client
-	RateLimitPolicies     *ratelimitpolicies.Client
-	RefreshTokens         *refreshtokens.Client
-	ResourceServers       *resourceservers.Client
-	Roles                 *rolesclient.Client
-	Rules                 *rules.Client
-	RulesConfigs          *rulesconfigs.Client
-	SelfServiceProfiles   *selfserviceprofilesclient.Client
-	Sessions              *sessions.Client
-	Stats                 *stats.Client
-	SupplementalSignals   *supplementalsignals.Client
-	Tickets               *tickets.Client
-	TokenExchangeProfiles *tokenexchangeprofiles.Client
-	UserAttributeProfiles *userattributeprofiles.Client
-	UserBlocks            *userblocks.Client
-	Users                 *usersclient.Client
-	Anomaly               *anomalyclient.Client
-	AttackProtection      *attackprotectionclient.Client
-	Emails                *emailsclient.Client
-	Experimentation       *experimentationclient.Client
-	Keys                  *keysclient.Client
-	RiskAssessments       *riskassessmentsclient.Client
-	Tenants               *tenantsclient.Client
-	VerifiableCredentials *verifiablecredentialsclient.Client
+	Actions                 *client.Client
+	Agents                  *agents.Client
+	Branding                *brandingclient.Client
+	ClientGrants            *clientgrantsclient.Client
+	ClientProfiles          *clientprofiles.Client
+	Clients                 *clientsclient.Client
+	ConnectionProfiles      *connectionprofiles.Client
+	Connections             *connectionsclient.Client
+	CustomDomains           *customdomains.Client
+	DeviceCredentials       *devicecredentials.Client
+	EmailTemplates          *emailtemplates.Client
+	EventStreams            *eventstreamsclient.Client
+	Events                  *events.Client
+	Flows                   *flowsclient.Client
+	Forms                   *forms.Client
+	UserGrants              *usergrants.Client
+	Groups                  *groupsclient.Client
+	Guardian                *guardianclient.Client
+	Hooks                   *hooksclient.Client
+	Jobs                    *jobsclient.Client
+	LogStreams              *logstreams.Client
+	Logs                    *logs.Client
+	MetricStreams           *metricstreams.Client
+	NetworkACLs             *networkacls.Client
+	OrganizationTemplates   *organizationtemplates.Client
+	Organizations           *organizationsclient.Client
+	Portals                 *portals.Client
+	Prompts                 *promptsclient.Client
+	RateLimitPolicies       *ratelimitpolicies.Client
+	RefreshTokens           *refreshtokens.Client
+	ResourceServers         *resourceservers.Client
+	Roles                   *rolesclient.Client
+	Rules                   *rules.Client
+	RulesConfigs            *rulesconfigs.Client
+	SelfServiceProfiles     *selfserviceprofilesclient.Client
+	Sessions                *sessions.Client
+	Stats                   *stats.Client
+	SupplementalSignals     *supplementalsignals.Client
+	Tickets                 *tickets.Client
+	TokenExchangeProfiles   *tokenexchangeprofiles.Client
+	UserAttributeProfiles   *userattributeprofiles.Client
+	UserBlocks              *userblocks.Client
+	Users                   *usersclient.Client
+	WorkloadIdentityIssuers *workloadidentityissuers.Client
+	Anomaly                 *anomalyclient.Client
+	AttackProtection        *attackprotectionclient.Client
+	Emails                  *emailsclient.Client
+	Experimentation         *experimentationclient.Client
+	Keys                    *keysclient.Client
+	RiskAssessments         *riskassessmentsclient.Client
+	Tenants                 *tenantsclient.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -132,57 +136,59 @@ func NewWithOptions(opts ...option.RequestOption) *Management {
 		}
 	}
 	return &Management{
-		Actions:               client.NewClient(options),
-		Agents:                agents.NewClient(options),
-		Branding:              brandingclient.NewClient(options),
-		ClientGrants:          clientgrantsclient.NewClient(options),
-		ClientProfiles:        clientprofiles.NewClient(options),
-		Clients:               clientsclient.NewClient(options),
-		ConnectionProfiles:    connectionprofiles.NewClient(options),
-		Connections:           connectionsclient.NewClient(options),
-		CustomDomains:         customdomains.NewClient(options),
-		DeviceCredentials:     devicecredentials.NewClient(options),
-		EmailTemplates:        emailtemplates.NewClient(options),
-		EventStreams:          eventstreamsclient.NewClient(options),
-		Events:                events.NewClient(options),
-		Flows:                 flowsclient.NewClient(options),
-		Forms:                 forms.NewClient(options),
-		UserGrants:            usergrants.NewClient(options),
-		Groups:                groupsclient.NewClient(options),
-		Guardian:              guardianclient.NewClient(options),
-		Hooks:                 hooksclient.NewClient(options),
-		Jobs:                  jobsclient.NewClient(options),
-		LogStreams:            logstreams.NewClient(options),
-		Logs:                  logs.NewClient(options),
-		NetworkACLs:           networkacls.NewClient(options),
-		Organizations:         organizationsclient.NewClient(options),
-		Portals:               portals.NewClient(options),
-		Prompts:               promptsclient.NewClient(options),
-		RateLimitPolicies:     ratelimitpolicies.NewClient(options),
-		RefreshTokens:         refreshtokens.NewClient(options),
-		ResourceServers:       resourceservers.NewClient(options),
-		Roles:                 rolesclient.NewClient(options),
-		Rules:                 rules.NewClient(options),
-		RulesConfigs:          rulesconfigs.NewClient(options),
-		SelfServiceProfiles:   selfserviceprofilesclient.NewClient(options),
-		Sessions:              sessions.NewClient(options),
-		Stats:                 stats.NewClient(options),
-		SupplementalSignals:   supplementalsignals.NewClient(options),
-		Tickets:               tickets.NewClient(options),
-		TokenExchangeProfiles: tokenexchangeprofiles.NewClient(options),
-		UserAttributeProfiles: userattributeprofiles.NewClient(options),
-		UserBlocks:            userblocks.NewClient(options),
-		Users:                 usersclient.NewClient(options),
-		Anomaly:               anomalyclient.NewClient(options),
-		AttackProtection:      attackprotectionclient.NewClient(options),
-		Emails:                emailsclient.NewClient(options),
-		Experimentation:       experimentationclient.NewClient(options),
-		Keys:                  keysclient.NewClient(options),
-		RiskAssessments:       riskassessmentsclient.NewClient(options),
-		Tenants:               tenantsclient.NewClient(options),
-		VerifiableCredentials: verifiablecredentialsclient.NewClient(options),
-		options:               options,
-		baseURL:               options.BaseURL,
+		Actions:                 client.NewClient(options),
+		Agents:                  agents.NewClient(options),
+		Branding:                brandingclient.NewClient(options),
+		ClientGrants:            clientgrantsclient.NewClient(options),
+		ClientProfiles:          clientprofiles.NewClient(options),
+		Clients:                 clientsclient.NewClient(options),
+		ConnectionProfiles:      connectionprofiles.NewClient(options),
+		Connections:             connectionsclient.NewClient(options),
+		CustomDomains:           customdomains.NewClient(options),
+		DeviceCredentials:       devicecredentials.NewClient(options),
+		EmailTemplates:          emailtemplates.NewClient(options),
+		EventStreams:            eventstreamsclient.NewClient(options),
+		Events:                  events.NewClient(options),
+		Flows:                   flowsclient.NewClient(options),
+		Forms:                   forms.NewClient(options),
+		UserGrants:              usergrants.NewClient(options),
+		Groups:                  groupsclient.NewClient(options),
+		Guardian:                guardianclient.NewClient(options),
+		Hooks:                   hooksclient.NewClient(options),
+		Jobs:                    jobsclient.NewClient(options),
+		LogStreams:              logstreams.NewClient(options),
+		Logs:                    logs.NewClient(options),
+		MetricStreams:           metricstreams.NewClient(options),
+		NetworkACLs:             networkacls.NewClient(options),
+		OrganizationTemplates:   organizationtemplates.NewClient(options),
+		Organizations:           organizationsclient.NewClient(options),
+		Portals:                 portals.NewClient(options),
+		Prompts:                 promptsclient.NewClient(options),
+		RateLimitPolicies:       ratelimitpolicies.NewClient(options),
+		RefreshTokens:           refreshtokens.NewClient(options),
+		ResourceServers:         resourceservers.NewClient(options),
+		Roles:                   rolesclient.NewClient(options),
+		Rules:                   rules.NewClient(options),
+		RulesConfigs:            rulesconfigs.NewClient(options),
+		SelfServiceProfiles:     selfserviceprofilesclient.NewClient(options),
+		Sessions:                sessions.NewClient(options),
+		Stats:                   stats.NewClient(options),
+		SupplementalSignals:     supplementalsignals.NewClient(options),
+		Tickets:                 tickets.NewClient(options),
+		TokenExchangeProfiles:   tokenexchangeprofiles.NewClient(options),
+		UserAttributeProfiles:   userattributeprofiles.NewClient(options),
+		UserBlocks:              userblocks.NewClient(options),
+		Users:                   usersclient.NewClient(options),
+		WorkloadIdentityIssuers: workloadidentityissuers.NewClient(options),
+		Anomaly:                 anomalyclient.NewClient(options),
+		AttackProtection:        attackprotectionclient.NewClient(options),
+		Emails:                  emailsclient.NewClient(options),
+		Experimentation:         experimentationclient.NewClient(options),
+		Keys:                    keysclient.NewClient(options),
+		RiskAssessments:         riskassessmentsclient.NewClient(options),
+		Tenants:                 tenantsclient.NewClient(options),
+		options:                 options,
+		baseURL:                 options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
 				Client:         options.HTTPClient,

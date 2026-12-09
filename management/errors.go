@@ -317,7 +317,7 @@ func (p *PreconditionFailedError) GetBody() any {
 	return p.Body
 }
 
-// The query exceeded the timeout. Please try refining your search criteria. See https://auth0.com/docs/best-practices/search-best-practices.
+// Server is not ready to handle the request.
 type ServiceUnavailableError struct {
 	*core.APIError
 	Body any
