@@ -1,5 +1,36 @@
 # Change Log
 
+## [v3.14.0](https://github.com/auth0/go-auth0/tree/v3.14.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/go-auth0/compare/v3.13.0...v3.14.0)
+
+**Breaking Changes**
+- `AssociateOrganizationClientGrantResponseContent` declared an `ID` (`id`) field that the API never returned. It is replaced by `GrantID` (`grant_id`), and `GetID` and `SetID` are replaced by `GetGrantID` and `SetGrantID` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- `DisplayName` on the branding theme create, get, get default, and update response types is now optional, so the field changed from `string` to `*string` and `SetDisplayName` now takes a `*string` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- `Branding.Phone.Templates.Reset` now takes a typed `*management.ResetPhoneTemplateRequestContent` (`ResetPhoneTemplateRequestContent` was previously an alias of `any`, so callers passing other values will no longer compile), and sends a JSON `Content-Type` header [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- feat: add `MetricStreams` for managing metric streams with `List`, `Create`, `Get`, `Update`, and `Delete`, with CloudWatch, Datadog, and OTLP destinations [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `OrganizationTemplates` with `List`, `Create`, `Get`, `Update`, and `ListOrganizations`, and `Organizations.OrganizationTemplate` with `Get`, `AssignOrganizationTemplate`, and `UnassignOrganizationTemplate` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `WorkloadIdentityIssuers` for managing workload identity issuers with `List`, `Create`, `Get`, `Update`, and `Delete`, and a `WorkloadIdentityIssuerID` filter on `ListClientsRequestParameters` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `WorkloadFederation` (`IssuerID` and claim and pattern `Rules`) to `ClientAuthenticationMethod` and `ClientCreateAuthenticationMethod` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add new `OauthScope` constants for organization templates and workload identity issuers [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `DomainAliasesConfig` to connection profiles and their create, get, and update responses [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `TotalIsCapped` to `ListRolesOffsetPaginatedResponseContent`. When true, `Total` is a lower bound [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `SubjectType` and `AllowAllScopes` to `OrganizationClientGrant` and `AssociateOrganizationClientGrantResponseContent` [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `CreatedAt` and `UpdatedAt` to the phone template responses [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add the `OrganizationDeletionBehaviorEnum` and `ConnectionDeletionBehaviorEnum` request fields [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `IsAppEntitlementActive` to the organization event stream objects [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add the `organization.client.added`, `organization.client.removed`, `organization.client.updated`, `role.created`, `role.updated`, `role.deleted`, `user.role.assigned`, and `user.role.deleted` event stream events, including the test event types [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add the `PageComponentAuth0MyOrganizationSSOProviderManagement` portal page component [\#945](https://github.com/auth0/go-auth0/pull/945) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- Migrated ID token validation from `jwx` v2 to `jwx` v3, as v2 is no longer maintained. No `jwx` type is part of the exported API, but the errors returned by `OAuth.Login*` and `Passwordless.Login*` for an invalid ID token now have different types and texts (for example an expired token is now an `errors.ParseError` wrapping an `errors.ValidationError`, and messages start with `jwt.Parse: failed to parse token`), so code that matches them with `errors.Is` against `jwx` v2 symbols or by message text must be updated [\#960](https://github.com/auth0/go-auth0/pull/960) ([frederikprijck](https://github.com/frederikprijck))
+- ID token validation is now stricter in a few corner cases: a token with `"exp": 0` is rejected as expired, a JWKS response that is a single JWK instead of a key set is rejected when creating the client, and a key with an invalid `x5c` certificate is skipped [\#960](https://github.com/auth0/go-auth0/pull/960) ([frederikprijck](https://github.com/frederikprijck))
+
+**Fixed**
+- fix: skip JWKS keys that cannot be parsed when creating the ID token validator, so that a key set containing a key of an unsupported type no longer prevents `authentication.New` from succeeding [\#957](https://github.com/auth0/go-auth0/pull/957) ([frederikprijck](https://github.com/frederikprijck))
+- fix: build the default `Auth0-Client` information per client instead of sharing one package-level value, which could cause `concurrent map writes` panics and leak client information between clients created concurrently [\#949](https://github.com/auth0/go-auth0/pull/949) ([jwefers](https://github.com/jwefers))
+
 ## [v3.13.0](https://github.com/auth0/go-auth0/tree/v3.13.0) (2026-11-23)
 [Full Changelog](https://github.com/auth0/go-auth0/compare/v3.12.0...v3.13.0)
 
