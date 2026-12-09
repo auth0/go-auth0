@@ -1,5 +1,10 @@
 # Change Log
 
+## [v3.14.0-beta.1](https://github.com/auth0/go-auth0/tree/v3.14.0-beta.1) (2026-12-09)
+
+**Beta**
+- refactor: migrate ID token
+
 ## [v3.14.0-beta.0](https://github.com/auth0/go-auth0/tree/v3.14.0-beta.0) (2026-12-09)
 
 **Beta**
