@@ -1,5 +1,10 @@
 # Change Log
 
+## [v3.14.0-beta.0](https://github.com/auth0/go-auth0/tree/v3.14.0-beta.0) (2026-12-09)
+
+**Beta**
+- fix: skip keys that cannot be parsed when loading the JWKS of the ID token validator (#962)
+
 ## [v3.13.0-beta.0](https://github.com/auth0/go-auth0/tree/v3.13.0-beta.0) (2026-11-19)
 
 **Beta**
