@@ -102,6 +102,9 @@ func NewClient(options *core.RequestOptions) *Client {
 //	    AgentID: management.String(
 //	        "agent_id",
 //	    ),
+//	    WorkloadIdentityIssuerID: management.String(
+//	        "workload_identity_issuer_id",
+//	    ),
 //	    Q: management.String(
 //	        "q",
 //	    ),
