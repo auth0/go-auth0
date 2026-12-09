@@ -2565,6 +2565,14 @@ func (c *ClientAuthenticationMethods) GetTLSClientAuth() *TLSClientAuth {
 	return c.TLSClientAuth
 }
 
+// GetWorkloadFederation returns the WorkloadFederation field.
+func (c *ClientAuthenticationMethods) GetWorkloadFederation() *WorkloadFederation {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadFederation
+}
+
 // String returns a string representation of ClientAuthenticationMethods.
 func (c *ClientAuthenticationMethods) String() string {
 	return Stringify(c)
@@ -16521,6 +16529,48 @@ func (w *WAMSClientAddon) GetMasterkey() string {
 
 // String returns a string representation of WAMSClientAddon.
 func (w *WAMSClientAddon) String() string {
+	return Stringify(w)
+}
+
+// GetIssuerID returns the IssuerID field if it's non-nil, zero value otherwise.
+func (w *WorkloadFederation) GetIssuerID() string {
+	if w == nil || w.IssuerID == nil {
+		return ""
+	}
+	return *w.IssuerID
+}
+
+// GetRules returns the Rules field if it's non-nil, zero value otherwise.
+func (w *WorkloadFederation) GetRules() []WorkloadFederationRule {
+	if w == nil || w.Rules == nil {
+		return nil
+	}
+	return *w.Rules
+}
+
+// String returns a string representation of WorkloadFederation.
+func (w *WorkloadFederation) String() string {
+	return Stringify(w)
+}
+
+// GetClaim returns the Claim field if it's non-nil, zero value otherwise.
+func (w *WorkloadFederationRule) GetClaim() string {
+	if w == nil || w.Claim == nil {
+		return ""
+	}
+	return *w.Claim
+}
+
+// GetPattern returns the Pattern field if it's non-nil, zero value otherwise.
+func (w *WorkloadFederationRule) GetPattern() string {
+	if w == nil || w.Pattern == nil {
+		return ""
+	}
+	return *w.Pattern
+}
+
+// String returns a string representation of WorkloadFederationRule.
+func (w *WorkloadFederationRule) String() string {
 	return Stringify(w)
 }
 
