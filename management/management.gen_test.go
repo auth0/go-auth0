@@ -6561,6 +6561,46 @@ func TestConnectionOptionsGoogleOAuth2_GetCalendar(tt *testing.T) {
 	c.GetCalendar()
 }
 
+func TestConnectionOptionsGoogleOAuth2_GetCalendarAddonsExecute(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{CalendarAddonsExecute: &zeroValue}
+	c.GetCalendarAddonsExecute()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetCalendarAddonsExecute()
+	c = nil
+	c.GetCalendarAddonsExecute()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetCalendarEvents(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{CalendarEvents: &zeroValue}
+	c.GetCalendarEvents()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetCalendarEvents()
+	c = nil
+	c.GetCalendarEvents()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetCalendarEventsReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{CalendarEventsReadonly: &zeroValue}
+	c.GetCalendarEventsReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetCalendarEventsReadonly()
+	c = nil
+	c.GetCalendarEventsReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetCalendarSettingsReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{CalendarSettingsReadonly: &zeroValue}
+	c.GetCalendarSettingsReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetCalendarSettingsReadonly()
+	c = nil
+	c.GetCalendarSettingsReadonly()
+}
+
 func TestConnectionOptionsGoogleOAuth2_GetChromeWebStore(tt *testing.T) {
 	var zeroValue bool
 	c := &ConnectionOptionsGoogleOAuth2{ChromeWebStore: &zeroValue}
@@ -6601,6 +6641,36 @@ func TestConnectionOptionsGoogleOAuth2_GetContacts(tt *testing.T) {
 	c.GetContacts()
 }
 
+func TestConnectionOptionsGoogleOAuth2_GetContactsNew(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{ContactsNew: &zeroValue}
+	c.GetContactsNew()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetContactsNew()
+	c = nil
+	c.GetContactsNew()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetContactsOtherReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{ContactsOtherReadonly: &zeroValue}
+	c.GetContactsOtherReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetContactsOtherReadonly()
+	c = nil
+	c.GetContactsOtherReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetContactsReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{ContactsReadonly: &zeroValue}
+	c.GetContactsReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetContactsReadonly()
+	c = nil
+	c.GetContactsReadonly()
+}
+
 func TestConnectionOptionsGoogleOAuth2_GetContentAPIForShopping(tt *testing.T) {
 	var zeroValue bool
 	c := &ConnectionOptionsGoogleOAuth2{ContentAPIForShopping: &zeroValue}
@@ -6631,6 +6701,16 @@ func TestConnectionOptionsGoogleOAuth2_GetCoordinateReadonly(tt *testing.T) {
 	c.GetCoordinateReadonly()
 }
 
+func TestConnectionOptionsGoogleOAuth2_GetDirectoryReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DirectoryReadonly: &zeroValue}
+	c.GetDirectoryReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDirectoryReadonly()
+	c = nil
+	c.GetDirectoryReadonly()
+}
+
 func TestConnectionOptionsGoogleOAuth2_GetDocumentList(tt *testing.T) {
 	var zeroValue bool
 	c := &ConnectionOptionsGoogleOAuth2{DocumentList: &zeroValue}
@@ -6639,6 +6719,116 @@ func TestConnectionOptionsGoogleOAuth2_GetDocumentList(tt *testing.T) {
 	c.GetDocumentList()
 	c = nil
 	c.GetDocumentList()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDrive(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{Drive: &zeroValue}
+	c.GetDrive()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDrive()
+	c = nil
+	c.GetDrive()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveActivity(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveActivity: &zeroValue}
+	c.GetDriveActivity()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveActivity()
+	c = nil
+	c.GetDriveActivity()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveActivityReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveActivityReadonly: &zeroValue}
+	c.GetDriveActivityReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveActivityReadonly()
+	c = nil
+	c.GetDriveActivityReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveAppdata(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveAppdata: &zeroValue}
+	c.GetDriveAppdata()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveAppdata()
+	c = nil
+	c.GetDriveAppdata()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveAppsReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveAppsReadonly: &zeroValue}
+	c.GetDriveAppsReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveAppsReadonly()
+	c = nil
+	c.GetDriveAppsReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveFile(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveFile: &zeroValue}
+	c.GetDriveFile()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveFile()
+	c = nil
+	c.GetDriveFile()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveMetadata(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveMetadata: &zeroValue}
+	c.GetDriveMetadata()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveMetadata()
+	c = nil
+	c.GetDriveMetadata()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveMetadataReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveMetadataReadonly: &zeroValue}
+	c.GetDriveMetadataReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveMetadataReadonly()
+	c = nil
+	c.GetDriveMetadataReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDrivePhotosReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DrivePhotosReadonly: &zeroValue}
+	c.GetDrivePhotosReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDrivePhotosReadonly()
+	c = nil
+	c.GetDrivePhotosReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveReadonly: &zeroValue}
+	c.GetDriveReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveReadonly()
+	c = nil
+	c.GetDriveReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetDriveScripts(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{DriveScripts: &zeroValue}
+	c.GetDriveScripts()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetDriveScripts()
+	c = nil
+	c.GetDriveScripts()
 }
 
 func TestConnectionOptionsGoogleOAuth2_GetEmail(tt *testing.T) {
@@ -6651,6 +6841,16 @@ func TestConnectionOptionsGoogleOAuth2_GetEmail(tt *testing.T) {
 	c.GetEmail()
 }
 
+func TestConnectionOptionsGoogleOAuth2_GetFreeformScopes(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsGoogleOAuth2{FreeformScopes: &zeroValue}
+	c.GetFreeformScopes()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetFreeformScopes()
+	c = nil
+	c.GetFreeformScopes()
+}
+
 func TestConnectionOptionsGoogleOAuth2_GetGmail(tt *testing.T) {
 	var zeroValue bool
 	c := &ConnectionOptionsGoogleOAuth2{Gmail: &zeroValue}
@@ -6659,6 +6859,106 @@ func TestConnectionOptionsGoogleOAuth2_GetGmail(tt *testing.T) {
 	c.GetGmail()
 	c = nil
 	c.GetGmail()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailCompose(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailCompose: &zeroValue}
+	c.GetGmailCompose()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailCompose()
+	c = nil
+	c.GetGmailCompose()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailInsert(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailInsert: &zeroValue}
+	c.GetGmailInsert()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailInsert()
+	c = nil
+	c.GetGmailInsert()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailLabels(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailLabels: &zeroValue}
+	c.GetGmailLabels()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailLabels()
+	c = nil
+	c.GetGmailLabels()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailMetadata(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailMetadata: &zeroValue}
+	c.GetGmailMetadata()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailMetadata()
+	c = nil
+	c.GetGmailMetadata()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailModify(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailModify: &zeroValue}
+	c.GetGmailModify()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailModify()
+	c = nil
+	c.GetGmailModify()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailNew(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailNew: &zeroValue}
+	c.GetGmailNew()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailNew()
+	c = nil
+	c.GetGmailNew()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailReadonly: &zeroValue}
+	c.GetGmailReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailReadonly()
+	c = nil
+	c.GetGmailReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailSend(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailSend: &zeroValue}
+	c.GetGmailSend()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailSend()
+	c = nil
+	c.GetGmailSend()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailSettingsBasic(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailSettingsBasic: &zeroValue}
+	c.GetGmailSettingsBasic()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailSettingsBasic()
+	c = nil
+	c.GetGmailSettingsBasic()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetGmailSettingsSharing(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{GmailSettingsSharing: &zeroValue}
+	c.GetGmailSettingsSharing()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetGmailSettingsSharing()
+	c = nil
+	c.GetGmailSettingsSharing()
 }
 
 func TestConnectionOptionsGoogleOAuth2_GetGoogleAffiliateNetwork(tt *testing.T) {
@@ -6831,6 +7131,16 @@ func TestConnectionOptionsGoogleOAuth2_GetTasks(tt *testing.T) {
 	c.GetTasks()
 }
 
+func TestConnectionOptionsGoogleOAuth2_GetTasksReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{TasksReadonly: &zeroValue}
+	c.GetTasksReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetTasksReadonly()
+	c = nil
+	c.GetTasksReadonly()
+}
+
 func TestConnectionOptionsGoogleOAuth2_GetUpstreamParams(tt *testing.T) {
 	zeroValue := map[string]interface{}{}
 	c := &ConnectionOptionsGoogleOAuth2{UpstreamParams: zeroValue}
@@ -6869,6 +7179,56 @@ func TestConnectionOptionsGoogleOAuth2_GetYoutube(tt *testing.T) {
 	c.GetYoutube()
 	c = nil
 	c.GetYoutube()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetYoutubeChannelmembershipsCreator(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{YoutubeChannelmembershipsCreator: &zeroValue}
+	c.GetYoutubeChannelmembershipsCreator()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetYoutubeChannelmembershipsCreator()
+	c = nil
+	c.GetYoutubeChannelmembershipsCreator()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetYoutubeNew(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{YoutubeNew: &zeroValue}
+	c.GetYoutubeNew()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetYoutubeNew()
+	c = nil
+	c.GetYoutubeNew()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetYoutubepartner(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{Youtubepartner: &zeroValue}
+	c.GetYoutubepartner()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetYoutubepartner()
+	c = nil
+	c.GetYoutubepartner()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetYoutubeReadonly(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{YoutubeReadonly: &zeroValue}
+	c.GetYoutubeReadonly()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetYoutubeReadonly()
+	c = nil
+	c.GetYoutubeReadonly()
+}
+
+func TestConnectionOptionsGoogleOAuth2_GetYoutubeUpload(tt *testing.T) {
+	var zeroValue bool
+	c := &ConnectionOptionsGoogleOAuth2{YoutubeUpload: &zeroValue}
+	c.GetYoutubeUpload()
+	c = &ConnectionOptionsGoogleOAuth2{}
+	c.GetYoutubeUpload()
+	c = nil
+	c.GetYoutubeUpload()
 }
 
 func TestConnectionOptionsGoogleOAuth2_String(t *testing.T) {
