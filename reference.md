@@ -2128,6 +2128,9 @@ request := &management.ListClientsRequestParameters{
     AgentID: management.String(
         "agent_id",
     ),
+    WorkloadIdentityIssuerID: management.String(
+        "workload_identity_issuer_id",
+    ),
     Q: management.String(
         "q",
     ),
@@ -2223,6 +2226,14 @@ client.Clients.List(
 <dd>
 
 **agentID:** `*string` — Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**workloadIdentityIssuerID:** `*string` — Optional filter by the workload identity issuer associated with the client.
     
 </dd>
 </dl>
@@ -4044,6 +4055,14 @@ client.ConnectionProfiles.Create(
 <dl>
 <dd>
 
+**domainAliasesConfig:** `*management.ConnectionProfileDomainAliasesConfig` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **crossAppAccessResourceApp:** `*management.ConnectionProfileCrossAppAccessResourceApp` 
     
 </dd>
@@ -4372,6 +4391,14 @@ client.ConnectionProfiles.Update(
 <dd>
 
 **provisioning:** `*management.ConnectionProfileProvisioning` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**domainAliasesConfig:** `*management.ConnectionProfileDomainAliasesConfig` 
     
 </dd>
 </dl>
@@ -9735,6 +9762,359 @@ client.Logs.Get(
 </dl>
 </details>
 
+## MetricStreams
+<details><summary><code>client.MetricStreams.List() -> *management.ListMetricStreamsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of metric streams available in your tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.ListMetricStreamsRequestParameters{
+    From: management.String(
+        "from",
+    ),
+    Take: management.Int(
+        1,
+    ),
+}
+client.MetricStreams.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `*string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `*int` — Number of results per page. Defaults to 50.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.MetricStreams.Create(request) -> *management.CreateMetricStreamResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new metric stream. The request body must contain the properties of the metric stream to be created.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.CreateMetricStreamRequestContent{
+    CreateMetricStreamDatadogRequestContent: &management.CreateMetricStreamDatadogRequestContent{
+        Name: "name",
+        Subscriptions: []*management.MetricTypes{
+            &management.MetricTypes{
+                MetricType: management.MetricStreamMetricTypeEnumAuth0APIRequestCount,
+            },
+        },
+        Destination: &management.DatadogMetricStreamDestination{
+            Type: management.DatadogDestinationTypeEnumDatadog,
+            Configuration: &management.DatadogMetricStreamConfiguration{
+                Site: "site",
+                APIKey: "api_key",
+            },
+        },
+    },
+}
+client.MetricStreams.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `*management.CreateMetricStreamRequestContent` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.MetricStreams.Get(ID) -> *management.GetMetricStreamResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details about a single metric stream specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.MetricStreams.Get(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.MetricStreams.Delete(ID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a metric stream specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.MetricStreams.Delete(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.MetricStreams.Update(ID, request) -> *management.UpdateMetricStreamResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a metric stream specified by ID. The request body must contain the updated properties of the metric stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.UpdateMetricStreamRequestContent{}
+client.MetricStreams.Update(
+    context.TODO(),
+    "id",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Unique identifier for the metric stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — Name of the metric stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscriptions:** `[]*management.MetricTypes` — List of metric types subscribed to in this stream.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `*management.MetricStreamStatusEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**destination:** `*management.MetricStreamDestinationPatch` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## NetworkACLs
 <details><summary><code>client.NetworkACLs.List() -> *management.ListNetworkACLsOffsetPaginatedResponseContent</code></summary>
 <dl>
@@ -10201,6 +10581,541 @@ client.NetworkACLs.Update(
 <dd>
 
 **rule:** `*management.NetworkACLRule` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## OrganizationTemplates
+<details><summary><code>client.OrganizationTemplates.List() -> *management.ListOrganizationTemplatesPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of Organization Templates. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.ListOrganizationTemplatesRequestParameters{
+    From: management.String(
+        "from",
+    ),
+    Take: management.Int(
+        1,
+    ),
+}
+client.OrganizationTemplates.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `*string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `*int` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.Create(request) -> *management.OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.CreateOrganizationTemplateRequestContent{
+    Name: "name",
+    OrganizationDeletionBehavior: management.OrganizationDeletionBehaviorEnumAllow,
+    EnforcePermissionCeiling: true,
+    EnforceSelfAssignmentRestriction: true,
+}
+client.OrganizationTemplates.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `string` — The name of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**isDefault:** `*bool` — Whether this is the default template applied to new organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organizationDeletionBehavior:** `management.OrganizationDeletionBehaviorEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**connectionDeletionBehavior:** `*management.ConnectionDeletionBehaviorEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforcePermissionCeiling:** `bool` — Whether to enforce permission ceiling for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforceSelfAssignmentRestriction:** `bool` — Whether to enforce self-assignment restrictions for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**connectionProfileID:** `*string` — The connection profile to apply to new connections.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userAttributeProfileID:** `*string` — The user attribute profile to apply to organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allowedStrategies:** `[]management.OrganizationTemplateAllowedStrategyEnum` — List of allowed connection strategies for this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**invitationLandingClientID:** `*string` — The client ID for the invitation landing page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adminRolesAssignment:** `[]string` — Default admin roles to assign to organization creators.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**useForOrganizationDiscovery:** `*management.OrganizationTemplateUseForOrganizationDiscovery` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thirdPartyClientAccess:** `*management.OrganizationTemplateThirdPartyClientAccess` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.Get(ID) -> *management.OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details about a single Organization Template specified by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.OrganizationTemplates.Get(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.Update(ID, request) -> *management.OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the details of a specific Organization Template.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.UpdateOrganizationTemplateRequestContent{}
+client.OrganizationTemplates.Update(
+    context.TODO(),
+    "id",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — The name of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**isDefault:** `*bool` — Whether this is the default template applied to new organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**organizationDeletionBehavior:** `*management.OrganizationDeletionBehaviorEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**connectionDeletionBehavior:** `*management.ConnectionDeletionBehaviorEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforcePermissionCeiling:** `*bool` — Whether to enforce permission ceiling for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforceSelfAssignmentRestriction:** `*bool` — Whether to enforce self-assignment restrictions for organizations using this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**connectionProfileID:** `*string` — The connection profile to apply to new connections.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userAttributeProfileID:** `*string` — The user attribute profile to apply to organizations.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allowedStrategies:** `[]management.OrganizationTemplateAllowedStrategyEnum` — List of allowed connection strategies for this template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**invitationLandingClientID:** `*string` — The client ID for the invitation landing page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**adminRolesAssignment:** `[]string` — Default admin roles to assign to organization creators.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**useForOrganizationDiscovery:** `*management.OrganizationTemplateUseForOrganizationDiscovery` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thirdPartyClientAccess:** `*management.OrganizationTemplateThirdPartyClientAccess` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OrganizationTemplates.ListOrganizations(ID) -> *management.ListTemplateOrganizationsPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a list of organizations assigned to an Organization Template. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.ListTemplateOrganizationsRequestParameters{
+    From: management.String(
+        "from",
+    ),
+    Take: management.Int(
+        1,
+    ),
+}
+client.OrganizationTemplates.ListOrganizations(
+    context.TODO(),
+    "id",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization template.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `*string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `*int` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
     
 </dd>
 </dl>
@@ -12811,6 +13726,8 @@ client.ResourceServers.Update(
 Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied, Auth0-managed System Roles.
 
 **Note**: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.
+
+**Note**: When `include_totals=true`, the response may include a `total_is_capped` boolean. When `true`, `total` is a lower bound and the actual number of roles may be greater.
 </dd>
 </dl>
 </dd>
@@ -17194,6 +18111,370 @@ client.Users.RevokeAccess(
 </dl>
 </details>
 
+## WorkloadIdentityIssuers
+<details><summary><code>client.WorkloadIdentityIssuers.List() -> *management.ListWorkloadIdentityIssuersPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.ListWorkloadIdentityIssuersRequestParameters{
+    From: management.String(
+        "from",
+    ),
+    Take: management.Int(
+        1,
+    ),
+}
+client.WorkloadIdentityIssuers.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `*string` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `*int` — Number of results per page. Defaults to 50; values that are not a positive integer fall back to 50 and values above 100 are capped at 100.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Create(request) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a workload identity issuer for the tenant. A tenant may hold at most 10 issuers, and the <code>issuer</code> URL is unique per tenant, so a duplicate returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.CreateWorkloadIdentityIssuerRequestContent{
+    Issuer: "issuer",
+    JwksURI: "jwks_uri",
+}
+client.WorkloadIdentityIssuers.Create(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**displayName:** `*management.WorkloadIdentityIssuerDisplayName` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `management.WorkloadIdentityIssuerURL` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**jwksURI:** `management.WorkloadIdentityIssuerJwksURI` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mappings:** `*management.WorkloadIdentityIssuerRequestMappings` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Get(IssuerID) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single workload identity issuer by its identifier. Returns <code>404</code> if no issuer with the given ID exists for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.WorkloadIdentityIssuers.Get(
+    context.TODO(),
+    "issuer_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Delete(IssuerID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a workload identity issuer. Idempotent: returns <code>204 No Content</code> whether or not an issuer with the given ID existed. Deleting an issuer that a client is still associated with returns <code>409 Conflict</code>.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.WorkloadIdentityIssuers.Delete(
+    context.TODO(),
+    "issuer_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.WorkloadIdentityIssuers.Update(IssuerID, request) -> *management.WorkloadIdentityIssuer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a workload identity issuer. Omitted top-level fields remain unchanged, and a supplied <code>mappings</code> replaces the stored array. <code>issuer</code> and <code>jwks_uri</code> cannot be cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &management.UpdateWorkloadIdentityIssuerRequestContent{}
+client.WorkloadIdentityIssuers.Update(
+    context.TODO(),
+    "issuer_id",
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**issuerID:** `management.WorkloadIdentityIssuerID` — ID of the workload identity issuer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**displayName:** `*management.WorkloadIdentityIssuerDisplayNameNullable` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**issuer:** `*management.WorkloadIdentityIssuerURL` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**jwksURI:** `*management.WorkloadIdentityIssuerJwksURI` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mappings:** `*management.WorkloadIdentityIssuerRequestMappingsNullable` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Actions Versions
 <details><summary><code>client.Actions.Versions.List(ActionID) -> *management.ListActionVersionsPaginatedResponseContent</code></summary>
 <dl>
@@ -20667,9 +21948,7 @@ client.Branding.Phone.Templates.Update(
 <dd>
 
 ```go
-request := map[string]any{
-    "key": "value",
-}
+request := &management.ResetPhoneTemplateRequestContent{}
 client.Branding.Phone.Templates.Reset(
     context.TODO(),
     "id",
@@ -20690,14 +21969,6 @@ client.Branding.Phone.Templates.Reset(
 <dd>
 
 **id:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `management.ResetPhoneTemplateRequestContent` 
     
 </dd>
 </dl>
@@ -32739,6 +34010,196 @@ client.Organizations.Members.Delete(
 <dd>
 
 **members:** `[]string` — List of user IDs to remove from the organization.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Organizations OrganizationTemplate
+<details><summary><code>client.Organizations.OrganizationTemplate.Get(ID) -> *management.OrganizationTemplate</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the organization template assigned to a specific organization. Returns the template object if one is explicitly assigned, or a 404 if no template is assigned.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Organizations.OrganizationTemplate.Get(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — ID of the organization.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.OrganizationTemplate.AssignOrganizationTemplate(ID, TemplateID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Assign an Organization Template to an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Organizations.OrganizationTemplate.AssignOrganizationTemplate(
+    context.TODO(),
+    "id",
+    "template_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**templateID:** `string` — The ID of the organization template to assign.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Organizations.OrganizationTemplate.UnassignOrganizationTemplate(ID, TemplateID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove an Organization Template assignment from an organization.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Organizations.OrganizationTemplate.UnassignOrganizationTemplate(
+    context.TODO(),
+    "id",
+    "template_id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The ID of the organization.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**templateID:** `string` — The ID of the organization template to unassign.
     
 </dd>
 </dl>

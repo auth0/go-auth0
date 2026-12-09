@@ -15437,6 +15437,14 @@ func TestSettersClientAuthenticationMethod(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWorkloadFederation", func(t *testing.T) {
+		obj := &ClientAuthenticationMethod{}
+		var fernTestValueWorkloadFederation *ClientAuthenticationMethodWorkloadFederation
+		obj.SetWorkloadFederation(fernTestValueWorkloadFederation)
+		assert.Equal(t, fernTestValueWorkloadFederation, obj.WorkloadFederation)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersClientAuthenticationMethod(t *testing.T) {
@@ -15542,6 +15550,40 @@ func TestGettersClientAuthenticationMethod(t *testing.T) {
 		_ = obj.GetSelfSignedTLSClientAuth() // Should return zero value
 	})
 
+	t.Run("GetWorkloadFederation", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethod{}
+		var value ClientAuthenticationMethodWorkloadFederation
+		obj.WorkloadFederation = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetWorkloadFederation(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetWorkloadFederation_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethod{}
+		obj.WorkloadFederation = nil
+		var expectedZero ClientAuthenticationMethodWorkloadFederation
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetWorkloadFederation(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetWorkloadFederation_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWorkloadFederation() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitClientAuthenticationMethod(t *testing.T) {
@@ -15615,6 +15657,37 @@ func TestSettersMarkExplicitClientAuthenticationMethod(t *testing.T) {
 
 		// Act
 		obj.SetSelfSignedTLSClientAuth(fernTestValueSelfSignedTLSClientAuth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWorkloadFederation_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethod{}
+		var fernTestValueWorkloadFederation *ClientAuthenticationMethodWorkloadFederation
+
+		// Act
+		obj.SetWorkloadFederation(fernTestValueWorkloadFederation)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -15853,6 +15926,294 @@ func TestSettersMarkExplicitClientAuthenticationMethodTLSClientAuth(t *testing.T
 
 }
 
+func TestSettersClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("SetIssuerID", func(t *testing.T) {
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var fernTestValueIssuerID *string
+		obj.SetIssuerID(fernTestValueIssuerID)
+		assert.Equal(t, fernTestValueIssuerID, obj.IssuerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRules", func(t *testing.T) {
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var fernTestValueRules *ClientAuthenticationMethodWorkloadFederationRules
+		obj.SetRules(fernTestValueRules)
+		assert.Equal(t, fernTestValueRules, obj.Rules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("GetIssuerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var value string
+		obj.IssuerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetIssuerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetIssuerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		obj.IssuerID = nil
+		var expectedZero string
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetIssuerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetIssuerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIssuerID() // Should return zero value
+	})
+
+	t.Run("GetRules", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var value ClientAuthenticationMethodWorkloadFederationRules
+		obj.Rules = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRules(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRules_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		obj.Rules = nil
+		var expectedZero ClientAuthenticationMethodWorkloadFederationRules
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRules(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRules_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRules() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("SetIssuerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var fernTestValueIssuerID *string
+
+		// Act
+		obj.SetIssuerID(fernTestValueIssuerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRules_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		var fernTestValueRules *ClientAuthenticationMethodWorkloadFederationRules
+
+		// Act
+		obj.SetRules(fernTestValueRules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("SetClaim", func(t *testing.T) {
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValueClaim string
+		obj.SetClaim(fernTestValueClaim)
+		assert.Equal(t, fernTestValueClaim, obj.Claim)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPattern", func(t *testing.T) {
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValuePattern string
+		obj.SetPattern(fernTestValuePattern)
+		assert.Equal(t, fernTestValuePattern, obj.Pattern)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("GetClaim", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var expected string
+		obj.Claim = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClaim(), "getter should return the property value")
+	})
+
+	t.Run("GetClaim_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederationRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClaim() // Should return zero value
+	})
+
+	t.Run("GetPattern", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var expected string
+		obj.Pattern = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPattern(), "getter should return the property value")
+	})
+
+	t.Run("GetPattern_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederationRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPattern() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("SetClaim_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValueClaim string
+
+		// Act
+		obj.SetClaim(fernTestValueClaim)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPattern_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValuePattern string
+
+		// Act
+		obj.SetPattern(fernTestValuePattern)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersClientCreateAuthenticationMethod(t *testing.T) {
 	t.Run("SetPrivateKeyJwt", func(t *testing.T) {
 		obj := &ClientCreateAuthenticationMethod{}
@@ -15875,6 +16236,14 @@ func TestSettersClientCreateAuthenticationMethod(t *testing.T) {
 		var fernTestValueSelfSignedTLSClientAuth *CreateClientAuthenticationMethodSelfSignedTLSClientAuth
 		obj.SetSelfSignedTLSClientAuth(fernTestValueSelfSignedTLSClientAuth)
 		assert.Equal(t, fernTestValueSelfSignedTLSClientAuth, obj.SelfSignedTLSClientAuth)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWorkloadFederation", func(t *testing.T) {
+		obj := &ClientCreateAuthenticationMethod{}
+		var fernTestValueWorkloadFederation *ClientCreateAuthenticationMethodWorkloadFederation
+		obj.SetWorkloadFederation(fernTestValueWorkloadFederation)
+		assert.Equal(t, fernTestValueWorkloadFederation, obj.WorkloadFederation)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -15983,6 +16352,40 @@ func TestGettersClientCreateAuthenticationMethod(t *testing.T) {
 		_ = obj.GetSelfSignedTLSClientAuth() // Should return zero value
 	})
 
+	t.Run("GetWorkloadFederation", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethod{}
+		var value ClientCreateAuthenticationMethodWorkloadFederation
+		obj.WorkloadFederation = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetWorkloadFederation(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetWorkloadFederation_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethod{}
+		obj.WorkloadFederation = nil
+		var expectedZero ClientCreateAuthenticationMethodWorkloadFederation
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetWorkloadFederation(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetWorkloadFederation_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWorkloadFederation() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitClientCreateAuthenticationMethod(t *testing.T) {
@@ -16056,6 +16459,37 @@ func TestSettersMarkExplicitClientCreateAuthenticationMethod(t *testing.T) {
 
 		// Act
 		obj.SetSelfSignedTLSClientAuth(fernTestValueSelfSignedTLSClientAuth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWorkloadFederation_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethod{}
+		var fernTestValueWorkloadFederation *ClientCreateAuthenticationMethodWorkloadFederation
+
+		// Act
+		obj.SetWorkloadFederation(fernTestValueWorkloadFederation)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -16198,6 +16632,294 @@ func TestSettersMarkExplicitClientCreateAuthenticationMethodTLSClientAuth(t *tes
 
 		// Act
 		obj.SetCredentials(fernTestValueCredentials)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("SetIssuerID", func(t *testing.T) {
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var fernTestValueIssuerID *string
+		obj.SetIssuerID(fernTestValueIssuerID)
+		assert.Equal(t, fernTestValueIssuerID, obj.IssuerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRules", func(t *testing.T) {
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var fernTestValueRules *ClientCreateAuthenticationMethodWorkloadFederationRules
+		obj.SetRules(fernTestValueRules)
+		assert.Equal(t, fernTestValueRules, obj.Rules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("GetIssuerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var value string
+		obj.IssuerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetIssuerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetIssuerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		obj.IssuerID = nil
+		var expectedZero string
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetIssuerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetIssuerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIssuerID() // Should return zero value
+	})
+
+	t.Run("GetRules", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var value ClientCreateAuthenticationMethodWorkloadFederationRules
+		obj.Rules = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRules(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRules_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		obj.Rules = nil
+		var expectedZero ClientCreateAuthenticationMethodWorkloadFederationRules
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRules(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRules_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederation
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRules() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("SetIssuerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var fernTestValueIssuerID *string
+
+		// Act
+		obj.SetIssuerID(fernTestValueIssuerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRules_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		var fernTestValueRules *ClientCreateAuthenticationMethodWorkloadFederationRules
+
+		// Act
+		obj.SetRules(fernTestValueRules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("SetClaim", func(t *testing.T) {
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValueClaim string
+		obj.SetClaim(fernTestValueClaim)
+		assert.Equal(t, fernTestValueClaim, obj.Claim)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPattern", func(t *testing.T) {
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValuePattern string
+		obj.SetPattern(fernTestValuePattern)
+		assert.Equal(t, fernTestValuePattern, obj.Pattern)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("GetClaim", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var expected string
+		obj.Claim = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClaim(), "getter should return the property value")
+	})
+
+	t.Run("GetClaim_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederationRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClaim() // Should return zero value
+	})
+
+	t.Run("GetPattern", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var expected string
+		obj.Pattern = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPattern(), "getter should return the property value")
+	})
+
+	t.Run("GetPattern_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederationRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPattern() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("SetClaim_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValueClaim string
+
+		// Act
+		obj.SetClaim(fernTestValueClaim)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPattern_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		var fernTestValuePattern string
+
+		// Act
+		obj.SetPattern(fernTestValuePattern)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -55848,6 +56570,72 @@ func TestJSONMarshalingClientAuthenticationMethodTLSClientAuth(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ClientAuthenticationMethodWorkloadFederation
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientAuthenticationMethodWorkloadFederation
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientAuthenticationMethodWorkloadFederation
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ClientAuthenticationMethodWorkloadFederationRule
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientAuthenticationMethodWorkloadFederationRule
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientAuthenticationMethodWorkloadFederationRule
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingClientCreateAuthenticationMethod(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -55942,6 +56730,72 @@ func TestJSONMarshalingClientCreateAuthenticationMethodTLSClientAuth(t *testing.
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ClientCreateAuthenticationMethodTLSClientAuth
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ClientCreateAuthenticationMethodWorkloadFederation
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientCreateAuthenticationMethodWorkloadFederation
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientCreateAuthenticationMethodWorkloadFederation
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ClientCreateAuthenticationMethodWorkloadFederationRule
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientCreateAuthenticationMethodWorkloadFederationRule
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ClientCreateAuthenticationMethodWorkloadFederationRule
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -59242,6 +60096,38 @@ func TestStringClientAuthenticationMethodTLSClientAuth(t *testing.T) {
 	})
 }
 
+func TestStringClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederation
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederationRule
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringClientCreateAuthenticationMethod(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -59285,6 +60171,38 @@ func TestStringClientCreateAuthenticationMethodTLSClientAuth(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ClientCreateAuthenticationMethodTLSClientAuth
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederation
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederationRule
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -62570,6 +63488,52 @@ func TestExtraPropertiesClientAuthenticationMethodTLSClientAuth(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesClientAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientAuthenticationMethodWorkloadFederation{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederation
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesClientAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientAuthenticationMethodWorkloadFederationRule{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientAuthenticationMethodWorkloadFederationRule
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesClientCreateAuthenticationMethod(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -62634,6 +63598,52 @@ func TestExtraPropertiesClientCreateAuthenticationMethodTLSClientAuth(t *testing
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ClientCreateAuthenticationMethodTLSClientAuth
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesClientCreateAuthenticationMethodWorkloadFederation(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientCreateAuthenticationMethodWorkloadFederation{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederation
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesClientCreateAuthenticationMethodWorkloadFederationRule(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClientCreateAuthenticationMethodWorkloadFederationRule{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClientCreateAuthenticationMethodWorkloadFederationRule
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

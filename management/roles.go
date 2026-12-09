@@ -316,17 +316,20 @@ func (g *GetRoleResponseContent) String() string {
 }
 
 var (
-	listRolesOffsetPaginatedResponseContentFieldStart = big.NewInt(1 << 0)
-	listRolesOffsetPaginatedResponseContentFieldLimit = big.NewInt(1 << 1)
-	listRolesOffsetPaginatedResponseContentFieldTotal = big.NewInt(1 << 2)
-	listRolesOffsetPaginatedResponseContentFieldRoles = big.NewInt(1 << 3)
+	listRolesOffsetPaginatedResponseContentFieldStart         = big.NewInt(1 << 0)
+	listRolesOffsetPaginatedResponseContentFieldLimit         = big.NewInt(1 << 1)
+	listRolesOffsetPaginatedResponseContentFieldTotal         = big.NewInt(1 << 2)
+	listRolesOffsetPaginatedResponseContentFieldTotalIsCapped = big.NewInt(1 << 3)
+	listRolesOffsetPaginatedResponseContentFieldRoles         = big.NewInt(1 << 4)
 )
 
 type ListRolesOffsetPaginatedResponseContent struct {
 	Start float64 `json:"start" url:"start"`
 	Limit float64 `json:"limit" url:"limit"`
 	Total float64 `json:"total" url:"total"`
-	Roles []*Role `json:"roles,omitempty" url:"roles,omitempty"`
+	// True if counting stopped before reaching the true size of the result set, in which case `total` is a lower bound (the true size is `total` or greater). When false, `total` is the full count. This field may be omitted.
+	TotalIsCapped *bool   `json:"total_is_capped,omitempty" url:"total_is_capped,omitempty"`
+	Roles         []*Role `json:"roles,omitempty" url:"roles,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -354,6 +357,13 @@ func (l *ListRolesOffsetPaginatedResponseContent) GetTotal() float64 {
 		return 0
 	}
 	return l.Total
+}
+
+func (l *ListRolesOffsetPaginatedResponseContent) GetTotalIsCapped() bool {
+	if l == nil || l.TotalIsCapped == nil {
+		return false
+	}
+	return *l.TotalIsCapped
 }
 
 func (l *ListRolesOffsetPaginatedResponseContent) GetRoles() []*Role {
@@ -398,6 +408,13 @@ func (l *ListRolesOffsetPaginatedResponseContent) SetLimit(limit float64) {
 func (l *ListRolesOffsetPaginatedResponseContent) SetTotal(total float64) {
 	l.Total = total
 	l.require(listRolesOffsetPaginatedResponseContentFieldTotal)
+}
+
+// SetTotalIsCapped sets the TotalIsCapped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListRolesOffsetPaginatedResponseContent) SetTotalIsCapped(totalIsCapped *bool) {
+	l.TotalIsCapped = totalIsCapped
+	l.require(listRolesOffsetPaginatedResponseContentFieldTotalIsCapped)
 }
 
 // SetRoles sets the Roles field and marks it as non-optional;
