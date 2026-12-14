@@ -1,5 +1,11 @@
 # Change Log
 
+## [v2.14.1](https://github.com/auth0/go-auth0/tree/v2.14.1) (2026-12-14)
+[Full Changelog](https://github.com/auth0/go-auth0/compare/v2.14.0...v2.14.1)
+
+**Fixed**
+- fix: skip JWKS keys that cannot be parsed when creating the ID token validator, so that a key set containing a key of an unsupported type no longer prevents `authentication.New` from succeeding [\#959](https://github.com/auth0/go-auth0/pull/959) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [v2.14.0](https://github.com/auth0/go-auth0/tree/v2.14.0) (2026-06-24)
 [Full Changelog](https://github.com/auth0/go-auth0/compare/v2.13.0...v2.14.0)
 
