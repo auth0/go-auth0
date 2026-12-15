@@ -14142,6 +14142,44 @@ type ConnectionIconUrlSaml = ConnectionIconURL
 // The connection's identifier
 type ConnectionID = string
 
+// Key-management algorithm the upstream IdP uses to encrypt the ID token. Also the algorithm of the encryption keys Auth0 creates or rotates when no algorithm is selected. Applicable when strategy=oidc or okta.
+type ConnectionIDTokenEncryptedResponseAlgEnum string
+
+const (
+	ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep256   ConnectionIDTokenEncryptedResponseAlgEnum = "RSA-OAEP-256"
+	ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep384   ConnectionIDTokenEncryptedResponseAlgEnum = "RSA-OAEP-384"
+	ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep512   ConnectionIDTokenEncryptedResponseAlgEnum = "RSA-OAEP-512"
+	ConnectionIDTokenEncryptedResponseAlgEnumEcdhEs       ConnectionIDTokenEncryptedResponseAlgEnum = "ECDH-ES"
+	ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA128Kw ConnectionIDTokenEncryptedResponseAlgEnum = "ECDH-ES+A128KW"
+	ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA192Kw ConnectionIDTokenEncryptedResponseAlgEnum = "ECDH-ES+A192KW"
+	ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA256Kw ConnectionIDTokenEncryptedResponseAlgEnum = "ECDH-ES+A256KW"
+)
+
+func NewConnectionIDTokenEncryptedResponseAlgEnumFromString(s string) (ConnectionIDTokenEncryptedResponseAlgEnum, error) {
+	switch s {
+	case "RSA-OAEP-256":
+		return ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep256, nil
+	case "RSA-OAEP-384":
+		return ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep384, nil
+	case "RSA-OAEP-512":
+		return ConnectionIDTokenEncryptedResponseAlgEnumRsaOaep512, nil
+	case "ECDH-ES":
+		return ConnectionIDTokenEncryptedResponseAlgEnumEcdhEs, nil
+	case "ECDH-ES+A128KW":
+		return ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA128Kw, nil
+	case "ECDH-ES+A192KW":
+		return ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA192Kw, nil
+	case "ECDH-ES+A256KW":
+		return ConnectionIDTokenEncryptedResponseAlgEnumEcdhEsA256Kw, nil
+	}
+	var t ConnectionIDTokenEncryptedResponseAlgEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionIDTokenEncryptedResponseAlgEnum) Ptr() *ConnectionIDTokenEncryptedResponseAlgEnum {
+	return &c
+}
+
 // JSON array containing a list of the JWE encryption algorithms (alg values) supported by the OP for the ID Token to encode the Claims in a JWT
 type ConnectionIDTokenEncryptionAlgValuesSupported = []string
 
@@ -18570,23 +18608,26 @@ var (
 	connectionOptionsCommonOidcFieldDpopSigningAlg                     = big.NewInt(1 << 5)
 	connectionOptionsCommonOidcFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 6)
 	connectionOptionsCommonOidcFieldIconURL                            = big.NewInt(1 << 7)
-	connectionOptionsCommonOidcFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 8)
-	connectionOptionsCommonOidcFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 9)
-	connectionOptionsCommonOidcFieldIssuer                             = big.NewInt(1 << 10)
-	connectionOptionsCommonOidcFieldJwksURI                            = big.NewInt(1 << 11)
-	connectionOptionsCommonOidcFieldOidcMetadata                       = big.NewInt(1 << 12)
-	connectionOptionsCommonOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 13)
-	connectionOptionsCommonOidcFieldScope                              = big.NewInt(1 << 14)
-	connectionOptionsCommonOidcFieldSendBackChannelNonce               = big.NewInt(1 << 15)
-	connectionOptionsCommonOidcFieldSetUserRootAttributes              = big.NewInt(1 << 16)
-	connectionOptionsCommonOidcFieldTenantDomain                       = big.NewInt(1 << 17)
-	connectionOptionsCommonOidcFieldTokenEndpoint                      = big.NewInt(1 << 18)
-	connectionOptionsCommonOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 19)
-	connectionOptionsCommonOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 20)
-	connectionOptionsCommonOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 21)
-	connectionOptionsCommonOidcFieldUpstreamParams                     = big.NewInt(1 << 22)
-	connectionOptionsCommonOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 23)
-	connectionOptionsCommonOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 24)
+	connectionOptionsCommonOidcFieldIDTokenEncryptedResponseAlg        = big.NewInt(1 << 8)
+	connectionOptionsCommonOidcFieldIDTokenEncryptedResponseEncs       = big.NewInt(1 << 9)
+	connectionOptionsCommonOidcFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 10)
+	connectionOptionsCommonOidcFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 11)
+	connectionOptionsCommonOidcFieldIssuer                             = big.NewInt(1 << 12)
+	connectionOptionsCommonOidcFieldJwksURI                            = big.NewInt(1 << 13)
+	connectionOptionsCommonOidcFieldOidcMetadata                       = big.NewInt(1 << 14)
+	connectionOptionsCommonOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 15)
+	connectionOptionsCommonOidcFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 16)
+	connectionOptionsCommonOidcFieldScope                              = big.NewInt(1 << 17)
+	connectionOptionsCommonOidcFieldSendBackChannelNonce               = big.NewInt(1 << 18)
+	connectionOptionsCommonOidcFieldSetUserRootAttributes              = big.NewInt(1 << 19)
+	connectionOptionsCommonOidcFieldTenantDomain                       = big.NewInt(1 << 20)
+	connectionOptionsCommonOidcFieldTokenEndpoint                      = big.NewInt(1 << 21)
+	connectionOptionsCommonOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 22)
+	connectionOptionsCommonOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 23)
+	connectionOptionsCommonOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 24)
+	connectionOptionsCommonOidcFieldUpstreamParams                     = big.NewInt(1 << 25)
+	connectionOptionsCommonOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 26)
+	connectionOptionsCommonOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 27)
 )
 
 // connectionOptionsCommonOidcNullableFields maps the wire names of ConnectionOptionsCommonOidc's nullable fields (required or optional) to their field bits.
@@ -18607,12 +18648,15 @@ type ConnectionOptionsCommonOidc struct {
 	DpopSigningAlg                     *ConnectionDpopSigningAlgEnum                  `json:"dpop_signing_alg,omitempty" url:"dpop_signing_alg,omitempty"`
 	EnablePushedAuthorizationRequests  *ConnectionEnablePushedAuthorizationRequests   `json:"enable_pushed_authorization_requests,omitempty" url:"enable_pushed_authorization_requests,omitempty"`
 	IconURL                            *ConnectionIconURL                             `json:"icon_url,omitempty" url:"icon_url,omitempty"`
+	IDTokenEncryptedResponseAlg        *ConnectionIDTokenEncryptedResponseAlgEnum     `json:"id_token_encrypted_response_alg,omitempty" url:"id_token_encrypted_response_alg,omitempty"`
+	IDTokenEncryptedResponseEncs       *ConnectionIDTokenEncryptedResponseEncs        `json:"id_token_encrypted_response_encs,omitempty" url:"id_token_encrypted_response_encs,omitempty"`
 	IDTokenSessionExpirySupported      *ConnectionIDTokenSessionExpirySupported       `json:"id_token_session_expiry_supported,omitempty" url:"id_token_session_expiry_supported,omitempty"`
 	IDTokenSignedResponseAlgs          *ConnectionIDTokenSignedResponseAlgs           `json:"id_token_signed_response_algs,omitempty" url:"id_token_signed_response_algs,omitempty"`
 	Issuer                             *ConnectionIssuer                              `json:"issuer,omitempty" url:"issuer,omitempty"`
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -18689,6 +18733,20 @@ func (c *ConnectionOptionsCommonOidc) GetIconURL() ConnectionIconURL {
 	return *c.IconURL
 }
 
+func (c *ConnectionOptionsCommonOidc) GetIDTokenEncryptedResponseAlg() ConnectionIDTokenEncryptedResponseAlgEnum {
+	if c == nil || c.IDTokenEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.IDTokenEncryptedResponseAlg
+}
+
+func (c *ConnectionOptionsCommonOidc) GetIDTokenEncryptedResponseEncs() ConnectionIDTokenEncryptedResponseEncs {
+	if c == nil || c.IDTokenEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.IDTokenEncryptedResponseEncs
+}
+
 func (c *ConnectionOptionsCommonOidc) GetIDTokenSessionExpirySupported() ConnectionIDTokenSessionExpirySupported {
 	if c == nil || c.IDTokenSessionExpirySupported == nil {
 		return false
@@ -18729,6 +18787,13 @@ func (c *ConnectionOptionsCommonOidc) GetPushedAuthorizationRequestEndpoint() Co
 		return ""
 	}
 	return *c.PushedAuthorizationRequestEndpoint
+}
+
+func (c *ConnectionOptionsCommonOidc) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
 }
 
 func (c *ConnectionOptionsCommonOidc) GetScope() ConnectionScopeOidc {
@@ -18880,6 +18945,20 @@ func (c *ConnectionOptionsCommonOidc) SetIconURL(iconURL *ConnectionIconURL) {
 	c.require(connectionOptionsCommonOidcFieldIconURL)
 }
 
+// SetIDTokenEncryptedResponseAlg sets the IDTokenEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsCommonOidc) SetIDTokenEncryptedResponseAlg(idTokenEncryptedResponseAlg *ConnectionIDTokenEncryptedResponseAlgEnum) {
+	c.IDTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg
+	c.require(connectionOptionsCommonOidcFieldIDTokenEncryptedResponseAlg)
+}
+
+// SetIDTokenEncryptedResponseEncs sets the IDTokenEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsCommonOidc) SetIDTokenEncryptedResponseEncs(idTokenEncryptedResponseEncs *ConnectionIDTokenEncryptedResponseEncs) {
+	c.IDTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs
+	c.require(connectionOptionsCommonOidcFieldIDTokenEncryptedResponseEncs)
+}
+
 // SetIDTokenSessionExpirySupported sets the IDTokenSessionExpirySupported field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsCommonOidc) SetIDTokenSessionExpirySupported(idTokenSessionExpirySupported *ConnectionIDTokenSessionExpirySupported) {
@@ -18920,6 +18999,13 @@ func (c *ConnectionOptionsCommonOidc) SetOidcMetadata(oidcMetadata *ConnectionOp
 func (c *ConnectionOptionsCommonOidc) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsCommonOidcFieldPushedAuthorizationRequestEndpoint)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsCommonOidc) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsCommonOidcFieldRequireIDTokenEncryptedResponse)
 }
 
 // SetScope sets the Scope field and marks it as non-optional;
@@ -25928,27 +26014,35 @@ var (
 	connectionOptionsOidcFieldDpopSigningAlg                     = big.NewInt(1 << 5)
 	connectionOptionsOidcFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 6)
 	connectionOptionsOidcFieldIconURL                            = big.NewInt(1 << 7)
-	connectionOptionsOidcFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 8)
-	connectionOptionsOidcFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 9)
-	connectionOptionsOidcFieldIssuer                             = big.NewInt(1 << 10)
-	connectionOptionsOidcFieldJwksURI                            = big.NewInt(1 << 11)
-	connectionOptionsOidcFieldOidcMetadata                       = big.NewInt(1 << 12)
-	connectionOptionsOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 13)
-	connectionOptionsOidcFieldScope                              = big.NewInt(1 << 14)
-	connectionOptionsOidcFieldSendBackChannelNonce               = big.NewInt(1 << 15)
-	connectionOptionsOidcFieldSetUserRootAttributes              = big.NewInt(1 << 16)
-	connectionOptionsOidcFieldTenantDomain                       = big.NewInt(1 << 17)
-	connectionOptionsOidcFieldTokenEndpoint                      = big.NewInt(1 << 18)
-	connectionOptionsOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 19)
-	connectionOptionsOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 20)
-	connectionOptionsOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 21)
-	connectionOptionsOidcFieldUpstreamParams                     = big.NewInt(1 << 22)
-	connectionOptionsOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 23)
-	connectionOptionsOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 24)
-	connectionOptionsOidcFieldNonPersistentAttrs                 = big.NewInt(1 << 25)
-	connectionOptionsOidcFieldAttributeMap                       = big.NewInt(1 << 26)
-	connectionOptionsOidcFieldDiscoveryURL                       = big.NewInt(1 << 27)
-	connectionOptionsOidcFieldType                               = big.NewInt(1 << 28)
+	connectionOptionsOidcFieldIDTokenEncryptedResponseAlg        = big.NewInt(1 << 8)
+	connectionOptionsOidcFieldIDTokenEncryptedResponseEncs       = big.NewInt(1 << 9)
+	connectionOptionsOidcFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 10)
+	connectionOptionsOidcFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 11)
+	connectionOptionsOidcFieldIssuer                             = big.NewInt(1 << 12)
+	connectionOptionsOidcFieldJwksURI                            = big.NewInt(1 << 13)
+	connectionOptionsOidcFieldOidcMetadata                       = big.NewInt(1 << 14)
+	connectionOptionsOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 15)
+	connectionOptionsOidcFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 16)
+	connectionOptionsOidcFieldScope                              = big.NewInt(1 << 17)
+	connectionOptionsOidcFieldSendBackChannelNonce               = big.NewInt(1 << 18)
+	connectionOptionsOidcFieldSetUserRootAttributes              = big.NewInt(1 << 19)
+	connectionOptionsOidcFieldTenantDomain                       = big.NewInt(1 << 20)
+	connectionOptionsOidcFieldTokenEndpoint                      = big.NewInt(1 << 21)
+	connectionOptionsOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 22)
+	connectionOptionsOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 23)
+	connectionOptionsOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 24)
+	connectionOptionsOidcFieldUpstreamParams                     = big.NewInt(1 << 25)
+	connectionOptionsOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 26)
+	connectionOptionsOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 27)
+	connectionOptionsOidcFieldNonPersistentAttrs                 = big.NewInt(1 << 28)
+	connectionOptionsOidcFieldAttributeMap                       = big.NewInt(1 << 29)
+	connectionOptionsOidcFieldDiscoveryURL                       = big.NewInt(1 << 30)
+	connectionOptionsOidcFieldRequireUserinfoEncryptedResponse   = big.NewInt(1 << 31)
+	connectionOptionsOidcFieldRequireUserinfoSignedResponse      = big.NewInt(1 << 32)
+	connectionOptionsOidcFieldType                               = big.NewInt(1 << 33)
+	connectionOptionsOidcFieldUserinfoEncryptedResponseAlg       = big.NewInt(1 << 34)
+	connectionOptionsOidcFieldUserinfoEncryptedResponseEncs      = big.NewInt(1 << 35)
+	connectionOptionsOidcFieldUserinfoSignedResponseAlgs         = big.NewInt(1 << 36)
 )
 
 // connectionOptionsOidcNullableFields maps the wire names of ConnectionOptionsOidc's nullable fields (required or optional) to their field bits.
@@ -25969,12 +26063,15 @@ type ConnectionOptionsOidc struct {
 	DpopSigningAlg                     *ConnectionDpopSigningAlgEnum                  `json:"dpop_signing_alg,omitempty" url:"dpop_signing_alg,omitempty"`
 	EnablePushedAuthorizationRequests  *ConnectionEnablePushedAuthorizationRequests   `json:"enable_pushed_authorization_requests,omitempty" url:"enable_pushed_authorization_requests,omitempty"`
 	IconURL                            *ConnectionIconURL                             `json:"icon_url,omitempty" url:"icon_url,omitempty"`
+	IDTokenEncryptedResponseAlg        *ConnectionIDTokenEncryptedResponseAlgEnum     `json:"id_token_encrypted_response_alg,omitempty" url:"id_token_encrypted_response_alg,omitempty"`
+	IDTokenEncryptedResponseEncs       *ConnectionIDTokenEncryptedResponseEncs        `json:"id_token_encrypted_response_encs,omitempty" url:"id_token_encrypted_response_encs,omitempty"`
 	IDTokenSessionExpirySupported      *ConnectionIDTokenSessionExpirySupported       `json:"id_token_session_expiry_supported,omitempty" url:"id_token_session_expiry_supported,omitempty"`
 	IDTokenSignedResponseAlgs          *ConnectionIDTokenSignedResponseAlgs           `json:"id_token_signed_response_algs,omitempty" url:"id_token_signed_response_algs,omitempty"`
 	Issuer                             *ConnectionIssuer                              `json:"issuer,omitempty" url:"issuer,omitempty"`
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -25989,7 +26086,12 @@ type ConnectionOptionsOidc struct {
 	NonPersistentAttrs                 *ConnectionNonPersistentAttrs                  `json:"non_persistent_attrs,omitempty" url:"non_persistent_attrs,omitempty"`
 	AttributeMap                       *ConnectionAttributeMapOidc                    `json:"attribute_map,omitempty" url:"attribute_map,omitempty"`
 	DiscoveryURL                       *ConnectionDiscoveryURL                        `json:"discovery_url,omitempty" url:"discovery_url,omitempty"`
+	RequireUserinfoEncryptedResponse   *ConnectionRequireUserinfoEncryptedResponse    `json:"require_userinfo_encrypted_response,omitempty" url:"require_userinfo_encrypted_response,omitempty"`
+	RequireUserinfoSignedResponse      *ConnectionRequireUserinfoSignedResponse       `json:"require_userinfo_signed_response,omitempty" url:"require_userinfo_signed_response,omitempty"`
 	Type                               *ConnectionTypeEnumOidc                        `json:"type,omitempty" url:"type,omitempty"`
+	UserinfoEncryptedResponseAlg       *ConnectionUserinfoEncryptedResponseAlgEnum    `json:"userinfo_encrypted_response_alg,omitempty" url:"userinfo_encrypted_response_alg,omitempty"`
+	UserinfoEncryptedResponseEncs      *ConnectionUserinfoEncryptedResponseEncs       `json:"userinfo_encrypted_response_encs,omitempty" url:"userinfo_encrypted_response_encs,omitempty"`
+	UserinfoSignedResponseAlgs         *ConnectionUserinfoSignedResponseAlgs          `json:"userinfo_signed_response_algs,omitempty" url:"userinfo_signed_response_algs,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -26055,6 +26157,20 @@ func (c *ConnectionOptionsOidc) GetIconURL() ConnectionIconURL {
 	return *c.IconURL
 }
 
+func (c *ConnectionOptionsOidc) GetIDTokenEncryptedResponseAlg() ConnectionIDTokenEncryptedResponseAlgEnum {
+	if c == nil || c.IDTokenEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.IDTokenEncryptedResponseAlg
+}
+
+func (c *ConnectionOptionsOidc) GetIDTokenEncryptedResponseEncs() ConnectionIDTokenEncryptedResponseEncs {
+	if c == nil || c.IDTokenEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.IDTokenEncryptedResponseEncs
+}
+
 func (c *ConnectionOptionsOidc) GetIDTokenSessionExpirySupported() ConnectionIDTokenSessionExpirySupported {
 	if c == nil || c.IDTokenSessionExpirySupported == nil {
 		return false
@@ -26095,6 +26211,13 @@ func (c *ConnectionOptionsOidc) GetPushedAuthorizationRequestEndpoint() Connecti
 		return ""
 	}
 	return *c.PushedAuthorizationRequestEndpoint
+}
+
+func (c *ConnectionOptionsOidc) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
 }
 
 func (c *ConnectionOptionsOidc) GetScope() ConnectionScopeOidc {
@@ -26195,11 +26318,46 @@ func (c *ConnectionOptionsOidc) GetDiscoveryURL() ConnectionDiscoveryURL {
 	return *c.DiscoveryURL
 }
 
+func (c *ConnectionOptionsOidc) GetRequireUserinfoEncryptedResponse() ConnectionRequireUserinfoEncryptedResponse {
+	if c == nil || c.RequireUserinfoEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoEncryptedResponse
+}
+
+func (c *ConnectionOptionsOidc) GetRequireUserinfoSignedResponse() ConnectionRequireUserinfoSignedResponse {
+	if c == nil || c.RequireUserinfoSignedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoSignedResponse
+}
+
 func (c *ConnectionOptionsOidc) GetType() ConnectionTypeEnumOidc {
 	if c == nil || c.Type == nil {
 		return ""
 	}
 	return *c.Type
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoEncryptedResponseAlg() ConnectionUserinfoEncryptedResponseAlgEnum {
+	if c == nil || c.UserinfoEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.UserinfoEncryptedResponseAlg
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoEncryptedResponseEncs() ConnectionUserinfoEncryptedResponseEncs {
+	if c == nil || c.UserinfoEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.UserinfoEncryptedResponseEncs
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoSignedResponseAlgs() ConnectionUserinfoSignedResponseAlgs {
+	if c == nil || c.UserinfoSignedResponseAlgs == nil {
+		return nil
+	}
+	return *c.UserinfoSignedResponseAlgs
 }
 
 func (c *ConnectionOptionsOidc) GetExtraProperties() map[string]interface{} {
@@ -26274,6 +26432,20 @@ func (c *ConnectionOptionsOidc) SetIconURL(iconURL *ConnectionIconURL) {
 	c.require(connectionOptionsOidcFieldIconURL)
 }
 
+// SetIDTokenEncryptedResponseAlg sets the IDTokenEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetIDTokenEncryptedResponseAlg(idTokenEncryptedResponseAlg *ConnectionIDTokenEncryptedResponseAlgEnum) {
+	c.IDTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg
+	c.require(connectionOptionsOidcFieldIDTokenEncryptedResponseAlg)
+}
+
+// SetIDTokenEncryptedResponseEncs sets the IDTokenEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetIDTokenEncryptedResponseEncs(idTokenEncryptedResponseEncs *ConnectionIDTokenEncryptedResponseEncs) {
+	c.IDTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs
+	c.require(connectionOptionsOidcFieldIDTokenEncryptedResponseEncs)
+}
+
 // SetIDTokenSessionExpirySupported sets the IDTokenSessionExpirySupported field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsOidc) SetIDTokenSessionExpirySupported(idTokenSessionExpirySupported *ConnectionIDTokenSessionExpirySupported) {
@@ -26314,6 +26486,13 @@ func (c *ConnectionOptionsOidc) SetOidcMetadata(oidcMetadata *ConnectionOptionsO
 func (c *ConnectionOptionsOidc) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsOidcFieldPushedAuthorizationRequestEndpoint)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsOidcFieldRequireIDTokenEncryptedResponse)
 }
 
 // SetScope sets the Scope field and marks it as non-optional;
@@ -26414,11 +26593,46 @@ func (c *ConnectionOptionsOidc) SetDiscoveryURL(discoveryURL *ConnectionDiscover
 	c.require(connectionOptionsOidcFieldDiscoveryURL)
 }
 
+// SetRequireUserinfoEncryptedResponse sets the RequireUserinfoEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireUserinfoEncryptedResponse(requireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse) {
+	c.RequireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse
+	c.require(connectionOptionsOidcFieldRequireUserinfoEncryptedResponse)
+}
+
+// SetRequireUserinfoSignedResponse sets the RequireUserinfoSignedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireUserinfoSignedResponse(requireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse) {
+	c.RequireUserinfoSignedResponse = requireUserinfoSignedResponse
+	c.require(connectionOptionsOidcFieldRequireUserinfoSignedResponse)
+}
+
 // SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsOidc) SetType(type_ *ConnectionTypeEnumOidc) {
 	c.Type = type_
 	c.require(connectionOptionsOidcFieldType)
+}
+
+// SetUserinfoEncryptedResponseAlg sets the UserinfoEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoEncryptedResponseAlg(userinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum) {
+	c.UserinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg
+	c.require(connectionOptionsOidcFieldUserinfoEncryptedResponseAlg)
+}
+
+// SetUserinfoEncryptedResponseEncs sets the UserinfoEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoEncryptedResponseEncs(userinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs) {
+	c.UserinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs
+	c.require(connectionOptionsOidcFieldUserinfoEncryptedResponseEncs)
+}
+
+// SetUserinfoSignedResponseAlgs sets the UserinfoSignedResponseAlgs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoSignedResponseAlgs(userinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs) {
+	c.UserinfoSignedResponseAlgs = userinfoSignedResponseAlgs
+	c.require(connectionOptionsOidcFieldUserinfoSignedResponseAlgs)
 }
 
 func (c *ConnectionOptionsOidc) UnmarshalJSON(data []byte) error {
@@ -26523,45 +26737,45 @@ var connectionOptionsOidcMetadataNullableFields = map[string]*big.Int{
 
 // OpenID Connect Provider Metadata as per https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata
 type ConnectionOptionsOidcMetadata struct {
-	AcrValuesSupported                         *ConnectionAcrValuesSupported                         `json:"acr_values_supported,omitempty" url:"acr_values_supported,omitempty"`
-	AuthorizationEndpoint                      ConnectionAuthorizationEndpoint                       `json:"authorization_endpoint" url:"authorization_endpoint"`
-	ClaimTypesSupported                        *ConnectionClaimTypesSupported                        `json:"claim_types_supported,omitempty" url:"claim_types_supported,omitempty"`
-	ClaimsLocalesSupported                     *ConnectionClaimsLocalesSupported                     `json:"claims_locales_supported,omitempty" url:"claims_locales_supported,omitempty"`
-	ClaimsParameterSupported                   *ConnectionClaimsParameterSupported                   `json:"claims_parameter_supported,omitempty" url:"claims_parameter_supported,omitempty"`
-	ClaimsSupported                            *ConnectionClaimsSupported                            `json:"claims_supported,omitempty" url:"claims_supported,omitempty"`
-	DisplayValuesSupported                     *ConnectionDisplayValuesSupported                     `json:"display_values_supported,omitempty" url:"display_values_supported,omitempty"`
-	DpopSigningAlgValuesSupported              *ConnectionDpopSigningAlgValuesSupported              `json:"dpop_signing_alg_values_supported,omitempty" url:"dpop_signing_alg_values_supported,omitempty"`
-	EndSessionEndpoint                         *ConnectionEndSessionEndpoint                         `json:"end_session_endpoint,omitempty" url:"end_session_endpoint,omitempty"`
-	GrantTypesSupported                        *ConnectionGrantTypesSupported                        `json:"grant_types_supported,omitempty" url:"grant_types_supported,omitempty"`
-	IDTokenEncryptionAlgValuesSupported        *ConnectionIDTokenEncryptionAlgValuesSupported        `json:"id_token_encryption_alg_values_supported,omitempty" url:"id_token_encryption_alg_values_supported,omitempty"`
-	IDTokenEncryptionEncValuesSupported        *ConnectionIDTokenEncryptionEncValuesSupported        `json:"id_token_encryption_enc_values_supported,omitempty" url:"id_token_encryption_enc_values_supported,omitempty"`
-	IDTokenSigningAlgValuesSupported           ConnectionIDTokenSigningAlgValuesSupported            `json:"id_token_signing_alg_values_supported" url:"id_token_signing_alg_values_supported"`
-	Issuer                                     ConnectionIssuer                                      `json:"issuer" url:"issuer"`
-	JwksURI                                    ConnectionJwksURI                                     `json:"jwks_uri" url:"jwks_uri"`
-	OpPolicyURI                                *ConnectionOpPolicyURI                                `json:"op_policy_uri,omitempty" url:"op_policy_uri,omitempty"`
-	OpTosURI                                   *ConnectionOpTosURI                                   `json:"op_tos_uri,omitempty" url:"op_tos_uri,omitempty"`
-	PushedAuthorizationRequestEndpoint         *ConnectionPushedAuthorizationRequestEndpoint         `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
-	RegistrationEndpoint                       *ConnectionRegistrationEndpoint                       `json:"registration_endpoint,omitempty" url:"registration_endpoint,omitempty"`
-	RequestObjectEncryptionAlgValuesSupported  *ConnectionRequestObjectEncryptionAlgValuesSupported  `json:"request_object_encryption_alg_values_supported,omitempty" url:"request_object_encryption_alg_values_supported,omitempty"`
-	RequestObjectEncryptionEncValuesSupported  *ConnectionRequestObjectEncryptionEncValuesSupported  `json:"request_object_encryption_enc_values_supported,omitempty" url:"request_object_encryption_enc_values_supported,omitempty"`
-	RequestObjectSigningAlgValuesSupported     *ConnectionRequestObjectSigningAlgValuesSupported     `json:"request_object_signing_alg_values_supported,omitempty" url:"request_object_signing_alg_values_supported,omitempty"`
-	RequestParameterSupported                  *ConnectionRequestParameterSupported                  `json:"request_parameter_supported,omitempty" url:"request_parameter_supported,omitempty"`
-	RequestURIParameterSupported               *ConnectionRequestURIParameterSupported               `json:"request_uri_parameter_supported,omitempty" url:"request_uri_parameter_supported,omitempty"`
-	RequirePushedAuthorizationRequests         *ConnectionRequirePushedAuthorizationRequests         `json:"require_pushed_authorization_requests,omitempty" url:"require_pushed_authorization_requests,omitempty"`
-	RequireRequestURIRegistration              *ConnectionRequireRequestURIRegistration              `json:"require_request_uri_registration,omitempty" url:"require_request_uri_registration,omitempty"`
-	ResponseModesSupported                     *ConnectionResponseModesSupported                     `json:"response_modes_supported,omitempty" url:"response_modes_supported,omitempty"`
-	ResponseTypesSupported                     *ConnectionResponseTypesSupported                     `json:"response_types_supported,omitempty" url:"response_types_supported,omitempty"`
-	ScopesSupported                            *ConnectionScopesSupported                            `json:"scopes_supported,omitempty" url:"scopes_supported,omitempty"`
-	ServiceDocumentation                       *ConnectionServiceDocumentation                       `json:"service_documentation,omitempty" url:"service_documentation,omitempty"`
-	SubjectTypesSupported                      *ConnectionSubjectTypesSupported                      `json:"subject_types_supported,omitempty" url:"subject_types_supported,omitempty"`
-	TokenEndpoint                              *ConnectionTokenEndpoint                              `json:"token_endpoint,omitempty" url:"token_endpoint,omitempty"`
-	TokenEndpointAuthMethodsSupported          *ConnectionTokenEndpointAuthMethodsSupported          `json:"token_endpoint_auth_methods_supported,omitempty" url:"token_endpoint_auth_methods_supported,omitempty"`
-	TokenEndpointAuthSigningAlgValuesSupported *ConnectionTokenEndpointAuthSigningAlgValuesSupported `json:"token_endpoint_auth_signing_alg_values_supported,omitempty" url:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
-	UILocalesSupported                         *ConnectionUILocalesSupported                         `json:"ui_locales_supported,omitempty" url:"ui_locales_supported,omitempty"`
-	UserinfoEncryptionAlgValuesSupported       *ConnectionUserinfoEncryptionAlgValuesSupported       `json:"userinfo_encryption_alg_values_supported,omitempty" url:"userinfo_encryption_alg_values_supported,omitempty"`
-	UserinfoEncryptionEncValuesSupported       *ConnectionUserinfoEncryptionEncValuesSupported       `json:"userinfo_encryption_enc_values_supported,omitempty" url:"userinfo_encryption_enc_values_supported,omitempty"`
-	UserinfoEndpoint                           *ConnectionUserinfoEndpoint                           `json:"userinfo_endpoint,omitempty" url:"userinfo_endpoint,omitempty"`
-	UserinfoSigningAlgValuesSupported          *ConnectionUserinfoSigningAlgValuesSupported          `json:"userinfo_signing_alg_values_supported,omitempty" url:"userinfo_signing_alg_values_supported,omitempty"`
+	AcrValuesSupported                         *ConnectionAcrValuesSupported                             `json:"acr_values_supported,omitempty" url:"acr_values_supported,omitempty"`
+	AuthorizationEndpoint                      ConnectionAuthorizationEndpoint                           `json:"authorization_endpoint" url:"authorization_endpoint"`
+	ClaimTypesSupported                        *ConnectionClaimTypesSupported                            `json:"claim_types_supported,omitempty" url:"claim_types_supported,omitempty"`
+	ClaimsLocalesSupported                     *ConnectionClaimsLocalesSupported                         `json:"claims_locales_supported,omitempty" url:"claims_locales_supported,omitempty"`
+	ClaimsParameterSupported                   *ConnectionClaimsParameterSupported                       `json:"claims_parameter_supported,omitempty" url:"claims_parameter_supported,omitempty"`
+	ClaimsSupported                            *ConnectionClaimsSupported                                `json:"claims_supported,omitempty" url:"claims_supported,omitempty"`
+	DisplayValuesSupported                     *ConnectionDisplayValuesSupported                         `json:"display_values_supported,omitempty" url:"display_values_supported,omitempty"`
+	DpopSigningAlgValuesSupported              *ConnectionDpopSigningAlgValuesSupported                  `json:"dpop_signing_alg_values_supported,omitempty" url:"dpop_signing_alg_values_supported,omitempty"`
+	EndSessionEndpoint                         *ConnectionEndSessionEndpoint                             `json:"end_session_endpoint,omitempty" url:"end_session_endpoint,omitempty"`
+	GrantTypesSupported                        *ConnectionGrantTypesSupported                            `json:"grant_types_supported,omitempty" url:"grant_types_supported,omitempty"`
+	IDTokenEncryptionAlgValuesSupported        *ConnectionIDTokenEncryptionAlgValuesSupported            `json:"id_token_encryption_alg_values_supported,omitempty" url:"id_token_encryption_alg_values_supported,omitempty"`
+	IDTokenEncryptionEncValuesSupported        *ConnectionIDTokenEncryptionEncValuesSupported            `json:"id_token_encryption_enc_values_supported,omitempty" url:"id_token_encryption_enc_values_supported,omitempty"`
+	IDTokenSigningAlgValuesSupported           ConnectionIDTokenSigningAlgValuesSupported                `json:"id_token_signing_alg_values_supported" url:"id_token_signing_alg_values_supported"`
+	Issuer                                     ConnectionIssuer                                          `json:"issuer" url:"issuer"`
+	JwksURI                                    ConnectionJwksURI                                         `json:"jwks_uri" url:"jwks_uri"`
+	OpPolicyURI                                *ConnectionOpPolicyURI                                    `json:"op_policy_uri,omitempty" url:"op_policy_uri,omitempty"`
+	OpTosURI                                   *ConnectionOpTosURI                                       `json:"op_tos_uri,omitempty" url:"op_tos_uri,omitempty"`
+	PushedAuthorizationRequestEndpoint         *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RegistrationEndpoint                       *ConnectionRegistrationEndpoint                           `json:"registration_endpoint,omitempty" url:"registration_endpoint,omitempty"`
+	RequestObjectEncryptionAlgValuesSupported  *ConnectionRequestObjectEncryptionAlgValuesSupported      `json:"request_object_encryption_alg_values_supported,omitempty" url:"request_object_encryption_alg_values_supported,omitempty"`
+	RequestObjectEncryptionEncValuesSupported  *ConnectionRequestObjectEncryptionEncValuesSupported      `json:"request_object_encryption_enc_values_supported,omitempty" url:"request_object_encryption_enc_values_supported,omitempty"`
+	RequestObjectSigningAlgValuesSupported     *ConnectionRequestObjectSigningAlgValuesSupported         `json:"request_object_signing_alg_values_supported,omitempty" url:"request_object_signing_alg_values_supported,omitempty"`
+	RequestParameterSupported                  *ConnectionRequestParameterSupported                      `json:"request_parameter_supported,omitempty" url:"request_parameter_supported,omitempty"`
+	RequestURIParameterSupported               *ConnectionRequestURIParameterSupported                   `json:"request_uri_parameter_supported,omitempty" url:"request_uri_parameter_supported,omitempty"`
+	RequirePushedAuthorizationRequests         *ConnectionRequirePushedAuthorizationRequests             `json:"require_pushed_authorization_requests,omitempty" url:"require_pushed_authorization_requests,omitempty"`
+	RequireRequestURIRegistration              *ConnectionRequireRequestURIRegistration                  `json:"require_request_uri_registration,omitempty" url:"require_request_uri_registration,omitempty"`
+	ResponseModesSupported                     *ConnectionResponseModesSupported                         `json:"response_modes_supported,omitempty" url:"response_modes_supported,omitempty"`
+	ResponseTypesSupported                     *ConnectionResponseTypesSupported                         `json:"response_types_supported,omitempty" url:"response_types_supported,omitempty"`
+	ScopesSupported                            *ConnectionScopesSupported                                `json:"scopes_supported,omitempty" url:"scopes_supported,omitempty"`
+	ServiceDocumentation                       *ConnectionServiceDocumentation                           `json:"service_documentation,omitempty" url:"service_documentation,omitempty"`
+	SubjectTypesSupported                      *ConnectionSubjectTypesSupported                          `json:"subject_types_supported,omitempty" url:"subject_types_supported,omitempty"`
+	TokenEndpoint                              *ConnectionTokenEndpoint                                  `json:"token_endpoint,omitempty" url:"token_endpoint,omitempty"`
+	TokenEndpointAuthMethodsSupported          *ConnectionTokenEndpointAuthMethodsSupported              `json:"token_endpoint_auth_methods_supported,omitempty" url:"token_endpoint_auth_methods_supported,omitempty"`
+	TokenEndpointAuthSigningAlgValuesSupported *ConnectionTokenEndpointAuthSigningAlgValuesSupported     `json:"token_endpoint_auth_signing_alg_values_supported,omitempty" url:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
+	UILocalesSupported                         *ConnectionUILocalesSupported                             `json:"ui_locales_supported,omitempty" url:"ui_locales_supported,omitempty"`
+	UserinfoEncryptionAlgValuesSupported       *ConnectionUserinfoEncryptionAlgValuesSupported           `json:"userinfo_encryption_alg_values_supported,omitempty" url:"userinfo_encryption_alg_values_supported,omitempty"`
+	UserinfoEncryptionEncValuesSupported       *ConnectionUserinfoEncryptionEncValuesSupported           `json:"userinfo_encryption_enc_values_supported,omitempty" url:"userinfo_encryption_enc_values_supported,omitempty"`
+	UserinfoEndpoint                           *ConnectionUserinfoEndpoint                               `json:"userinfo_endpoint,omitempty" url:"userinfo_endpoint,omitempty"`
+	UserinfoSigningAlgValuesSupported          *ConnectionUserinfoSigningAlgValuesSupported              `json:"userinfo_signing_alg_values_supported,omitempty" url:"userinfo_signing_alg_values_supported,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -26690,7 +26904,7 @@ func (c *ConnectionOptionsOidcMetadata) GetOpTosURI() ConnectionOpTosURI {
 	return *c.OpTosURI
 }
 
-func (c *ConnectionOptionsOidcMetadata) GetPushedAuthorizationRequestEndpoint() ConnectionPushedAuthorizationRequestEndpoint {
+func (c *ConnectionOptionsOidcMetadata) GetPushedAuthorizationRequestEndpoint() ConnectionOidcMetadataPushedAuthorizationRequestEndpoint {
 	if c == nil || c.PushedAuthorizationRequestEndpoint == nil {
 		return ""
 	}
@@ -26981,7 +27195,7 @@ func (c *ConnectionOptionsOidcMetadata) SetOpTosURI(opTosURI *ConnectionOpTosURI
 
 // SetPushedAuthorizationRequestEndpoint sets the PushedAuthorizationRequestEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConnectionOptionsOidcMetadata) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
+func (c *ConnectionOptionsOidcMetadata) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsOidcMetadataFieldPushedAuthorizationRequestEndpoint)
 }
@@ -27196,26 +27410,29 @@ var (
 	connectionOptionsOktaFieldDpopSigningAlg                     = big.NewInt(1 << 6)
 	connectionOptionsOktaFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 7)
 	connectionOptionsOktaFieldIconURL                            = big.NewInt(1 << 8)
-	connectionOptionsOktaFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 9)
-	connectionOptionsOktaFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 10)
-	connectionOptionsOktaFieldIssuer                             = big.NewInt(1 << 11)
-	connectionOptionsOktaFieldJwksURI                            = big.NewInt(1 << 12)
-	connectionOptionsOktaFieldOidcMetadata                       = big.NewInt(1 << 13)
-	connectionOptionsOktaFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 14)
-	connectionOptionsOktaFieldScope                              = big.NewInt(1 << 15)
-	connectionOptionsOktaFieldSendBackChannelNonce               = big.NewInt(1 << 16)
-	connectionOptionsOktaFieldSetUserRootAttributes              = big.NewInt(1 << 17)
-	connectionOptionsOktaFieldTenantDomain                       = big.NewInt(1 << 18)
-	connectionOptionsOktaFieldTokenEndpoint                      = big.NewInt(1 << 19)
-	connectionOptionsOktaFieldTokenEndpointAuthMethod            = big.NewInt(1 << 20)
-	connectionOptionsOktaFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 21)
-	connectionOptionsOktaFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 22)
-	connectionOptionsOktaFieldUpstreamParams                     = big.NewInt(1 << 23)
-	connectionOptionsOktaFieldUserinfoEndpoint                   = big.NewInt(1 << 24)
-	connectionOptionsOktaFieldUseOauthSpecScope                  = big.NewInt(1 << 25)
-	connectionOptionsOktaFieldAttributeMap                       = big.NewInt(1 << 26)
-	connectionOptionsOktaFieldDomain                             = big.NewInt(1 << 27)
-	connectionOptionsOktaFieldType                               = big.NewInt(1 << 28)
+	connectionOptionsOktaFieldIDTokenEncryptedResponseAlg        = big.NewInt(1 << 9)
+	connectionOptionsOktaFieldIDTokenEncryptedResponseEncs       = big.NewInt(1 << 10)
+	connectionOptionsOktaFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 11)
+	connectionOptionsOktaFieldIDTokenSignedResponseAlgs          = big.NewInt(1 << 12)
+	connectionOptionsOktaFieldIssuer                             = big.NewInt(1 << 13)
+	connectionOptionsOktaFieldJwksURI                            = big.NewInt(1 << 14)
+	connectionOptionsOktaFieldOidcMetadata                       = big.NewInt(1 << 15)
+	connectionOptionsOktaFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 16)
+	connectionOptionsOktaFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 17)
+	connectionOptionsOktaFieldScope                              = big.NewInt(1 << 18)
+	connectionOptionsOktaFieldSendBackChannelNonce               = big.NewInt(1 << 19)
+	connectionOptionsOktaFieldSetUserRootAttributes              = big.NewInt(1 << 20)
+	connectionOptionsOktaFieldTenantDomain                       = big.NewInt(1 << 21)
+	connectionOptionsOktaFieldTokenEndpoint                      = big.NewInt(1 << 22)
+	connectionOptionsOktaFieldTokenEndpointAuthMethod            = big.NewInt(1 << 23)
+	connectionOptionsOktaFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 24)
+	connectionOptionsOktaFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 25)
+	connectionOptionsOktaFieldUpstreamParams                     = big.NewInt(1 << 26)
+	connectionOptionsOktaFieldUserinfoEndpoint                   = big.NewInt(1 << 27)
+	connectionOptionsOktaFieldUseOauthSpecScope                  = big.NewInt(1 << 28)
+	connectionOptionsOktaFieldAttributeMap                       = big.NewInt(1 << 29)
+	connectionOptionsOktaFieldDomain                             = big.NewInt(1 << 30)
+	connectionOptionsOktaFieldType                               = big.NewInt(1 << 31)
 )
 
 // connectionOptionsOktaNullableFields maps the wire names of ConnectionOptionsOkta's nullable fields (required or optional) to their field bits.
@@ -27237,12 +27454,15 @@ type ConnectionOptionsOkta struct {
 	DpopSigningAlg                     *ConnectionDpopSigningAlgEnum                  `json:"dpop_signing_alg,omitempty" url:"dpop_signing_alg,omitempty"`
 	EnablePushedAuthorizationRequests  *ConnectionEnablePushedAuthorizationRequests   `json:"enable_pushed_authorization_requests,omitempty" url:"enable_pushed_authorization_requests,omitempty"`
 	IconURL                            *ConnectionIconURL                             `json:"icon_url,omitempty" url:"icon_url,omitempty"`
+	IDTokenEncryptedResponseAlg        *ConnectionIDTokenEncryptedResponseAlgEnum     `json:"id_token_encrypted_response_alg,omitempty" url:"id_token_encrypted_response_alg,omitempty"`
+	IDTokenEncryptedResponseEncs       *ConnectionIDTokenEncryptedResponseEncs        `json:"id_token_encrypted_response_encs,omitempty" url:"id_token_encrypted_response_encs,omitempty"`
 	IDTokenSessionExpirySupported      *ConnectionIDTokenSessionExpirySupported       `json:"id_token_session_expiry_supported,omitempty" url:"id_token_session_expiry_supported,omitempty"`
 	IDTokenSignedResponseAlgs          *ConnectionIDTokenSignedResponseAlgs           `json:"id_token_signed_response_algs,omitempty" url:"id_token_signed_response_algs,omitempty"`
 	Issuer                             *ConnectionIssuer                              `json:"issuer,omitempty" url:"issuer,omitempty"`
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -27329,6 +27549,20 @@ func (c *ConnectionOptionsOkta) GetIconURL() ConnectionIconURL {
 	return *c.IconURL
 }
 
+func (c *ConnectionOptionsOkta) GetIDTokenEncryptedResponseAlg() ConnectionIDTokenEncryptedResponseAlgEnum {
+	if c == nil || c.IDTokenEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.IDTokenEncryptedResponseAlg
+}
+
+func (c *ConnectionOptionsOkta) GetIDTokenEncryptedResponseEncs() ConnectionIDTokenEncryptedResponseEncs {
+	if c == nil || c.IDTokenEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.IDTokenEncryptedResponseEncs
+}
+
 func (c *ConnectionOptionsOkta) GetIDTokenSessionExpirySupported() ConnectionIDTokenSessionExpirySupported {
 	if c == nil || c.IDTokenSessionExpirySupported == nil {
 		return false
@@ -27369,6 +27603,13 @@ func (c *ConnectionOptionsOkta) GetPushedAuthorizationRequestEndpoint() Connecti
 		return ""
 	}
 	return *c.PushedAuthorizationRequestEndpoint
+}
+
+func (c *ConnectionOptionsOkta) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
 }
 
 func (c *ConnectionOptionsOkta) GetScope() ConnectionScopeOidc {
@@ -27548,6 +27789,20 @@ func (c *ConnectionOptionsOkta) SetIconURL(iconURL *ConnectionIconURL) {
 	c.require(connectionOptionsOktaFieldIconURL)
 }
 
+// SetIDTokenEncryptedResponseAlg sets the IDTokenEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOkta) SetIDTokenEncryptedResponseAlg(idTokenEncryptedResponseAlg *ConnectionIDTokenEncryptedResponseAlgEnum) {
+	c.IDTokenEncryptedResponseAlg = idTokenEncryptedResponseAlg
+	c.require(connectionOptionsOktaFieldIDTokenEncryptedResponseAlg)
+}
+
+// SetIDTokenEncryptedResponseEncs sets the IDTokenEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOkta) SetIDTokenEncryptedResponseEncs(idTokenEncryptedResponseEncs *ConnectionIDTokenEncryptedResponseEncs) {
+	c.IDTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs
+	c.require(connectionOptionsOktaFieldIDTokenEncryptedResponseEncs)
+}
+
 // SetIDTokenSessionExpirySupported sets the IDTokenSessionExpirySupported field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsOkta) SetIDTokenSessionExpirySupported(idTokenSessionExpirySupported *ConnectionIDTokenSessionExpirySupported) {
@@ -27588,6 +27843,13 @@ func (c *ConnectionOptionsOkta) SetOidcMetadata(oidcMetadata *ConnectionOptionsO
 func (c *ConnectionOptionsOkta) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsOktaFieldPushedAuthorizationRequestEndpoint)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOkta) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsOktaFieldRequireIDTokenEncryptedResponse)
 }
 
 // SetScope sets the Scope field and marks it as non-optional;
@@ -76881,254 +77143,6 @@ func (c *CreateVariationResponseContent) String() string {
 }
 
 var (
-	createVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	createVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	createVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	createVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	createVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	createVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	createVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// createVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of CreateVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var createVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type CreateVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetID() string {
-	if c == nil || c.ID == nil {
-		return ""
-	}
-	return *c.ID
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetName() string {
-	if c == nil || c.Name == nil {
-		return ""
-	}
-	return *c.Name
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetType() string {
-	if c == nil || c.Type == nil {
-		return ""
-	}
-	return *c.Type
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if c == nil || c.Dialect == nil {
-		return ""
-	}
-	return *c.Dialect
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if c == nil || c.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *c.Presentation
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if c == nil || c.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *c.CustomCertificateAuthority
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if c == nil || c.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *c.WellKnownTrustedIssuers
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if c == nil || c.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *c.CreatedAt
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if c == nil || c.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *c.UpdatedAt
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.ExtraProperties
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	c.ID = id
-	c.require(createVerifiableCredentialTemplateResponseContentFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetName(name *string) {
-	c.Name = name
-	c.require(createVerifiableCredentialTemplateResponseContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	c.Type = type_
-	c.require(createVerifiableCredentialTemplateResponseContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	c.Dialect = dialect
-	c.require(createVerifiableCredentialTemplateResponseContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	c.Presentation = presentation
-	c.require(createVerifiableCredentialTemplateResponseContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	c.CustomCertificateAuthority = customCertificateAuthority
-	c.require(createVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	c.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	c.require(createVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	c.CreatedAt = createdAt
-	c.require(createVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	c.UpdatedAt = updatedAt
-	c.require(createVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed CreateVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*c),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*c = CreateVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	c.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	c.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		c.require(presentFields)
-	}
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed CreateVerifiableCredentialTemplateResponseContent
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*c),
-		CreatedAt: internal.NewOptionalDateTime(c.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(c.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, c.ExtraProperties)
-}
-
-func (c *CreateVerifiableCredentialTemplateResponseContent) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
 	createVerificationEmailResponseContentFieldStatus    = big.NewInt(1 << 0)
 	createVerificationEmailResponseContentFieldType      = big.NewInt(1 << 1)
 	createVerificationEmailResponseContentFieldCreatedAt = big.NewInt(1 << 2)
@@ -77359,7 +77373,7 @@ var (
 
 // Configure the connection to be used as a Requesting Application for Cross App Access.
 type CrossAppAccessRequestingApp struct {
-	// Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it.
+	// Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. On `samlp` connections with `options.oidc_metadata`, this requires `options.oidc_metadata.token_endpoint`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it.
 	Active bool `json:"active" url:"active"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -86092,6 +86106,86 @@ func NewFlowsVaultConnectionAppIDDocusignEnumFromString(s string) (FlowsVaultCon
 }
 
 func (f FlowsVaultConnectionAppIDDocusignEnum) Ptr() *FlowsVaultConnectionAppIDDocusignEnum {
+	return &f
+}
+
+// Flows Vault Connection app identifier.
+type FlowsVaultConnectionAppIDEnum string
+
+const (
+	FlowsVaultConnectionAppIDEnumActivecampaign FlowsVaultConnectionAppIDEnum = "ACTIVECAMPAIGN"
+	FlowsVaultConnectionAppIDEnumAirtable       FlowsVaultConnectionAppIDEnum = "AIRTABLE"
+	FlowsVaultConnectionAppIDEnumAuth0          FlowsVaultConnectionAppIDEnum = "AUTH0"
+	FlowsVaultConnectionAppIDEnumBigquery       FlowsVaultConnectionAppIDEnum = "BIGQUERY"
+	FlowsVaultConnectionAppIDEnumClearbit       FlowsVaultConnectionAppIDEnum = "CLEARBIT"
+	FlowsVaultConnectionAppIDEnumDocusign       FlowsVaultConnectionAppIDEnum = "DOCUSIGN"
+	FlowsVaultConnectionAppIDEnumGoogleSheets   FlowsVaultConnectionAppIDEnum = "GOOGLE_SHEETS"
+	FlowsVaultConnectionAppIDEnumHTTP           FlowsVaultConnectionAppIDEnum = "HTTP"
+	FlowsVaultConnectionAppIDEnumHubspot        FlowsVaultConnectionAppIDEnum = "HUBSPOT"
+	FlowsVaultConnectionAppIDEnumJwt            FlowsVaultConnectionAppIDEnum = "JWT"
+	FlowsVaultConnectionAppIDEnumMailchimp      FlowsVaultConnectionAppIDEnum = "MAILCHIMP"
+	FlowsVaultConnectionAppIDEnumMailjet        FlowsVaultConnectionAppIDEnum = "MAILJET"
+	FlowsVaultConnectionAppIDEnumPipedrive      FlowsVaultConnectionAppIDEnum = "PIPEDRIVE"
+	FlowsVaultConnectionAppIDEnumSalesforce     FlowsVaultConnectionAppIDEnum = "SALESFORCE"
+	FlowsVaultConnectionAppIDEnumSendgrid       FlowsVaultConnectionAppIDEnum = "SENDGRID"
+	FlowsVaultConnectionAppIDEnumSlack          FlowsVaultConnectionAppIDEnum = "SLACK"
+	FlowsVaultConnectionAppIDEnumStripe         FlowsVaultConnectionAppIDEnum = "STRIPE"
+	FlowsVaultConnectionAppIDEnumTelegram       FlowsVaultConnectionAppIDEnum = "TELEGRAM"
+	FlowsVaultConnectionAppIDEnumTwilio         FlowsVaultConnectionAppIDEnum = "TWILIO"
+	FlowsVaultConnectionAppIDEnumWhatsapp       FlowsVaultConnectionAppIDEnum = "WHATSAPP"
+	FlowsVaultConnectionAppIDEnumZapier         FlowsVaultConnectionAppIDEnum = "ZAPIER"
+)
+
+func NewFlowsVaultConnectionAppIDEnumFromString(s string) (FlowsVaultConnectionAppIDEnum, error) {
+	switch s {
+	case "ACTIVECAMPAIGN":
+		return FlowsVaultConnectionAppIDEnumActivecampaign, nil
+	case "AIRTABLE":
+		return FlowsVaultConnectionAppIDEnumAirtable, nil
+	case "AUTH0":
+		return FlowsVaultConnectionAppIDEnumAuth0, nil
+	case "BIGQUERY":
+		return FlowsVaultConnectionAppIDEnumBigquery, nil
+	case "CLEARBIT":
+		return FlowsVaultConnectionAppIDEnumClearbit, nil
+	case "DOCUSIGN":
+		return FlowsVaultConnectionAppIDEnumDocusign, nil
+	case "GOOGLE_SHEETS":
+		return FlowsVaultConnectionAppIDEnumGoogleSheets, nil
+	case "HTTP":
+		return FlowsVaultConnectionAppIDEnumHTTP, nil
+	case "HUBSPOT":
+		return FlowsVaultConnectionAppIDEnumHubspot, nil
+	case "JWT":
+		return FlowsVaultConnectionAppIDEnumJwt, nil
+	case "MAILCHIMP":
+		return FlowsVaultConnectionAppIDEnumMailchimp, nil
+	case "MAILJET":
+		return FlowsVaultConnectionAppIDEnumMailjet, nil
+	case "PIPEDRIVE":
+		return FlowsVaultConnectionAppIDEnumPipedrive, nil
+	case "SALESFORCE":
+		return FlowsVaultConnectionAppIDEnumSalesforce, nil
+	case "SENDGRID":
+		return FlowsVaultConnectionAppIDEnumSendgrid, nil
+	case "SLACK":
+		return FlowsVaultConnectionAppIDEnumSlack, nil
+	case "STRIPE":
+		return FlowsVaultConnectionAppIDEnumStripe, nil
+	case "TELEGRAM":
+		return FlowsVaultConnectionAppIDEnumTelegram, nil
+	case "TWILIO":
+		return FlowsVaultConnectionAppIDEnumTwilio, nil
+	case "WHATSAPP":
+		return FlowsVaultConnectionAppIDEnumWhatsapp, nil
+	case "ZAPIER":
+		return FlowsVaultConnectionAppIDEnumZapier, nil
+	}
+	var t FlowsVaultConnectionAppIDEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowsVaultConnectionAppIDEnum) Ptr() *FlowsVaultConnectionAppIDEnum {
 	return &f
 }
 
@@ -99345,254 +99439,6 @@ func (g *GetVariationResponseContent) String() string {
 }
 
 var (
-	getVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	getVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	getVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	getVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	getVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	getVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	getVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// getVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of GetVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var getVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type GetVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetID() string {
-	if g == nil || g.ID == nil {
-		return ""
-	}
-	return *g.ID
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetName() string {
-	if g == nil || g.Name == nil {
-		return ""
-	}
-	return *g.Name
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetType() string {
-	if g == nil || g.Type == nil {
-		return ""
-	}
-	return *g.Type
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if g == nil || g.Dialect == nil {
-		return ""
-	}
-	return *g.Dialect
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if g == nil || g.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *g.Presentation
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if g == nil || g.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *g.CustomCertificateAuthority
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if g == nil || g.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *g.WellKnownTrustedIssuers
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if g == nil || g.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *g.CreatedAt
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if g == nil || g.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *g.UpdatedAt
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
-	if g == nil {
-		return nil
-	}
-	return g.ExtraProperties
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if g.explicitFields != nil {
-		next.Set(g.explicitFields)
-	}
-	next.Or(next, field)
-	g.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	g.ID = id
-	g.require(getVerifiableCredentialTemplateResponseContentFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetName(name *string) {
-	g.Name = name
-	g.require(getVerifiableCredentialTemplateResponseContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	g.Type = type_
-	g.require(getVerifiableCredentialTemplateResponseContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	g.Dialect = dialect
-	g.require(getVerifiableCredentialTemplateResponseContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	g.Presentation = presentation
-	g.require(getVerifiableCredentialTemplateResponseContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	g.CustomCertificateAuthority = customCertificateAuthority
-	g.require(getVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	g.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	g.require(getVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	g.CreatedAt = createdAt
-	g.require(getVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	g.UpdatedAt = updatedAt
-	g.require(getVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed GetVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*g),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*g = GetVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	g.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	g.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *g)
-	if err != nil {
-		return err
-	}
-	g.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, getVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		g.require(presentFields)
-	}
-	g.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed GetVerifiableCredentialTemplateResponseContent
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*g),
-		CreatedAt: internal.NewOptionalDateTime(g.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(g.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, g.ExtraProperties)
-}
-
-func (g *GetVerifiableCredentialTemplateResponseContent) String() string {
-	if g == nil {
-		return "<nil>"
-	}
-	if len(g.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(g); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", g)
-}
-
-var (
 	getWebtaskResponseContentFieldContainer  = big.NewInt(1 << 0)
 	getWebtaskResponseContentFieldName       = big.NewInt(1 << 1)
 	getWebtaskResponseContentFieldToken      = big.NewInt(1 << 2)
@@ -107918,121 +107764,6 @@ func (l *ListVariationsResponseContent) String() string {
 }
 
 var (
-	listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext      = big.NewInt(1 << 0)
-	listVerifiableCredentialTemplatesPaginatedResponseContentFieldTemplates = big.NewInt(1 << 1)
-)
-
-// listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields maps the wire names of ListVerifiableCredentialTemplatesPaginatedResponseContent's nullable fields (required or optional) to their field bits.
-var listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields = map[string]*big.Int{
-	"next": listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext,
-}
-
-type ListVerifiableCredentialTemplatesPaginatedResponseContent struct {
-	// Opaque identifier for use with the <i>from</i> query parameter for the next page of results.<br/>This identifier is valid for 24 hours.
-	Next      *string                                 `json:"next,omitempty" url:"next,omitempty"`
-	Templates []*VerifiableCredentialTemplateResponse `json:"templates,omitempty" url:"templates,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetNext() string {
-	if l == nil || l.Next == nil {
-		return ""
-	}
-	return *l.Next
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetTemplates() []*VerifiableCredentialTemplateResponse {
-	if l == nil || l.Templates == nil {
-		return nil
-	}
-	return l.Templates
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) GetExtraProperties() map[string]interface{} {
-	if l == nil {
-		return nil
-	}
-	return l.extraProperties
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if l.explicitFields != nil {
-		next.Set(l.explicitFields)
-	}
-	next.Or(next, field)
-	l.explicitFields = next
-}
-
-// SetNext sets the Next field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) SetNext(next *string) {
-	l.Next = next
-	l.require(listVerifiableCredentialTemplatesPaginatedResponseContentFieldNext)
-}
-
-// SetTemplates sets the Templates field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) SetTemplates(templates []*VerifiableCredentialTemplateResponse) {
-	l.Templates = templates
-	l.require(listVerifiableCredentialTemplatesPaginatedResponseContentFieldTemplates)
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) UnmarshalJSON(data []byte) error {
-	type unmarshaler ListVerifiableCredentialTemplatesPaginatedResponseContent
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*l = ListVerifiableCredentialTemplatesPaginatedResponseContent(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *l)
-	if err != nil {
-		return err
-	}
-	l.extraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, listVerifiableCredentialTemplatesPaginatedResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		l.require(presentFields)
-	}
-	l.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) MarshalJSON() ([]byte, error) {
-	type embed ListVerifiableCredentialTemplatesPaginatedResponseContent
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*l),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (l *ListVerifiableCredentialTemplatesPaginatedResponseContent) String() string {
-	if l == nil {
-		return "<nil>"
-	}
-	if len(l.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(l); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", l)
-}
-
-var (
 	logFieldDate            = big.NewInt(1 << 0)
 	logFieldType            = big.NewInt(1 << 1)
 	logFieldDescription     = big.NewInt(1 << 2)
@@ -108861,611 +108592,6 @@ func (l *LogSecurityContext) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
-}
-
-var (
-	mdlPresentationPropertiesFieldFamilyName                  = big.NewInt(1 << 0)
-	mdlPresentationPropertiesFieldGivenName                   = big.NewInt(1 << 1)
-	mdlPresentationPropertiesFieldBirthDate                   = big.NewInt(1 << 2)
-	mdlPresentationPropertiesFieldIssueDate                   = big.NewInt(1 << 3)
-	mdlPresentationPropertiesFieldExpiryDate                  = big.NewInt(1 << 4)
-	mdlPresentationPropertiesFieldIssuingCountry              = big.NewInt(1 << 5)
-	mdlPresentationPropertiesFieldIssuingAuthority            = big.NewInt(1 << 6)
-	mdlPresentationPropertiesFieldPortrait                    = big.NewInt(1 << 7)
-	mdlPresentationPropertiesFieldDrivingPrivileges           = big.NewInt(1 << 8)
-	mdlPresentationPropertiesFieldResidentAddress             = big.NewInt(1 << 9)
-	mdlPresentationPropertiesFieldPortraitCaptureDate         = big.NewInt(1 << 10)
-	mdlPresentationPropertiesFieldAgeInYears                  = big.NewInt(1 << 11)
-	mdlPresentationPropertiesFieldAgeBirthYear                = big.NewInt(1 << 12)
-	mdlPresentationPropertiesFieldIssuingJurisdiction         = big.NewInt(1 << 13)
-	mdlPresentationPropertiesFieldNationality                 = big.NewInt(1 << 14)
-	mdlPresentationPropertiesFieldResidentCity                = big.NewInt(1 << 15)
-	mdlPresentationPropertiesFieldResidentState               = big.NewInt(1 << 16)
-	mdlPresentationPropertiesFieldResidentPostalCode          = big.NewInt(1 << 17)
-	mdlPresentationPropertiesFieldResidentCountry             = big.NewInt(1 << 18)
-	mdlPresentationPropertiesFieldFamilyNameNationalCharacter = big.NewInt(1 << 19)
-	mdlPresentationPropertiesFieldGivenNameNationalCharacter  = big.NewInt(1 << 20)
-)
-
-type MdlPresentationProperties struct {
-	// Family Name
-	FamilyName *bool `json:"family_name,omitempty" url:"family_name,omitempty"`
-	// Given Name
-	GivenName *bool `json:"given_name,omitempty" url:"given_name,omitempty"`
-	// Birth Date
-	BirthDate *bool `json:"birth_date,omitempty" url:"birth_date,omitempty"`
-	// Issue Date
-	IssueDate *bool `json:"issue_date,omitempty" url:"issue_date,omitempty"`
-	// Expiry Date
-	ExpiryDate *bool `json:"expiry_date,omitempty" url:"expiry_date,omitempty"`
-	// Issuing Country
-	IssuingCountry *bool `json:"issuing_country,omitempty" url:"issuing_country,omitempty"`
-	// Issuing Authority
-	IssuingAuthority *bool `json:"issuing_authority,omitempty" url:"issuing_authority,omitempty"`
-	// Portrait
-	Portrait *bool `json:"portrait,omitempty" url:"portrait,omitempty"`
-	// Driving Privileges
-	DrivingPrivileges *bool `json:"driving_privileges,omitempty" url:"driving_privileges,omitempty"`
-	// Resident Address
-	ResidentAddress *bool `json:"resident_address,omitempty" url:"resident_address,omitempty"`
-	// Portrait Capture Date
-	PortraitCaptureDate *bool `json:"portrait_capture_date,omitempty" url:"portrait_capture_date,omitempty"`
-	// Age in Years
-	AgeInYears *bool `json:"age_in_years,omitempty" url:"age_in_years,omitempty"`
-	// Age Birth Year
-	AgeBirthYear *bool `json:"age_birth_year,omitempty" url:"age_birth_year,omitempty"`
-	// Issuing Jurisdiction
-	IssuingJurisdiction *bool `json:"issuing_jurisdiction,omitempty" url:"issuing_jurisdiction,omitempty"`
-	// Nationality
-	Nationality *bool `json:"nationality,omitempty" url:"nationality,omitempty"`
-	// Resident City
-	ResidentCity *bool `json:"resident_city,omitempty" url:"resident_city,omitempty"`
-	// Resident State
-	ResidentState *bool `json:"resident_state,omitempty" url:"resident_state,omitempty"`
-	// Resident Postal Code
-	ResidentPostalCode *bool `json:"resident_postal_code,omitempty" url:"resident_postal_code,omitempty"`
-	// Resident Country
-	ResidentCountry *bool `json:"resident_country,omitempty" url:"resident_country,omitempty"`
-	// Family Name National Character
-	FamilyNameNationalCharacter *bool `json:"family_name_national_character,omitempty" url:"family_name_national_character,omitempty"`
-	// Given Name National Character
-	GivenNameNationalCharacter *bool `json:"given_name_national_character,omitempty" url:"given_name_national_character,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (m *MdlPresentationProperties) GetFamilyName() bool {
-	if m == nil || m.FamilyName == nil {
-		return false
-	}
-	return *m.FamilyName
-}
-
-func (m *MdlPresentationProperties) GetGivenName() bool {
-	if m == nil || m.GivenName == nil {
-		return false
-	}
-	return *m.GivenName
-}
-
-func (m *MdlPresentationProperties) GetBirthDate() bool {
-	if m == nil || m.BirthDate == nil {
-		return false
-	}
-	return *m.BirthDate
-}
-
-func (m *MdlPresentationProperties) GetIssueDate() bool {
-	if m == nil || m.IssueDate == nil {
-		return false
-	}
-	return *m.IssueDate
-}
-
-func (m *MdlPresentationProperties) GetExpiryDate() bool {
-	if m == nil || m.ExpiryDate == nil {
-		return false
-	}
-	return *m.ExpiryDate
-}
-
-func (m *MdlPresentationProperties) GetIssuingCountry() bool {
-	if m == nil || m.IssuingCountry == nil {
-		return false
-	}
-	return *m.IssuingCountry
-}
-
-func (m *MdlPresentationProperties) GetIssuingAuthority() bool {
-	if m == nil || m.IssuingAuthority == nil {
-		return false
-	}
-	return *m.IssuingAuthority
-}
-
-func (m *MdlPresentationProperties) GetPortrait() bool {
-	if m == nil || m.Portrait == nil {
-		return false
-	}
-	return *m.Portrait
-}
-
-func (m *MdlPresentationProperties) GetDrivingPrivileges() bool {
-	if m == nil || m.DrivingPrivileges == nil {
-		return false
-	}
-	return *m.DrivingPrivileges
-}
-
-func (m *MdlPresentationProperties) GetResidentAddress() bool {
-	if m == nil || m.ResidentAddress == nil {
-		return false
-	}
-	return *m.ResidentAddress
-}
-
-func (m *MdlPresentationProperties) GetPortraitCaptureDate() bool {
-	if m == nil || m.PortraitCaptureDate == nil {
-		return false
-	}
-	return *m.PortraitCaptureDate
-}
-
-func (m *MdlPresentationProperties) GetAgeInYears() bool {
-	if m == nil || m.AgeInYears == nil {
-		return false
-	}
-	return *m.AgeInYears
-}
-
-func (m *MdlPresentationProperties) GetAgeBirthYear() bool {
-	if m == nil || m.AgeBirthYear == nil {
-		return false
-	}
-	return *m.AgeBirthYear
-}
-
-func (m *MdlPresentationProperties) GetIssuingJurisdiction() bool {
-	if m == nil || m.IssuingJurisdiction == nil {
-		return false
-	}
-	return *m.IssuingJurisdiction
-}
-
-func (m *MdlPresentationProperties) GetNationality() bool {
-	if m == nil || m.Nationality == nil {
-		return false
-	}
-	return *m.Nationality
-}
-
-func (m *MdlPresentationProperties) GetResidentCity() bool {
-	if m == nil || m.ResidentCity == nil {
-		return false
-	}
-	return *m.ResidentCity
-}
-
-func (m *MdlPresentationProperties) GetResidentState() bool {
-	if m == nil || m.ResidentState == nil {
-		return false
-	}
-	return *m.ResidentState
-}
-
-func (m *MdlPresentationProperties) GetResidentPostalCode() bool {
-	if m == nil || m.ResidentPostalCode == nil {
-		return false
-	}
-	return *m.ResidentPostalCode
-}
-
-func (m *MdlPresentationProperties) GetResidentCountry() bool {
-	if m == nil || m.ResidentCountry == nil {
-		return false
-	}
-	return *m.ResidentCountry
-}
-
-func (m *MdlPresentationProperties) GetFamilyNameNationalCharacter() bool {
-	if m == nil || m.FamilyNameNationalCharacter == nil {
-		return false
-	}
-	return *m.FamilyNameNationalCharacter
-}
-
-func (m *MdlPresentationProperties) GetGivenNameNationalCharacter() bool {
-	if m == nil || m.GivenNameNationalCharacter == nil {
-		return false
-	}
-	return *m.GivenNameNationalCharacter
-}
-
-func (m *MdlPresentationProperties) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.ExtraProperties
-}
-
-func (m *MdlPresentationProperties) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetFamilyName sets the FamilyName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetFamilyName(familyName *bool) {
-	m.FamilyName = familyName
-	m.require(mdlPresentationPropertiesFieldFamilyName)
-}
-
-// SetGivenName sets the GivenName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetGivenName(givenName *bool) {
-	m.GivenName = givenName
-	m.require(mdlPresentationPropertiesFieldGivenName)
-}
-
-// SetBirthDate sets the BirthDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetBirthDate(birthDate *bool) {
-	m.BirthDate = birthDate
-	m.require(mdlPresentationPropertiesFieldBirthDate)
-}
-
-// SetIssueDate sets the IssueDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssueDate(issueDate *bool) {
-	m.IssueDate = issueDate
-	m.require(mdlPresentationPropertiesFieldIssueDate)
-}
-
-// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetExpiryDate(expiryDate *bool) {
-	m.ExpiryDate = expiryDate
-	m.require(mdlPresentationPropertiesFieldExpiryDate)
-}
-
-// SetIssuingCountry sets the IssuingCountry field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingCountry(issuingCountry *bool) {
-	m.IssuingCountry = issuingCountry
-	m.require(mdlPresentationPropertiesFieldIssuingCountry)
-}
-
-// SetIssuingAuthority sets the IssuingAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingAuthority(issuingAuthority *bool) {
-	m.IssuingAuthority = issuingAuthority
-	m.require(mdlPresentationPropertiesFieldIssuingAuthority)
-}
-
-// SetPortrait sets the Portrait field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetPortrait(portrait *bool) {
-	m.Portrait = portrait
-	m.require(mdlPresentationPropertiesFieldPortrait)
-}
-
-// SetDrivingPrivileges sets the DrivingPrivileges field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetDrivingPrivileges(drivingPrivileges *bool) {
-	m.DrivingPrivileges = drivingPrivileges
-	m.require(mdlPresentationPropertiesFieldDrivingPrivileges)
-}
-
-// SetResidentAddress sets the ResidentAddress field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentAddress(residentAddress *bool) {
-	m.ResidentAddress = residentAddress
-	m.require(mdlPresentationPropertiesFieldResidentAddress)
-}
-
-// SetPortraitCaptureDate sets the PortraitCaptureDate field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetPortraitCaptureDate(portraitCaptureDate *bool) {
-	m.PortraitCaptureDate = portraitCaptureDate
-	m.require(mdlPresentationPropertiesFieldPortraitCaptureDate)
-}
-
-// SetAgeInYears sets the AgeInYears field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetAgeInYears(ageInYears *bool) {
-	m.AgeInYears = ageInYears
-	m.require(mdlPresentationPropertiesFieldAgeInYears)
-}
-
-// SetAgeBirthYear sets the AgeBirthYear field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetAgeBirthYear(ageBirthYear *bool) {
-	m.AgeBirthYear = ageBirthYear
-	m.require(mdlPresentationPropertiesFieldAgeBirthYear)
-}
-
-// SetIssuingJurisdiction sets the IssuingJurisdiction field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetIssuingJurisdiction(issuingJurisdiction *bool) {
-	m.IssuingJurisdiction = issuingJurisdiction
-	m.require(mdlPresentationPropertiesFieldIssuingJurisdiction)
-}
-
-// SetNationality sets the Nationality field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetNationality(nationality *bool) {
-	m.Nationality = nationality
-	m.require(mdlPresentationPropertiesFieldNationality)
-}
-
-// SetResidentCity sets the ResidentCity field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentCity(residentCity *bool) {
-	m.ResidentCity = residentCity
-	m.require(mdlPresentationPropertiesFieldResidentCity)
-}
-
-// SetResidentState sets the ResidentState field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentState(residentState *bool) {
-	m.ResidentState = residentState
-	m.require(mdlPresentationPropertiesFieldResidentState)
-}
-
-// SetResidentPostalCode sets the ResidentPostalCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentPostalCode(residentPostalCode *bool) {
-	m.ResidentPostalCode = residentPostalCode
-	m.require(mdlPresentationPropertiesFieldResidentPostalCode)
-}
-
-// SetResidentCountry sets the ResidentCountry field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetResidentCountry(residentCountry *bool) {
-	m.ResidentCountry = residentCountry
-	m.require(mdlPresentationPropertiesFieldResidentCountry)
-}
-
-// SetFamilyNameNationalCharacter sets the FamilyNameNationalCharacter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetFamilyNameNationalCharacter(familyNameNationalCharacter *bool) {
-	m.FamilyNameNationalCharacter = familyNameNationalCharacter
-	m.require(mdlPresentationPropertiesFieldFamilyNameNationalCharacter)
-}
-
-// SetGivenNameNationalCharacter sets the GivenNameNationalCharacter field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationProperties) SetGivenNameNationalCharacter(givenNameNationalCharacter *bool) {
-	m.GivenNameNationalCharacter = givenNameNationalCharacter
-	m.require(mdlPresentationPropertiesFieldGivenNameNationalCharacter)
-}
-
-func (m *MdlPresentationProperties) UnmarshalJSON(data []byte) error {
-	type embed MdlPresentationProperties
-	var unmarshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*m = MdlPresentationProperties(unmarshaler.embed)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.ExtraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationProperties) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationProperties
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, m.ExtraProperties)
-}
-
-func (m *MdlPresentationProperties) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
-}
-
-var (
-	mdlPresentationRequestFieldOrgIso1801351MDl = big.NewInt(1 << 0)
-)
-
-// A simplified presentation request
-type MdlPresentationRequest struct {
-	OrgIso1801351MDl *MdlPresentationRequestProperties `json:"org.iso.18013.5.1.mDL" url:"org.iso.18013.5.1.mDL"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (m *MdlPresentationRequest) GetOrgIso1801351MDl() *MdlPresentationRequestProperties {
-	if m == nil {
-		return nil
-	}
-	return m.OrgIso1801351MDl
-}
-
-func (m *MdlPresentationRequest) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.extraProperties
-}
-
-func (m *MdlPresentationRequest) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetOrgIso1801351MDl sets the OrgIso1801351MDl field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationRequest) SetOrgIso1801351MDl(orgIso1801351MDl *MdlPresentationRequestProperties) {
-	m.OrgIso1801351MDl = orgIso1801351MDl
-	m.require(mdlPresentationRequestFieldOrgIso1801351MDl)
-}
-
-func (m *MdlPresentationRequest) UnmarshalJSON(data []byte) error {
-	type unmarshaler MdlPresentationRequest
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*m = MdlPresentationRequest(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.extraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationRequest) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationRequest
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (m *MdlPresentationRequest) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
-}
-
-var (
-	mdlPresentationRequestPropertiesFieldOrgIso1801351 = big.NewInt(1 << 0)
-)
-
-type MdlPresentationRequestProperties struct {
-	OrgIso1801351 *MdlPresentationProperties `json:"org.iso.18013.5.1" url:"org.iso.18013.5.1"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (m *MdlPresentationRequestProperties) GetOrgIso1801351() *MdlPresentationProperties {
-	if m == nil {
-		return nil
-	}
-	return m.OrgIso1801351
-}
-
-func (m *MdlPresentationRequestProperties) GetExtraProperties() map[string]interface{} {
-	if m == nil {
-		return nil
-	}
-	return m.extraProperties
-}
-
-func (m *MdlPresentationRequestProperties) require(field *big.Int) {
-	next := new(big.Int)
-	if m.explicitFields != nil {
-		next.Set(m.explicitFields)
-	}
-	next.Or(next, field)
-	m.explicitFields = next
-}
-
-// SetOrgIso1801351 sets the OrgIso1801351 field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (m *MdlPresentationRequestProperties) SetOrgIso1801351(orgIso1801351 *MdlPresentationProperties) {
-	m.OrgIso1801351 = orgIso1801351
-	m.require(mdlPresentationRequestPropertiesFieldOrgIso1801351)
-}
-
-func (m *MdlPresentationRequestProperties) UnmarshalJSON(data []byte) error {
-	type unmarshaler MdlPresentationRequestProperties
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*m = MdlPresentationRequestProperties(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *m)
-	if err != nil {
-		return err
-	}
-	m.extraProperties = extraProperties
-	m.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (m *MdlPresentationRequestProperties) MarshalJSON() ([]byte, error) {
-	type embed MdlPresentationRequestProperties
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*m),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (m *MdlPresentationRequestProperties) String() string {
-	if m == nil {
-		return "<nil>"
-	}
-	if len(m.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(m); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", m)
 }
 
 // The MFA policy
@@ -110440,14 +109566,6 @@ const (
 	OauthScopeDeleteUsers OauthScope = "delete:users"
 	// Update Users App Metadata
 	OauthScopeUpdateUsersAppMetadata OauthScope = "update:users_app_metadata"
-	// Create Vdcs Templates
-	OauthScopeCreateVdcsTemplates OauthScope = "create:vdcs_templates"
-	// Read Vdcs Templates
-	OauthScopeReadVdcsTemplates OauthScope = "read:vdcs_templates"
-	// Update Vdcs Templates
-	OauthScopeUpdateVdcsTemplates OauthScope = "update:vdcs_templates"
-	// Delete Vdcs Templates
-	OauthScopeDeleteVdcsTemplates OauthScope = "delete:vdcs_templates"
 	// Create Client Profiles
 	OauthScopeCreateClientProfiles OauthScope = "create:client_profiles"
 	// Read Client Profiles
@@ -110478,6 +109596,8 @@ const (
 	OauthScopeReadOrganizationTemplates OauthScope = "read:organization_templates"
 	// Update Organization Templates
 	OauthScopeUpdateOrganizationTemplates OauthScope = "update:organization_templates"
+	// Delete Organization Templates
+	OauthScopeDeleteOrganizationTemplates OauthScope = "delete:organization_templates"
 	// Create Universal Portals
 	OauthScopeCreatePortals OauthScope = "create:portals"
 	// Read Universal Portals
@@ -110976,14 +110096,6 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeDeleteUsers, nil
 	case "update:users_app_metadata":
 		return OauthScopeUpdateUsersAppMetadata, nil
-	case "create:vdcs_templates":
-		return OauthScopeCreateVdcsTemplates, nil
-	case "read:vdcs_templates":
-		return OauthScopeReadVdcsTemplates, nil
-	case "update:vdcs_templates":
-		return OauthScopeUpdateVdcsTemplates, nil
-	case "delete:vdcs_templates":
-		return OauthScopeDeleteVdcsTemplates, nil
 	case "create:client_profiles":
 		return OauthScopeCreateClientProfiles, nil
 	case "read:client_profiles":
@@ -111014,6 +110126,8 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeReadOrganizationTemplates, nil
 	case "update:organization_templates":
 		return OauthScopeUpdateOrganizationTemplates, nil
+	case "delete:organization_templates":
+		return OauthScopeDeleteOrganizationTemplates, nil
 	case "create:portals":
 		return OauthScopeCreatePortals, nil
 	case "read:portals":
@@ -116502,14 +115616,17 @@ func (p PostConnectionKeysAlgEnum) Ptr() *PostConnectionKeysAlgEnum {
 }
 
 var (
-	postConnectionKeysRequestContentFieldKeyUse     = big.NewInt(1 << 0)
-	postConnectionKeysRequestContentFieldSigningAlg = big.NewInt(1 << 1)
+	postConnectionKeysRequestContentFieldKeyUse        = big.NewInt(1 << 0)
+	postConnectionKeysRequestContentFieldSigningAlg    = big.NewInt(1 << 1)
+	postConnectionKeysRequestContentFieldEncryptionAlg = big.NewInt(1 << 2)
 )
 
 type PostConnectionKeysRequestContent struct {
 	// Whether to provision a signing key (default) or an encryption key for the connection.
 	KeyUse     *ConnectionKeyUseEnum      `json:"key_use,omitempty" url:"key_use,omitempty"`
 	SigningAlg *PostConnectionKeysAlgEnum `json:"signing_alg,omitempty" url:"signing_alg,omitempty"`
+	// Selected key-management algorithm for the encryption key. Only applicable when key_use is "encryption".
+	EncryptionAlg *ConnectionIDTokenEncryptedResponseAlgEnum `json:"encryption_alg,omitempty" url:"encryption_alg,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -116530,6 +115647,13 @@ func (p *PostConnectionKeysRequestContent) GetSigningAlg() PostConnectionKeysAlg
 		return ""
 	}
 	return *p.SigningAlg
+}
+
+func (p *PostConnectionKeysRequestContent) GetEncryptionAlg() ConnectionIDTokenEncryptedResponseAlgEnum {
+	if p == nil || p.EncryptionAlg == nil {
+		return ""
+	}
+	return *p.EncryptionAlg
 }
 
 func (p *PostConnectionKeysRequestContent) GetExtraProperties() map[string]interface{} {
@@ -116560,6 +115684,13 @@ func (p *PostConnectionKeysRequestContent) SetKeyUse(keyUse *ConnectionKeyUseEnu
 func (p *PostConnectionKeysRequestContent) SetSigningAlg(signingAlg *PostConnectionKeysAlgEnum) {
 	p.SigningAlg = signingAlg
 	p.require(postConnectionKeysRequestContentFieldSigningAlg)
+}
+
+// SetEncryptionAlg sets the EncryptionAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostConnectionKeysRequestContent) SetEncryptionAlg(encryptionAlg *ConnectionIDTokenEncryptedResponseAlgEnum) {
+	p.EncryptionAlg = encryptionAlg
+	p.require(postConnectionKeysRequestContentFieldEncryptionAlg)
 }
 
 func (p *PostConnectionKeysRequestContent) UnmarshalJSON(data []byte) error {
@@ -119549,14 +118680,17 @@ func (r *RollbackActionModuleResponseContent) String() string {
 }
 
 var (
-	rotateConnectionKeysRequestContentFieldKeyUse     = big.NewInt(1 << 0)
-	rotateConnectionKeysRequestContentFieldSigningAlg = big.NewInt(1 << 1)
+	rotateConnectionKeysRequestContentFieldKeyUse        = big.NewInt(1 << 0)
+	rotateConnectionKeysRequestContentFieldSigningAlg    = big.NewInt(1 << 1)
+	rotateConnectionKeysRequestContentFieldEncryptionAlg = big.NewInt(1 << 2)
 )
 
 type RotateConnectionKeysRequestContent struct {
 	// Whether to rotate the signing key (default) or the encryption key for the connection.
 	KeyUse     *ConnectionKeyUseEnum               `json:"key_use,omitempty" url:"key_use,omitempty"`
 	SigningAlg *RotateConnectionKeysSigningAlgEnum `json:"signing_alg,omitempty" url:"signing_alg,omitempty"`
+	// Selected key-management algorithm for the encryption key. Only applicable when key_use is "encryption".
+	EncryptionAlg *ConnectionIDTokenEncryptedResponseAlgEnum `json:"encryption_alg,omitempty" url:"encryption_alg,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -119577,6 +118711,13 @@ func (r *RotateConnectionKeysRequestContent) GetSigningAlg() RotateConnectionKey
 		return ""
 	}
 	return *r.SigningAlg
+}
+
+func (r *RotateConnectionKeysRequestContent) GetEncryptionAlg() ConnectionIDTokenEncryptedResponseAlgEnum {
+	if r == nil || r.EncryptionAlg == nil {
+		return ""
+	}
+	return *r.EncryptionAlg
 }
 
 func (r *RotateConnectionKeysRequestContent) GetExtraProperties() map[string]interface{} {
@@ -119607,6 +118748,13 @@ func (r *RotateConnectionKeysRequestContent) SetKeyUse(keyUse *ConnectionKeyUseE
 func (r *RotateConnectionKeysRequestContent) SetSigningAlg(signingAlg *RotateConnectionKeysSigningAlgEnum) {
 	r.SigningAlg = signingAlg
 	r.require(rotateConnectionKeysRequestContentFieldSigningAlg)
+}
+
+// SetEncryptionAlg sets the EncryptionAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RotateConnectionKeysRequestContent) SetEncryptionAlg(encryptionAlg *ConnectionIDTokenEncryptedResponseAlgEnum) {
+	r.EncryptionAlg = encryptionAlg
+	r.require(rotateConnectionKeysRequestContentFieldEncryptionAlg)
 }
 
 func (r *RotateConnectionKeysRequestContent) UnmarshalJSON(data []byte) error {
@@ -123260,7 +122408,7 @@ type SelfServiceProfileSSOTicketProvisioningConfig struct {
 	// The scopes of the SCIM tokens generated during the self-service flow.
 	Scopes          []SelfServiceProfileSSOTicketProvisioningScopeEnum `json:"scopes,omitempty" url:"scopes,omitempty"`
 	GoogleWorkspace *SelfServiceProfileSSOTicketGoogleWorkspaceConfig  `json:"google_workspace,omitempty" url:"google_workspace,omitempty"`
-	// Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+	// Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
 	TokenLifetime *int `json:"token_lifetime,omitempty" url:"token_lifetime,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -147606,254 +146754,6 @@ func (u *UpdateVariationResponseContent) String() string {
 }
 
 var (
-	updateVerifiableCredentialTemplateResponseContentFieldID                         = big.NewInt(1 << 0)
-	updateVerifiableCredentialTemplateResponseContentFieldName                       = big.NewInt(1 << 1)
-	updateVerifiableCredentialTemplateResponseContentFieldType                       = big.NewInt(1 << 2)
-	updateVerifiableCredentialTemplateResponseContentFieldDialect                    = big.NewInt(1 << 3)
-	updateVerifiableCredentialTemplateResponseContentFieldPresentation               = big.NewInt(1 << 4)
-	updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	updateVerifiableCredentialTemplateResponseContentFieldCreatedAt                  = big.NewInt(1 << 7)
-	updateVerifiableCredentialTemplateResponseContentFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// updateVerifiableCredentialTemplateResponseContentNullableFields maps the wire names of UpdateVerifiableCredentialTemplateResponseContent's nullable fields (required or optional) to their field bits.
-var updateVerifiableCredentialTemplateResponseContentNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers,
-}
-
-type UpdateVerifiableCredentialTemplateResponseContent struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetID() string {
-	if u == nil || u.ID == nil {
-		return ""
-	}
-	return *u.ID
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetName() string {
-	if u == nil || u.Name == nil {
-		return ""
-	}
-	return *u.Name
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetType() string {
-	if u == nil || u.Type == nil {
-		return ""
-	}
-	return *u.Type
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetDialect() string {
-	if u == nil || u.Dialect == nil {
-		return ""
-	}
-	return *u.Dialect
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetPresentation() MdlPresentationRequest {
-	if u == nil || u.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *u.Presentation
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetCustomCertificateAuthority() string {
-	if u == nil || u.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *u.CustomCertificateAuthority
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetWellKnownTrustedIssuers() string {
-	if u == nil || u.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *u.WellKnownTrustedIssuers
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetCreatedAt() time.Time {
-	if u == nil || u.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *u.CreatedAt
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetUpdatedAt() time.Time {
-	if u == nil || u.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *u.UpdatedAt
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.ExtraProperties
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetID(id *string) {
-	u.ID = id
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetName(name *string) {
-	u.Name = name
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetType(type_ *string) {
-	u.Type = type_
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetDialect(dialect *string) {
-	u.Dialect = dialect
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetPresentation(presentation *MdlPresentationRequest) {
-	u.Presentation = presentation
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	u.CustomCertificateAuthority = customCertificateAuthority
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	u.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetCreatedAt(createdAt *time.Time) {
-	u.CreatedAt = createdAt
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateVerifiableCredentialTemplateResponseContent) SetUpdatedAt(updatedAt *time.Time) {
-	u.UpdatedAt = updatedAt
-	u.require(updateVerifiableCredentialTemplateResponseContentFieldUpdatedAt)
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) UnmarshalJSON(data []byte) error {
-	type embed UpdateVerifiableCredentialTemplateResponseContent
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*u),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*u = UpdateVerifiableCredentialTemplateResponseContent(unmarshaler.embed)
-	u.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	u.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, updateVerifiableCredentialTemplateResponseContentNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		u.require(presentFields)
-	}
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) MarshalJSON() ([]byte, error) {
-	type embed UpdateVerifiableCredentialTemplateResponseContent
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*u),
-		CreatedAt: internal.NewOptionalDateTime(u.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(u.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, u.ExtraProperties)
-}
-
-func (u *UpdateVerifiableCredentialTemplateResponseContent) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
-var (
 	userAuthenticationMethodFieldID                            = big.NewInt(1 << 0)
 	userAuthenticationMethodFieldType                          = big.NewInt(1 << 1)
 	userAuthenticationMethodFieldConfirmed                     = big.NewInt(1 << 2)
@@ -150762,254 +149662,6 @@ func (v *Variation) String() string {
 
 // Configuration overrides for this variation
 type VariationOverridesMap = map[string]any
-
-var (
-	verifiableCredentialTemplateResponseFieldID                         = big.NewInt(1 << 0)
-	verifiableCredentialTemplateResponseFieldName                       = big.NewInt(1 << 1)
-	verifiableCredentialTemplateResponseFieldType                       = big.NewInt(1 << 2)
-	verifiableCredentialTemplateResponseFieldDialect                    = big.NewInt(1 << 3)
-	verifiableCredentialTemplateResponseFieldPresentation               = big.NewInt(1 << 4)
-	verifiableCredentialTemplateResponseFieldCustomCertificateAuthority = big.NewInt(1 << 5)
-	verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers    = big.NewInt(1 << 6)
-	verifiableCredentialTemplateResponseFieldCreatedAt                  = big.NewInt(1 << 7)
-	verifiableCredentialTemplateResponseFieldUpdatedAt                  = big.NewInt(1 << 8)
-)
-
-// verifiableCredentialTemplateResponseNullableFields maps the wire names of VerifiableCredentialTemplateResponse's nullable fields (required or optional) to their field bits.
-var verifiableCredentialTemplateResponseNullableFields = map[string]*big.Int{
-	"custom_certificate_authority": verifiableCredentialTemplateResponseFieldCustomCertificateAuthority,
-	"well_known_trusted_issuers":   verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers,
-}
-
-type VerifiableCredentialTemplateResponse struct {
-	// The id of the template.
-	ID *string `json:"id,omitempty" url:"id,omitempty"`
-	// The name of the template.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
-	// The type of the template.
-	Type *string `json:"type,omitempty" url:"type,omitempty"`
-	// The dialect of the template.
-	Dialect      *string                 `json:"dialect,omitempty" url:"dialect,omitempty"`
-	Presentation *MdlPresentationRequest `json:"presentation,omitempty" url:"presentation,omitempty"`
-	// The custom certificate authority.
-	CustomCertificateAuthority *string `json:"custom_certificate_authority,omitempty" url:"custom_certificate_authority,omitempty"`
-	// The well-known trusted issuers, comma separated.
-	WellKnownTrustedIssuers *string `json:"well_known_trusted_issuers,omitempty" url:"well_known_trusted_issuers,omitempty"`
-	// The date and time the template was created.
-	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
-	// The date and time the template was created.
-	UpdatedAt *time.Time `json:"updated_at,omitempty" url:"updated_at,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	ExtraProperties map[string]interface{} `json:"-" url:"-"`
-
-	rawJSON json.RawMessage
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetID() string {
-	if v == nil || v.ID == nil {
-		return ""
-	}
-	return *v.ID
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetName() string {
-	if v == nil || v.Name == nil {
-		return ""
-	}
-	return *v.Name
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetType() string {
-	if v == nil || v.Type == nil {
-		return ""
-	}
-	return *v.Type
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetDialect() string {
-	if v == nil || v.Dialect == nil {
-		return ""
-	}
-	return *v.Dialect
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetPresentation() MdlPresentationRequest {
-	if v == nil || v.Presentation == nil {
-		return MdlPresentationRequest{}
-	}
-	return *v.Presentation
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetCustomCertificateAuthority() string {
-	if v == nil || v.CustomCertificateAuthority == nil {
-		return ""
-	}
-	return *v.CustomCertificateAuthority
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetWellKnownTrustedIssuers() string {
-	if v == nil || v.WellKnownTrustedIssuers == nil {
-		return ""
-	}
-	return *v.WellKnownTrustedIssuers
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetCreatedAt() time.Time {
-	if v == nil || v.CreatedAt == nil {
-		return time.Time{}
-	}
-	return *v.CreatedAt
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetUpdatedAt() time.Time {
-	if v == nil || v.UpdatedAt == nil {
-		return time.Time{}
-	}
-	return *v.UpdatedAt
-}
-
-func (v *VerifiableCredentialTemplateResponse) GetExtraProperties() map[string]interface{} {
-	if v == nil {
-		return nil
-	}
-	return v.ExtraProperties
-}
-
-func (v *VerifiableCredentialTemplateResponse) require(field *big.Int) {
-	next := new(big.Int)
-	if v.explicitFields != nil {
-		next.Set(v.explicitFields)
-	}
-	next.Or(next, field)
-	v.explicitFields = next
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetID(id *string) {
-	v.ID = id
-	v.require(verifiableCredentialTemplateResponseFieldID)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetName(name *string) {
-	v.Name = name
-	v.require(verifiableCredentialTemplateResponseFieldName)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetType(type_ *string) {
-	v.Type = type_
-	v.require(verifiableCredentialTemplateResponseFieldType)
-}
-
-// SetDialect sets the Dialect field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetDialect(dialect *string) {
-	v.Dialect = dialect
-	v.require(verifiableCredentialTemplateResponseFieldDialect)
-}
-
-// SetPresentation sets the Presentation field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetPresentation(presentation *MdlPresentationRequest) {
-	v.Presentation = presentation
-	v.require(verifiableCredentialTemplateResponseFieldPresentation)
-}
-
-// SetCustomCertificateAuthority sets the CustomCertificateAuthority field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetCustomCertificateAuthority(customCertificateAuthority *string) {
-	v.CustomCertificateAuthority = customCertificateAuthority
-	v.require(verifiableCredentialTemplateResponseFieldCustomCertificateAuthority)
-}
-
-// SetWellKnownTrustedIssuers sets the WellKnownTrustedIssuers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetWellKnownTrustedIssuers(wellKnownTrustedIssuers *string) {
-	v.WellKnownTrustedIssuers = wellKnownTrustedIssuers
-	v.require(verifiableCredentialTemplateResponseFieldWellKnownTrustedIssuers)
-}
-
-// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetCreatedAt(createdAt *time.Time) {
-	v.CreatedAt = createdAt
-	v.require(verifiableCredentialTemplateResponseFieldCreatedAt)
-}
-
-// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VerifiableCredentialTemplateResponse) SetUpdatedAt(updatedAt *time.Time) {
-	v.UpdatedAt = updatedAt
-	v.require(verifiableCredentialTemplateResponseFieldUpdatedAt)
-}
-
-func (v *VerifiableCredentialTemplateResponse) UnmarshalJSON(data []byte) error {
-	type embed VerifiableCredentialTemplateResponse
-	var unmarshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed: embed(*v),
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	*v = VerifiableCredentialTemplateResponse(unmarshaler.embed)
-	v.CreatedAt = unmarshaler.CreatedAt.TimePtr()
-	v.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
-	extraProperties, err := internal.ExtractExtraProperties(data, *v)
-	if err != nil {
-		return err
-	}
-	v.ExtraProperties = extraProperties
-	presentFields, err := internal.ExplicitFieldsFromJSON(data, verifiableCredentialTemplateResponseNullableFields)
-	if err != nil {
-		return err
-	}
-	if presentFields != nil {
-		v.require(presentFields)
-	}
-	v.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (v *VerifiableCredentialTemplateResponse) MarshalJSON() ([]byte, error) {
-	type embed VerifiableCredentialTemplateResponse
-	var marshaler = struct {
-		embed
-		CreatedAt *internal.DateTime `json:"created_at,omitempty"`
-		UpdatedAt *internal.DateTime `json:"updated_at,omitempty"`
-	}{
-		embed:     embed(*v),
-		CreatedAt: internal.NewOptionalDateTime(v.CreatedAt),
-		UpdatedAt: internal.NewOptionalDateTime(v.UpdatedAt),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
-	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, v.ExtraProperties)
-}
-
-func (v *VerifiableCredentialTemplateResponse) String() string {
-	if v == nil {
-		return "<nil>"
-	}
-	if len(v.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(v); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", v)
-}
 
 var (
 	webtaskFieldContainer  = big.NewInt(1 << 0)

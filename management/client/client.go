@@ -59,7 +59,6 @@ import (
 	userblocks "github.com/auth0/go-auth0/v3/management/userblocks"
 	usergrants "github.com/auth0/go-auth0/v3/management/usergrants"
 	usersclient "github.com/auth0/go-auth0/v3/management/users/client"
-	verifiablecredentialsclient "github.com/auth0/go-auth0/v3/management/verifiablecredentials/client"
 	workloadidentityissuers "github.com/auth0/go-auth0/v3/management/workloadidentityissuers"
 )
 
@@ -115,7 +114,6 @@ type Management struct {
 	Keys                    *keysclient.Client
 	RiskAssessments         *riskassessmentsclient.Client
 	Tenants                 *tenantsclient.Client
-	VerifiableCredentials   *verifiablecredentialsclient.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -189,7 +187,6 @@ func NewWithOptions(opts ...option.RequestOption) *Management {
 		Keys:                    keysclient.NewClient(options),
 		RiskAssessments:         riskassessmentsclient.NewClient(options),
 		Tenants:                 tenantsclient.NewClient(options),
-		VerifiableCredentials:   verifiablecredentialsclient.NewClient(options),
 		options:                 options,
 		baseURL:                 options.BaseURL,
 		caller: internal.NewCaller(
