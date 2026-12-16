@@ -105,7 +105,12 @@ func (m *Management) NewRequest(
 	setContentType := false
 
 	if payload != nil && methodAllowsBody(method) {
-		if err := json.NewEncoder(&body).Encode(payload); err != nil {
+		encoder := json.NewEncoder(&body)
+		// The body is never embedded in HTML, so escaping <, > and & as 6-byte sequences
+		// only makes payloads with HTML, such as custom_login_page, larger.
+		encoder.SetEscapeHTML(false)
+
+		if err := encoder.Encode(payload); err != nil {
 			return nil, fmt.Errorf("encoding request payload failed: %w", err)
 		}
 

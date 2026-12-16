@@ -86,6 +86,18 @@ func TestNewRequest(t *testing.T) {
 			expectedBody:  `{"name":"UpdatedTestClient"}` + "\n",
 		},
 		{
+			name:   "Update client request with HTML",
+			method: http.MethodPatch,
+			endpoint: api.URI(
+				"clients",
+				"c4vFzE4qeMgIEzRryyCmHcxGBZqswlbX",
+			),
+			payload:       &Client{CustomLoginPage: auth0.String(`<a href="/?a=1&b=2">x</a>`)},
+			options:       nil,
+			expectedError: "",
+			expectedBody:  `{"custom_login_page":"<a href=\"/?a=1&b=2\">x</a>"}` + "\n",
+		},
+		{
 			name:   "Delete client request",
 			method: http.MethodDelete,
 			endpoint: api.URI(
