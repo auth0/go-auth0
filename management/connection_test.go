@@ -1685,6 +1685,64 @@ func TestGoogleOauth2Connection_UnmarshalJSON(t *testing.T) {
 	})
 }
 
+func TestGoogleOauth2Connection_FreeformScopesJSON(t *testing.T) {
+	const businessManage = "https://www.googleapis.com/auth/business.manage"
+
+	t.Run("Marshal", func(t *testing.T) {
+		for connection, expected := range map[*ConnectionOptionsGoogleOAuth2]string{
+			{FreeformScopes: nil}:                       `{}`,
+			{FreeformScopes: &[]string{}}:               `{"freeform_scopes":[]}`,
+			{FreeformScopes: &[]string{businessManage}}: `{"freeform_scopes":["` + businessManage + `"]}`,
+			{
+				AllowedAudiences: &[]string{"foo"},
+				FreeformScopes:   &[]string{businessManage},
+			}: `{"freeform_scopes":["` + businessManage + `"],"allowed_audiences":["foo"]}`,
+		} {
+			payload, err := json.Marshal(connection)
+			assert.NoError(t, err)
+			assert.Equal(t, expected, string(payload))
+		}
+	})
+
+	t.Run("Unmarshal", func(t *testing.T) {
+		for payload, expected := range map[string]*ConnectionOptionsGoogleOAuth2{
+			`{"freeform_scopes": []}`: {FreeformScopes: &[]string{}},
+			`{"freeform_scopes": ["` + businessManage + `"], "allowed_audiences": ["foo"]}`: {
+				AllowedAudiences: &[]string{"foo"},
+				FreeformScopes:   &[]string{businessManage},
+			},
+		} {
+			var actual *ConnectionOptionsGoogleOAuth2
+			err := json.Unmarshal([]byte(payload), &actual)
+			assert.NoError(t, err)
+			assert.Equal(t, expected, actual)
+		}
+	})
+}
+
+func TestGoogleOauth2Connection_Scopes(t *testing.T) {
+	options := &ConnectionOptionsGoogleOAuth2{
+		FreeformScopes: &[]string{"https://www.googleapis.com/auth/business.manage"},
+	}
+
+	options.SetScopes(true, "drive", "gmail_send", "youtubepartner")
+	assert.True(t, options.GetDrive())
+	assert.True(t, options.GetGmailSend())
+	assert.True(t, options.GetYoutubepartner())
+	assert.Equal(t, []string{"drive", "gmail_send", "youtubepartner"}, options.Scopes())
+
+	options.SetScopes(false, "drive")
+	assert.Equal(t, []string{"gmail_send", "youtubepartner"}, options.Scopes())
+
+	payload, err := json.Marshal(options)
+	assert.NoError(t, err)
+	assert.JSONEq(
+		t,
+		`{"drive":false,"gmail_send":true,"youtubepartner":true,"freeform_scopes":["https://www.googleapis.com/auth/business.manage"]}`,
+		string(payload),
+	)
+}
+
 func TestConnectionOptionsSAMLAssertionDecryptionSettings_JSON(t *testing.T) {
 	for expectedAsString, settings := range map[string]*ConnectionOptionsSAMLAssertionDecryptionSettings{
 		`{}`:                                   nil,
