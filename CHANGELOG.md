@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [v1.56.0](https://github.com/auth0/go-auth0/tree/v1.56.0) (2026-12-16)
+[Full Changelog](https://github.com/auth0/go-auth0/compare/v1.55.0...v1.56.0)
+
+**Added**
+- feat: add `WorkloadFederation` and `WorkloadFederationRule` to `ClientAuthenticationMethods` to let a client authenticate with a token from a workload identity issuer (Early Access) [\#952](https://github.com/auth0/go-auth0/pull/952) ([bkiran6398](https://github.com/bkiran6398))
+- feat: add 35 scope flags and `FreeformScopes` to `ConnectionOptionsGoogleOAuth2` to request Calendar, Contacts, Directory, Drive, Gmail, Tasks and YouTube scopes, and any scope that has no flag [\#956](https://github.com/auth0/go-auth0/pull/956) ([bkiran6398](https://github.com/bkiran6398))
+
+**Fixed**
+- fix: skip keys that cannot be parsed when loading the JWKS of the ID token validator, so `authentication.New` no longer fails when the tenant JWKS holds a key of an unsupported type [\#958](https://github.com/auth0/go-auth0/pull/958) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [v1.55.0](https://github.com/auth0/go-auth0/tree/v1.55.0) (2026-12-02)
 [Full Changelog](https://github.com/auth0/go-auth0/compare/v1.54.0...v1.55.0)
 
