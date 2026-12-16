@@ -66,7 +66,9 @@ func New(
 	if alg == jwa.RS256 {
 		i.jwksURL = i.issuer + ".well-known/jwks.json"
 		i.jwks = jwk.NewCache(ctx)
-		registerOpts := []jwk.RegisterOption{}
+		// Keys that cannot be parsed, such as keys of a type that is not supported, are skipped
+		// so that they do not prevent the other keys of the set from being used.
+		registerOpts := []jwk.RegisterOption{jwk.WithIgnoreParseError(true)}
 
 		if i.httpClient != nil {
 			registerOpts = append(registerOpts, jwk.WithHTTPClient(i.httpClient))
