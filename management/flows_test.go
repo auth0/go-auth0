@@ -28727,6 +28727,150 @@ func TestGettersFlowActionMailjetSendEmailParams(t *testing.T) {
 
 }
 
+func TestSettersFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEmail", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var fernTestValueEmail string
+		obj.SetEmail(fernTestValueEmail)
+		assert.Equal(t, fernTestValueEmail, obj.Email)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var value string
+		obj.Name = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetName(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetName_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		obj.Name = nil
+		var expectedZero string
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetName(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsCc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetEmail", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var expected string
+		obj.Email = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmail(), "getter should return the property value")
+	})
+
+	t.Run("GetEmail_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsCc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmail() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEmail_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		var fernTestValueEmail string
+
+		// Act
+		obj.SetEmail(fernTestValueEmail)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("SetContent", func(t *testing.T) {
 		obj := &FlowActionMailjetSendEmailParamsContent{}
@@ -28773,6 +28917,294 @@ func TestSettersMarkExplicitFlowActionMailjetSendEmailParamsContent(t *testing.T
 
 		// Act
 		obj.SetContent(fernTestValueContent)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEmail", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var fernTestValueEmail string
+		obj.SetEmail(fernTestValueEmail)
+		assert.Equal(t, fernTestValueEmail, obj.Email)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var value string
+		obj.Name = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetName(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetName_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		obj.Name = nil
+		var expectedZero string
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetName(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsRecipient
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetEmail", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var expected string
+		obj.Email = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmail(), "getter should return the property value")
+	})
+
+	t.Run("GetEmail_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsRecipient
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmail() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEmail_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		var fernTestValueEmail string
+
+		// Act
+		obj.SetEmail(fernTestValueEmail)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEmail", func(t *testing.T) {
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var fernTestValueEmail string
+		obj.SetEmail(fernTestValueEmail)
+		assert.Equal(t, fernTestValueEmail, obj.Email)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var value string
+		obj.Name = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetName(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetName_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		obj.Name = nil
+		var expectedZero string
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetName(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsSender
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetEmail", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var expected string
+		obj.Email = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmail(), "getter should return the property value")
+	})
+
+	t.Run("GetEmail_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsSender
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmail() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEmail_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		var fernTestValueEmail string
+
+		// Act
+		obj.SetEmail(fernTestValueEmail)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -54180,6 +54612,39 @@ func TestJSONMarshalingFlowActionMailjetSendEmail(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled FlowActionMailjetSendEmailParamsCc
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsCc
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsCc
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -54208,6 +54673,72 @@ func TestJSONMarshalingFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj FlowActionMailjetSendEmailParamsContent
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled FlowActionMailjetSendEmailParamsRecipient
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsRecipient
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsRecipient
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled FlowActionMailjetSendEmailParamsSender
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsSender
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj FlowActionMailjetSendEmailParamsSender
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -57468,6 +57999,22 @@ func TestStringFlowActionMailjetSendEmail(t *testing.T) {
 	})
 }
 
+func TestStringFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsCc
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -57479,6 +58026,38 @@ func TestStringFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *FlowActionMailjetSendEmailParamsContent
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsRecipient
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsSender
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -58444,6 +59023,35 @@ func TestStringUpdateFlowResponseContent(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionActivecampaignAction(t *testing.T) {
+	t.Run("NewFromString_LIST_CONTACTS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionActivecampaignActionFromString("LIST_CONTACTS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionActivecampaignAction("LIST_CONTACTS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPSERT_CONTACT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionActivecampaignActionFromString("UPSERT_CONTACT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionActivecampaignAction("UPSERT_CONTACT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionActivecampaignActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionActivecampaignActionFromString("LIST_CONTACTS")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionActivecampaignListContactsAction(t *testing.T) {
 	t.Run("NewFromString_LIST_CONTACTS", func(t *testing.T) {
 		t.Parallel()
@@ -58525,6 +59133,42 @@ func TestEnumFlowActionActivecampaignUpsertContactType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionActivecampaignUpsertContactTypeFromString("ACTIVECAMPAIGN")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionAirtableAction(t *testing.T) {
+	t.Run("NewFromString_CREATE_RECORD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAirtableActionFromString("CREATE_RECORD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAirtableAction("CREATE_RECORD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_LIST_RECORDS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAirtableActionFromString("LIST_RECORDS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAirtableAction("LIST_RECORDS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPDATE_RECORD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAirtableActionFromString("UPDATE_RECORD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAirtableAction("UPDATE_RECORD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionAirtableActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionAirtableActionFromString("CREATE_RECORD")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -58657,6 +59301,70 @@ func TestEnumFlowActionAirtableUpdateRecordType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionAirtableUpdateRecordTypeFromString("AIRTABLE")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionAuth0Action(t *testing.T) {
+	t.Run("NewFromString_CREATE_USER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("CREATE_USER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("CREATE_USER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GET_USER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("GET_USER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("GET_USER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPDATE_USER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("UPDATE_USER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("UPDATE_USER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SEND_REQUEST", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("SEND_REQUEST")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("SEND_REQUEST"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SEND_EMAIL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("SEND_EMAIL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("SEND_EMAIL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SEND_SMS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("SEND_SMS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("SEND_SMS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAKE_CALL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionAuth0ActionFromString("MAKE_CALL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionAuth0Action("MAKE_CALL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionAuth0ActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionAuth0ActionFromString("CREATE_USER")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -59066,6 +59774,35 @@ func TestEnumFlowActionBigqueryInsertRowsType(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionClearbitAction(t *testing.T) {
+	t.Run("NewFromString_FIND_PERSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionClearbitActionFromString("FIND_PERSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionClearbitAction("FIND_PERSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_FIND_COMPANY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionClearbitActionFromString("FIND_COMPANY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionClearbitAction("FIND_COMPANY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionClearbitActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionClearbitActionFromString("FIND_PERSON")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionClearbitFindCompanyAction(t *testing.T) {
 	t.Run("NewFromString_FIND_COMPANY", func(t *testing.T) {
 		t.Parallel()
@@ -59191,6 +59928,70 @@ func TestEnumFlowActionEmailVerifyEmailType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionEmailVerifyEmailTypeFromString("EMAIL")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionFlowAction(t *testing.T) {
+	t.Run("NewFromString_BOOLEAN_CONDITION", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("BOOLEAN_CONDITION")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("BOOLEAN_CONDITION"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DELAY_FLOW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("DELAY_FLOW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("DELAY_FLOW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DO_NOTHING", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("DO_NOTHING")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("DO_NOTHING"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ERROR_MESSAGE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("ERROR_MESSAGE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("ERROR_MESSAGE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAP_VALUE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("MAP_VALUE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("MAP_VALUE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RETURN_JSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("RETURN_JSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("RETURN_JSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_STORE_VARS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionFlowActionFromString("STORE_VARS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionFlowAction("STORE_VARS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionFlowActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionFlowActionFromString("BOOLEAN_CONDITION")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -59723,6 +60524,42 @@ func TestEnumFlowActionHTTPSendRequestType(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionHubspotAction(t *testing.T) {
+	t.Run("NewFromString_ENROLL_CONTACT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionHubspotActionFromString("ENROLL_CONTACT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionHubspotAction("ENROLL_CONTACT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GET_CONTACT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionHubspotActionFromString("GET_CONTACT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionHubspotAction("GET_CONTACT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPSERT_CONTACT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionHubspotActionFromString("UPSERT_CONTACT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionHubspotAction("UPSERT_CONTACT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionHubspotActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionHubspotActionFromString("ENROLL_CONTACT")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionHubspotEnrollContactAction(t *testing.T) {
 	t.Run("NewFromString_ENROLL_CONTACT", func(t *testing.T) {
 		t.Parallel()
@@ -59855,6 +60692,42 @@ func TestEnumFlowActionHubspotUpsertContactType(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionJSONAction(t *testing.T) {
+	t.Run("NewFromString_CREATE_JSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJSONActionFromString("CREATE_JSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJSONAction("CREATE_JSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PARSE_JSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJSONActionFromString("PARSE_JSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJSONAction("PARSE_JSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SERIALIZE_JSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJSONActionFromString("SERIALIZE_JSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJSONAction("SERIALIZE_JSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionJSONActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionJSONActionFromString("CREATE_JSON")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionJSONCreateJSONAction(t *testing.T) {
 	t.Run("NewFromString_CREATE_JSON", func(t *testing.T) {
 		t.Parallel()
@@ -59980,6 +60853,42 @@ func TestEnumFlowActionJSONSerializeJSONType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionJSONSerializeJSONTypeFromString("JSON")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionJwtAction(t *testing.T) {
+	t.Run("NewFromString_DECODE_JWT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJwtActionFromString("DECODE_JWT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJwtAction("DECODE_JWT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SIGN_JWT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJwtActionFromString("SIGN_JWT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJwtAction("SIGN_JWT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_VERIFY_JWT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionJwtActionFromString("VERIFY_JWT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionJwtAction("VERIFY_JWT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionJwtActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionJwtActionFromString("DECODE_JWT")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -60185,6 +61094,35 @@ func TestEnumFlowActionMailjetSendEmailAction(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionMailjetSendEmailParamsType(t *testing.T) {
+	t.Run("NewFromString_HTML", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionMailjetSendEmailParamsTypeFromString("HTML")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionMailjetSendEmailParamsType("HTML"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TEMPLATE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionMailjetSendEmailParamsTypeFromString("TEMPLATE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionMailjetSendEmailParamsType("TEMPLATE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionMailjetSendEmailParamsTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionMailjetSendEmailParamsTypeFromString("HTML")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionMailjetSendEmailType(t *testing.T) {
 	t.Run("NewFromString_MAILJET", func(t *testing.T) {
 		t.Parallel()
@@ -60200,6 +61138,35 @@ func TestEnumFlowActionMailjetSendEmailType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionMailjetSendEmailTypeFromString("MAILJET")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionOtpAction(t *testing.T) {
+	t.Run("NewFromString_GENERATE_CODE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionOtpActionFromString("GENERATE_CODE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionOtpAction("GENERATE_CODE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_VERIFY_CODE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionOtpActionFromString("VERIFY_CODE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionOtpAction("VERIFY_CODE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionOtpActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionOtpActionFromString("GENERATE_CODE")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -60288,6 +61255,42 @@ func TestEnumFlowActionOtpVerifyCodeType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionOtpVerifyCodeTypeFromString("OTP")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionPipedriveAction(t *testing.T) {
+	t.Run("NewFromString_ADD_DEAL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionPipedriveActionFromString("ADD_DEAL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionPipedriveAction("ADD_DEAL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ADD_ORGANIZATION", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionPipedriveActionFromString("ADD_ORGANIZATION")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionPipedriveAction("ADD_ORGANIZATION"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ADD_PERSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionPipedriveActionFromString("ADD_PERSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionPipedriveAction("ADD_PERSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionPipedriveActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionPipedriveActionFromString("ADD_DEAL")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -60420,6 +61423,49 @@ func TestEnumFlowActionPipedriveAddPersonType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionPipedriveAddPersonTypeFromString("PIPEDRIVE")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionSalesforceAction(t *testing.T) {
+	t.Run("NewFromString_CREATE_LEAD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionSalesforceActionFromString("CREATE_LEAD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionSalesforceAction("CREATE_LEAD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GET_LEAD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionSalesforceActionFromString("GET_LEAD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionSalesforceAction("GET_LEAD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SEARCH_LEADS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionSalesforceActionFromString("SEARCH_LEADS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionSalesforceAction("SEARCH_LEADS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPDATE_LEAD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionSalesforceActionFromString("UPDATE_LEAD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionSalesforceAction("UPDATE_LEAD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionSalesforceActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionSalesforceActionFromString("CREATE_LEAD")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -60763,6 +61809,70 @@ func TestEnumFlowActionSlackPostMessageType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionSlackPostMessageTypeFromString("SLACK")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionStripeAction(t *testing.T) {
+	t.Run("NewFromString_ADD_TAX_ID", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("ADD_TAX_ID")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("ADD_TAX_ID"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CREATE_CUSTOMER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("CREATE_CUSTOMER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("CREATE_CUSTOMER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CREATE_PORTAL_SESSION", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("CREATE_PORTAL_SESSION")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("CREATE_PORTAL_SESSION"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DELETE_TAX_ID", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("DELETE_TAX_ID")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("DELETE_TAX_ID"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_FIND_CUSTOMERS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("FIND_CUSTOMERS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("FIND_CUSTOMERS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GET_CUSTOMER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("GET_CUSTOMER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("GET_CUSTOMER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_UPDATE_CUSTOMER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionStripeActionFromString("UPDATE_CUSTOMER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionStripeAction("UPDATE_CUSTOMER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionStripeActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionStripeActionFromString("ADD_TAX_ID")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -61122,6 +62232,35 @@ func TestEnumFlowActionTelegramSendMessageType(t *testing.T) {
 	})
 }
 
+func TestEnumFlowActionTwilioAction(t *testing.T) {
+	t.Run("NewFromString_MAKE_CALL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTwilioActionFromString("MAKE_CALL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionTwilioAction("MAKE_CALL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SEND_SMS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTwilioActionFromString("SEND_SMS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionTwilioAction("SEND_SMS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionTwilioActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionTwilioActionFromString("MAKE_CALL")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowActionTwilioMakeCallAction(t *testing.T) {
 	t.Run("NewFromString_MAKE_CALL", func(t *testing.T) {
 		t.Parallel()
@@ -61203,6 +62342,196 @@ func TestEnumFlowActionTwilioSendSmsType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionTwilioSendSmsTypeFromString("TWILIO")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionType(t *testing.T) {
+	t.Run("NewFromString_ACTIVECAMPAIGN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("ACTIVECAMPAIGN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("ACTIVECAMPAIGN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_AIRTABLE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("AIRTABLE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("AIRTABLE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_AUTH0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("AUTH0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("AUTH0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_BIGQUERY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("BIGQUERY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("BIGQUERY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CLEARBIT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("CLEARBIT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("CLEARBIT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_EMAIL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("EMAIL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("EMAIL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_FLOW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("FLOW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("FLOW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GOOGLE_SHEETS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("GOOGLE_SHEETS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("GOOGLE_SHEETS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_HTTP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("HTTP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("HTTP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_HUBSPOT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("HUBSPOT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("HUBSPOT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_JSON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("JSON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("JSON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_JWT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("JWT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("JWT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAILCHIMP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("MAILCHIMP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("MAILCHIMP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAILJET", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("MAILJET")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("MAILJET"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_OTP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("OTP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("OTP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PIPEDRIVE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("PIPEDRIVE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("PIPEDRIVE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SALESFORCE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("SALESFORCE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("SALESFORCE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SENDGRID", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("SENDGRID")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("SENDGRID"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SLACK", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("SLACK")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("SLACK"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_STRIPE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("STRIPE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("STRIPE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TELEGRAM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("TELEGRAM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("TELEGRAM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TWILIO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("TWILIO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("TWILIO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_WHATSAPP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("WHATSAPP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("WHATSAPP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_XML", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("XML")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("XML"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ZAPIER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionTypeFromString("ZAPIER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionType("ZAPIER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionTypeFromString("ACTIVECAMPAIGN")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -61325,6 +62654,35 @@ func TestEnumFlowActionWhatsappSendMessageType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFlowActionWhatsappSendMessageTypeFromString("WHATSAPP")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFlowActionXMLAction(t *testing.T) {
+	t.Run("NewFromString_PARSE_XML", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionXMLActionFromString("PARSE_XML")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionXMLAction("PARSE_XML"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SERIALIZE_XML", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowActionXMLActionFromString("SERIALIZE_XML")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowActionXMLAction("SERIALIZE_XML"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowActionXMLActionFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowActionXMLActionFromString("PARSE_XML")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -63322,6 +64680,29 @@ func TestExtraPropertiesFlowActionMailjetSendEmail(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesFlowActionMailjetSendEmailParamsCc(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsCc{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsCc
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -63340,6 +64721,52 @@ func TestExtraPropertiesFlowActionMailjetSendEmailParamsContent(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *FlowActionMailjetSendEmailParamsContent
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesFlowActionMailjetSendEmailParamsRecipient(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsRecipient{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsRecipient
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesFlowActionMailjetSendEmailParamsSender(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &FlowActionMailjetSendEmailParamsSender{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FlowActionMailjetSendEmailParamsSender
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

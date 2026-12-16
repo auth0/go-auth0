@@ -10882,6 +10882,63 @@ client.OrganizationTemplates.Get(
 </dl>
 </details>
 
+<details><summary><code>client.OrganizationTemplates.Delete(ID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.OrganizationTemplates.Delete(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.OrganizationTemplates.Update(ID, request) -> *management.OrganizationTemplate</code></summary>
 <dl>
 <dd>
@@ -24364,7 +24421,7 @@ client.Connections.SCIMConfiguration.Tokens.Create(
 <dl>
 <dd>
 
-**tokenLifetime:** `*int` — Lifetime of the token in seconds. Must be greater than 900
+**tokenLifetime:** `*int` — Lifetime of the token in seconds. Must be greater than or equal to 900.
     
 </dd>
 </dl>
@@ -40308,409 +40365,6 @@ client.Users.EffectiveRoles.Sources.Groups.List(
 <dd>
 
 **take:** `*int` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## VerifiableCredentials Verification Templates
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.List() -> *management.ListVerifiableCredentialTemplatesPaginatedResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List verifiable credential templates.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &management.ListVerifiableCredentialTemplatesRequestParameters{
-    From: management.String(
-        "from",
-    ),
-    Take: management.Int(
-        1,
-    ),
-}
-client.VerifiableCredentials.Verification.Templates.List(
-    context.TODO(),
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**from:** `*string` — Optional Id from which to start selection.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**take:** `*int` — Number of results per page. Defaults to 50.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.Create(request) -> *management.CreateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &management.CreateVerifiableCredentialTemplateRequestContent{
-    Name: "name",
-    Type: "type",
-    Dialect: "dialect",
-    Presentation: &management.MdlPresentationRequest{
-        OrgIso1801351MDl: &management.MdlPresentationRequestProperties{
-            OrgIso1801351: &management.MdlPresentationProperties{},
-        },
-    },
-    WellKnownTrustedIssuers: "well_known_trusted_issuers",
-}
-client.VerifiableCredentials.Verification.Templates.Create(
-    context.TODO(),
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**type_:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dialect:** `string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**presentation:** `*management.MdlPresentationRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customCertificateAuthority:** `*string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**wellKnownTrustedIssuers:** `string` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.Get(ID) -> *management.GetVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.VerifiableCredentials.Verification.Templates.Get(
-    context.TODO(),
-    "id",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.Delete(ID) -> error</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-client.VerifiableCredentials.Verification.Templates.Delete(
-    context.TODO(),
-    "id",
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.VerifiableCredentials.Verification.Templates.Update(ID, request) -> *management.UpdateVerifiableCredentialTemplateResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update a verifiable credential template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &management.UpdateVerifiableCredentialTemplateRequestContent{}
-client.VerifiableCredentials.Verification.Templates.Update(
-    context.TODO(),
-    "id",
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — ID of the template to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `*string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**type_:** `*string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dialect:** `*string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**presentation:** `*management.MdlPresentationRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**wellKnownTrustedIssuers:** `*string` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**version:** `*float64` 
     
 </dd>
 </dl>

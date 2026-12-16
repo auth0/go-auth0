@@ -1003,6 +1003,28 @@ func (f *FlowActionActivecampaign) Accept(visitor FlowActionActivecampaignVisito
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
+type FlowActionActivecampaignAction string
+
+const (
+	FlowActionActivecampaignActionListContacts  FlowActionActivecampaignAction = "LIST_CONTACTS"
+	FlowActionActivecampaignActionUpsertContact FlowActionActivecampaignAction = "UPSERT_CONTACT"
+)
+
+func NewFlowActionActivecampaignActionFromString(s string) (FlowActionActivecampaignAction, error) {
+	switch s {
+	case "LIST_CONTACTS":
+		return FlowActionActivecampaignActionListContacts, nil
+	case "UPSERT_CONTACT":
+		return FlowActionActivecampaignActionUpsertContact, nil
+	}
+	var t FlowActionActivecampaignAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionActivecampaignAction) Ptr() *FlowActionActivecampaignAction {
+	return &f
+}
+
 var (
 	flowActionActivecampaignListContactsFieldID           = big.NewInt(1 << 0)
 	flowActionActivecampaignListContactsFieldAlias        = big.NewInt(1 << 1)
@@ -1842,6 +1864,31 @@ func (f *FlowActionAirtable) Accept(visitor FlowActionAirtableVisitor) error {
 		return visitor.VisitFlowActionAirtableUpdateRecord(f.FlowActionAirtableUpdateRecord)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionAirtableAction string
+
+const (
+	FlowActionAirtableActionCreateRecord FlowActionAirtableAction = "CREATE_RECORD"
+	FlowActionAirtableActionListRecords  FlowActionAirtableAction = "LIST_RECORDS"
+	FlowActionAirtableActionUpdateRecord FlowActionAirtableAction = "UPDATE_RECORD"
+)
+
+func NewFlowActionAirtableActionFromString(s string) (FlowActionAirtableAction, error) {
+	switch s {
+	case "CREATE_RECORD":
+		return FlowActionAirtableActionCreateRecord, nil
+	case "LIST_RECORDS":
+		return FlowActionAirtableActionListRecords, nil
+	case "UPDATE_RECORD":
+		return FlowActionAirtableActionUpdateRecord, nil
+	}
+	var t FlowActionAirtableAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionAirtableAction) Ptr() *FlowActionAirtableAction {
+	return &f
 }
 
 var (
@@ -3219,6 +3266,43 @@ func (f *FlowActionAuth0) Accept(visitor FlowActionAuth0Visitor) error {
 		return visitor.VisitFlowActionAuth0MakeCall(f.FlowActionAuth0MakeCall)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionAuth0Action string
+
+const (
+	FlowActionAuth0ActionCreateUser  FlowActionAuth0Action = "CREATE_USER"
+	FlowActionAuth0ActionGetUser     FlowActionAuth0Action = "GET_USER"
+	FlowActionAuth0ActionUpdateUser  FlowActionAuth0Action = "UPDATE_USER"
+	FlowActionAuth0ActionSendRequest FlowActionAuth0Action = "SEND_REQUEST"
+	FlowActionAuth0ActionSendEmail   FlowActionAuth0Action = "SEND_EMAIL"
+	FlowActionAuth0ActionSendSms     FlowActionAuth0Action = "SEND_SMS"
+	FlowActionAuth0ActionMakeCall    FlowActionAuth0Action = "MAKE_CALL"
+)
+
+func NewFlowActionAuth0ActionFromString(s string) (FlowActionAuth0Action, error) {
+	switch s {
+	case "CREATE_USER":
+		return FlowActionAuth0ActionCreateUser, nil
+	case "GET_USER":
+		return FlowActionAuth0ActionGetUser, nil
+	case "UPDATE_USER":
+		return FlowActionAuth0ActionUpdateUser, nil
+	case "SEND_REQUEST":
+		return FlowActionAuth0ActionSendRequest, nil
+	case "SEND_EMAIL":
+		return FlowActionAuth0ActionSendEmail, nil
+	case "SEND_SMS":
+		return FlowActionAuth0ActionSendSms, nil
+	case "MAKE_CALL":
+		return FlowActionAuth0ActionMakeCall, nil
+	}
+	var t FlowActionAuth0Action
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionAuth0Action) Ptr() *FlowActionAuth0Action {
+	return &f
 }
 
 var (
@@ -6417,6 +6501,28 @@ func (f *FlowActionClearbit) Accept(visitor FlowActionClearbitVisitor) error {
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
+type FlowActionClearbitAction string
+
+const (
+	FlowActionClearbitActionFindPerson  FlowActionClearbitAction = "FIND_PERSON"
+	FlowActionClearbitActionFindCompany FlowActionClearbitAction = "FIND_COMPANY"
+)
+
+func NewFlowActionClearbitActionFromString(s string) (FlowActionClearbitAction, error) {
+	switch s {
+	case "FIND_PERSON":
+		return FlowActionClearbitActionFindPerson, nil
+	case "FIND_COMPANY":
+		return FlowActionClearbitActionFindCompany, nil
+	}
+	var t FlowActionClearbitAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionClearbitAction) Ptr() *FlowActionClearbitAction {
+	return &f
+}
+
 var (
 	flowActionClearbitFindCompanyFieldID           = big.NewInt(1 << 0)
 	flowActionClearbitFindCompanyFieldAlias        = big.NewInt(1 << 1)
@@ -7828,6 +7934,43 @@ func (f *FlowActionFlow) Accept(visitor FlowActionFlowVisitor) error {
 		return visitor.VisitFlowActionFlowStoreVars(f.FlowActionFlowStoreVars)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionFlowAction string
+
+const (
+	FlowActionFlowActionBooleanCondition FlowActionFlowAction = "BOOLEAN_CONDITION"
+	FlowActionFlowActionDelayFlow        FlowActionFlowAction = "DELAY_FLOW"
+	FlowActionFlowActionDoNothing        FlowActionFlowAction = "DO_NOTHING"
+	FlowActionFlowActionErrorMessage     FlowActionFlowAction = "ERROR_MESSAGE"
+	FlowActionFlowActionMapValue         FlowActionFlowAction = "MAP_VALUE"
+	FlowActionFlowActionReturnJSON       FlowActionFlowAction = "RETURN_JSON"
+	FlowActionFlowActionStoreVars        FlowActionFlowAction = "STORE_VARS"
+)
+
+func NewFlowActionFlowActionFromString(s string) (FlowActionFlowAction, error) {
+	switch s {
+	case "BOOLEAN_CONDITION":
+		return FlowActionFlowActionBooleanCondition, nil
+	case "DELAY_FLOW":
+		return FlowActionFlowActionDelayFlow, nil
+	case "DO_NOTHING":
+		return FlowActionFlowActionDoNothing, nil
+	case "ERROR_MESSAGE":
+		return FlowActionFlowActionErrorMessage, nil
+	case "MAP_VALUE":
+		return FlowActionFlowActionMapValue, nil
+	case "RETURN_JSON":
+		return FlowActionFlowActionReturnJSON, nil
+	case "STORE_VARS":
+		return FlowActionFlowActionStoreVars, nil
+	}
+	var t FlowActionFlowAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionFlowAction) Ptr() *FlowActionFlowAction {
+	return &f
 }
 
 var (
@@ -11635,6 +11778,31 @@ func (f *FlowActionHubspot) Accept(visitor FlowActionHubspotVisitor) error {
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
+type FlowActionHubspotAction string
+
+const (
+	FlowActionHubspotActionEnrollContact FlowActionHubspotAction = "ENROLL_CONTACT"
+	FlowActionHubspotActionGetContact    FlowActionHubspotAction = "GET_CONTACT"
+	FlowActionHubspotActionUpsertContact FlowActionHubspotAction = "UPSERT_CONTACT"
+)
+
+func NewFlowActionHubspotActionFromString(s string) (FlowActionHubspotAction, error) {
+	switch s {
+	case "ENROLL_CONTACT":
+		return FlowActionHubspotActionEnrollContact, nil
+	case "GET_CONTACT":
+		return FlowActionHubspotActionGetContact, nil
+	case "UPSERT_CONTACT":
+		return FlowActionHubspotActionUpsertContact, nil
+	}
+	var t FlowActionHubspotAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionHubspotAction) Ptr() *FlowActionHubspotAction {
+	return &f
+}
+
 var (
 	flowActionHubspotEnrollContactFieldID           = big.NewInt(1 << 0)
 	flowActionHubspotEnrollContactFieldAlias        = big.NewInt(1 << 1)
@@ -12917,6 +13085,31 @@ func (f *FlowActionJSON) Accept(visitor FlowActionJSONVisitor) error {
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
+type FlowActionJSONAction string
+
+const (
+	FlowActionJSONActionCreateJSON    FlowActionJSONAction = "CREATE_JSON"
+	FlowActionJSONActionParseJSON     FlowActionJSONAction = "PARSE_JSON"
+	FlowActionJSONActionSerializeJSON FlowActionJSONAction = "SERIALIZE_JSON"
+)
+
+func NewFlowActionJSONActionFromString(s string) (FlowActionJSONAction, error) {
+	switch s {
+	case "CREATE_JSON":
+		return FlowActionJSONActionCreateJSON, nil
+	case "PARSE_JSON":
+		return FlowActionJSONActionParseJSON, nil
+	case "SERIALIZE_JSON":
+		return FlowActionJSONActionSerializeJSON, nil
+	}
+	var t FlowActionJSONAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionJSONAction) Ptr() *FlowActionJSONAction {
+	return &f
+}
+
 var (
 	flowActionJSONCreateJSONFieldID           = big.NewInt(1 << 0)
 	flowActionJSONCreateJSONFieldAlias        = big.NewInt(1 << 1)
@@ -14030,6 +14223,31 @@ func (f *FlowActionJwt) Accept(visitor FlowActionJwtVisitor) error {
 		return visitor.VisitFlowActionJwtVerifyJwt(f.FlowActionJwtVerifyJwt)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionJwtAction string
+
+const (
+	FlowActionJwtActionDecodeJwt FlowActionJwtAction = "DECODE_JWT"
+	FlowActionJwtActionSignJwt   FlowActionJwtAction = "SIGN_JWT"
+	FlowActionJwtActionVerifyJwt FlowActionJwtAction = "VERIFY_JWT"
+)
+
+func NewFlowActionJwtActionFromString(s string) (FlowActionJwtAction, error) {
+	switch s {
+	case "DECODE_JWT":
+		return FlowActionJwtActionDecodeJwt, nil
+	case "SIGN_JWT":
+		return FlowActionJwtActionSignJwt, nil
+	case "VERIFY_JWT":
+		return FlowActionJwtActionVerifyJwt, nil
+	}
+	var t FlowActionJwtAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionJwtAction) Ptr() *FlowActionJwtAction {
+	return &f
 }
 
 var (
@@ -15806,6 +16024,108 @@ func (f *FlowActionMailjetSendEmailParams) Accept(visitor FlowActionMailjetSendE
 }
 
 var (
+	flowActionMailjetSendEmailParamsCcFieldName  = big.NewInt(1 << 0)
+	flowActionMailjetSendEmailParamsCcFieldEmail = big.NewInt(1 << 1)
+)
+
+type FlowActionMailjetSendEmailParamsCc struct {
+	Name  *string `json:"name,omitempty" url:"name,omitempty"`
+	Email string  `json:"email" url:"email"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) GetName() string {
+	if f == nil || f.Name == nil {
+		return ""
+	}
+	return *f.Name
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) GetEmail() string {
+	if f == nil {
+		return ""
+	}
+	return f.Email
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
+	return f.extraProperties
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) require(field *big.Int) {
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
+	}
+	next.Or(next, field)
+	f.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsCc) SetName(name *string) {
+	f.Name = name
+	f.require(flowActionMailjetSendEmailParamsCcFieldName)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsCc) SetEmail(email string) {
+	f.Email = email
+	f.require(flowActionMailjetSendEmailParamsCcFieldEmail)
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) UnmarshalJSON(data []byte) error {
+	type unmarshaler FlowActionMailjetSendEmailParamsCc
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*f = FlowActionMailjetSendEmailParamsCc(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *f)
+	if err != nil {
+		return err
+	}
+	f.extraProperties = extraProperties
+	f.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) MarshalJSON() ([]byte, error) {
+	type embed FlowActionMailjetSendEmailParamsCc
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*f),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, f.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (f *FlowActionMailjetSendEmailParamsCc) String() string {
+	if f == nil {
+		return "<nil>"
+	}
+	if len(f.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(f); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", f)
+}
+
+var (
 	flowActionMailjetSendEmailParamsContentFieldContent = big.NewInt(1 << 0)
 )
 
@@ -15882,6 +16202,210 @@ func (f *FlowActionMailjetSendEmailParamsContent) MarshalJSON() ([]byte, error) 
 }
 
 func (f *FlowActionMailjetSendEmailParamsContent) String() string {
+	if f == nil {
+		return "<nil>"
+	}
+	if len(f.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(f); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", f)
+}
+
+var (
+	flowActionMailjetSendEmailParamsRecipientFieldName  = big.NewInt(1 << 0)
+	flowActionMailjetSendEmailParamsRecipientFieldEmail = big.NewInt(1 << 1)
+)
+
+type FlowActionMailjetSendEmailParamsRecipient struct {
+	Name  *string `json:"name,omitempty" url:"name,omitempty"`
+	Email string  `json:"email" url:"email"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) GetName() string {
+	if f == nil || f.Name == nil {
+		return ""
+	}
+	return *f.Name
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) GetEmail() string {
+	if f == nil {
+		return ""
+	}
+	return f.Email
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
+	return f.extraProperties
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) require(field *big.Int) {
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
+	}
+	next.Or(next, field)
+	f.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsRecipient) SetName(name *string) {
+	f.Name = name
+	f.require(flowActionMailjetSendEmailParamsRecipientFieldName)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsRecipient) SetEmail(email string) {
+	f.Email = email
+	f.require(flowActionMailjetSendEmailParamsRecipientFieldEmail)
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) UnmarshalJSON(data []byte) error {
+	type unmarshaler FlowActionMailjetSendEmailParamsRecipient
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*f = FlowActionMailjetSendEmailParamsRecipient(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *f)
+	if err != nil {
+		return err
+	}
+	f.extraProperties = extraProperties
+	f.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) MarshalJSON() ([]byte, error) {
+	type embed FlowActionMailjetSendEmailParamsRecipient
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*f),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, f.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (f *FlowActionMailjetSendEmailParamsRecipient) String() string {
+	if f == nil {
+		return "<nil>"
+	}
+	if len(f.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(f); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", f)
+}
+
+var (
+	flowActionMailjetSendEmailParamsSenderFieldName  = big.NewInt(1 << 0)
+	flowActionMailjetSendEmailParamsSenderFieldEmail = big.NewInt(1 << 1)
+)
+
+type FlowActionMailjetSendEmailParamsSender struct {
+	Name  *string `json:"name,omitempty" url:"name,omitempty"`
+	Email string  `json:"email" url:"email"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) GetName() string {
+	if f == nil || f.Name == nil {
+		return ""
+	}
+	return *f.Name
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) GetEmail() string {
+	if f == nil {
+		return ""
+	}
+	return f.Email
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
+	return f.extraProperties
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) require(field *big.Int) {
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
+	}
+	next.Or(next, field)
+	f.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsSender) SetName(name *string) {
+	f.Name = name
+	f.require(flowActionMailjetSendEmailParamsSenderFieldName)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FlowActionMailjetSendEmailParamsSender) SetEmail(email string) {
+	f.Email = email
+	f.require(flowActionMailjetSendEmailParamsSenderFieldEmail)
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) UnmarshalJSON(data []byte) error {
+	type unmarshaler FlowActionMailjetSendEmailParamsSender
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*f = FlowActionMailjetSendEmailParamsSender(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *f)
+	if err != nil {
+		return err
+	}
+	f.extraProperties = extraProperties
+	f.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) MarshalJSON() ([]byte, error) {
+	type embed FlowActionMailjetSendEmailParamsSender
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*f),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, f.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (f *FlowActionMailjetSendEmailParamsSender) String() string {
 	if f == nil {
 		return "<nil>"
 	}
@@ -16003,6 +16527,28 @@ func (f *FlowActionMailjetSendEmailParamsTemplateID) String() string {
 	return fmt.Sprintf("%#v", f)
 }
 
+type FlowActionMailjetSendEmailParamsType string
+
+const (
+	FlowActionMailjetSendEmailParamsTypeHTML     FlowActionMailjetSendEmailParamsType = "HTML"
+	FlowActionMailjetSendEmailParamsTypeTemplate FlowActionMailjetSendEmailParamsType = "TEMPLATE"
+)
+
+func NewFlowActionMailjetSendEmailParamsTypeFromString(s string) (FlowActionMailjetSendEmailParamsType, error) {
+	switch s {
+	case "HTML":
+		return FlowActionMailjetSendEmailParamsTypeHTML, nil
+	case "TEMPLATE":
+		return FlowActionMailjetSendEmailParamsTypeTemplate, nil
+	}
+	var t FlowActionMailjetSendEmailParamsType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionMailjetSendEmailParamsType) Ptr() *FlowActionMailjetSendEmailParamsType {
+	return &f
+}
+
 type FlowActionMailjetSendEmailType string
 
 const (
@@ -16114,6 +16660,28 @@ func (f *FlowActionOtp) Accept(visitor FlowActionOtpVisitor) error {
 		return visitor.VisitFlowActionOtpVerifyCode(f.FlowActionOtpVerifyCode)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionOtpAction string
+
+const (
+	FlowActionOtpActionGenerateCode FlowActionOtpAction = "GENERATE_CODE"
+	FlowActionOtpActionVerifyCode   FlowActionOtpAction = "VERIFY_CODE"
+)
+
+func NewFlowActionOtpActionFromString(s string) (FlowActionOtpAction, error) {
+	switch s {
+	case "GENERATE_CODE":
+		return FlowActionOtpActionGenerateCode, nil
+	case "VERIFY_CODE":
+		return FlowActionOtpActionVerifyCode, nil
+	}
+	var t FlowActionOtpAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionOtpAction) Ptr() *FlowActionOtpAction {
+	return &f
 }
 
 var (
@@ -16951,6 +17519,31 @@ func (f *FlowActionPipedrive) Accept(visitor FlowActionPipedriveVisitor) error {
 		return visitor.VisitFlowActionPipedriveAddPerson(f.FlowActionPipedriveAddPerson)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionPipedriveAction string
+
+const (
+	FlowActionPipedriveActionAddDeal         FlowActionPipedriveAction = "ADD_DEAL"
+	FlowActionPipedriveActionAddOrganization FlowActionPipedriveAction = "ADD_ORGANIZATION"
+	FlowActionPipedriveActionAddPerson       FlowActionPipedriveAction = "ADD_PERSON"
+)
+
+func NewFlowActionPipedriveActionFromString(s string) (FlowActionPipedriveAction, error) {
+	switch s {
+	case "ADD_DEAL":
+		return FlowActionPipedriveActionAddDeal, nil
+	case "ADD_ORGANIZATION":
+		return FlowActionPipedriveActionAddOrganization, nil
+	case "ADD_PERSON":
+		return FlowActionPipedriveActionAddPerson, nil
+	}
+	var t FlowActionPipedriveAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionPipedriveAction) Ptr() *FlowActionPipedriveAction {
+	return &f
 }
 
 var (
@@ -18733,6 +19326,34 @@ func (f *FlowActionSalesforce) Accept(visitor FlowActionSalesforceVisitor) error
 		return visitor.VisitFlowActionSalesforceUpdateLead(f.FlowActionSalesforceUpdateLead)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionSalesforceAction string
+
+const (
+	FlowActionSalesforceActionCreateLead  FlowActionSalesforceAction = "CREATE_LEAD"
+	FlowActionSalesforceActionGetLead     FlowActionSalesforceAction = "GET_LEAD"
+	FlowActionSalesforceActionSearchLeads FlowActionSalesforceAction = "SEARCH_LEADS"
+	FlowActionSalesforceActionUpdateLead  FlowActionSalesforceAction = "UPDATE_LEAD"
+)
+
+func NewFlowActionSalesforceActionFromString(s string) (FlowActionSalesforceAction, error) {
+	switch s {
+	case "CREATE_LEAD":
+		return FlowActionSalesforceActionCreateLead, nil
+	case "GET_LEAD":
+		return FlowActionSalesforceActionGetLead, nil
+	case "SEARCH_LEADS":
+		return FlowActionSalesforceActionSearchLeads, nil
+	case "UPDATE_LEAD":
+		return FlowActionSalesforceActionUpdateLead, nil
+	}
+	var t FlowActionSalesforceAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionSalesforceAction) Ptr() *FlowActionSalesforceAction {
+	return &f
 }
 
 var (
@@ -21524,6 +22145,43 @@ func (f *FlowActionStripe) Accept(visitor FlowActionStripeVisitor) error {
 		return visitor.VisitFlowActionStripeUpdateCustomer(f.FlowActionStripeUpdateCustomer)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionStripeAction string
+
+const (
+	FlowActionStripeActionAddTaxID            FlowActionStripeAction = "ADD_TAX_ID"
+	FlowActionStripeActionCreateCustomer      FlowActionStripeAction = "CREATE_CUSTOMER"
+	FlowActionStripeActionCreatePortalSession FlowActionStripeAction = "CREATE_PORTAL_SESSION"
+	FlowActionStripeActionDeleteTaxID         FlowActionStripeAction = "DELETE_TAX_ID"
+	FlowActionStripeActionFindCustomers       FlowActionStripeAction = "FIND_CUSTOMERS"
+	FlowActionStripeActionGetCustomer         FlowActionStripeAction = "GET_CUSTOMER"
+	FlowActionStripeActionUpdateCustomer      FlowActionStripeAction = "UPDATE_CUSTOMER"
+)
+
+func NewFlowActionStripeActionFromString(s string) (FlowActionStripeAction, error) {
+	switch s {
+	case "ADD_TAX_ID":
+		return FlowActionStripeActionAddTaxID, nil
+	case "CREATE_CUSTOMER":
+		return FlowActionStripeActionCreateCustomer, nil
+	case "CREATE_PORTAL_SESSION":
+		return FlowActionStripeActionCreatePortalSession, nil
+	case "DELETE_TAX_ID":
+		return FlowActionStripeActionDeleteTaxID, nil
+	case "FIND_CUSTOMERS":
+		return FlowActionStripeActionFindCustomers, nil
+	case "GET_CUSTOMER":
+		return FlowActionStripeActionGetCustomer, nil
+	case "UPDATE_CUSTOMER":
+		return FlowActionStripeActionUpdateCustomer, nil
+	}
+	var t FlowActionStripeAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionStripeAction) Ptr() *FlowActionStripeAction {
+	return &f
 }
 
 var (
@@ -24772,6 +25430,28 @@ func (f *FlowActionTwilio) Accept(visitor FlowActionTwilioVisitor) error {
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
+type FlowActionTwilioAction string
+
+const (
+	FlowActionTwilioActionMakeCall FlowActionTwilioAction = "MAKE_CALL"
+	FlowActionTwilioActionSendSms  FlowActionTwilioAction = "SEND_SMS"
+)
+
+func NewFlowActionTwilioActionFromString(s string) (FlowActionTwilioAction, error) {
+	switch s {
+	case "MAKE_CALL":
+		return FlowActionTwilioActionMakeCall, nil
+	case "SEND_SMS":
+		return FlowActionTwilioActionSendSms, nil
+	}
+	var t FlowActionTwilioAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionTwilioAction) Ptr() *FlowActionTwilioAction {
+	return &f
+}
+
 var (
 	flowActionTwilioMakeCallFieldID           = big.NewInt(1 << 0)
 	flowActionTwilioMakeCallFieldAlias        = big.NewInt(1 << 1)
@@ -25480,6 +26160,97 @@ func (f FlowActionTwilioSendSmsType) Ptr() *FlowActionTwilioSendSmsType {
 	return &f
 }
 
+type FlowActionType string
+
+const (
+	FlowActionTypeActivecampaign FlowActionType = "ACTIVECAMPAIGN"
+	FlowActionTypeAirtable       FlowActionType = "AIRTABLE"
+	FlowActionTypeAuth0          FlowActionType = "AUTH0"
+	FlowActionTypeBigquery       FlowActionType = "BIGQUERY"
+	FlowActionTypeClearbit       FlowActionType = "CLEARBIT"
+	FlowActionTypeEmail          FlowActionType = "EMAIL"
+	FlowActionTypeFlow           FlowActionType = "FLOW"
+	FlowActionTypeGoogleSheets   FlowActionType = "GOOGLE_SHEETS"
+	FlowActionTypeHTTP           FlowActionType = "HTTP"
+	FlowActionTypeHubspot        FlowActionType = "HUBSPOT"
+	FlowActionTypeJSON           FlowActionType = "JSON"
+	FlowActionTypeJwt            FlowActionType = "JWT"
+	FlowActionTypeMailchimp      FlowActionType = "MAILCHIMP"
+	FlowActionTypeMailjet        FlowActionType = "MAILJET"
+	FlowActionTypeOtp            FlowActionType = "OTP"
+	FlowActionTypePipedrive      FlowActionType = "PIPEDRIVE"
+	FlowActionTypeSalesforce     FlowActionType = "SALESFORCE"
+	FlowActionTypeSendgrid       FlowActionType = "SENDGRID"
+	FlowActionTypeSlack          FlowActionType = "SLACK"
+	FlowActionTypeStripe         FlowActionType = "STRIPE"
+	FlowActionTypeTelegram       FlowActionType = "TELEGRAM"
+	FlowActionTypeTwilio         FlowActionType = "TWILIO"
+	FlowActionTypeWhatsapp       FlowActionType = "WHATSAPP"
+	FlowActionTypeXML            FlowActionType = "XML"
+	FlowActionTypeZapier         FlowActionType = "ZAPIER"
+)
+
+func NewFlowActionTypeFromString(s string) (FlowActionType, error) {
+	switch s {
+	case "ACTIVECAMPAIGN":
+		return FlowActionTypeActivecampaign, nil
+	case "AIRTABLE":
+		return FlowActionTypeAirtable, nil
+	case "AUTH0":
+		return FlowActionTypeAuth0, nil
+	case "BIGQUERY":
+		return FlowActionTypeBigquery, nil
+	case "CLEARBIT":
+		return FlowActionTypeClearbit, nil
+	case "EMAIL":
+		return FlowActionTypeEmail, nil
+	case "FLOW":
+		return FlowActionTypeFlow, nil
+	case "GOOGLE_SHEETS":
+		return FlowActionTypeGoogleSheets, nil
+	case "HTTP":
+		return FlowActionTypeHTTP, nil
+	case "HUBSPOT":
+		return FlowActionTypeHubspot, nil
+	case "JSON":
+		return FlowActionTypeJSON, nil
+	case "JWT":
+		return FlowActionTypeJwt, nil
+	case "MAILCHIMP":
+		return FlowActionTypeMailchimp, nil
+	case "MAILJET":
+		return FlowActionTypeMailjet, nil
+	case "OTP":
+		return FlowActionTypeOtp, nil
+	case "PIPEDRIVE":
+		return FlowActionTypePipedrive, nil
+	case "SALESFORCE":
+		return FlowActionTypeSalesforce, nil
+	case "SENDGRID":
+		return FlowActionTypeSendgrid, nil
+	case "SLACK":
+		return FlowActionTypeSlack, nil
+	case "STRIPE":
+		return FlowActionTypeStripe, nil
+	case "TELEGRAM":
+		return FlowActionTypeTelegram, nil
+	case "TWILIO":
+		return FlowActionTypeTwilio, nil
+	case "WHATSAPP":
+		return FlowActionTypeWhatsapp, nil
+	case "XML":
+		return FlowActionTypeXML, nil
+	case "ZAPIER":
+		return FlowActionTypeZapier, nil
+	}
+	var t FlowActionType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionType) Ptr() *FlowActionType {
+	return &f
+}
+
 type FlowActionWhatsapp = *FlowActionWhatsappSendMessage
 
 var (
@@ -26051,6 +26822,28 @@ func (f *FlowActionXML) Accept(visitor FlowActionXMLVisitor) error {
 		return visitor.VisitFlowActionXMLSerializeXML(f.FlowActionXMLSerializeXML)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FlowActionXMLAction string
+
+const (
+	FlowActionXMLActionParseXML     FlowActionXMLAction = "PARSE_XML"
+	FlowActionXMLActionSerializeXML FlowActionXMLAction = "SERIALIZE_XML"
+)
+
+func NewFlowActionXMLActionFromString(s string) (FlowActionXMLAction, error) {
+	switch s {
+	case "PARSE_XML":
+		return FlowActionXMLActionParseXML, nil
+	case "SERIALIZE_XML":
+		return FlowActionXMLActionSerializeXML, nil
+	}
+	var t FlowActionXMLAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowActionXMLAction) Ptr() *FlowActionXMLAction {
+	return &f
 }
 
 var (

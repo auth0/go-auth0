@@ -160,6 +160,29 @@ func TestOrganizationTemplatesGetWithWireMock(
 	VerifyRequestCount(t, "TestOrganizationTemplatesGetWithWireMock", "GET", "/organization-templates/id", nil, 1)
 }
 
+func TestOrganizationTemplatesDeleteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewWithOptions(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	invocationErr := client.OrganizationTemplates.Delete(
+		context.TODO(),
+		"id",
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestOrganizationTemplatesDeleteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestOrganizationTemplatesDeleteWithWireMock", "DELETE", "/organization-templates/id", nil, 1)
+}
+
 func TestOrganizationTemplatesUpdateWithWireMock(
 	t *testing.T,
 ) {
