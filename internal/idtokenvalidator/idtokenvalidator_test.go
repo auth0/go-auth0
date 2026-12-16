@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -67,6 +68,12 @@ IDGpghhKHMV2DAyzeM4cDU8=
 	}
 )
 
+// Keys of types the validator cannot use: a key of an unknown type and a key of type AKP.
+var unusableKeys = []string{
+	`{"kty":"XYZ","kid":"unknown-key","use":"sig"}`,
+	`{"kty":"AKP","kid":"akp-key","alg":"ML-DSA-65","pub":"` + strings.Repeat("AAAA", 10) + `"}`,
+}
+
 func TestIDTokenValidation(t *testing.T) {
 	t.Run("should error if passed unsupported idTokenSigningAlg", func(t *testing.T) {
 		_, err := New(context.Background(), jwtDomain, jwtClientID, jwtClientSecret, "HS512")
@@ -103,6 +110,49 @@ func TestIDTokenValidation(t *testing.T) {
 
 		err = validator.Validate(token, ValidationOptions{})
 		assert.NoError(t, err)
+	})
+
+	t.Run("validates a token when the JWKS also contains keys that cannot be used", func(t *testing.T) {
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+		args.extraKeys = unusableKeys
+
+		token, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		URL, err := url.Parse(server.URL)
+		assert.NoError(t, err)
+
+		validator, err := New(context.Background(), URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+		if !assert.NoError(t, err) {
+			return
+		}
+
+		err = validator.Validate(token, ValidationOptions{})
+		assert.NoError(t, err)
+	})
+
+	t.Run("does not validate a token when none of the keys in the JWKS can be used", func(t *testing.T) {
+		args := defaultJWTArgs
+		args.privateKey = jwtPrivateKey
+		args.publicKey = jwtPublicKey
+		args.extraKeys = unusableKeys
+		args.omitPublicKey = true
+
+		token, server, err := givenAJWT(t, args)
+		assert.NoError(t, err)
+
+		URL, err := url.Parse(server.URL)
+		assert.NoError(t, err)
+
+		validator, err := New(context.Background(), URL.Host, jwtClientID, jwtClientSecret, "RS256", WithHTTPClient(server.Client()))
+		if !assert.NoError(t, err) {
+			return
+		}
+
+		err = validator.Validate(token, ValidationOptions{})
+		assert.ErrorContains(t, err, `failed to find key with key ID "1" in key set`)
 	})
 
 	t.Run("validates the signing alg provided is the one used", func(t *testing.T) {
@@ -580,11 +630,15 @@ type jwtArgs struct {
 	clientSecret string
 	privateKey   string
 	publicKey    string
-	issuer       string
-	sub          string
-	exp          time.Time
-	iat          time.Time
-	aud          []string
+	// extraKeys are JSON encoded keys served in the JWKS before the key that signs the token.
+	extraKeys []string
+	// omitPublicKey leaves the key that signs the token out of the served JWKS.
+	omitPublicKey bool
+	issuer        string
+	sub           string
+	exp           time.Time
+	iat           time.Time
+	aud           []string
 }
 
 func givenAJWT(t *testing.T, args jwtArgs) (string, *httptest.Server, error) {
@@ -658,7 +712,12 @@ func configureSigning(t *testing.T, args jwtArgs) (jwa.SignatureAlgorithm, jwk.K
 
 		w.WriteHeader(http.StatusOK)
 
-		if _, err := fmt.Fprintf(w, `{"keys": [%s] }`, b); err != nil {
+		keys := append([]string{}, args.extraKeys...)
+		if !args.omitPublicKey {
+			keys = append(keys, string(b))
+		}
+
+		if _, err := fmt.Fprintf(w, `{"keys": [%s] }`, strings.Join(keys, ",")); err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 		}
 	})
