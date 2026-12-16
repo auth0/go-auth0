@@ -3096,6 +3096,13 @@ func TestClientAuthenticationMethods_GetTLSClientAuth(tt *testing.T) {
 	c.GetTLSClientAuth()
 }
 
+func TestClientAuthenticationMethods_GetWorkloadFederation(tt *testing.T) {
+	c := &ClientAuthenticationMethods{}
+	c.GetWorkloadFederation()
+	c = nil
+	c.GetWorkloadFederation()
+}
+
 func TestClientAuthenticationMethods_String(t *testing.T) {
 	var rawJSON json.RawMessage
 	v := &ClientAuthenticationMethods{}
@@ -20717,6 +20724,62 @@ func TestWAMSClientAddon_GetMasterkey(tt *testing.T) {
 func TestWAMSClientAddon_String(t *testing.T) {
 	var rawJSON json.RawMessage
 	v := &WAMSClientAddon{}
+	if err := json.Unmarshal([]byte(v.String()), &rawJSON); err != nil {
+		t.Errorf("failed to produce a valid json")
+	}
+}
+
+func TestWorkloadFederation_GetIssuerID(tt *testing.T) {
+	var zeroValue string
+	w := &WorkloadFederation{IssuerID: &zeroValue}
+	w.GetIssuerID()
+	w = &WorkloadFederation{}
+	w.GetIssuerID()
+	w = nil
+	w.GetIssuerID()
+}
+
+func TestWorkloadFederation_GetRules(tt *testing.T) {
+	var zeroValue []WorkloadFederationRule
+	w := &WorkloadFederation{Rules: &zeroValue}
+	w.GetRules()
+	w = &WorkloadFederation{}
+	w.GetRules()
+	w = nil
+	w.GetRules()
+}
+
+func TestWorkloadFederation_String(t *testing.T) {
+	var rawJSON json.RawMessage
+	v := &WorkloadFederation{}
+	if err := json.Unmarshal([]byte(v.String()), &rawJSON); err != nil {
+		t.Errorf("failed to produce a valid json")
+	}
+}
+
+func TestWorkloadFederationRule_GetClaim(tt *testing.T) {
+	var zeroValue string
+	w := &WorkloadFederationRule{Claim: &zeroValue}
+	w.GetClaim()
+	w = &WorkloadFederationRule{}
+	w.GetClaim()
+	w = nil
+	w.GetClaim()
+}
+
+func TestWorkloadFederationRule_GetPattern(tt *testing.T) {
+	var zeroValue string
+	w := &WorkloadFederationRule{Pattern: &zeroValue}
+	w.GetPattern()
+	w = &WorkloadFederationRule{}
+	w.GetPattern()
+	w = nil
+	w.GetPattern()
+}
+
+func TestWorkloadFederationRule_String(t *testing.T) {
+	var rawJSON json.RawMessage
+	v := &WorkloadFederationRule{}
 	if err := json.Unmarshal([]byte(v.String()), &rawJSON); err != nil {
 		t.Errorf("failed to produce a valid json")
 	}

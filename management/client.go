@@ -753,6 +753,29 @@ type ClientAuthenticationMethods struct {
 	// SelfSignedTLSClientAuth defines the `self_signed_tls_client_auth` client authentication method settings for the client.
 	// If the property is defined, the client is configured to use mTLS authentication method utilizing self-signed certificate
 	SelfSignedTLSClientAuth *SelfSignedTLSClientAuth `json:"self_signed_tls_client_auth,omitempty"`
+
+	// WorkloadFederation defines the `workload_federation` client authentication method settings for the client.
+	// If the property is defined, the client is configured to authenticate with a token from a workload identity issuer.
+	// It can only be set when the client is created.
+	WorkloadFederation *WorkloadFederation `json:"workload_federation,omitempty"`
+}
+
+// WorkloadFederation defines the `workload_federation` client authentication method settings for the client.
+type WorkloadFederation struct {
+	// The ID of the workload identity issuer the client trusts. It must reference an existing issuer in the tenant.
+	IssuerID *string `json:"issuer_id,omitempty"`
+
+	// The rules that the claims of a workload token must match.
+	Rules *[]WorkloadFederationRule `json:"rules,omitempty"`
+}
+
+// WorkloadFederationRule defines a rule that a claim of a workload token must match.
+type WorkloadFederationRule struct {
+	// The claim to check. It must be a claim that the referenced issuer maps.
+	Claim *string `json:"claim,omitempty"`
+
+	// The value the claim must match. It is an exact value or a prefix that ends in `*`.
+	Pattern *string `json:"pattern,omitempty"`
 }
 
 // TLSClientAuth defines the `tls_client_auth` client authentication method settings for the client.
