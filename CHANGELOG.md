@@ -1,5 +1,17 @@
 # Change Log
 
+## [v3.15.0](https://github.com/auth0/go-auth0/tree/v3.15.0) (2026-12-16)
+[Full Changelog](https://github.com/auth0/go-auth0/compare/v3.14.0...v3.15.0)
+
+**Breaking Changes**
+- Removed the `VerifiableCredentials` client from `management.Management`, together with its request and response types (`CreateVerifiableCredentialTemplateRequestContent`, `UpdateVerifiableCredentialTemplateRequestContent`, `ListVerifiableCredentialTemplatesRequestParameters`, `VerifiableCredentialTemplateResponse`, the `MdlPresentation*` types and the related response contents), as the verifiable credentials templates endpoints are no longer available in the Management API [\#967](https://github.com/auth0/go-auth0/pull/967) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- feat: add `IDTokenEncryptedResponseAlg`, `IDTokenEncryptedResponseEncs`, `RequireIDTokenEncryptedResponse`, `UserinfoEncryptedResponseAlg`, `UserinfoEncryptedResponseEncs`, `RequireUserinfoEncryptedResponse`, `UserinfoSignedResponseAlgs`, and `RequireUserinfoSignedResponse` to `ConnectionPropertiesOptions` and `UpdateConnectionOptions`, with the matching enum types [\#967](https://github.com/auth0/go-auth0/pull/967) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `OrganizationTemplates.Delete`. The call is idempotent, and the default template and templates assigned to an organization cannot be deleted [\#967](https://github.com/auth0/go-auth0/pull/967) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add typed enums for the flow action types (`FlowActionType` and the per-action types such as `FlowActionStripeAction`), the form node, widget, block, field, and component category types, `FormFieldPaymentConfigChargeTypeEnum`, and `FlowsVaultConnectionAppIDEnum` [\#967](https://github.com/auth0/go-auth0/pull/967) ([fern-api[bot]](https://github.com/apps/fern-api))
+- feat: add `FlowActionMailjetSendEmailParamsSender`, `FlowActionMailjetSendEmailParamsRecipient`, `FlowActionMailjetSendEmailParamsCc`, and `FlowActionMailjetSendEmailParamsType` [\#967](https://github.com/auth0/go-auth0/pull/967) ([fern-api[bot]](https://github.com/apps/fern-api))
+
 ## [v3.14.0](https://github.com/auth0/go-auth0/tree/v3.14.0) (2026-12-09)
 [Full Changelog](https://github.com/auth0/go-auth0/compare/v3.13.0...v3.14.0)
 
