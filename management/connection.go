@@ -1639,6 +1639,7 @@ type ConnectionOptionsAD struct {
 	NonPersistentAttrs   *[]string              `json:"non_persistent_attrs,omitempty"`
 	UpstreamParams       map[string]interface{} `json:"upstream_params,omitempty"`
 	Thumbprints          *[]string              `json:"thumbprints,omitempty"`
+	ThumbprintsSHA384    *[]string              `json:"thumbprints_sha384,omitempty"`
 	Certs                *[]string              `json:"certs,omitempty"`
 	AgentIP              *string                `json:"agentIP,omitempty"`
 	AgentVersion         *string                `json:"agentVersion,omitempty"`
@@ -1688,6 +1689,7 @@ type ConnectionOptionsAzureAD struct {
 
 	AppDomain                *string   `json:"app_domain,omitempty"`
 	Thumbprints              *[]string `json:"thumbprints,omitempty"`
+	ThumbprintsSHA384        *[]string `json:"thumbprints_sha384,omitempty"`
 	CertRolloverNotification *string   `json:"cert_rollover_notification,omitempty"`
 	Granted                  *bool     `json:"granted,omitempty"`
 	TenantID                 *string   `json:"tenantId,omitempty"`
@@ -1717,6 +1719,7 @@ type ConnectionOptionsADFS struct {
 	NonPersistentAttrs *[]string              `json:"non_persistent_attrs,omitempty"`
 	UpstreamParams     map[string]interface{} `json:"upstream_params,omitempty"`
 	Thumbprints        *[]string              `json:"thumbprints,omitempty"`
+	ThumbprintsSHA384  *[]string              `json:"thumbprints_sha384,omitempty"`
 	SignInEndpoint     *string                `json:"signInEndpoint,omitempty"`
 	TrustEmailVerified *string                `json:"should_trust_email_verified_connection,omitempty"`
 
@@ -1761,6 +1764,7 @@ type ConnectionOptionsPingFederate struct {
 	RequestTemplate          *string                             `json:"requestTemplate,omitempty"`
 	BindingMethod            *string                             `json:"bindingMethod,omitempty"`
 	Thumbprints              *[]string                           `json:"thumbprints,omitempty"`
+	ThumbprintsSHA384        *[]string                           `json:"thumbprints_sha384,omitempty"`
 	Expires                  *string                             `json:"expires,omitempty"`
 	MetadataURL              *string                             `json:"metadataUrl,omitempty"`
 	FieldsMap                map[string]interface{}              `json:"fields_map,omitempty"`
@@ -1801,6 +1805,7 @@ type ConnectionOptionsSAML struct {
 	DecryptionKey      *ConnectionOptionsSAMLDecryptionKey `json:"decryptionKey,omitempty"`
 	SigningCert        *string                             `json:"signingCert,omitempty"`
 	Thumbprints        []interface{}                       `json:"thumbprints,omitempty"`
+	ThumbprintsSHA384  *[]string                           `json:"thumbprints_sha384,omitempty"`
 	ProtocolBinding    *string                             `json:"protocolBinding,omitempty"`
 	TenantDomain       *string                             `json:"tenant_domain,omitempty"`
 	DomainAliases      *[]string                           `json:"domain_aliases,omitempty"`

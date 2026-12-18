@@ -3750,6 +3750,14 @@ func (c *ConnectionOptionsAD) GetThumbprints() []string {
 	return *c.Thumbprints
 }
 
+// GetThumbprintsSHA384 returns the ThumbprintsSHA384 field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsAD) GetThumbprintsSHA384() []string {
+	if c == nil || c.ThumbprintsSHA384 == nil {
+		return nil
+	}
+	return *c.ThumbprintsSHA384
+}
+
 // GetUpstreamParams returns the UpstreamParams map if it's non-nil, an empty map otherwise.
 func (c *ConnectionOptionsAD) GetUpstreamParams() map[string]interface{} {
 	if c == nil || c.UpstreamParams == nil {
@@ -3873,6 +3881,14 @@ func (c *ConnectionOptionsADFS) GetThumbprints() []string {
 		return nil
 	}
 	return *c.Thumbprints
+}
+
+// GetThumbprintsSHA384 returns the ThumbprintsSHA384 field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsADFS) GetThumbprintsSHA384() []string {
+	if c == nil || c.ThumbprintsSHA384 == nil {
+		return nil
+	}
+	return *c.ThumbprintsSHA384
 }
 
 // GetTrustEmailVerified returns the TrustEmailVerified field if it's non-nil, zero value otherwise.
@@ -4321,6 +4337,14 @@ func (c *ConnectionOptionsAzureAD) GetThumbprints() []string {
 		return nil
 	}
 	return *c.Thumbprints
+}
+
+// GetThumbprintsSHA384 returns the ThumbprintsSHA384 field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsAzureAD) GetThumbprintsSHA384() []string {
+	if c == nil || c.ThumbprintsSHA384 == nil {
+		return nil
+	}
+	return *c.ThumbprintsSHA384
 }
 
 // GetTrustEmailVerified returns the TrustEmailVerified field if it's non-nil, zero value otherwise.
@@ -7023,6 +7047,14 @@ func (c *ConnectionOptionsPingFederate) GetThumbprints() []string {
 	return *c.Thumbprints
 }
 
+// GetThumbprintsSHA384 returns the ThumbprintsSHA384 field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsPingFederate) GetThumbprintsSHA384() []string {
+	if c == nil || c.ThumbprintsSHA384 == nil {
+		return nil
+	}
+	return *c.ThumbprintsSHA384
+}
+
 // GetUpstreamParams returns the UpstreamParams map if it's non-nil, an empty map otherwise.
 func (c *ConnectionOptionsPingFederate) GetUpstreamParams() map[string]interface{} {
 	if c == nil || c.UpstreamParams == nil {
@@ -7439,6 +7471,14 @@ func (c *ConnectionOptionsSAML) GetTenantDomain() string {
 		return ""
 	}
 	return *c.TenantDomain
+}
+
+// GetThumbprintsSHA384 returns the ThumbprintsSHA384 field if it's non-nil, zero value otherwise.
+func (c *ConnectionOptionsSAML) GetThumbprintsSHA384() []string {
+	if c == nil || c.ThumbprintsSHA384 == nil {
+		return nil
+	}
+	return *c.ThumbprintsSHA384
 }
 
 // GetTokenEndpointAuthMethod returns the TokenEndpointAuthMethod field if it's non-nil, zero value otherwise.

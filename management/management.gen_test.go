@@ -4580,6 +4580,16 @@ func TestConnectionOptionsAD_GetThumbprints(tt *testing.T) {
 	c.GetThumbprints()
 }
 
+func TestConnectionOptionsAD_GetThumbprintsSHA384(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsAD{ThumbprintsSHA384: &zeroValue}
+	c.GetThumbprintsSHA384()
+	c = &ConnectionOptionsAD{}
+	c.GetThumbprintsSHA384()
+	c = nil
+	c.GetThumbprintsSHA384()
+}
+
 func TestConnectionOptionsAD_GetUpstreamParams(tt *testing.T) {
 	zeroValue := map[string]interface{}{}
 	c := &ConnectionOptionsAD{UpstreamParams: zeroValue}
@@ -4736,6 +4746,16 @@ func TestConnectionOptionsADFS_GetThumbprints(tt *testing.T) {
 	c.GetThumbprints()
 	c = nil
 	c.GetThumbprints()
+}
+
+func TestConnectionOptionsADFS_GetThumbprintsSHA384(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsADFS{ThumbprintsSHA384: &zeroValue}
+	c.GetThumbprintsSHA384()
+	c = &ConnectionOptionsADFS{}
+	c.GetThumbprintsSHA384()
+	c = nil
+	c.GetThumbprintsSHA384()
 }
 
 func TestConnectionOptionsADFS_GetTrustEmailVerified(tt *testing.T) {
@@ -5295,6 +5315,16 @@ func TestConnectionOptionsAzureAD_GetThumbprints(tt *testing.T) {
 	c.GetThumbprints()
 	c = nil
 	c.GetThumbprints()
+}
+
+func TestConnectionOptionsAzureAD_GetThumbprintsSHA384(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsAzureAD{ThumbprintsSHA384: &zeroValue}
+	c.GetThumbprintsSHA384()
+	c = &ConnectionOptionsAzureAD{}
+	c.GetThumbprintsSHA384()
+	c = nil
+	c.GetThumbprintsSHA384()
 }
 
 func TestConnectionOptionsAzureAD_GetTrustEmailVerified(tt *testing.T) {
@@ -8653,6 +8683,16 @@ func TestConnectionOptionsPingFederate_GetThumbprints(tt *testing.T) {
 	c.GetThumbprints()
 }
 
+func TestConnectionOptionsPingFederate_GetThumbprintsSHA384(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsPingFederate{ThumbprintsSHA384: &zeroValue}
+	c.GetThumbprintsSHA384()
+	c = &ConnectionOptionsPingFederate{}
+	c.GetThumbprintsSHA384()
+	c = nil
+	c.GetThumbprintsSHA384()
+}
+
 func TestConnectionOptionsPingFederate_GetUpstreamParams(tt *testing.T) {
 	zeroValue := map[string]interface{}{}
 	c := &ConnectionOptionsPingFederate{UpstreamParams: zeroValue}
@@ -9165,6 +9205,16 @@ func TestConnectionOptionsSAML_GetTenantDomain(tt *testing.T) {
 	c.GetTenantDomain()
 	c = nil
 	c.GetTenantDomain()
+}
+
+func TestConnectionOptionsSAML_GetThumbprintsSHA384(tt *testing.T) {
+	var zeroValue []string
+	c := &ConnectionOptionsSAML{ThumbprintsSHA384: &zeroValue}
+	c.GetThumbprintsSHA384()
+	c = &ConnectionOptionsSAML{}
+	c.GetThumbprintsSHA384()
+	c = nil
+	c.GetThumbprintsSHA384()
 }
 
 func TestConnectionOptionsSAML_GetTokenEndpointAuthMethod(tt *testing.T) {
