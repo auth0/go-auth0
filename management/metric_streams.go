@@ -1196,6 +1196,16 @@ func (c *CreateMetricStreamResponseContent) GetCloudWatchMetricStream() *CloudWa
 }
 
 func (c *CreateMetricStreamResponseContent) UnmarshalJSON(data []byte) error {
+	if v, ok, err := decodeMetricStreamByDestinationType(data); ok {
+		if err != nil {
+			return err
+		}
+		c.typ = v.typ
+		c.DatadogMetricStream = v.datadog
+		c.OtlpMetricStream = v.otlp
+		c.CloudWatchMetricStream = v.cloudWatch
+		return nil
+	}
 	valueDatadogMetricStream := new(DatadogMetricStream)
 	if err := json.Unmarshal(data, &valueDatadogMetricStream); err == nil {
 		c.typ = "DatadogMetricStream"
@@ -1896,6 +1906,16 @@ func (g *GetMetricStreamResponseContent) GetCloudWatchMetricStream() *CloudWatch
 }
 
 func (g *GetMetricStreamResponseContent) UnmarshalJSON(data []byte) error {
+	if v, ok, err := decodeMetricStreamByDestinationType(data); ok {
+		if err != nil {
+			return err
+		}
+		g.typ = v.typ
+		g.DatadogMetricStream = v.datadog
+		g.OtlpMetricStream = v.otlp
+		g.CloudWatchMetricStream = v.cloudWatch
+		return nil
+	}
 	valueDatadogMetricStream := new(DatadogMetricStream)
 	if err := json.Unmarshal(data, &valueDatadogMetricStream); err == nil {
 		g.typ = "DatadogMetricStream"
@@ -2235,6 +2255,16 @@ func (m *MetricStreamResponse) GetCloudWatchMetricStream() *CloudWatchMetricStre
 }
 
 func (m *MetricStreamResponse) UnmarshalJSON(data []byte) error {
+	if v, ok, err := decodeMetricStreamByDestinationType(data); ok {
+		if err != nil {
+			return err
+		}
+		m.typ = v.typ
+		m.DatadogMetricStream = v.datadog
+		m.OtlpMetricStream = v.otlp
+		m.CloudWatchMetricStream = v.cloudWatch
+		return nil
+	}
 	valueDatadogMetricStream := new(DatadogMetricStream)
 	if err := json.Unmarshal(data, &valueDatadogMetricStream); err == nil {
 		m.typ = "DatadogMetricStream"
@@ -3256,6 +3286,16 @@ func (u *UpdateMetricStreamResponseContent) GetCloudWatchMetricStream() *CloudWa
 }
 
 func (u *UpdateMetricStreamResponseContent) UnmarshalJSON(data []byte) error {
+	if v, ok, err := decodeMetricStreamByDestinationType(data); ok {
+		if err != nil {
+			return err
+		}
+		u.typ = v.typ
+		u.DatadogMetricStream = v.datadog
+		u.OtlpMetricStream = v.otlp
+		u.CloudWatchMetricStream = v.cloudWatch
+		return nil
+	}
 	valueDatadogMetricStream := new(DatadogMetricStream)
 	if err := json.Unmarshal(data, &valueDatadogMetricStream); err == nil {
 		u.typ = "DatadogMetricStream"
