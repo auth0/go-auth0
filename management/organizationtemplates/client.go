@@ -171,6 +171,31 @@ func (c *Client) Get(
 	return response.Body, nil
 }
 
+// Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+//
+// Example:
+//
+//	client.OrganizationTemplates.Delete(
+//	    context.TODO(),
+//	    "id",
+//	)
+func (c *Client) Delete(
+	ctx context.Context,
+	// Organization Template identifier.
+	id string,
+	opts ...option.RequestOption,
+) error {
+	_, err := c.WithRawResponse.Delete(
+		ctx,
+		id,
+		opts...,
+	)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 // Update the details of a specific Organization Template.
 //
 // Example:

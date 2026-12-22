@@ -39018,6 +39018,14 @@ func TestSettersConnectionOptionsCommonOidc(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionOptionsCommonOidc{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireIDTokenEncryptedResponse, obj.RequireIDTokenEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetScope", func(t *testing.T) {
 		obj := &ConnectionOptionsCommonOidc{}
 		var fernTestValueScope *ConnectionScopeOidc
@@ -39640,6 +39648,40 @@ func TestGettersConnectionOptionsCommonOidc(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPushedAuthorizationRequestEndpoint() // Should return zero value
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsCommonOidc{}
+		var value ConnectionRequireIDTokenEncryptedResponse
+		obj.RequireIDTokenEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireIDTokenEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsCommonOidc{}
+		obj.RequireIDTokenEncryptedResponse = nil
+		var expectedZero ConnectionRequireIDTokenEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireIDTokenEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsCommonOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireIDTokenEncryptedResponse() // Should return zero value
 	})
 
 	t.Run("GetScope", func(t *testing.T) {
@@ -40492,6 +40534,37 @@ func TestSettersMarkExplicitConnectionOptionsCommonOidc(t *testing.T) {
 
 		// Act
 		obj.SetPushedAuthorizationRequestEndpoint(fernTestValuePushedAuthorizationRequestEndpoint)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireIDTokenEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsCommonOidc{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+
+		// Act
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -63480,6 +63553,14 @@ func TestSettersConnectionOptionsOidc(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireIDTokenEncryptedResponse, obj.RequireIDTokenEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetScope", func(t *testing.T) {
 		obj := &ConnectionOptionsOidc{}
 		var fernTestValueScope *ConnectionScopeOidc
@@ -63592,11 +63673,51 @@ func TestSettersConnectionOptionsOidc(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoEncryptedResponse, obj.RequireUserinfoEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoSignedResponse, obj.RequireUserinfoSignedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetType", func(t *testing.T) {
 		obj := &ConnectionOptionsOidc{}
 		var fernTestValueType *ConnectionTypeEnumOidc
 		obj.SetType(fernTestValueType)
 		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseAlg, obj.UserinfoEncryptedResponseAlg)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseEncs, obj.UserinfoEncryptedResponseEncs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
+		assert.Equal(t, fernTestValueUserinfoSignedResponseAlgs, obj.UserinfoSignedResponseAlgs)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -64136,6 +64257,40 @@ func TestGettersConnectionOptionsOidc(t *testing.T) {
 		_ = obj.GetPushedAuthorizationRequestEndpoint() // Should return zero value
 	})
 
+	t.Run("GetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionRequireIDTokenEncryptedResponse
+		obj.RequireIDTokenEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireIDTokenEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.RequireIDTokenEncryptedResponse = nil
+		var expectedZero ConnectionRequireIDTokenEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireIDTokenEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireIDTokenEncryptedResponse() // Should return zero value
+	})
+
 	t.Run("GetScope", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -64612,6 +64767,74 @@ func TestGettersConnectionOptionsOidc(t *testing.T) {
 		_ = obj.GetDiscoveryURL() // Should return zero value
 	})
 
+	t.Run("GetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionRequireUserinfoEncryptedResponse
+		obj.RequireUserinfoEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.RequireUserinfoEncryptedResponse = nil
+		var expectedZero ConnectionRequireUserinfoEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoEncryptedResponse() // Should return zero value
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionRequireUserinfoSignedResponse
+		obj.RequireUserinfoSignedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoSignedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.RequireUserinfoSignedResponse = nil
+		var expectedZero ConnectionRequireUserinfoSignedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoSignedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoSignedResponse() // Should return zero value
+	})
+
 	t.Run("GetType", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -64644,6 +64867,108 @@ func TestGettersConnectionOptionsOidc(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.UserinfoEncryptedResponseAlg = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseAlg(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.UserinfoEncryptedResponseAlg = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseAlg(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseAlg() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionUserinfoEncryptedResponseEncs
+		obj.UserinfoEncryptedResponseEncs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseEncs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.UserinfoEncryptedResponseEncs = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseEncs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseEncs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseEncs() // Should return zero value
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var value ConnectionUserinfoSignedResponseAlgs
+		obj.UserinfoSignedResponseAlgs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoSignedResponseAlgs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		obj.UserinfoSignedResponseAlgs = nil
+		var expectedZero ConnectionUserinfoSignedResponseAlgs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoSignedResponseAlgs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOidc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoSignedResponseAlgs() // Should return zero value
 	})
 
 }
@@ -65145,6 +65470,37 @@ func TestSettersMarkExplicitConnectionOptionsOidc(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+
+		// Act
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetScope_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -65579,6 +65935,68 @@ func TestSettersMarkExplicitConnectionOptionsOidc(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetRequireUserinfoEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+
+		// Act
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+
+		// Act
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetType_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -65587,6 +66005,99 @@ func TestSettersMarkExplicitConnectionOptionsOidc(t *testing.T) {
 
 		// Act
 		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+
+		// Act
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOidc{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+
+		// Act
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -65751,7 +66262,7 @@ func TestSettersConnectionOptionsOidcMetadata(t *testing.T) {
 
 	t.Run("SetPushedAuthorizationRequestEndpoint", func(t *testing.T) {
 		obj := &ConnectionOptionsOidcMetadata{}
-		var fernTestValuePushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint
+		var fernTestValuePushedAuthorizationRequestEndpoint *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint
 		obj.SetPushedAuthorizationRequestEndpoint(fernTestValuePushedAuthorizationRequestEndpoint)
 		assert.Equal(t, fernTestValuePushedAuthorizationRequestEndpoint, obj.PushedAuthorizationRequestEndpoint)
 		assert.NotNil(t, obj.explicitFields)
@@ -66466,7 +66977,7 @@ func TestGettersConnectionOptionsOidcMetadata(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConnectionOptionsOidcMetadata{}
-		var value ConnectionPushedAuthorizationRequestEndpoint
+		var value ConnectionOidcMetadataPushedAuthorizationRequestEndpoint
 		obj.PushedAuthorizationRequestEndpoint = &value
 
 		// Act & Assert
@@ -66478,7 +66989,7 @@ func TestGettersConnectionOptionsOidcMetadata(t *testing.T) {
 		// Arrange
 		obj := &ConnectionOptionsOidcMetadata{}
 		obj.PushedAuthorizationRequestEndpoint = nil
-		var expectedZero ConnectionPushedAuthorizationRequestEndpoint
+		var expectedZero ConnectionOidcMetadataPushedAuthorizationRequestEndpoint
 
 		// Act & Assert
 		assert.Equal(t, expectedZero, obj.GetPushedAuthorizationRequestEndpoint(), "getter should return zero value when property is nil")
@@ -67744,7 +68255,7 @@ func TestSettersMarkExplicitConnectionOptionsOidcMetadata(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConnectionOptionsOidcMetadata{}
-		var fernTestValuePushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint
+		var fernTestValuePushedAuthorizationRequestEndpoint *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint
 
 		// Act
 		obj.SetPushedAuthorizationRequestEndpoint(fernTestValuePushedAuthorizationRequestEndpoint)
@@ -68561,6 +69072,14 @@ func TestSettersConnectionOptionsOkta(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionOptionsOkta{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireIDTokenEncryptedResponse, obj.RequireIDTokenEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetScope", func(t *testing.T) {
 		obj := &ConnectionOptionsOkta{}
 		var fernTestValueScope *ConnectionScopeOidc
@@ -69241,6 +69760,40 @@ func TestGettersConnectionOptionsOkta(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPushedAuthorizationRequestEndpoint() // Should return zero value
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOkta{}
+		var value ConnectionRequireIDTokenEncryptedResponse
+		obj.RequireIDTokenEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireIDTokenEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOkta{}
+		obj.RequireIDTokenEncryptedResponse = nil
+		var expectedZero ConnectionRequireIDTokenEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireIDTokenEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionOptionsOkta
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireIDTokenEncryptedResponse() // Should return zero value
 	})
 
 	t.Run("GetScope", func(t *testing.T) {
@@ -70226,6 +70779,37 @@ func TestSettersMarkExplicitConnectionOptionsOkta(t *testing.T) {
 
 		// Act
 		obj.SetPushedAuthorizationRequestEndpoint(fernTestValuePushedAuthorizationRequestEndpoint)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireIDTokenEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionOptionsOkta{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+
+		// Act
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -389106,6 +389690,168 @@ func TestEnumFlowsVaultConnectionAppIDDocusignEnum(t *testing.T) {
 	})
 }
 
+func TestEnumFlowsVaultConnectionAppIDEnum(t *testing.T) {
+	t.Run("NewFromString_ACTIVECAMPAIGN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("ACTIVECAMPAIGN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("ACTIVECAMPAIGN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_AIRTABLE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("AIRTABLE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("AIRTABLE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_AUTH0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("AUTH0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("AUTH0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_BIGQUERY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("BIGQUERY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("BIGQUERY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CLEARBIT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("CLEARBIT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("CLEARBIT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DOCUSIGN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("DOCUSIGN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("DOCUSIGN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GOOGLE_SHEETS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("GOOGLE_SHEETS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("GOOGLE_SHEETS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_HTTP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("HTTP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("HTTP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_HUBSPOT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("HUBSPOT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("HUBSPOT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_JWT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("JWT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("JWT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAILCHIMP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("MAILCHIMP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("MAILCHIMP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_MAILJET", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("MAILJET")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("MAILJET"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PIPEDRIVE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("PIPEDRIVE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("PIPEDRIVE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SALESFORCE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("SALESFORCE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("SALESFORCE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SENDGRID", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("SENDGRID")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("SENDGRID"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SLACK", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("SLACK")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("SLACK"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_STRIPE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("STRIPE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("STRIPE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TELEGRAM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("TELEGRAM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("TELEGRAM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TWILIO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("TWILIO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("TWILIO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_WHATSAPP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("WHATSAPP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("WHATSAPP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ZAPIER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("ZAPIER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FlowsVaultConnectionAppIDEnum("ZAPIER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFlowsVaultConnectionAppIDEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFlowsVaultConnectionAppIDEnumFromString("ACTIVECAMPAIGN")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFlowsVaultConnectionAppIDGoogleSheetsEnum(t *testing.T) {
 	t.Run("NewFromString_GOOGLE_SHEETS", func(t *testing.T) {
 		t.Parallel()
@@ -392345,6 +393091,13 @@ func TestEnumOauthScope(t *testing.T) {
 		assert.Equal(t, OauthScope("update:organization_templates"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_delete_organization_templates", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewOauthScopeFromString("delete:organization_templates")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, OauthScope("delete:organization_templates"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_create_portals", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewOauthScopeFromString("create:portals")
@@ -393366,6 +394119,13 @@ func TestEnumPromptGroupNameEnum(t *testing.T) {
 		val, err := NewPromptGroupNameEnumFromString("mfa-webauthn")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, PromptGroupNameEnum("mfa-webauthn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPromptGroupNameEnumFromString("mfa-passkey")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PromptGroupNameEnum("mfa-passkey"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_mfa_sms", func(t *testing.T) {
@@ -394395,6 +395155,13 @@ func TestEnumScreenGroupNameEnum(t *testing.T) {
 		assert.Equal(t, ScreenGroupNameEnum("reset-password-mfa-webauthn-platform-challenge"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_reset_password_mfa_passkey_challenge", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("reset-password-mfa-passkey-challenge")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("reset-password-mfa-passkey-challenge"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_reset_password_mfa_webauthn_roaming_challenge", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewScreenGroupNameEnumFromString("reset-password-mfa-webauthn-roaming-challenge")
@@ -394603,6 +395370,27 @@ func TestEnumScreenGroupNameEnum(t *testing.T) {
 		val, err := NewScreenGroupNameEnumFromString("mfa-webauthn-not-available-error")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ScreenGroupNameEnum("mfa-webauthn-not-available-error"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_challenge", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-challenge")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-challenge"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-error"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_not_available_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-not-available-error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-not-available-error"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_mfa_country_codes", func(t *testing.T) {

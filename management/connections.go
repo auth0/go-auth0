@@ -1228,6 +1228,9 @@ func (c ConnectionIdentityProviderEnum) Ptr() *ConnectionIdentityProviderEnum {
 	return &c
 }
 
+// URL of the identity provider's Pushed Authorization Request (PAR) endpoint, as per https://datatracker.ietf.org/doc/html/rfc9126. Must use HTTPS scheme.
+type ConnectionOidcMetadataPushedAuthorizationRequestEndpoint = string
+
 var (
 	connectionOtpChannelSettingsFieldOtpLength = big.NewInt(1 << 0)
 	connectionOtpChannelSettingsFieldOtpExpiry = big.NewInt(1 << 1)
@@ -2998,19 +3001,25 @@ var (
 	connectionPropertiesOptionsFieldDpopSigningAlg                     = big.NewInt(1 << 33)
 	connectionPropertiesOptionsFieldIDTokenEncryptedResponseAlg        = big.NewInt(1 << 34)
 	connectionPropertiesOptionsFieldIDTokenEncryptedResponseEncs       = big.NewInt(1 << 35)
-	connectionPropertiesOptionsFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 36)
-	connectionPropertiesOptionsFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 37)
-	connectionPropertiesOptionsFieldTokenEndpointAuthMethod            = big.NewInt(1 << 38)
-	connectionPropertiesOptionsFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 39)
-	connectionPropertiesOptionsFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 40)
-	connectionPropertiesOptionsFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 41)
-	connectionPropertiesOptionsFieldUseOauthSpecScope                  = big.NewInt(1 << 42)
-	connectionPropertiesOptionsFieldClientID                           = big.NewInt(1 << 43)
-	connectionPropertiesOptionsFieldAllowedAudiences                   = big.NewInt(1 << 44)
-	connectionPropertiesOptionsFieldDiscoveryURL                       = big.NewInt(1 << 45)
-	connectionPropertiesOptionsFieldOidcMetadata                       = big.NewInt(1 << 46)
-	connectionPropertiesOptionsFieldThumbprints                        = big.NewInt(1 << 47)
-	connectionPropertiesOptionsFieldThumbprintsSha384                  = big.NewInt(1 << 48)
+	connectionPropertiesOptionsFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 36)
+	connectionPropertiesOptionsFieldRequireUserinfoEncryptedResponse   = big.NewInt(1 << 37)
+	connectionPropertiesOptionsFieldRequireUserinfoSignedResponse      = big.NewInt(1 << 38)
+	connectionPropertiesOptionsFieldUserinfoEncryptedResponseAlg       = big.NewInt(1 << 39)
+	connectionPropertiesOptionsFieldUserinfoEncryptedResponseEncs      = big.NewInt(1 << 40)
+	connectionPropertiesOptionsFieldUserinfoSignedResponseAlgs         = big.NewInt(1 << 41)
+	connectionPropertiesOptionsFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 42)
+	connectionPropertiesOptionsFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 43)
+	connectionPropertiesOptionsFieldTokenEndpointAuthMethod            = big.NewInt(1 << 44)
+	connectionPropertiesOptionsFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 45)
+	connectionPropertiesOptionsFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 46)
+	connectionPropertiesOptionsFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 47)
+	connectionPropertiesOptionsFieldUseOauthSpecScope                  = big.NewInt(1 << 48)
+	connectionPropertiesOptionsFieldClientID                           = big.NewInt(1 << 49)
+	connectionPropertiesOptionsFieldAllowedAudiences                   = big.NewInt(1 << 50)
+	connectionPropertiesOptionsFieldDiscoveryURL                       = big.NewInt(1 << 51)
+	connectionPropertiesOptionsFieldOidcMetadata                       = big.NewInt(1 << 52)
+	connectionPropertiesOptionsFieldThumbprints                        = big.NewInt(1 << 53)
+	connectionPropertiesOptionsFieldThumbprintsSha384                  = big.NewInt(1 << 54)
 )
 
 // connectionPropertiesOptionsNullableFields maps the wire names of ConnectionPropertiesOptions's nullable fields (required or optional) to their field bits.
@@ -3080,6 +3089,12 @@ type ConnectionPropertiesOptions struct {
 	DpopSigningAlg                     *ConnectionDpopSigningAlgEnum                  `json:"dpop_signing_alg,omitempty" url:"dpop_signing_alg,omitempty"`
 	IDTokenEncryptedResponseAlg        *ConnectionIDTokenEncryptedResponseAlgEnum     `json:"id_token_encrypted_response_alg,omitempty" url:"id_token_encrypted_response_alg,omitempty"`
 	IDTokenEncryptedResponseEncs       *ConnectionIDTokenEncryptedResponseEncs        `json:"id_token_encrypted_response_encs,omitempty" url:"id_token_encrypted_response_encs,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
+	RequireUserinfoEncryptedResponse   *ConnectionRequireUserinfoEncryptedResponse    `json:"require_userinfo_encrypted_response,omitempty" url:"require_userinfo_encrypted_response,omitempty"`
+	RequireUserinfoSignedResponse      *ConnectionRequireUserinfoSignedResponse       `json:"require_userinfo_signed_response,omitempty" url:"require_userinfo_signed_response,omitempty"`
+	UserinfoEncryptedResponseAlg       *ConnectionUserinfoEncryptedResponseAlgEnum    `json:"userinfo_encrypted_response_alg,omitempty" url:"userinfo_encrypted_response_alg,omitempty"`
+	UserinfoEncryptedResponseEncs      *ConnectionUserinfoEncryptedResponseEncs       `json:"userinfo_encrypted_response_encs,omitempty" url:"userinfo_encrypted_response_encs,omitempty"`
+	UserinfoSignedResponseAlgs         *ConnectionUserinfoSignedResponseAlgs          `json:"userinfo_signed_response_algs,omitempty" url:"userinfo_signed_response_algs,omitempty"`
 	EnablePushedAuthorizationRequests  *ConnectionEnablePushedAuthorizationRequests   `json:"enable_pushed_authorization_requests,omitempty" url:"enable_pushed_authorization_requests,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
 	TokenEndpointAuthMethod            *ConnectionTokenEndpointAuthMethodEnum         `json:"token_endpoint_auth_method,omitempty" url:"token_endpoint_auth_method,omitempty"`
@@ -3354,6 +3369,48 @@ func (c *ConnectionPropertiesOptions) GetIDTokenEncryptedResponseEncs() Connecti
 		return nil
 	}
 	return *c.IDTokenEncryptedResponseEncs
+}
+
+func (c *ConnectionPropertiesOptions) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
+}
+
+func (c *ConnectionPropertiesOptions) GetRequireUserinfoEncryptedResponse() ConnectionRequireUserinfoEncryptedResponse {
+	if c == nil || c.RequireUserinfoEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoEncryptedResponse
+}
+
+func (c *ConnectionPropertiesOptions) GetRequireUserinfoSignedResponse() ConnectionRequireUserinfoSignedResponse {
+	if c == nil || c.RequireUserinfoSignedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoSignedResponse
+}
+
+func (c *ConnectionPropertiesOptions) GetUserinfoEncryptedResponseAlg() ConnectionUserinfoEncryptedResponseAlgEnum {
+	if c == nil || c.UserinfoEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.UserinfoEncryptedResponseAlg
+}
+
+func (c *ConnectionPropertiesOptions) GetUserinfoEncryptedResponseEncs() ConnectionUserinfoEncryptedResponseEncs {
+	if c == nil || c.UserinfoEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.UserinfoEncryptedResponseEncs
+}
+
+func (c *ConnectionPropertiesOptions) GetUserinfoSignedResponseAlgs() ConnectionUserinfoSignedResponseAlgs {
+	if c == nil || c.UserinfoSignedResponseAlgs == nil {
+		return nil
+	}
+	return *c.UserinfoSignedResponseAlgs
 }
 
 func (c *ConnectionPropertiesOptions) GetEnablePushedAuthorizationRequests() ConnectionEnablePushedAuthorizationRequests {
@@ -3715,6 +3772,48 @@ func (c *ConnectionPropertiesOptions) SetIDTokenEncryptedResponseEncs(idTokenEnc
 	c.require(connectionPropertiesOptionsFieldIDTokenEncryptedResponseEncs)
 }
 
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionPropertiesOptionsFieldRequireIDTokenEncryptedResponse)
+}
+
+// SetRequireUserinfoEncryptedResponse sets the RequireUserinfoEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetRequireUserinfoEncryptedResponse(requireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse) {
+	c.RequireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse
+	c.require(connectionPropertiesOptionsFieldRequireUserinfoEncryptedResponse)
+}
+
+// SetRequireUserinfoSignedResponse sets the RequireUserinfoSignedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetRequireUserinfoSignedResponse(requireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse) {
+	c.RequireUserinfoSignedResponse = requireUserinfoSignedResponse
+	c.require(connectionPropertiesOptionsFieldRequireUserinfoSignedResponse)
+}
+
+// SetUserinfoEncryptedResponseAlg sets the UserinfoEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetUserinfoEncryptedResponseAlg(userinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum) {
+	c.UserinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg
+	c.require(connectionPropertiesOptionsFieldUserinfoEncryptedResponseAlg)
+}
+
+// SetUserinfoEncryptedResponseEncs sets the UserinfoEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetUserinfoEncryptedResponseEncs(userinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs) {
+	c.UserinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs
+	c.require(connectionPropertiesOptionsFieldUserinfoEncryptedResponseEncs)
+}
+
+// SetUserinfoSignedResponseAlgs sets the UserinfoSignedResponseAlgs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionPropertiesOptions) SetUserinfoSignedResponseAlgs(userinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs) {
+	c.UserinfoSignedResponseAlgs = userinfoSignedResponseAlgs
+	c.require(connectionPropertiesOptionsFieldUserinfoSignedResponseAlgs)
+}
+
 // SetEnablePushedAuthorizationRequests sets the EnablePushedAuthorizationRequests field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionPropertiesOptions) SetEnablePushedAuthorizationRequests(enablePushedAuthorizationRequests *ConnectionEnablePushedAuthorizationRequests) {
@@ -3859,8 +3958,16 @@ func (c *ConnectionPropertiesOptions) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// URL of the identity provider's Pushed Authorization Request (PAR) endpoint, as per https://datatracker.ietf.org/doc/html/rfc9126. Must use HTTPS scheme.
-type ConnectionPushedAuthorizationRequestEndpoint = string
+type ConnectionPushedAuthorizationRequestEndpoint = ConnectionOidcMetadataPushedAuthorizationRequestEndpoint
+
+// When true, ID token encryption is required: ID tokens from the upstream IdP that are not encrypted are rejected. Requires options.id_token_encrypted_response_alg. Applicable when strategy=oidc or okta.
+type ConnectionRequireIDTokenEncryptedResponse = bool
+
+// When true, userinfo responses from the upstream IdP must be signed and encrypted. Requires options.userinfo_encrypted_response_alg. Applicable when strategy=oidc.
+type ConnectionRequireUserinfoEncryptedResponse = bool
+
+// When true, userinfo responses from the upstream IdP must be signed. Ignored when options.require_userinfo_encrypted_response is set, since userinfo responses must then be signed. Applicable when strategy=oidc.
+type ConnectionRequireUserinfoSignedResponse = bool
 
 // When using an external IdP, this flag determines  whether 'name', 'given_name', 'family_name', 'nickname', and 'picture' attributes are updated. In addition, it also determines whether the user is created when user doesnt exist previously. Possible values are 'on_each_login' (default value, it configures the connection to automatically create the user if necessary and update the root attributes from the external IdP with each user login. When this setting is used, root attributes cannot be independently updated), 'on_first_login' (configures the connection to create the user and set the root attributes on first login only, allowing them to be independently updated thereafter), and 'never_on_login' (configures the connection not to create the user and not to set the root attributes from the external IdP, allowing them to be independently updated).
 type ConnectionSetUserRootAttributesEnum string
@@ -4308,6 +4415,123 @@ func (c *ConnectionUpstreamValue) String() string {
 
 // When true, uses space-delimited scopes (per OAuth 2.0 spec) instead of comma-delimited when calling the identity provider's authorization endpoint. Only relevant when using the connection_scope parameter. See https://auth0.com/docs/authenticate/identity-providers/adding-scopes-for-an-external-idp#pass-scopes-to-authorize-endpoint
 type ConnectionUseOauthSpecScope = bool
+
+// Key-management algorithm the upstream IdP uses to encrypt the userinfo response. Asymmetric algorithms only. Shares the connection encryption keys with options.id_token_encrypted_response_alg; when both are set they must be equal. Applicable when strategy=oidc.
+type ConnectionUserinfoEncryptedResponseAlgEnum string
+
+const (
+	ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep256   ConnectionUserinfoEncryptedResponseAlgEnum = "RSA-OAEP-256"
+	ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep384   ConnectionUserinfoEncryptedResponseAlgEnum = "RSA-OAEP-384"
+	ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep512   ConnectionUserinfoEncryptedResponseAlgEnum = "RSA-OAEP-512"
+	ConnectionUserinfoEncryptedResponseAlgEnumEcdhEs       ConnectionUserinfoEncryptedResponseAlgEnum = "ECDH-ES"
+	ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA128Kw ConnectionUserinfoEncryptedResponseAlgEnum = "ECDH-ES+A128KW"
+	ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA192Kw ConnectionUserinfoEncryptedResponseAlgEnum = "ECDH-ES+A192KW"
+	ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA256Kw ConnectionUserinfoEncryptedResponseAlgEnum = "ECDH-ES+A256KW"
+)
+
+func NewConnectionUserinfoEncryptedResponseAlgEnumFromString(s string) (ConnectionUserinfoEncryptedResponseAlgEnum, error) {
+	switch s {
+	case "RSA-OAEP-256":
+		return ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep256, nil
+	case "RSA-OAEP-384":
+		return ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep384, nil
+	case "RSA-OAEP-512":
+		return ConnectionUserinfoEncryptedResponseAlgEnumRsaOaep512, nil
+	case "ECDH-ES":
+		return ConnectionUserinfoEncryptedResponseAlgEnumEcdhEs, nil
+	case "ECDH-ES+A128KW":
+		return ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA128Kw, nil
+	case "ECDH-ES+A192KW":
+		return ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA192Kw, nil
+	case "ECDH-ES+A256KW":
+		return ConnectionUserinfoEncryptedResponseAlgEnumEcdhEsA256Kw, nil
+	}
+	var t ConnectionUserinfoEncryptedResponseAlgEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionUserinfoEncryptedResponseAlgEnum) Ptr() *ConnectionUserinfoEncryptedResponseAlgEnum {
+	return &c
+}
+
+// Content-encryption algorithm accepted for the userinfo response.
+type ConnectionUserinfoEncryptedResponseEncEnum string
+
+const (
+	ConnectionUserinfoEncryptedResponseEncEnumA128CbcHs256 ConnectionUserinfoEncryptedResponseEncEnum = "A128CBC-HS256"
+	ConnectionUserinfoEncryptedResponseEncEnumA192CbcHs384 ConnectionUserinfoEncryptedResponseEncEnum = "A192CBC-HS384"
+	ConnectionUserinfoEncryptedResponseEncEnumA256CbcHs512 ConnectionUserinfoEncryptedResponseEncEnum = "A256CBC-HS512"
+	ConnectionUserinfoEncryptedResponseEncEnumA128Gcm      ConnectionUserinfoEncryptedResponseEncEnum = "A128GCM"
+	ConnectionUserinfoEncryptedResponseEncEnumA192Gcm      ConnectionUserinfoEncryptedResponseEncEnum = "A192GCM"
+	ConnectionUserinfoEncryptedResponseEncEnumA256Gcm      ConnectionUserinfoEncryptedResponseEncEnum = "A256GCM"
+)
+
+func NewConnectionUserinfoEncryptedResponseEncEnumFromString(s string) (ConnectionUserinfoEncryptedResponseEncEnum, error) {
+	switch s {
+	case "A128CBC-HS256":
+		return ConnectionUserinfoEncryptedResponseEncEnumA128CbcHs256, nil
+	case "A192CBC-HS384":
+		return ConnectionUserinfoEncryptedResponseEncEnumA192CbcHs384, nil
+	case "A256CBC-HS512":
+		return ConnectionUserinfoEncryptedResponseEncEnumA256CbcHs512, nil
+	case "A128GCM":
+		return ConnectionUserinfoEncryptedResponseEncEnumA128Gcm, nil
+	case "A192GCM":
+		return ConnectionUserinfoEncryptedResponseEncEnumA192Gcm, nil
+	case "A256GCM":
+		return ConnectionUserinfoEncryptedResponseEncEnumA256Gcm, nil
+	}
+	var t ConnectionUserinfoEncryptedResponseEncEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionUserinfoEncryptedResponseEncEnum) Ptr() *ConnectionUserinfoEncryptedResponseEncEnum {
+	return &c
+}
+
+// Allowlist of content-encryption algorithms accepted for the userinfo response from the upstream IdP. If not set, any supported content-encryption algorithm is accepted. Values must be unique. Applicable when strategy=oidc.
+type ConnectionUserinfoEncryptedResponseEncs = []ConnectionUserinfoEncryptedResponseEncEnum
+
+// Algorithm the userinfo response may be signed with.
+type ConnectionUserinfoSignedResponseAlgEnum string
+
+const (
+	ConnectionUserinfoSignedResponseAlgEnumEs256 ConnectionUserinfoSignedResponseAlgEnum = "ES256"
+	ConnectionUserinfoSignedResponseAlgEnumEs384 ConnectionUserinfoSignedResponseAlgEnum = "ES384"
+	ConnectionUserinfoSignedResponseAlgEnumPs256 ConnectionUserinfoSignedResponseAlgEnum = "PS256"
+	ConnectionUserinfoSignedResponseAlgEnumPs384 ConnectionUserinfoSignedResponseAlgEnum = "PS384"
+	ConnectionUserinfoSignedResponseAlgEnumRs256 ConnectionUserinfoSignedResponseAlgEnum = "RS256"
+	ConnectionUserinfoSignedResponseAlgEnumRs384 ConnectionUserinfoSignedResponseAlgEnum = "RS384"
+	ConnectionUserinfoSignedResponseAlgEnumRs512 ConnectionUserinfoSignedResponseAlgEnum = "RS512"
+)
+
+func NewConnectionUserinfoSignedResponseAlgEnumFromString(s string) (ConnectionUserinfoSignedResponseAlgEnum, error) {
+	switch s {
+	case "ES256":
+		return ConnectionUserinfoSignedResponseAlgEnumEs256, nil
+	case "ES384":
+		return ConnectionUserinfoSignedResponseAlgEnumEs384, nil
+	case "PS256":
+		return ConnectionUserinfoSignedResponseAlgEnumPs256, nil
+	case "PS384":
+		return ConnectionUserinfoSignedResponseAlgEnumPs384, nil
+	case "RS256":
+		return ConnectionUserinfoSignedResponseAlgEnumRs256, nil
+	case "RS384":
+		return ConnectionUserinfoSignedResponseAlgEnumRs384, nil
+	case "RS512":
+		return ConnectionUserinfoSignedResponseAlgEnumRs512, nil
+	}
+	var t ConnectionUserinfoSignedResponseAlgEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConnectionUserinfoSignedResponseAlgEnum) Ptr() *ConnectionUserinfoSignedResponseAlgEnum {
+	return &c
+}
+
+// Allowlist of algorithms the userinfo response JWS may be signed with. Applicable when strategy=oidc.
+type ConnectionUserinfoSignedResponseAlgs = []ConnectionUserinfoSignedResponseAlgEnum
 
 var (
 	connectionUsernameValidationOptionsFieldMin = big.NewInt(1 << 0)
@@ -7086,19 +7310,25 @@ var (
 	updateConnectionOptionsFieldDpopSigningAlg                     = big.NewInt(1 << 33)
 	updateConnectionOptionsFieldIDTokenEncryptedResponseAlg        = big.NewInt(1 << 34)
 	updateConnectionOptionsFieldIDTokenEncryptedResponseEncs       = big.NewInt(1 << 35)
-	updateConnectionOptionsFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 36)
-	updateConnectionOptionsFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 37)
-	updateConnectionOptionsFieldTokenEndpointAuthMethod            = big.NewInt(1 << 38)
-	updateConnectionOptionsFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 39)
-	updateConnectionOptionsFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 40)
-	updateConnectionOptionsFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 41)
-	updateConnectionOptionsFieldUseOauthSpecScope                  = big.NewInt(1 << 42)
-	updateConnectionOptionsFieldClientID                           = big.NewInt(1 << 43)
-	updateConnectionOptionsFieldAllowedAudiences                   = big.NewInt(1 << 44)
-	updateConnectionOptionsFieldDiscoveryURL                       = big.NewInt(1 << 45)
-	updateConnectionOptionsFieldOidcMetadata                       = big.NewInt(1 << 46)
-	updateConnectionOptionsFieldThumbprints                        = big.NewInt(1 << 47)
-	updateConnectionOptionsFieldThumbprintsSha384                  = big.NewInt(1 << 48)
+	updateConnectionOptionsFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 36)
+	updateConnectionOptionsFieldRequireUserinfoEncryptedResponse   = big.NewInt(1 << 37)
+	updateConnectionOptionsFieldRequireUserinfoSignedResponse      = big.NewInt(1 << 38)
+	updateConnectionOptionsFieldUserinfoEncryptedResponseAlg       = big.NewInt(1 << 39)
+	updateConnectionOptionsFieldUserinfoEncryptedResponseEncs      = big.NewInt(1 << 40)
+	updateConnectionOptionsFieldUserinfoSignedResponseAlgs         = big.NewInt(1 << 41)
+	updateConnectionOptionsFieldEnablePushedAuthorizationRequests  = big.NewInt(1 << 42)
+	updateConnectionOptionsFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 43)
+	updateConnectionOptionsFieldTokenEndpointAuthMethod            = big.NewInt(1 << 44)
+	updateConnectionOptionsFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 45)
+	updateConnectionOptionsFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 46)
+	updateConnectionOptionsFieldIDTokenSessionExpirySupported      = big.NewInt(1 << 47)
+	updateConnectionOptionsFieldUseOauthSpecScope                  = big.NewInt(1 << 48)
+	updateConnectionOptionsFieldClientID                           = big.NewInt(1 << 49)
+	updateConnectionOptionsFieldAllowedAudiences                   = big.NewInt(1 << 50)
+	updateConnectionOptionsFieldDiscoveryURL                       = big.NewInt(1 << 51)
+	updateConnectionOptionsFieldOidcMetadata                       = big.NewInt(1 << 52)
+	updateConnectionOptionsFieldThumbprints                        = big.NewInt(1 << 53)
+	updateConnectionOptionsFieldThumbprintsSha384                  = big.NewInt(1 << 54)
 )
 
 // updateConnectionOptionsNullableFields maps the wire names of UpdateConnectionOptions's nullable fields (required or optional) to their field bits.
@@ -7168,6 +7398,12 @@ type UpdateConnectionOptions struct {
 	DpopSigningAlg                     *ConnectionDpopSigningAlgEnum                  `json:"dpop_signing_alg,omitempty" url:"dpop_signing_alg,omitempty"`
 	IDTokenEncryptedResponseAlg        *ConnectionIDTokenEncryptedResponseAlgEnum     `json:"id_token_encrypted_response_alg,omitempty" url:"id_token_encrypted_response_alg,omitempty"`
 	IDTokenEncryptedResponseEncs       *ConnectionIDTokenEncryptedResponseEncs        `json:"id_token_encrypted_response_encs,omitempty" url:"id_token_encrypted_response_encs,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
+	RequireUserinfoEncryptedResponse   *ConnectionRequireUserinfoEncryptedResponse    `json:"require_userinfo_encrypted_response,omitempty" url:"require_userinfo_encrypted_response,omitempty"`
+	RequireUserinfoSignedResponse      *ConnectionRequireUserinfoSignedResponse       `json:"require_userinfo_signed_response,omitempty" url:"require_userinfo_signed_response,omitempty"`
+	UserinfoEncryptedResponseAlg       *ConnectionUserinfoEncryptedResponseAlgEnum    `json:"userinfo_encrypted_response_alg,omitempty" url:"userinfo_encrypted_response_alg,omitempty"`
+	UserinfoEncryptedResponseEncs      *ConnectionUserinfoEncryptedResponseEncs       `json:"userinfo_encrypted_response_encs,omitempty" url:"userinfo_encrypted_response_encs,omitempty"`
+	UserinfoSignedResponseAlgs         *ConnectionUserinfoSignedResponseAlgs          `json:"userinfo_signed_response_algs,omitempty" url:"userinfo_signed_response_algs,omitempty"`
 	EnablePushedAuthorizationRequests  *ConnectionEnablePushedAuthorizationRequests   `json:"enable_pushed_authorization_requests,omitempty" url:"enable_pushed_authorization_requests,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
 	TokenEndpointAuthMethod            *ConnectionTokenEndpointAuthMethodEnum         `json:"token_endpoint_auth_method,omitempty" url:"token_endpoint_auth_method,omitempty"`
@@ -7442,6 +7678,48 @@ func (u *UpdateConnectionOptions) GetIDTokenEncryptedResponseEncs() ConnectionID
 		return nil
 	}
 	return *u.IDTokenEncryptedResponseEncs
+}
+
+func (u *UpdateConnectionOptions) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if u == nil || u.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *u.RequireIDTokenEncryptedResponse
+}
+
+func (u *UpdateConnectionOptions) GetRequireUserinfoEncryptedResponse() ConnectionRequireUserinfoEncryptedResponse {
+	if u == nil || u.RequireUserinfoEncryptedResponse == nil {
+		return false
+	}
+	return *u.RequireUserinfoEncryptedResponse
+}
+
+func (u *UpdateConnectionOptions) GetRequireUserinfoSignedResponse() ConnectionRequireUserinfoSignedResponse {
+	if u == nil || u.RequireUserinfoSignedResponse == nil {
+		return false
+	}
+	return *u.RequireUserinfoSignedResponse
+}
+
+func (u *UpdateConnectionOptions) GetUserinfoEncryptedResponseAlg() ConnectionUserinfoEncryptedResponseAlgEnum {
+	if u == nil || u.UserinfoEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *u.UserinfoEncryptedResponseAlg
+}
+
+func (u *UpdateConnectionOptions) GetUserinfoEncryptedResponseEncs() ConnectionUserinfoEncryptedResponseEncs {
+	if u == nil || u.UserinfoEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *u.UserinfoEncryptedResponseEncs
+}
+
+func (u *UpdateConnectionOptions) GetUserinfoSignedResponseAlgs() ConnectionUserinfoSignedResponseAlgs {
+	if u == nil || u.UserinfoSignedResponseAlgs == nil {
+		return nil
+	}
+	return *u.UserinfoSignedResponseAlgs
 }
 
 func (u *UpdateConnectionOptions) GetEnablePushedAuthorizationRequests() ConnectionEnablePushedAuthorizationRequests {
@@ -7801,6 +8079,48 @@ func (u *UpdateConnectionOptions) SetIDTokenEncryptedResponseAlg(idTokenEncrypte
 func (u *UpdateConnectionOptions) SetIDTokenEncryptedResponseEncs(idTokenEncryptedResponseEncs *ConnectionIDTokenEncryptedResponseEncs) {
 	u.IDTokenEncryptedResponseEncs = idTokenEncryptedResponseEncs
 	u.require(updateConnectionOptionsFieldIDTokenEncryptedResponseEncs)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	u.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	u.require(updateConnectionOptionsFieldRequireIDTokenEncryptedResponse)
+}
+
+// SetRequireUserinfoEncryptedResponse sets the RequireUserinfoEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetRequireUserinfoEncryptedResponse(requireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse) {
+	u.RequireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse
+	u.require(updateConnectionOptionsFieldRequireUserinfoEncryptedResponse)
+}
+
+// SetRequireUserinfoSignedResponse sets the RequireUserinfoSignedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetRequireUserinfoSignedResponse(requireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse) {
+	u.RequireUserinfoSignedResponse = requireUserinfoSignedResponse
+	u.require(updateConnectionOptionsFieldRequireUserinfoSignedResponse)
+}
+
+// SetUserinfoEncryptedResponseAlg sets the UserinfoEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetUserinfoEncryptedResponseAlg(userinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum) {
+	u.UserinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg
+	u.require(updateConnectionOptionsFieldUserinfoEncryptedResponseAlg)
+}
+
+// SetUserinfoEncryptedResponseEncs sets the UserinfoEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetUserinfoEncryptedResponseEncs(userinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs) {
+	u.UserinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs
+	u.require(updateConnectionOptionsFieldUserinfoEncryptedResponseEncs)
+}
+
+// SetUserinfoSignedResponseAlgs sets the UserinfoSignedResponseAlgs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateConnectionOptions) SetUserinfoSignedResponseAlgs(userinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs) {
+	u.UserinfoSignedResponseAlgs = userinfoSignedResponseAlgs
+	u.require(updateConnectionOptionsFieldUserinfoSignedResponseAlgs)
 }
 
 // SetEnablePushedAuthorizationRequests sets the EnablePushedAuthorizationRequests field and marks it as non-optional;

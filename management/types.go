@@ -18616,17 +18616,18 @@ var (
 	connectionOptionsCommonOidcFieldJwksURI                            = big.NewInt(1 << 13)
 	connectionOptionsCommonOidcFieldOidcMetadata                       = big.NewInt(1 << 14)
 	connectionOptionsCommonOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 15)
-	connectionOptionsCommonOidcFieldScope                              = big.NewInt(1 << 16)
-	connectionOptionsCommonOidcFieldSendBackChannelNonce               = big.NewInt(1 << 17)
-	connectionOptionsCommonOidcFieldSetUserRootAttributes              = big.NewInt(1 << 18)
-	connectionOptionsCommonOidcFieldTenantDomain                       = big.NewInt(1 << 19)
-	connectionOptionsCommonOidcFieldTokenEndpoint                      = big.NewInt(1 << 20)
-	connectionOptionsCommonOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 21)
-	connectionOptionsCommonOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 22)
-	connectionOptionsCommonOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 23)
-	connectionOptionsCommonOidcFieldUpstreamParams                     = big.NewInt(1 << 24)
-	connectionOptionsCommonOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 25)
-	connectionOptionsCommonOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 26)
+	connectionOptionsCommonOidcFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 16)
+	connectionOptionsCommonOidcFieldScope                              = big.NewInt(1 << 17)
+	connectionOptionsCommonOidcFieldSendBackChannelNonce               = big.NewInt(1 << 18)
+	connectionOptionsCommonOidcFieldSetUserRootAttributes              = big.NewInt(1 << 19)
+	connectionOptionsCommonOidcFieldTenantDomain                       = big.NewInt(1 << 20)
+	connectionOptionsCommonOidcFieldTokenEndpoint                      = big.NewInt(1 << 21)
+	connectionOptionsCommonOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 22)
+	connectionOptionsCommonOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 23)
+	connectionOptionsCommonOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 24)
+	connectionOptionsCommonOidcFieldUpstreamParams                     = big.NewInt(1 << 25)
+	connectionOptionsCommonOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 26)
+	connectionOptionsCommonOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 27)
 )
 
 // connectionOptionsCommonOidcNullableFields maps the wire names of ConnectionOptionsCommonOidc's nullable fields (required or optional) to their field bits.
@@ -18655,6 +18656,7 @@ type ConnectionOptionsCommonOidc struct {
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -18785,6 +18787,13 @@ func (c *ConnectionOptionsCommonOidc) GetPushedAuthorizationRequestEndpoint() Co
 		return ""
 	}
 	return *c.PushedAuthorizationRequestEndpoint
+}
+
+func (c *ConnectionOptionsCommonOidc) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
 }
 
 func (c *ConnectionOptionsCommonOidc) GetScope() ConnectionScopeOidc {
@@ -18990,6 +18999,13 @@ func (c *ConnectionOptionsCommonOidc) SetOidcMetadata(oidcMetadata *ConnectionOp
 func (c *ConnectionOptionsCommonOidc) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsCommonOidcFieldPushedAuthorizationRequestEndpoint)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsCommonOidc) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsCommonOidcFieldRequireIDTokenEncryptedResponse)
 }
 
 // SetScope sets the Scope field and marks it as non-optional;
@@ -26006,21 +26022,27 @@ var (
 	connectionOptionsOidcFieldJwksURI                            = big.NewInt(1 << 13)
 	connectionOptionsOidcFieldOidcMetadata                       = big.NewInt(1 << 14)
 	connectionOptionsOidcFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 15)
-	connectionOptionsOidcFieldScope                              = big.NewInt(1 << 16)
-	connectionOptionsOidcFieldSendBackChannelNonce               = big.NewInt(1 << 17)
-	connectionOptionsOidcFieldSetUserRootAttributes              = big.NewInt(1 << 18)
-	connectionOptionsOidcFieldTenantDomain                       = big.NewInt(1 << 19)
-	connectionOptionsOidcFieldTokenEndpoint                      = big.NewInt(1 << 20)
-	connectionOptionsOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 21)
-	connectionOptionsOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 22)
-	connectionOptionsOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 23)
-	connectionOptionsOidcFieldUpstreamParams                     = big.NewInt(1 << 24)
-	connectionOptionsOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 25)
-	connectionOptionsOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 26)
-	connectionOptionsOidcFieldNonPersistentAttrs                 = big.NewInt(1 << 27)
-	connectionOptionsOidcFieldAttributeMap                       = big.NewInt(1 << 28)
-	connectionOptionsOidcFieldDiscoveryURL                       = big.NewInt(1 << 29)
-	connectionOptionsOidcFieldType                               = big.NewInt(1 << 30)
+	connectionOptionsOidcFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 16)
+	connectionOptionsOidcFieldScope                              = big.NewInt(1 << 17)
+	connectionOptionsOidcFieldSendBackChannelNonce               = big.NewInt(1 << 18)
+	connectionOptionsOidcFieldSetUserRootAttributes              = big.NewInt(1 << 19)
+	connectionOptionsOidcFieldTenantDomain                       = big.NewInt(1 << 20)
+	connectionOptionsOidcFieldTokenEndpoint                      = big.NewInt(1 << 21)
+	connectionOptionsOidcFieldTokenEndpointAuthMethod            = big.NewInt(1 << 22)
+	connectionOptionsOidcFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 23)
+	connectionOptionsOidcFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 24)
+	connectionOptionsOidcFieldUpstreamParams                     = big.NewInt(1 << 25)
+	connectionOptionsOidcFieldUserinfoEndpoint                   = big.NewInt(1 << 26)
+	connectionOptionsOidcFieldUseOauthSpecScope                  = big.NewInt(1 << 27)
+	connectionOptionsOidcFieldNonPersistentAttrs                 = big.NewInt(1 << 28)
+	connectionOptionsOidcFieldAttributeMap                       = big.NewInt(1 << 29)
+	connectionOptionsOidcFieldDiscoveryURL                       = big.NewInt(1 << 30)
+	connectionOptionsOidcFieldRequireUserinfoEncryptedResponse   = big.NewInt(1 << 31)
+	connectionOptionsOidcFieldRequireUserinfoSignedResponse      = big.NewInt(1 << 32)
+	connectionOptionsOidcFieldType                               = big.NewInt(1 << 33)
+	connectionOptionsOidcFieldUserinfoEncryptedResponseAlg       = big.NewInt(1 << 34)
+	connectionOptionsOidcFieldUserinfoEncryptedResponseEncs      = big.NewInt(1 << 35)
+	connectionOptionsOidcFieldUserinfoSignedResponseAlgs         = big.NewInt(1 << 36)
 )
 
 // connectionOptionsOidcNullableFields maps the wire names of ConnectionOptionsOidc's nullable fields (required or optional) to their field bits.
@@ -26049,6 +26071,7 @@ type ConnectionOptionsOidc struct {
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -26063,7 +26086,12 @@ type ConnectionOptionsOidc struct {
 	NonPersistentAttrs                 *ConnectionNonPersistentAttrs                  `json:"non_persistent_attrs,omitempty" url:"non_persistent_attrs,omitempty"`
 	AttributeMap                       *ConnectionAttributeMapOidc                    `json:"attribute_map,omitempty" url:"attribute_map,omitempty"`
 	DiscoveryURL                       *ConnectionDiscoveryURL                        `json:"discovery_url,omitempty" url:"discovery_url,omitempty"`
+	RequireUserinfoEncryptedResponse   *ConnectionRequireUserinfoEncryptedResponse    `json:"require_userinfo_encrypted_response,omitempty" url:"require_userinfo_encrypted_response,omitempty"`
+	RequireUserinfoSignedResponse      *ConnectionRequireUserinfoSignedResponse       `json:"require_userinfo_signed_response,omitempty" url:"require_userinfo_signed_response,omitempty"`
 	Type                               *ConnectionTypeEnumOidc                        `json:"type,omitempty" url:"type,omitempty"`
+	UserinfoEncryptedResponseAlg       *ConnectionUserinfoEncryptedResponseAlgEnum    `json:"userinfo_encrypted_response_alg,omitempty" url:"userinfo_encrypted_response_alg,omitempty"`
+	UserinfoEncryptedResponseEncs      *ConnectionUserinfoEncryptedResponseEncs       `json:"userinfo_encrypted_response_encs,omitempty" url:"userinfo_encrypted_response_encs,omitempty"`
+	UserinfoSignedResponseAlgs         *ConnectionUserinfoSignedResponseAlgs          `json:"userinfo_signed_response_algs,omitempty" url:"userinfo_signed_response_algs,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -26185,6 +26213,13 @@ func (c *ConnectionOptionsOidc) GetPushedAuthorizationRequestEndpoint() Connecti
 	return *c.PushedAuthorizationRequestEndpoint
 }
 
+func (c *ConnectionOptionsOidc) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
+}
+
 func (c *ConnectionOptionsOidc) GetScope() ConnectionScopeOidc {
 	if c == nil || c.Scope == nil {
 		return ""
@@ -26283,11 +26318,46 @@ func (c *ConnectionOptionsOidc) GetDiscoveryURL() ConnectionDiscoveryURL {
 	return *c.DiscoveryURL
 }
 
+func (c *ConnectionOptionsOidc) GetRequireUserinfoEncryptedResponse() ConnectionRequireUserinfoEncryptedResponse {
+	if c == nil || c.RequireUserinfoEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoEncryptedResponse
+}
+
+func (c *ConnectionOptionsOidc) GetRequireUserinfoSignedResponse() ConnectionRequireUserinfoSignedResponse {
+	if c == nil || c.RequireUserinfoSignedResponse == nil {
+		return false
+	}
+	return *c.RequireUserinfoSignedResponse
+}
+
 func (c *ConnectionOptionsOidc) GetType() ConnectionTypeEnumOidc {
 	if c == nil || c.Type == nil {
 		return ""
 	}
 	return *c.Type
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoEncryptedResponseAlg() ConnectionUserinfoEncryptedResponseAlgEnum {
+	if c == nil || c.UserinfoEncryptedResponseAlg == nil {
+		return ""
+	}
+	return *c.UserinfoEncryptedResponseAlg
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoEncryptedResponseEncs() ConnectionUserinfoEncryptedResponseEncs {
+	if c == nil || c.UserinfoEncryptedResponseEncs == nil {
+		return nil
+	}
+	return *c.UserinfoEncryptedResponseEncs
+}
+
+func (c *ConnectionOptionsOidc) GetUserinfoSignedResponseAlgs() ConnectionUserinfoSignedResponseAlgs {
+	if c == nil || c.UserinfoSignedResponseAlgs == nil {
+		return nil
+	}
+	return *c.UserinfoSignedResponseAlgs
 }
 
 func (c *ConnectionOptionsOidc) GetExtraProperties() map[string]interface{} {
@@ -26418,6 +26488,13 @@ func (c *ConnectionOptionsOidc) SetPushedAuthorizationRequestEndpoint(pushedAuth
 	c.require(connectionOptionsOidcFieldPushedAuthorizationRequestEndpoint)
 }
 
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsOidcFieldRequireIDTokenEncryptedResponse)
+}
+
 // SetScope sets the Scope field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsOidc) SetScope(scope *ConnectionScopeOidc) {
@@ -26516,11 +26593,46 @@ func (c *ConnectionOptionsOidc) SetDiscoveryURL(discoveryURL *ConnectionDiscover
 	c.require(connectionOptionsOidcFieldDiscoveryURL)
 }
 
+// SetRequireUserinfoEncryptedResponse sets the RequireUserinfoEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireUserinfoEncryptedResponse(requireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse) {
+	c.RequireUserinfoEncryptedResponse = requireUserinfoEncryptedResponse
+	c.require(connectionOptionsOidcFieldRequireUserinfoEncryptedResponse)
+}
+
+// SetRequireUserinfoSignedResponse sets the RequireUserinfoSignedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetRequireUserinfoSignedResponse(requireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse) {
+	c.RequireUserinfoSignedResponse = requireUserinfoSignedResponse
+	c.require(connectionOptionsOidcFieldRequireUserinfoSignedResponse)
+}
+
 // SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConnectionOptionsOidc) SetType(type_ *ConnectionTypeEnumOidc) {
 	c.Type = type_
 	c.require(connectionOptionsOidcFieldType)
+}
+
+// SetUserinfoEncryptedResponseAlg sets the UserinfoEncryptedResponseAlg field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoEncryptedResponseAlg(userinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum) {
+	c.UserinfoEncryptedResponseAlg = userinfoEncryptedResponseAlg
+	c.require(connectionOptionsOidcFieldUserinfoEncryptedResponseAlg)
+}
+
+// SetUserinfoEncryptedResponseEncs sets the UserinfoEncryptedResponseEncs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoEncryptedResponseEncs(userinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs) {
+	c.UserinfoEncryptedResponseEncs = userinfoEncryptedResponseEncs
+	c.require(connectionOptionsOidcFieldUserinfoEncryptedResponseEncs)
+}
+
+// SetUserinfoSignedResponseAlgs sets the UserinfoSignedResponseAlgs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOidc) SetUserinfoSignedResponseAlgs(userinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs) {
+	c.UserinfoSignedResponseAlgs = userinfoSignedResponseAlgs
+	c.require(connectionOptionsOidcFieldUserinfoSignedResponseAlgs)
 }
 
 func (c *ConnectionOptionsOidc) UnmarshalJSON(data []byte) error {
@@ -26625,45 +26737,45 @@ var connectionOptionsOidcMetadataNullableFields = map[string]*big.Int{
 
 // OpenID Connect Provider Metadata as per https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata
 type ConnectionOptionsOidcMetadata struct {
-	AcrValuesSupported                         *ConnectionAcrValuesSupported                         `json:"acr_values_supported,omitempty" url:"acr_values_supported,omitempty"`
-	AuthorizationEndpoint                      ConnectionAuthorizationEndpoint                       `json:"authorization_endpoint" url:"authorization_endpoint"`
-	ClaimTypesSupported                        *ConnectionClaimTypesSupported                        `json:"claim_types_supported,omitempty" url:"claim_types_supported,omitempty"`
-	ClaimsLocalesSupported                     *ConnectionClaimsLocalesSupported                     `json:"claims_locales_supported,omitempty" url:"claims_locales_supported,omitempty"`
-	ClaimsParameterSupported                   *ConnectionClaimsParameterSupported                   `json:"claims_parameter_supported,omitempty" url:"claims_parameter_supported,omitempty"`
-	ClaimsSupported                            *ConnectionClaimsSupported                            `json:"claims_supported,omitempty" url:"claims_supported,omitempty"`
-	DisplayValuesSupported                     *ConnectionDisplayValuesSupported                     `json:"display_values_supported,omitempty" url:"display_values_supported,omitempty"`
-	DpopSigningAlgValuesSupported              *ConnectionDpopSigningAlgValuesSupported              `json:"dpop_signing_alg_values_supported,omitempty" url:"dpop_signing_alg_values_supported,omitempty"`
-	EndSessionEndpoint                         *ConnectionEndSessionEndpoint                         `json:"end_session_endpoint,omitempty" url:"end_session_endpoint,omitempty"`
-	GrantTypesSupported                        *ConnectionGrantTypesSupported                        `json:"grant_types_supported,omitempty" url:"grant_types_supported,omitempty"`
-	IDTokenEncryptionAlgValuesSupported        *ConnectionIDTokenEncryptionAlgValuesSupported        `json:"id_token_encryption_alg_values_supported,omitempty" url:"id_token_encryption_alg_values_supported,omitempty"`
-	IDTokenEncryptionEncValuesSupported        *ConnectionIDTokenEncryptionEncValuesSupported        `json:"id_token_encryption_enc_values_supported,omitempty" url:"id_token_encryption_enc_values_supported,omitempty"`
-	IDTokenSigningAlgValuesSupported           ConnectionIDTokenSigningAlgValuesSupported            `json:"id_token_signing_alg_values_supported" url:"id_token_signing_alg_values_supported"`
-	Issuer                                     ConnectionIssuer                                      `json:"issuer" url:"issuer"`
-	JwksURI                                    ConnectionJwksURI                                     `json:"jwks_uri" url:"jwks_uri"`
-	OpPolicyURI                                *ConnectionOpPolicyURI                                `json:"op_policy_uri,omitempty" url:"op_policy_uri,omitempty"`
-	OpTosURI                                   *ConnectionOpTosURI                                   `json:"op_tos_uri,omitempty" url:"op_tos_uri,omitempty"`
-	PushedAuthorizationRequestEndpoint         *ConnectionPushedAuthorizationRequestEndpoint         `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
-	RegistrationEndpoint                       *ConnectionRegistrationEndpoint                       `json:"registration_endpoint,omitempty" url:"registration_endpoint,omitempty"`
-	RequestObjectEncryptionAlgValuesSupported  *ConnectionRequestObjectEncryptionAlgValuesSupported  `json:"request_object_encryption_alg_values_supported,omitempty" url:"request_object_encryption_alg_values_supported,omitempty"`
-	RequestObjectEncryptionEncValuesSupported  *ConnectionRequestObjectEncryptionEncValuesSupported  `json:"request_object_encryption_enc_values_supported,omitempty" url:"request_object_encryption_enc_values_supported,omitempty"`
-	RequestObjectSigningAlgValuesSupported     *ConnectionRequestObjectSigningAlgValuesSupported     `json:"request_object_signing_alg_values_supported,omitempty" url:"request_object_signing_alg_values_supported,omitempty"`
-	RequestParameterSupported                  *ConnectionRequestParameterSupported                  `json:"request_parameter_supported,omitempty" url:"request_parameter_supported,omitempty"`
-	RequestURIParameterSupported               *ConnectionRequestURIParameterSupported               `json:"request_uri_parameter_supported,omitempty" url:"request_uri_parameter_supported,omitempty"`
-	RequirePushedAuthorizationRequests         *ConnectionRequirePushedAuthorizationRequests         `json:"require_pushed_authorization_requests,omitempty" url:"require_pushed_authorization_requests,omitempty"`
-	RequireRequestURIRegistration              *ConnectionRequireRequestURIRegistration              `json:"require_request_uri_registration,omitempty" url:"require_request_uri_registration,omitempty"`
-	ResponseModesSupported                     *ConnectionResponseModesSupported                     `json:"response_modes_supported,omitempty" url:"response_modes_supported,omitempty"`
-	ResponseTypesSupported                     *ConnectionResponseTypesSupported                     `json:"response_types_supported,omitempty" url:"response_types_supported,omitempty"`
-	ScopesSupported                            *ConnectionScopesSupported                            `json:"scopes_supported,omitempty" url:"scopes_supported,omitempty"`
-	ServiceDocumentation                       *ConnectionServiceDocumentation                       `json:"service_documentation,omitempty" url:"service_documentation,omitempty"`
-	SubjectTypesSupported                      *ConnectionSubjectTypesSupported                      `json:"subject_types_supported,omitempty" url:"subject_types_supported,omitempty"`
-	TokenEndpoint                              *ConnectionTokenEndpoint                              `json:"token_endpoint,omitempty" url:"token_endpoint,omitempty"`
-	TokenEndpointAuthMethodsSupported          *ConnectionTokenEndpointAuthMethodsSupported          `json:"token_endpoint_auth_methods_supported,omitempty" url:"token_endpoint_auth_methods_supported,omitempty"`
-	TokenEndpointAuthSigningAlgValuesSupported *ConnectionTokenEndpointAuthSigningAlgValuesSupported `json:"token_endpoint_auth_signing_alg_values_supported,omitempty" url:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
-	UILocalesSupported                         *ConnectionUILocalesSupported                         `json:"ui_locales_supported,omitempty" url:"ui_locales_supported,omitempty"`
-	UserinfoEncryptionAlgValuesSupported       *ConnectionUserinfoEncryptionAlgValuesSupported       `json:"userinfo_encryption_alg_values_supported,omitempty" url:"userinfo_encryption_alg_values_supported,omitempty"`
-	UserinfoEncryptionEncValuesSupported       *ConnectionUserinfoEncryptionEncValuesSupported       `json:"userinfo_encryption_enc_values_supported,omitempty" url:"userinfo_encryption_enc_values_supported,omitempty"`
-	UserinfoEndpoint                           *ConnectionUserinfoEndpoint                           `json:"userinfo_endpoint,omitempty" url:"userinfo_endpoint,omitempty"`
-	UserinfoSigningAlgValuesSupported          *ConnectionUserinfoSigningAlgValuesSupported          `json:"userinfo_signing_alg_values_supported,omitempty" url:"userinfo_signing_alg_values_supported,omitempty"`
+	AcrValuesSupported                         *ConnectionAcrValuesSupported                             `json:"acr_values_supported,omitempty" url:"acr_values_supported,omitempty"`
+	AuthorizationEndpoint                      ConnectionAuthorizationEndpoint                           `json:"authorization_endpoint" url:"authorization_endpoint"`
+	ClaimTypesSupported                        *ConnectionClaimTypesSupported                            `json:"claim_types_supported,omitempty" url:"claim_types_supported,omitempty"`
+	ClaimsLocalesSupported                     *ConnectionClaimsLocalesSupported                         `json:"claims_locales_supported,omitempty" url:"claims_locales_supported,omitempty"`
+	ClaimsParameterSupported                   *ConnectionClaimsParameterSupported                       `json:"claims_parameter_supported,omitempty" url:"claims_parameter_supported,omitempty"`
+	ClaimsSupported                            *ConnectionClaimsSupported                                `json:"claims_supported,omitempty" url:"claims_supported,omitempty"`
+	DisplayValuesSupported                     *ConnectionDisplayValuesSupported                         `json:"display_values_supported,omitempty" url:"display_values_supported,omitempty"`
+	DpopSigningAlgValuesSupported              *ConnectionDpopSigningAlgValuesSupported                  `json:"dpop_signing_alg_values_supported,omitempty" url:"dpop_signing_alg_values_supported,omitempty"`
+	EndSessionEndpoint                         *ConnectionEndSessionEndpoint                             `json:"end_session_endpoint,omitempty" url:"end_session_endpoint,omitempty"`
+	GrantTypesSupported                        *ConnectionGrantTypesSupported                            `json:"grant_types_supported,omitempty" url:"grant_types_supported,omitempty"`
+	IDTokenEncryptionAlgValuesSupported        *ConnectionIDTokenEncryptionAlgValuesSupported            `json:"id_token_encryption_alg_values_supported,omitempty" url:"id_token_encryption_alg_values_supported,omitempty"`
+	IDTokenEncryptionEncValuesSupported        *ConnectionIDTokenEncryptionEncValuesSupported            `json:"id_token_encryption_enc_values_supported,omitempty" url:"id_token_encryption_enc_values_supported,omitempty"`
+	IDTokenSigningAlgValuesSupported           ConnectionIDTokenSigningAlgValuesSupported                `json:"id_token_signing_alg_values_supported" url:"id_token_signing_alg_values_supported"`
+	Issuer                                     ConnectionIssuer                                          `json:"issuer" url:"issuer"`
+	JwksURI                                    ConnectionJwksURI                                         `json:"jwks_uri" url:"jwks_uri"`
+	OpPolicyURI                                *ConnectionOpPolicyURI                                    `json:"op_policy_uri,omitempty" url:"op_policy_uri,omitempty"`
+	OpTosURI                                   *ConnectionOpTosURI                                       `json:"op_tos_uri,omitempty" url:"op_tos_uri,omitempty"`
+	PushedAuthorizationRequestEndpoint         *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RegistrationEndpoint                       *ConnectionRegistrationEndpoint                           `json:"registration_endpoint,omitempty" url:"registration_endpoint,omitempty"`
+	RequestObjectEncryptionAlgValuesSupported  *ConnectionRequestObjectEncryptionAlgValuesSupported      `json:"request_object_encryption_alg_values_supported,omitempty" url:"request_object_encryption_alg_values_supported,omitempty"`
+	RequestObjectEncryptionEncValuesSupported  *ConnectionRequestObjectEncryptionEncValuesSupported      `json:"request_object_encryption_enc_values_supported,omitempty" url:"request_object_encryption_enc_values_supported,omitempty"`
+	RequestObjectSigningAlgValuesSupported     *ConnectionRequestObjectSigningAlgValuesSupported         `json:"request_object_signing_alg_values_supported,omitempty" url:"request_object_signing_alg_values_supported,omitempty"`
+	RequestParameterSupported                  *ConnectionRequestParameterSupported                      `json:"request_parameter_supported,omitempty" url:"request_parameter_supported,omitempty"`
+	RequestURIParameterSupported               *ConnectionRequestURIParameterSupported                   `json:"request_uri_parameter_supported,omitempty" url:"request_uri_parameter_supported,omitempty"`
+	RequirePushedAuthorizationRequests         *ConnectionRequirePushedAuthorizationRequests             `json:"require_pushed_authorization_requests,omitempty" url:"require_pushed_authorization_requests,omitempty"`
+	RequireRequestURIRegistration              *ConnectionRequireRequestURIRegistration                  `json:"require_request_uri_registration,omitempty" url:"require_request_uri_registration,omitempty"`
+	ResponseModesSupported                     *ConnectionResponseModesSupported                         `json:"response_modes_supported,omitempty" url:"response_modes_supported,omitempty"`
+	ResponseTypesSupported                     *ConnectionResponseTypesSupported                         `json:"response_types_supported,omitempty" url:"response_types_supported,omitempty"`
+	ScopesSupported                            *ConnectionScopesSupported                                `json:"scopes_supported,omitempty" url:"scopes_supported,omitempty"`
+	ServiceDocumentation                       *ConnectionServiceDocumentation                           `json:"service_documentation,omitempty" url:"service_documentation,omitempty"`
+	SubjectTypesSupported                      *ConnectionSubjectTypesSupported                          `json:"subject_types_supported,omitempty" url:"subject_types_supported,omitempty"`
+	TokenEndpoint                              *ConnectionTokenEndpoint                                  `json:"token_endpoint,omitempty" url:"token_endpoint,omitempty"`
+	TokenEndpointAuthMethodsSupported          *ConnectionTokenEndpointAuthMethodsSupported              `json:"token_endpoint_auth_methods_supported,omitempty" url:"token_endpoint_auth_methods_supported,omitempty"`
+	TokenEndpointAuthSigningAlgValuesSupported *ConnectionTokenEndpointAuthSigningAlgValuesSupported     `json:"token_endpoint_auth_signing_alg_values_supported,omitempty" url:"token_endpoint_auth_signing_alg_values_supported,omitempty"`
+	UILocalesSupported                         *ConnectionUILocalesSupported                             `json:"ui_locales_supported,omitempty" url:"ui_locales_supported,omitempty"`
+	UserinfoEncryptionAlgValuesSupported       *ConnectionUserinfoEncryptionAlgValuesSupported           `json:"userinfo_encryption_alg_values_supported,omitempty" url:"userinfo_encryption_alg_values_supported,omitempty"`
+	UserinfoEncryptionEncValuesSupported       *ConnectionUserinfoEncryptionEncValuesSupported           `json:"userinfo_encryption_enc_values_supported,omitempty" url:"userinfo_encryption_enc_values_supported,omitempty"`
+	UserinfoEndpoint                           *ConnectionUserinfoEndpoint                               `json:"userinfo_endpoint,omitempty" url:"userinfo_endpoint,omitempty"`
+	UserinfoSigningAlgValuesSupported          *ConnectionUserinfoSigningAlgValuesSupported              `json:"userinfo_signing_alg_values_supported,omitempty" url:"userinfo_signing_alg_values_supported,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -26792,7 +26904,7 @@ func (c *ConnectionOptionsOidcMetadata) GetOpTosURI() ConnectionOpTosURI {
 	return *c.OpTosURI
 }
 
-func (c *ConnectionOptionsOidcMetadata) GetPushedAuthorizationRequestEndpoint() ConnectionPushedAuthorizationRequestEndpoint {
+func (c *ConnectionOptionsOidcMetadata) GetPushedAuthorizationRequestEndpoint() ConnectionOidcMetadataPushedAuthorizationRequestEndpoint {
 	if c == nil || c.PushedAuthorizationRequestEndpoint == nil {
 		return ""
 	}
@@ -27083,7 +27195,7 @@ func (c *ConnectionOptionsOidcMetadata) SetOpTosURI(opTosURI *ConnectionOpTosURI
 
 // SetPushedAuthorizationRequestEndpoint sets the PushedAuthorizationRequestEndpoint field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConnectionOptionsOidcMetadata) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
+func (c *ConnectionOptionsOidcMetadata) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionOidcMetadataPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsOidcMetadataFieldPushedAuthorizationRequestEndpoint)
 }
@@ -27306,20 +27418,21 @@ var (
 	connectionOptionsOktaFieldJwksURI                            = big.NewInt(1 << 14)
 	connectionOptionsOktaFieldOidcMetadata                       = big.NewInt(1 << 15)
 	connectionOptionsOktaFieldPushedAuthorizationRequestEndpoint = big.NewInt(1 << 16)
-	connectionOptionsOktaFieldScope                              = big.NewInt(1 << 17)
-	connectionOptionsOktaFieldSendBackChannelNonce               = big.NewInt(1 << 18)
-	connectionOptionsOktaFieldSetUserRootAttributes              = big.NewInt(1 << 19)
-	connectionOptionsOktaFieldTenantDomain                       = big.NewInt(1 << 20)
-	connectionOptionsOktaFieldTokenEndpoint                      = big.NewInt(1 << 21)
-	connectionOptionsOktaFieldTokenEndpointAuthMethod            = big.NewInt(1 << 22)
-	connectionOptionsOktaFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 23)
-	connectionOptionsOktaFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 24)
-	connectionOptionsOktaFieldUpstreamParams                     = big.NewInt(1 << 25)
-	connectionOptionsOktaFieldUserinfoEndpoint                   = big.NewInt(1 << 26)
-	connectionOptionsOktaFieldUseOauthSpecScope                  = big.NewInt(1 << 27)
-	connectionOptionsOktaFieldAttributeMap                       = big.NewInt(1 << 28)
-	connectionOptionsOktaFieldDomain                             = big.NewInt(1 << 29)
-	connectionOptionsOktaFieldType                               = big.NewInt(1 << 30)
+	connectionOptionsOktaFieldRequireIDTokenEncryptedResponse    = big.NewInt(1 << 17)
+	connectionOptionsOktaFieldScope                              = big.NewInt(1 << 18)
+	connectionOptionsOktaFieldSendBackChannelNonce               = big.NewInt(1 << 19)
+	connectionOptionsOktaFieldSetUserRootAttributes              = big.NewInt(1 << 20)
+	connectionOptionsOktaFieldTenantDomain                       = big.NewInt(1 << 21)
+	connectionOptionsOktaFieldTokenEndpoint                      = big.NewInt(1 << 22)
+	connectionOptionsOktaFieldTokenEndpointAuthMethod            = big.NewInt(1 << 23)
+	connectionOptionsOktaFieldTokenEndpointAuthSigningAlg        = big.NewInt(1 << 24)
+	connectionOptionsOktaFieldTokenEndpointJwtcaAudFormat        = big.NewInt(1 << 25)
+	connectionOptionsOktaFieldUpstreamParams                     = big.NewInt(1 << 26)
+	connectionOptionsOktaFieldUserinfoEndpoint                   = big.NewInt(1 << 27)
+	connectionOptionsOktaFieldUseOauthSpecScope                  = big.NewInt(1 << 28)
+	connectionOptionsOktaFieldAttributeMap                       = big.NewInt(1 << 29)
+	connectionOptionsOktaFieldDomain                             = big.NewInt(1 << 30)
+	connectionOptionsOktaFieldType                               = big.NewInt(1 << 31)
 )
 
 // connectionOptionsOktaNullableFields maps the wire names of ConnectionOptionsOkta's nullable fields (required or optional) to their field bits.
@@ -27349,6 +27462,7 @@ type ConnectionOptionsOkta struct {
 	JwksURI                            *ConnectionJwksURI                             `json:"jwks_uri,omitempty" url:"jwks_uri,omitempty"`
 	OidcMetadata                       *ConnectionOptionsOidcMetadata                 `json:"oidc_metadata,omitempty" url:"oidc_metadata,omitempty"`
 	PushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint  `json:"pushed_authorization_request_endpoint,omitempty" url:"pushed_authorization_request_endpoint,omitempty"`
+	RequireIDTokenEncryptedResponse    *ConnectionRequireIDTokenEncryptedResponse     `json:"require_id_token_encrypted_response,omitempty" url:"require_id_token_encrypted_response,omitempty"`
 	Scope                              *ConnectionScopeOidc                           `json:"scope,omitempty" url:"scope,omitempty"`
 	SendBackChannelNonce               *ConnectionSendBackChannelNonce                `json:"send_back_channel_nonce,omitempty" url:"send_back_channel_nonce,omitempty"`
 	SetUserRootAttributes              *ConnectionSetUserRootAttributesEnum           `json:"set_user_root_attributes,omitempty" url:"set_user_root_attributes,omitempty"`
@@ -27489,6 +27603,13 @@ func (c *ConnectionOptionsOkta) GetPushedAuthorizationRequestEndpoint() Connecti
 		return ""
 	}
 	return *c.PushedAuthorizationRequestEndpoint
+}
+
+func (c *ConnectionOptionsOkta) GetRequireIDTokenEncryptedResponse() ConnectionRequireIDTokenEncryptedResponse {
+	if c == nil || c.RequireIDTokenEncryptedResponse == nil {
+		return false
+	}
+	return *c.RequireIDTokenEncryptedResponse
 }
 
 func (c *ConnectionOptionsOkta) GetScope() ConnectionScopeOidc {
@@ -27722,6 +27843,13 @@ func (c *ConnectionOptionsOkta) SetOidcMetadata(oidcMetadata *ConnectionOptionsO
 func (c *ConnectionOptionsOkta) SetPushedAuthorizationRequestEndpoint(pushedAuthorizationRequestEndpoint *ConnectionPushedAuthorizationRequestEndpoint) {
 	c.PushedAuthorizationRequestEndpoint = pushedAuthorizationRequestEndpoint
 	c.require(connectionOptionsOktaFieldPushedAuthorizationRequestEndpoint)
+}
+
+// SetRequireIDTokenEncryptedResponse sets the RequireIDTokenEncryptedResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionOptionsOkta) SetRequireIDTokenEncryptedResponse(requireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse) {
+	c.RequireIDTokenEncryptedResponse = requireIDTokenEncryptedResponse
+	c.require(connectionOptionsOktaFieldRequireIDTokenEncryptedResponse)
 }
 
 // SetScope sets the Scope field and marks it as non-optional;
@@ -77245,7 +77373,7 @@ var (
 
 // Configure the connection to be used as a Requesting Application for Cross App Access.
 type CrossAppAccessRequestingApp struct {
-	// Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it.
+	// Set to `true` to enable the connection as a Requesting Application for Cross App Access. On `oidc` connections this requires `options.type` to be `back_channel`. On `samlp` connections with `options.oidc_metadata`, this requires `options.oidc_metadata.token_endpoint`. Setting `false` is always accepted, so the role can be turned off even if the tenant or connection no longer supports it.
 	Active bool `json:"active" url:"active"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -85978,6 +86106,86 @@ func NewFlowsVaultConnectionAppIDDocusignEnumFromString(s string) (FlowsVaultCon
 }
 
 func (f FlowsVaultConnectionAppIDDocusignEnum) Ptr() *FlowsVaultConnectionAppIDDocusignEnum {
+	return &f
+}
+
+// Flows Vault Connection app identifier.
+type FlowsVaultConnectionAppIDEnum string
+
+const (
+	FlowsVaultConnectionAppIDEnumActivecampaign FlowsVaultConnectionAppIDEnum = "ACTIVECAMPAIGN"
+	FlowsVaultConnectionAppIDEnumAirtable       FlowsVaultConnectionAppIDEnum = "AIRTABLE"
+	FlowsVaultConnectionAppIDEnumAuth0          FlowsVaultConnectionAppIDEnum = "AUTH0"
+	FlowsVaultConnectionAppIDEnumBigquery       FlowsVaultConnectionAppIDEnum = "BIGQUERY"
+	FlowsVaultConnectionAppIDEnumClearbit       FlowsVaultConnectionAppIDEnum = "CLEARBIT"
+	FlowsVaultConnectionAppIDEnumDocusign       FlowsVaultConnectionAppIDEnum = "DOCUSIGN"
+	FlowsVaultConnectionAppIDEnumGoogleSheets   FlowsVaultConnectionAppIDEnum = "GOOGLE_SHEETS"
+	FlowsVaultConnectionAppIDEnumHTTP           FlowsVaultConnectionAppIDEnum = "HTTP"
+	FlowsVaultConnectionAppIDEnumHubspot        FlowsVaultConnectionAppIDEnum = "HUBSPOT"
+	FlowsVaultConnectionAppIDEnumJwt            FlowsVaultConnectionAppIDEnum = "JWT"
+	FlowsVaultConnectionAppIDEnumMailchimp      FlowsVaultConnectionAppIDEnum = "MAILCHIMP"
+	FlowsVaultConnectionAppIDEnumMailjet        FlowsVaultConnectionAppIDEnum = "MAILJET"
+	FlowsVaultConnectionAppIDEnumPipedrive      FlowsVaultConnectionAppIDEnum = "PIPEDRIVE"
+	FlowsVaultConnectionAppIDEnumSalesforce     FlowsVaultConnectionAppIDEnum = "SALESFORCE"
+	FlowsVaultConnectionAppIDEnumSendgrid       FlowsVaultConnectionAppIDEnum = "SENDGRID"
+	FlowsVaultConnectionAppIDEnumSlack          FlowsVaultConnectionAppIDEnum = "SLACK"
+	FlowsVaultConnectionAppIDEnumStripe         FlowsVaultConnectionAppIDEnum = "STRIPE"
+	FlowsVaultConnectionAppIDEnumTelegram       FlowsVaultConnectionAppIDEnum = "TELEGRAM"
+	FlowsVaultConnectionAppIDEnumTwilio         FlowsVaultConnectionAppIDEnum = "TWILIO"
+	FlowsVaultConnectionAppIDEnumWhatsapp       FlowsVaultConnectionAppIDEnum = "WHATSAPP"
+	FlowsVaultConnectionAppIDEnumZapier         FlowsVaultConnectionAppIDEnum = "ZAPIER"
+)
+
+func NewFlowsVaultConnectionAppIDEnumFromString(s string) (FlowsVaultConnectionAppIDEnum, error) {
+	switch s {
+	case "ACTIVECAMPAIGN":
+		return FlowsVaultConnectionAppIDEnumActivecampaign, nil
+	case "AIRTABLE":
+		return FlowsVaultConnectionAppIDEnumAirtable, nil
+	case "AUTH0":
+		return FlowsVaultConnectionAppIDEnumAuth0, nil
+	case "BIGQUERY":
+		return FlowsVaultConnectionAppIDEnumBigquery, nil
+	case "CLEARBIT":
+		return FlowsVaultConnectionAppIDEnumClearbit, nil
+	case "DOCUSIGN":
+		return FlowsVaultConnectionAppIDEnumDocusign, nil
+	case "GOOGLE_SHEETS":
+		return FlowsVaultConnectionAppIDEnumGoogleSheets, nil
+	case "HTTP":
+		return FlowsVaultConnectionAppIDEnumHTTP, nil
+	case "HUBSPOT":
+		return FlowsVaultConnectionAppIDEnumHubspot, nil
+	case "JWT":
+		return FlowsVaultConnectionAppIDEnumJwt, nil
+	case "MAILCHIMP":
+		return FlowsVaultConnectionAppIDEnumMailchimp, nil
+	case "MAILJET":
+		return FlowsVaultConnectionAppIDEnumMailjet, nil
+	case "PIPEDRIVE":
+		return FlowsVaultConnectionAppIDEnumPipedrive, nil
+	case "SALESFORCE":
+		return FlowsVaultConnectionAppIDEnumSalesforce, nil
+	case "SENDGRID":
+		return FlowsVaultConnectionAppIDEnumSendgrid, nil
+	case "SLACK":
+		return FlowsVaultConnectionAppIDEnumSlack, nil
+	case "STRIPE":
+		return FlowsVaultConnectionAppIDEnumStripe, nil
+	case "TELEGRAM":
+		return FlowsVaultConnectionAppIDEnumTelegram, nil
+	case "TWILIO":
+		return FlowsVaultConnectionAppIDEnumTwilio, nil
+	case "WHATSAPP":
+		return FlowsVaultConnectionAppIDEnumWhatsapp, nil
+	case "ZAPIER":
+		return FlowsVaultConnectionAppIDEnumZapier, nil
+	}
+	var t FlowsVaultConnectionAppIDEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FlowsVaultConnectionAppIDEnum) Ptr() *FlowsVaultConnectionAppIDEnum {
 	return &f
 }
 
@@ -109404,6 +109612,8 @@ const (
 	OauthScopeReadOrganizationTemplates OauthScope = "read:organization_templates"
 	// Update Organization Templates
 	OauthScopeUpdateOrganizationTemplates OauthScope = "update:organization_templates"
+	// Delete Organization Templates
+	OauthScopeDeleteOrganizationTemplates OauthScope = "delete:organization_templates"
 	// Create Universal Portals
 	OauthScopeCreatePortals OauthScope = "create:portals"
 	// Read Universal Portals
@@ -109932,6 +110142,8 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeReadOrganizationTemplates, nil
 	case "update:organization_templates":
 		return OauthScopeUpdateOrganizationTemplates, nil
+	case "delete:organization_templates":
+		return OauthScopeDeleteOrganizationTemplates, nil
 	case "create:portals":
 		return OauthScopeCreatePortals, nil
 	case "read:portals":
@@ -115849,6 +116061,7 @@ const (
 	PromptGroupNameEnumMfaVoice                  PromptGroupNameEnum = "mfa-voice"
 	PromptGroupNameEnumMfaPhone                  PromptGroupNameEnum = "mfa-phone"
 	PromptGroupNameEnumMfaWebauthn               PromptGroupNameEnum = "mfa-webauthn"
+	PromptGroupNameEnumMfaPasskey                PromptGroupNameEnum = "mfa-passkey"
 	PromptGroupNameEnumMfaSms                    PromptGroupNameEnum = "mfa-sms"
 	PromptGroupNameEnumMfaEmail                  PromptGroupNameEnum = "mfa-email"
 	PromptGroupNameEnumMfaRecoveryCode           PromptGroupNameEnum = "mfa-recovery-code"
@@ -115911,6 +116124,8 @@ func NewPromptGroupNameEnumFromString(s string) (PromptGroupNameEnum, error) {
 		return PromptGroupNameEnumMfaPhone, nil
 	case "mfa-webauthn":
 		return PromptGroupNameEnumMfaWebauthn, nil
+	case "mfa-passkey":
+		return PromptGroupNameEnumMfaPasskey, nil
 	case "mfa-sms":
 		return PromptGroupNameEnumMfaSms, nil
 	case "mfa-email":
@@ -119493,6 +119708,7 @@ const (
 	ScreenGroupNameEnumResetPasswordMfaSmsChallenge              ScreenGroupNameEnum = "reset-password-mfa-sms-challenge"
 	ScreenGroupNameEnumResetPasswordMfaVoiceChallenge            ScreenGroupNameEnum = "reset-password-mfa-voice-challenge"
 	ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge ScreenGroupNameEnum = "reset-password-mfa-webauthn-platform-challenge"
+	ScreenGroupNameEnumResetPasswordMfaPasskeyChallenge          ScreenGroupNameEnum = "reset-password-mfa-passkey-challenge"
 	ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge  ScreenGroupNameEnum = "reset-password-mfa-webauthn-roaming-challenge"
 	ScreenGroupNameEnumCustomForm                                ScreenGroupNameEnum = "custom-form"
 	ScreenGroupNameEnumConsent                                   ScreenGroupNameEnum = "consent"
@@ -119523,6 +119739,9 @@ const (
 	ScreenGroupNameEnumMfaWebauthnEnrollmentSuccess              ScreenGroupNameEnum = "mfa-webauthn-enrollment-success"
 	ScreenGroupNameEnumMfaWebauthnError                          ScreenGroupNameEnum = "mfa-webauthn-error"
 	ScreenGroupNameEnumMfaWebauthnNotAvailableError              ScreenGroupNameEnum = "mfa-webauthn-not-available-error"
+	ScreenGroupNameEnumMfaPasskeyChallenge                       ScreenGroupNameEnum = "mfa-passkey-challenge"
+	ScreenGroupNameEnumMfaPasskeyError                           ScreenGroupNameEnum = "mfa-passkey-error"
+	ScreenGroupNameEnumMfaPasskeyNotAvailableError               ScreenGroupNameEnum = "mfa-passkey-not-available-error"
 	ScreenGroupNameEnumMfaCountryCodes                           ScreenGroupNameEnum = "mfa-country-codes"
 	ScreenGroupNameEnumMfaSmsEnrollment                          ScreenGroupNameEnum = "mfa-sms-enrollment"
 	ScreenGroupNameEnumMfaSmsChallenge                           ScreenGroupNameEnum = "mfa-sms-challenge"
@@ -119615,6 +119834,8 @@ func NewScreenGroupNameEnumFromString(s string) (ScreenGroupNameEnum, error) {
 		return ScreenGroupNameEnumResetPasswordMfaVoiceChallenge, nil
 	case "reset-password-mfa-webauthn-platform-challenge":
 		return ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge, nil
+	case "reset-password-mfa-passkey-challenge":
+		return ScreenGroupNameEnumResetPasswordMfaPasskeyChallenge, nil
 	case "reset-password-mfa-webauthn-roaming-challenge":
 		return ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge, nil
 	case "custom-form":
@@ -119675,6 +119896,12 @@ func NewScreenGroupNameEnumFromString(s string) (ScreenGroupNameEnum, error) {
 		return ScreenGroupNameEnumMfaWebauthnError, nil
 	case "mfa-webauthn-not-available-error":
 		return ScreenGroupNameEnumMfaWebauthnNotAvailableError, nil
+	case "mfa-passkey-challenge":
+		return ScreenGroupNameEnumMfaPasskeyChallenge, nil
+	case "mfa-passkey-error":
+		return ScreenGroupNameEnumMfaPasskeyError, nil
+	case "mfa-passkey-not-available-error":
+		return ScreenGroupNameEnumMfaPasskeyNotAvailableError, nil
 	case "mfa-country-codes":
 		return ScreenGroupNameEnumMfaCountryCodes, nil
 	case "mfa-sms-enrollment":
@@ -122212,7 +122439,7 @@ type SelfServiceProfileSSOTicketProvisioningConfig struct {
 	// The scopes of the SCIM tokens generated during the self-service flow.
 	Scopes          []SelfServiceProfileSSOTicketProvisioningScopeEnum `json:"scopes,omitempty" url:"scopes,omitempty"`
 	GoogleWorkspace *SelfServiceProfileSSOTicketGoogleWorkspaceConfig  `json:"google_workspace,omitempty" url:"google_workspace,omitempty"`
-	// Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+	// Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
 	TokenLifetime *int `json:"token_lifetime,omitempty" url:"token_lifetime,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

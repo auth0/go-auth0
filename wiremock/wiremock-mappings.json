@@ -4364,6 +4364,42 @@
       }
     },
     {
+      "id": "2d5fbfd6-5089-43c8-a828-211297853de3",
+      "name": "Delete an organization template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2d5fbfd6-5089-43c8-a828-211297853de3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ef471896-6d56-4f21-99e3-8d4dcb359dde",
       "name": "Modify an organization template - default",
       "request": {
@@ -18834,6 +18870,6 @@
     }
   ],
   "meta": {
-    "total": 503
+    "total": 504
   }
 }

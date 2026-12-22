@@ -10898,6 +10898,63 @@ client.OrganizationTemplates.Get(
 </dl>
 </details>
 
+<details><summary><code>client.OrganizationTemplates.Delete(ID) -> error</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an Organization Template. The request is idempotent: it returns 204 whether or not the template exists. The default template cannot be deleted: set another template as the default first. A template assigned to at least one Organization cannot be deleted: unassign the Organizations first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.OrganizationTemplates.Delete(
+    context.TODO(),
+    "id",
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Organization Template identifier.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.OrganizationTemplates.Update(ID, request) -> *management.OrganizationTemplate</code></summary>
 <dl>
 <dd>
@@ -24396,7 +24453,7 @@ client.Connections.SCIMConfiguration.Tokens.Create(
 <dl>
 <dd>
 
-**tokenLifetime:** `*int` — Lifetime of the token in seconds. Must be greater than 900
+**tokenLifetime:** `*int` — Lifetime of the token in seconds. Must be greater than or equal to 900.
     
 </dd>
 </dl>

@@ -4858,6 +4858,54 @@ func TestSettersConnectionPropertiesOptions(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireIDTokenEncryptedResponse, obj.RequireIDTokenEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoEncryptedResponse, obj.RequireUserinfoEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoSignedResponse, obj.RequireUserinfoSignedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseAlg, obj.UserinfoEncryptedResponseAlg)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseEncs, obj.UserinfoEncryptedResponseEncs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
+		assert.Equal(t, fernTestValueUserinfoSignedResponseAlgs, obj.UserinfoSignedResponseAlgs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEnablePushedAuthorizationRequests", func(t *testing.T) {
 		obj := &ConnectionPropertiesOptions{}
 		var fernTestValueEnablePushedAuthorizationRequests *ConnectionEnablePushedAuthorizationRequests
@@ -6184,6 +6232,210 @@ func TestGettersConnectionPropertiesOptions(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIDTokenEncryptedResponseEncs() // Should return zero value
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionRequireIDTokenEncryptedResponse
+		obj.RequireIDTokenEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireIDTokenEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.RequireIDTokenEncryptedResponse = nil
+		var expectedZero ConnectionRequireIDTokenEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireIDTokenEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireIDTokenEncryptedResponse() // Should return zero value
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionRequireUserinfoEncryptedResponse
+		obj.RequireUserinfoEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.RequireUserinfoEncryptedResponse = nil
+		var expectedZero ConnectionRequireUserinfoEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoEncryptedResponse() // Should return zero value
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionRequireUserinfoSignedResponse
+		obj.RequireUserinfoSignedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoSignedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.RequireUserinfoSignedResponse = nil
+		var expectedZero ConnectionRequireUserinfoSignedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoSignedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoSignedResponse() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.UserinfoEncryptedResponseAlg = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseAlg(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.UserinfoEncryptedResponseAlg = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseAlg(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseAlg() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionUserinfoEncryptedResponseEncs
+		obj.UserinfoEncryptedResponseEncs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseEncs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.UserinfoEncryptedResponseEncs = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseEncs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseEncs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseEncs() // Should return zero value
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var value ConnectionUserinfoSignedResponseAlgs
+		obj.UserinfoSignedResponseAlgs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoSignedResponseAlgs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		obj.UserinfoSignedResponseAlgs = nil
+		var expectedZero ConnectionUserinfoSignedResponseAlgs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoSignedResponseAlgs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConnectionPropertiesOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoSignedResponseAlgs() // Should return zero value
 	})
 
 	t.Run("GetEnablePushedAuthorizationRequests", func(t *testing.T) {
@@ -7723,6 +7975,192 @@ func TestSettersMarkExplicitConnectionPropertiesOptions(t *testing.T) {
 
 		// Act
 		obj.SetIDTokenEncryptedResponseEncs(fernTestValueIDTokenEncryptedResponseEncs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireIDTokenEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+
+		// Act
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireUserinfoEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+
+		// Act
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+
+		// Act
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+
+		// Act
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConnectionPropertiesOptions{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+
+		// Act
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -15235,6 +15673,54 @@ func TestSettersUpdateConnectionOptions(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireIDTokenEncryptedResponse, obj.RequireIDTokenEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoEncryptedResponse, obj.RequireUserinfoEncryptedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+		assert.Equal(t, fernTestValueRequireUserinfoSignedResponse, obj.RequireUserinfoSignedResponse)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseAlg, obj.UserinfoEncryptedResponseAlg)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+		assert.Equal(t, fernTestValueUserinfoEncryptedResponseEncs, obj.UserinfoEncryptedResponseEncs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
+		assert.Equal(t, fernTestValueUserinfoSignedResponseAlgs, obj.UserinfoSignedResponseAlgs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEnablePushedAuthorizationRequests", func(t *testing.T) {
 		obj := &UpdateConnectionOptions{}
 		var fernTestValueEnablePushedAuthorizationRequests *ConnectionEnablePushedAuthorizationRequests
@@ -16561,6 +17047,210 @@ func TestGettersUpdateConnectionOptions(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIDTokenEncryptedResponseEncs() // Should return zero value
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionRequireIDTokenEncryptedResponse
+		obj.RequireIDTokenEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireIDTokenEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.RequireIDTokenEncryptedResponse = nil
+		var expectedZero ConnectionRequireIDTokenEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireIDTokenEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireIDTokenEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireIDTokenEncryptedResponse() // Should return zero value
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionRequireUserinfoEncryptedResponse
+		obj.RequireUserinfoEncryptedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoEncryptedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.RequireUserinfoEncryptedResponse = nil
+		var expectedZero ConnectionRequireUserinfoEncryptedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoEncryptedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoEncryptedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoEncryptedResponse() // Should return zero value
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionRequireUserinfoSignedResponse
+		obj.RequireUserinfoSignedResponse = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetRequireUserinfoSignedResponse(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.RequireUserinfoSignedResponse = nil
+		var expectedZero ConnectionRequireUserinfoSignedResponse
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetRequireUserinfoSignedResponse(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetRequireUserinfoSignedResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRequireUserinfoSignedResponse() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionUserinfoEncryptedResponseAlgEnum
+		obj.UserinfoEncryptedResponseAlg = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseAlg(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.UserinfoEncryptedResponseAlg = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseAlg(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseAlg_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseAlg() // Should return zero value
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionUserinfoEncryptedResponseEncs
+		obj.UserinfoEncryptedResponseEncs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoEncryptedResponseEncs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.UserinfoEncryptedResponseEncs = nil
+		var expectedZero ConnectionUserinfoEncryptedResponseEncs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoEncryptedResponseEncs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoEncryptedResponseEncs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoEncryptedResponseEncs() // Should return zero value
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var value ConnectionUserinfoSignedResponseAlgs
+		obj.UserinfoSignedResponseAlgs = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetUserinfoSignedResponseAlgs(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		obj.UserinfoSignedResponseAlgs = nil
+		var expectedZero ConnectionUserinfoSignedResponseAlgs
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetUserinfoSignedResponseAlgs(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetUserinfoSignedResponseAlgs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateConnectionOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUserinfoSignedResponseAlgs() // Should return zero value
 	})
 
 	t.Run("GetEnablePushedAuthorizationRequests", func(t *testing.T) {
@@ -18100,6 +18790,192 @@ func TestSettersMarkExplicitUpdateConnectionOptions(t *testing.T) {
 
 		// Act
 		obj.SetIDTokenEncryptedResponseEncs(fernTestValueIDTokenEncryptedResponseEncs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireIDTokenEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireIDTokenEncryptedResponse *ConnectionRequireIDTokenEncryptedResponse
+
+		// Act
+		obj.SetRequireIDTokenEncryptedResponse(fernTestValueRequireIDTokenEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireUserinfoEncryptedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireUserinfoEncryptedResponse *ConnectionRequireUserinfoEncryptedResponse
+
+		// Act
+		obj.SetRequireUserinfoEncryptedResponse(fernTestValueRequireUserinfoEncryptedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRequireUserinfoSignedResponse_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueRequireUserinfoSignedResponse *ConnectionRequireUserinfoSignedResponse
+
+		// Act
+		obj.SetRequireUserinfoSignedResponse(fernTestValueRequireUserinfoSignedResponse)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseAlg_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoEncryptedResponseAlg *ConnectionUserinfoEncryptedResponseAlgEnum
+
+		// Act
+		obj.SetUserinfoEncryptedResponseAlg(fernTestValueUserinfoEncryptedResponseAlg)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoEncryptedResponseEncs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoEncryptedResponseEncs *ConnectionUserinfoEncryptedResponseEncs
+
+		// Act
+		obj.SetUserinfoEncryptedResponseEncs(fernTestValueUserinfoEncryptedResponseEncs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUserinfoSignedResponseAlgs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateConnectionOptions{}
+		var fernTestValueUserinfoSignedResponseAlgs *ConnectionUserinfoSignedResponseAlgs
+
+		// Act
+		obj.SetUserinfoSignedResponseAlgs(fernTestValueUserinfoSignedResponseAlgs)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23887,6 +24763,191 @@ func TestEnumConnectionUpstreamAliasEnum(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewConnectionUpstreamAliasEnumFromString("acr_values")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumConnectionUserinfoEncryptedResponseAlgEnum(t *testing.T) {
+	t.Run("NewFromString_RSA_OAEP_256", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("RSA-OAEP-256")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("RSA-OAEP-256"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RSA_OAEP_384", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("RSA-OAEP-384")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("RSA-OAEP-384"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RSA_OAEP_512", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("RSA-OAEP-512")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("RSA-OAEP-512"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ECDH_ES", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("ECDH-ES")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("ECDH-ES"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ECDH_ES+A128KW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("ECDH-ES+A128KW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("ECDH-ES+A128KW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ECDH_ES+A192KW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("ECDH-ES+A192KW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("ECDH-ES+A192KW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ECDH_ES+A256KW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("ECDH-ES+A256KW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseAlgEnum("ECDH-ES+A256KW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewConnectionUserinfoEncryptedResponseAlgEnumFromString("RSA-OAEP-256")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumConnectionUserinfoEncryptedResponseEncEnum(t *testing.T) {
+	t.Run("NewFromString_A128CBC_HS256", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A128CBC-HS256")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A128CBC-HS256"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_A192CBC_HS384", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A192CBC-HS384")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A192CBC-HS384"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_A256CBC_HS512", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A256CBC-HS512")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A256CBC-HS512"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_A128GCM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A128GCM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A128GCM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_A192GCM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A192GCM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A192GCM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_A256GCM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A256GCM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoEncryptedResponseEncEnum("A256GCM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewConnectionUserinfoEncryptedResponseEncEnumFromString("A128CBC-HS256")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumConnectionUserinfoSignedResponseAlgEnum(t *testing.T) {
+	t.Run("NewFromString_ES256", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("ES256")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("ES256"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ES384", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("ES384")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("ES384"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PS256", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("PS256")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("PS256"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PS384", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("PS384")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("PS384"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RS256", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("RS256")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("RS256"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RS384", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("RS384")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("RS384"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RS512", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("RS512")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectionUserinfoSignedResponseAlgEnum("RS512"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewConnectionUserinfoSignedResponseAlgEnumFromString("ES256")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
