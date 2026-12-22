@@ -198654,6 +198654,14 @@ func TestSettersEventStreamCloudEventContext(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOrigin", func(t *testing.T) {
+		obj := &EventStreamCloudEventContext{}
+		var fernTestValueOrigin *EventStreamCloudEventContextOrigin
+		obj.SetOrigin(fernTestValueOrigin)
+		assert.Equal(t, fernTestValueOrigin, obj.Origin)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersEventStreamCloudEventContext(t *testing.T) {
@@ -198826,6 +198834,40 @@ func TestGettersEventStreamCloudEventContext(t *testing.T) {
 		_ = obj.GetTransaction() // Should return zero value
 	})
 
+	t.Run("GetOrigin", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContext{}
+		var value EventStreamCloudEventContextOrigin
+		obj.Origin = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetOrigin(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetOrigin_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContext{}
+		obj.Origin = nil
+		var expectedZero EventStreamCloudEventContextOrigin
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetOrigin(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetOrigin_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventContext
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOrigin() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitEventStreamCloudEventContext(t *testing.T) {
@@ -198961,6 +199003,37 @@ func TestSettersMarkExplicitEventStreamCloudEventContext(t *testing.T) {
 
 		// Act
 		obj.SetTransaction(fernTestValueTransaction)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOrigin_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContext{}
+		var fernTestValueOrigin *EventStreamCloudEventContextOrigin
+
+		// Act
+		obj.SetOrigin(fernTestValueOrigin)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -199351,6 +199424,88 @@ func TestSettersMarkExplicitEventStreamCloudEventContextConnection(t *testing.T)
 
 		// Act
 		obj.SetStrategy(fernTestValueStrategy)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("SetType", func(t *testing.T) {
+		obj := &EventStreamCloudEventContextOrigin{}
+		var fernTestValueType *EventStreamCloudEventContextOriginTypeEnum
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContextOrigin{}
+		var value EventStreamCloudEventContextOriginTypeEnum
+		obj.Type = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetType(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetType_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContextOrigin{}
+		obj.Type = nil
+		var expectedZero EventStreamCloudEventContextOriginTypeEnum
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetType(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventContextOrigin
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContextOrigin{}
+		var fernTestValueType *EventStreamCloudEventContextOriginTypeEnum
+
+		// Act
+		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -256120,6 +256275,22 @@ func TestSettersEventStreamCloudEventOrgMemberRoleAssignedObjectRole(t *testing.
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetType", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOwnerID", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+		obj.SetOwnerID(fernTestValueOwnerID)
+		assert.Equal(t, fernTestValueOwnerID, obj.OwnerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersEventStreamCloudEventOrgMemberRoleAssignedObjectRole(t *testing.T) {
@@ -256167,6 +256338,74 @@ func TestGettersEventStreamCloudEventOrgMemberRoleAssignedObjectRole(t *testing.
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+		obj.Type = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetType(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetType_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		obj.Type = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetType(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetOwnerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+		obj.OwnerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetOwnerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetOwnerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		obj.OwnerID = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetOwnerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetOwnerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOwnerID() // Should return zero value
 	})
 
 }
@@ -256232,6 +256471,166 @@ func TestSettersMarkExplicitEventStreamCloudEventOrgMemberRoleAssignedObjectRole
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOwnerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+
+		// Act
+		obj.SetOwnerID(fernTestValueOwnerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum() // Should return zero value
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType(t *testing.T) {
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum() // Should return zero value
 	})
 
 }
@@ -256620,6 +257019,22 @@ func TestSettersEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole(t *
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetType", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOwnerID", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+		obj.SetOwnerID(fernTestValueOwnerID)
+		assert.Equal(t, fernTestValueOwnerID, obj.OwnerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole(t *testing.T) {
@@ -256667,6 +257082,74 @@ func TestGettersEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole(t *
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+		obj.Type = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetType(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetType_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		obj.Type = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetType(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetOwnerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+		obj.OwnerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetOwnerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetOwnerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		obj.OwnerID = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetOwnerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetOwnerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOwnerID() // Should return zero value
 	})
 
 }
@@ -256732,6 +257215,166 @@ func TestSettersMarkExplicitEventStreamCloudEventOrgMemberRoleAssignedPreviousOb
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOwnerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+
+		// Act
+		obj.SetOwnerID(fernTestValueOwnerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum() // Should return zero value
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType(t *testing.T) {
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum
+		obj.EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum() // Should return zero value
 	})
 
 }
@@ -258089,6 +258732,22 @@ func TestSettersEventStreamCloudEventOrgMemberRoleDeletedObjectRole(t *testing.T
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetType", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOwnerID", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+		obj.SetOwnerID(fernTestValueOwnerID)
+		assert.Equal(t, fernTestValueOwnerID, obj.OwnerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersEventStreamCloudEventOrgMemberRoleDeletedObjectRole(t *testing.T) {
@@ -258136,6 +258795,74 @@ func TestGettersEventStreamCloudEventOrgMemberRoleDeletedObjectRole(t *testing.T
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+		obj.Type = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetType(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetType_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		obj.Type = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetType(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetOwnerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+		obj.OwnerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetOwnerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetOwnerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		obj.OwnerID = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetOwnerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetOwnerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOwnerID() // Should return zero value
 	})
 
 }
@@ -258201,6 +258928,166 @@ func TestSettersMarkExplicitEventStreamCloudEventOrgMemberRoleDeletedObjectRole(
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOwnerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+
+		// Act
+		obj.SetOwnerID(fernTestValueOwnerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum() // Should return zero value
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType(t *testing.T) {
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum() // Should return zero value
 	})
 
 }
@@ -258589,6 +259476,22 @@ func TestSettersEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole(t *t
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetType", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOwnerID", func(t *testing.T) {
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+		obj.SetOwnerID(fernTestValueOwnerID)
+		assert.Equal(t, fernTestValueOwnerID, obj.OwnerID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole(t *testing.T) {
@@ -258636,6 +259539,74 @@ func TestGettersEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole(t *t
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+		obj.Type = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetType(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetType_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		obj.Type = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetType(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetOwnerID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var value EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+		obj.OwnerID = &value
+
+		// Act & Assert
+		assert.Equal(t, value, obj.GetOwnerID(), "getter should dereference and return the value")
+	})
+
+	t.Run("GetOwnerID_NilProperty", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		obj.OwnerID = nil
+		var expectedZero EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+
+		// Act & Assert
+		assert.Equal(t, expectedZero, obj.GetOwnerID(), "getter should return zero value when property is nil")
+	})
+
+	t.Run("GetOwnerID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOwnerID() // Should return zero value
 	})
 
 }
@@ -258701,6 +259672,166 @@ func TestSettersMarkExplicitEventStreamCloudEventOrgMemberRoleDeletedPreviousObj
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var fernTestValueType *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOwnerID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole{}
+		var fernTestValueOwnerID *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+
+		// Act
+		obj.SetOwnerID(fernTestValueOwnerID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum() // Should return zero value
+	})
+
+}
+
+func TestGettersEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType(t *testing.T) {
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum() // Should return zero value
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType{}
+		var expected EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum
+		obj.EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum(), "getter should return the property value")
+	})
+
+	t.Run("GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum() // Should return zero value
 	})
 
 }
@@ -325546,6 +326677,39 @@ func TestJSONMarshalingEventStreamCloudEventContextConnection(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EventStreamCloudEventContextOrigin{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled EventStreamCloudEventContextOrigin
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj EventStreamCloudEventContextOrigin
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj EventStreamCloudEventContextOrigin
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingEventStreamCloudEventContextRequest(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -342595,6 +343759,22 @@ func TestStringEventStreamCloudEventContextConnection(t *testing.T) {
 	})
 }
 
+func TestStringEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &EventStreamCloudEventContextOrigin{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventContextOrigin
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringEventStreamCloudEventContextRequest(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -357863,6 +359043,56 @@ func TestEnumEventStreamCloudEventConnectionUpdatedPreviousObject7StrategyEnum(t
 	})
 }
 
+func TestEnumEventStreamCloudEventContextOriginTypeEnum(t *testing.T) {
+	t.Run("NewFromString_my_organization_api", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("my-organization-api")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventContextOriginTypeEnum("my-organization-api"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_authentication_api", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("authentication-api")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventContextOriginTypeEnum("authentication-api"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_management_api", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("management-api")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventContextOriginTypeEnum("management-api"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_my_account_api", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("my-account-api")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventContextOriginTypeEnum("my-account-api"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_scim_api", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("scim-api")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventContextOriginTypeEnum("scim-api"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventContextOriginTypeEnumFromString("my-organization-api")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumEventStreamCloudEventContextTransactionProtocolEnum(t *testing.T) {
 	t.Run("NewFromString_oidc_basic_profile", func(t *testing.T) {
 		t.Parallel()
@@ -360620,6 +361850,138 @@ func TestEnumEventStreamCloudEventOrgMemberRoleAssignedCloudEventTypeEnum(t *tes
 	})
 }
 
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum(t *testing.T) {
+	t.Run("NewFromString_auth0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1Enum("auth0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum(t *testing.T) {
+	t.Run("NewFromString_tenant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum("tenant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum(t *testing.T) {
+	t.Run("NewFromString_organization", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum("organization"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum(t *testing.T) {
+	t.Run("NewFromString_auth0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1Enum("auth0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum(t *testing.T) {
+	t.Run("NewFromString_tenant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum("tenant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum(t *testing.T) {
+	t.Run("NewFromString_organization", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum("organization"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumEventStreamCloudEventOrgMemberRoleDeletedCloudEventTypeEnum(t *testing.T) {
 	t.Run("NewFromString_organization_member_role_deleted", func(t *testing.T) {
 		t.Parallel()
@@ -360635,6 +361997,138 @@ func TestEnumEventStreamCloudEventOrgMemberRoleDeletedCloudEventTypeEnum(t *test
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedCloudEventTypeEnumFromString("organization.member.role.deleted")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum(t *testing.T) {
+	t.Run("NewFromString_auth0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1Enum("auth0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum(t *testing.T) {
+	t.Run("NewFromString_tenant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum("tenant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum(t *testing.T) {
+	t.Run("NewFromString_organization", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum("organization"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum(t *testing.T) {
+	t.Run("NewFromString_auth0", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1Enum("auth0"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerID1EnumFromString("auth0")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum(t *testing.T) {
+	t.Run("NewFromString_tenant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum("tenant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0EnumFromString("tenant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum(t *testing.T) {
+	t.Run("NewFromString_organization", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1EnumFromString("organization")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum("organization"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1EnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1EnumFromString("organization")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -372359,6 +373853,29 @@ func TestExtraPropertiesEventStreamCloudEventContextConnection(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *EventStreamCloudEventContextConnection
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesEventStreamCloudEventContextOrigin(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &EventStreamCloudEventContextOrigin{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EventStreamCloudEventContextOrigin
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

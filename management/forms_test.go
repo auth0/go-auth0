@@ -33286,6 +33286,77 @@ func TestEnumFormBlockTypeDividerConst(t *testing.T) {
 	})
 }
 
+func TestEnumFormBlockTypeEnum(t *testing.T) {
+	t.Run("NewFromString_DIVIDER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("DIVIDER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("DIVIDER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_HTML", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("HTML")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("HTML"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_IMAGE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("IMAGE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("IMAGE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_JUMP_BUTTON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("JUMP_BUTTON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("JUMP_BUTTON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RESEND_BUTTON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("RESEND_BUTTON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("RESEND_BUTTON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NEXT_BUTTON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("NEXT_BUTTON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("NEXT_BUTTON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PREVIOUS_BUTTON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("PREVIOUS_BUTTON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("PREVIOUS_BUTTON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RICH_TEXT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormBlockTypeEnumFromString("RICH_TEXT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormBlockTypeEnum("RICH_TEXT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormBlockTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormBlockTypeEnumFromString("DIVIDER")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFormBlockTypeHTMLConst(t *testing.T) {
 	t.Run("NewFromString_HTML", func(t *testing.T) {
 		t.Parallel()
@@ -33455,6 +33526,42 @@ func TestEnumFormComponentCategoryBlockConst(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFormComponentCategoryBlockConstFromString("BLOCK")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFormComponentCategoryEnum(t *testing.T) {
+	t.Run("NewFromString_BLOCK", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormComponentCategoryEnumFromString("BLOCK")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormComponentCategoryEnum("BLOCK"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_WIDGET", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormComponentCategoryEnumFromString("WIDGET")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormComponentCategoryEnum("WIDGET"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_FIELD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormComponentCategoryEnumFromString("FIELD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormComponentCategoryEnum("FIELD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormComponentCategoryEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormComponentCategoryEnumFromString("BLOCK")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -33764,6 +33871,35 @@ func TestEnumFormFieldPaymentConfigChargeOneOffCurrencyEnum(t *testing.T) {
 	})
 }
 
+func TestEnumFormFieldPaymentConfigChargeTypeEnum(t *testing.T) {
+	t.Run("NewFromString_ONE_OFF", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldPaymentConfigChargeTypeEnumFromString("ONE_OFF")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldPaymentConfigChargeTypeEnum("ONE_OFF"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SUBSCRIPTION", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldPaymentConfigChargeTypeEnumFromString("SUBSCRIPTION")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldPaymentConfigChargeTypeEnum("SUBSCRIPTION"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormFieldPaymentConfigChargeTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormFieldPaymentConfigChargeTypeEnumFromString("ONE_OFF")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFormFieldPaymentConfigChargeTypeOneOffConst(t *testing.T) {
 	t.Run("NewFromString_ONE_OFF", func(t *testing.T) {
 		t.Parallel()
@@ -33984,6 +34120,133 @@ func TestEnumFormFieldTypeEmailConst(t *testing.T) {
 	})
 }
 
+func TestEnumFormFieldTypeEnum(t *testing.T) {
+	t.Run("NewFromString_BOOLEAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("BOOLEAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("BOOLEAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CARDS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("CARDS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("CARDS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CHOICE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("CHOICE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("CHOICE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_CUSTOM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("CUSTOM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("CUSTOM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DATE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("DATE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("DATE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_DROPDOWN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("DROPDOWN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("DROPDOWN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_EMAIL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("EMAIL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("EMAIL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_FILE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("FILE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("FILE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_LEGAL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("LEGAL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("LEGAL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NUMBER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("NUMBER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("NUMBER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PASSWORD", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("PASSWORD")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("PASSWORD"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_PAYMENT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("PAYMENT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("PAYMENT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_SOCIAL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("SOCIAL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("SOCIAL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TEL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("TEL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("TEL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_TEXT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("TEXT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("TEXT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_URL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormFieldTypeEnumFromString("URL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormFieldTypeEnum("URL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormFieldTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormFieldTypeEnumFromString("BOOLEAN")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFormFieldTypeFileConst(t *testing.T) {
 	t.Run("NewFromString_FILE", func(t *testing.T) {
 		t.Parallel()
@@ -34182,6 +34445,42 @@ func TestEnumFormFieldTypeURLConst(t *testing.T) {
 	})
 }
 
+func TestEnumFormNodeTypeEnum(t *testing.T) {
+	t.Run("NewFromString_FLOW", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormNodeTypeEnumFromString("FLOW")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormNodeTypeEnum("FLOW"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ROUTER", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormNodeTypeEnumFromString("ROUTER")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormNodeTypeEnum("ROUTER"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_STEP", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormNodeTypeEnumFromString("STEP")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormNodeTypeEnum("STEP"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormNodeTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormNodeTypeEnumFromString("FLOW")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFormNodeTypeFlowConst(t *testing.T) {
 	t.Run("NewFromString_FLOW", func(t *testing.T) {
 		t.Parallel()
@@ -34263,6 +34562,42 @@ func TestEnumFormWidgetTypeAuth0VerifiableCredentialsConst(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFormWidgetTypeAuth0VerifiableCredentialsConstFromString("AUTH0_VERIFIABLE_CREDENTIALS")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFormWidgetTypeEnum(t *testing.T) {
+	t.Run("NewFromString_AUTH0_VERIFIABLE_CREDENTIALS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormWidgetTypeEnumFromString("AUTH0_VERIFIABLE_CREDENTIALS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormWidgetTypeEnum("AUTH0_VERIFIABLE_CREDENTIALS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_GMAPS_ADDRESS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormWidgetTypeEnumFromString("GMAPS_ADDRESS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormWidgetTypeEnum("GMAPS_ADDRESS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_RECAPTCHA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFormWidgetTypeEnumFromString("RECAPTCHA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FormWidgetTypeEnum("RECAPTCHA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFormWidgetTypeEnumFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFormWidgetTypeEnumFromString("AUTH0_VERIFIABLE_CREDENTIALS")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

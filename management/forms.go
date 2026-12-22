@@ -2691,6 +2691,46 @@ func (f FormBlockTypeDividerConst) Ptr() *FormBlockTypeDividerConst {
 	return &f
 }
 
+type FormBlockTypeEnum string
+
+const (
+	FormBlockTypeEnumDivider        FormBlockTypeEnum = "DIVIDER"
+	FormBlockTypeEnumHTML           FormBlockTypeEnum = "HTML"
+	FormBlockTypeEnumImage          FormBlockTypeEnum = "IMAGE"
+	FormBlockTypeEnumJumpButton     FormBlockTypeEnum = "JUMP_BUTTON"
+	FormBlockTypeEnumResendButton   FormBlockTypeEnum = "RESEND_BUTTON"
+	FormBlockTypeEnumNextButton     FormBlockTypeEnum = "NEXT_BUTTON"
+	FormBlockTypeEnumPreviousButton FormBlockTypeEnum = "PREVIOUS_BUTTON"
+	FormBlockTypeEnumRichText       FormBlockTypeEnum = "RICH_TEXT"
+)
+
+func NewFormBlockTypeEnumFromString(s string) (FormBlockTypeEnum, error) {
+	switch s {
+	case "DIVIDER":
+		return FormBlockTypeEnumDivider, nil
+	case "HTML":
+		return FormBlockTypeEnumHTML, nil
+	case "IMAGE":
+		return FormBlockTypeEnumImage, nil
+	case "JUMP_BUTTON":
+		return FormBlockTypeEnumJumpButton, nil
+	case "RESEND_BUTTON":
+		return FormBlockTypeEnumResendButton, nil
+	case "NEXT_BUTTON":
+		return FormBlockTypeEnumNextButton, nil
+	case "PREVIOUS_BUTTON":
+		return FormBlockTypeEnumPreviousButton, nil
+	case "RICH_TEXT":
+		return FormBlockTypeEnumRichText, nil
+	}
+	var t FormBlockTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormBlockTypeEnum) Ptr() *FormBlockTypeEnum {
+	return &f
+}
+
 type FormBlockTypeHTMLConst string
 
 const (
@@ -2923,6 +2963,31 @@ func NewFormComponentCategoryBlockConstFromString(s string) (FormComponentCatego
 }
 
 func (f FormComponentCategoryBlockConst) Ptr() *FormComponentCategoryBlockConst {
+	return &f
+}
+
+type FormComponentCategoryEnum string
+
+const (
+	FormComponentCategoryEnumBlock  FormComponentCategoryEnum = "BLOCK"
+	FormComponentCategoryEnumWidget FormComponentCategoryEnum = "WIDGET"
+	FormComponentCategoryEnumField  FormComponentCategoryEnum = "FIELD"
+)
+
+func NewFormComponentCategoryEnumFromString(s string) (FormComponentCategoryEnum, error) {
+	switch s {
+	case "BLOCK":
+		return FormComponentCategoryEnumBlock, nil
+	case "WIDGET":
+		return FormComponentCategoryEnumWidget, nil
+	case "FIELD":
+		return FormComponentCategoryEnumField, nil
+	}
+	var t FormComponentCategoryEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormComponentCategoryEnum) Ptr() *FormComponentCategoryEnum {
 	return &f
 }
 
@@ -9064,6 +9129,28 @@ func (f *FormFieldPaymentConfigChargeSubscription) String() string {
 	return fmt.Sprintf("%#v", f)
 }
 
+type FormFieldPaymentConfigChargeTypeEnum string
+
+const (
+	FormFieldPaymentConfigChargeTypeEnumOneOff       FormFieldPaymentConfigChargeTypeEnum = "ONE_OFF"
+	FormFieldPaymentConfigChargeTypeEnumSubscription FormFieldPaymentConfigChargeTypeEnum = "SUBSCRIPTION"
+)
+
+func NewFormFieldPaymentConfigChargeTypeEnumFromString(s string) (FormFieldPaymentConfigChargeTypeEnum, error) {
+	switch s {
+	case "ONE_OFF":
+		return FormFieldPaymentConfigChargeTypeEnumOneOff, nil
+	case "SUBSCRIPTION":
+		return FormFieldPaymentConfigChargeTypeEnumSubscription, nil
+	}
+	var t FormFieldPaymentConfigChargeTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormFieldPaymentConfigChargeTypeEnum) Ptr() *FormFieldPaymentConfigChargeTypeEnum {
+	return &f
+}
+
 type FormFieldPaymentConfigChargeTypeOneOffConst string
 
 const (
@@ -10659,6 +10746,70 @@ func (f FormFieldTypeEmailConst) Ptr() *FormFieldTypeEmailConst {
 	return &f
 }
 
+type FormFieldTypeEnum string
+
+const (
+	FormFieldTypeEnumBoolean  FormFieldTypeEnum = "BOOLEAN"
+	FormFieldTypeEnumCards    FormFieldTypeEnum = "CARDS"
+	FormFieldTypeEnumChoice   FormFieldTypeEnum = "CHOICE"
+	FormFieldTypeEnumCustom   FormFieldTypeEnum = "CUSTOM"
+	FormFieldTypeEnumDate     FormFieldTypeEnum = "DATE"
+	FormFieldTypeEnumDropdown FormFieldTypeEnum = "DROPDOWN"
+	FormFieldTypeEnumEmail    FormFieldTypeEnum = "EMAIL"
+	FormFieldTypeEnumFile     FormFieldTypeEnum = "FILE"
+	FormFieldTypeEnumLegal    FormFieldTypeEnum = "LEGAL"
+	FormFieldTypeEnumNumber   FormFieldTypeEnum = "NUMBER"
+	FormFieldTypeEnumPassword FormFieldTypeEnum = "PASSWORD"
+	FormFieldTypeEnumPayment  FormFieldTypeEnum = "PAYMENT"
+	FormFieldTypeEnumSocial   FormFieldTypeEnum = "SOCIAL"
+	FormFieldTypeEnumTel      FormFieldTypeEnum = "TEL"
+	FormFieldTypeEnumText     FormFieldTypeEnum = "TEXT"
+	FormFieldTypeEnumURL      FormFieldTypeEnum = "URL"
+)
+
+func NewFormFieldTypeEnumFromString(s string) (FormFieldTypeEnum, error) {
+	switch s {
+	case "BOOLEAN":
+		return FormFieldTypeEnumBoolean, nil
+	case "CARDS":
+		return FormFieldTypeEnumCards, nil
+	case "CHOICE":
+		return FormFieldTypeEnumChoice, nil
+	case "CUSTOM":
+		return FormFieldTypeEnumCustom, nil
+	case "DATE":
+		return FormFieldTypeEnumDate, nil
+	case "DROPDOWN":
+		return FormFieldTypeEnumDropdown, nil
+	case "EMAIL":
+		return FormFieldTypeEnumEmail, nil
+	case "FILE":
+		return FormFieldTypeEnumFile, nil
+	case "LEGAL":
+		return FormFieldTypeEnumLegal, nil
+	case "NUMBER":
+		return FormFieldTypeEnumNumber, nil
+	case "PASSWORD":
+		return FormFieldTypeEnumPassword, nil
+	case "PAYMENT":
+		return FormFieldTypeEnumPayment, nil
+	case "SOCIAL":
+		return FormFieldTypeEnumSocial, nil
+	case "TEL":
+		return FormFieldTypeEnumTel, nil
+	case "TEXT":
+		return FormFieldTypeEnumText, nil
+	case "URL":
+		return FormFieldTypeEnumURL, nil
+	}
+	var t FormFieldTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormFieldTypeEnum) Ptr() *FormFieldTypeEnum {
+	return &f
+}
+
 type FormFieldTypeFileConst string
 
 const (
@@ -11993,6 +12144,31 @@ func (f *FormNodePointer) Accept(visitor FormNodePointerVisitor) error {
 		return visitor.VisitFormEndingNodeID(f.FormEndingNodeID)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FormNodeTypeEnum string
+
+const (
+	FormNodeTypeEnumFlow   FormNodeTypeEnum = "FLOW"
+	FormNodeTypeEnumRouter FormNodeTypeEnum = "ROUTER"
+	FormNodeTypeEnumStep   FormNodeTypeEnum = "STEP"
+)
+
+func NewFormNodeTypeEnumFromString(s string) (FormNodeTypeEnum, error) {
+	switch s {
+	case "FLOW":
+		return FormNodeTypeEnumFlow, nil
+	case "ROUTER":
+		return FormNodeTypeEnumRouter, nil
+	case "STEP":
+		return FormNodeTypeEnumStep, nil
+	}
+	var t FormNodeTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormNodeTypeEnum) Ptr() *FormNodeTypeEnum {
+	return &f
 }
 
 type FormNodeTypeFlowConst string
@@ -14177,6 +14353,31 @@ func NewFormWidgetTypeAuth0VerifiableCredentialsConstFromString(s string) (FormW
 }
 
 func (f FormWidgetTypeAuth0VerifiableCredentialsConst) Ptr() *FormWidgetTypeAuth0VerifiableCredentialsConst {
+	return &f
+}
+
+type FormWidgetTypeEnum string
+
+const (
+	FormWidgetTypeEnumAuth0VerifiableCredentials FormWidgetTypeEnum = "AUTH0_VERIFIABLE_CREDENTIALS"
+	FormWidgetTypeEnumGmapsAddress               FormWidgetTypeEnum = "GMAPS_ADDRESS"
+	FormWidgetTypeEnumRecaptcha                  FormWidgetTypeEnum = "RECAPTCHA"
+)
+
+func NewFormWidgetTypeEnumFromString(s string) (FormWidgetTypeEnum, error) {
+	switch s {
+	case "AUTH0_VERIFIABLE_CREDENTIALS":
+		return FormWidgetTypeEnumAuth0VerifiableCredentials, nil
+	case "GMAPS_ADDRESS":
+		return FormWidgetTypeEnumGmapsAddress, nil
+	case "RECAPTCHA":
+		return FormWidgetTypeEnumRecaptcha, nil
+	}
+	var t FormWidgetTypeEnum
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FormWidgetTypeEnum) Ptr() *FormWidgetTypeEnum {
 	return &f
 }
 

@@ -5607,7 +5607,7 @@ var (
 type CreateSCIMTokenRequestContent struct {
 	// The scopes of the scim token
 	Scopes []string `json:"scopes,omitempty" url:"-"`
-	// Lifetime of the token in seconds. Must be greater than 900
+	// Lifetime of the token in seconds. Must be greater than or equal to 900.
 	TokenLifetime *int `json:"token_lifetime,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

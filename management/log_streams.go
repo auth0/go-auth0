@@ -3742,6 +3742,7 @@ const (
 	LogStreamFilterGroupNameEnumAgentGatewayAuthenticationFail LogStreamFilterGroupNameEnum = "agent_gateway.authentication.fail"
 	LogStreamFilterGroupNameEnumAgentGatewayOperationFail      LogStreamFilterGroupNameEnum = "agent_gateway.operation.fail"
 	LogStreamFilterGroupNameEnumAgentGatewayOperationSuccess   LogStreamFilterGroupNameEnum = "agent_gateway.operation.success"
+	LogStreamFilterGroupNameEnumExperimentNotification         LogStreamFilterGroupNameEnum = "experiment.notification"
 	LogStreamFilterGroupNameEnumOther                          LogStreamFilterGroupNameEnum = "other"
 )
 
@@ -3791,6 +3792,8 @@ func NewLogStreamFilterGroupNameEnumFromString(s string) (LogStreamFilterGroupNa
 		return LogStreamFilterGroupNameEnumAgentGatewayOperationFail, nil
 	case "agent_gateway.operation.success":
 		return LogStreamFilterGroupNameEnumAgentGatewayOperationSuccess, nil
+	case "experiment.notification":
+		return LogStreamFilterGroupNameEnumExperimentNotification, nil
 	case "other":
 		return LogStreamFilterGroupNameEnumOther, nil
 	}
