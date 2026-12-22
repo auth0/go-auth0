@@ -393975,6 +393975,13 @@ func TestEnumPromptGroupNameEnum(t *testing.T) {
 		assert.Equal(t, PromptGroupNameEnum("mfa-webauthn"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_mfa_passkey", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPromptGroupNameEnumFromString("mfa-passkey")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PromptGroupNameEnum("mfa-passkey"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_mfa_sms", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewPromptGroupNameEnumFromString("mfa-sms")
@@ -395002,6 +395009,13 @@ func TestEnumScreenGroupNameEnum(t *testing.T) {
 		assert.Equal(t, ScreenGroupNameEnum("reset-password-mfa-webauthn-platform-challenge"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_reset_password_mfa_passkey_challenge", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("reset-password-mfa-passkey-challenge")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("reset-password-mfa-passkey-challenge"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_reset_password_mfa_webauthn_roaming_challenge", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewScreenGroupNameEnumFromString("reset-password-mfa-webauthn-roaming-challenge")
@@ -395210,6 +395224,27 @@ func TestEnumScreenGroupNameEnum(t *testing.T) {
 		val, err := NewScreenGroupNameEnumFromString("mfa-webauthn-not-available-error")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ScreenGroupNameEnum("mfa-webauthn-not-available-error"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_challenge", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-challenge")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-challenge"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-error"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mfa_passkey_not_available_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewScreenGroupNameEnumFromString("mfa-passkey-not-available-error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ScreenGroupNameEnum("mfa-passkey-not-available-error"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_mfa_country_codes", func(t *testing.T) {

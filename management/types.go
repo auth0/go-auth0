@@ -116045,6 +116045,7 @@ const (
 	PromptGroupNameEnumMfaVoice                  PromptGroupNameEnum = "mfa-voice"
 	PromptGroupNameEnumMfaPhone                  PromptGroupNameEnum = "mfa-phone"
 	PromptGroupNameEnumMfaWebauthn               PromptGroupNameEnum = "mfa-webauthn"
+	PromptGroupNameEnumMfaPasskey                PromptGroupNameEnum = "mfa-passkey"
 	PromptGroupNameEnumMfaSms                    PromptGroupNameEnum = "mfa-sms"
 	PromptGroupNameEnumMfaEmail                  PromptGroupNameEnum = "mfa-email"
 	PromptGroupNameEnumMfaRecoveryCode           PromptGroupNameEnum = "mfa-recovery-code"
@@ -116107,6 +116108,8 @@ func NewPromptGroupNameEnumFromString(s string) (PromptGroupNameEnum, error) {
 		return PromptGroupNameEnumMfaPhone, nil
 	case "mfa-webauthn":
 		return PromptGroupNameEnumMfaWebauthn, nil
+	case "mfa-passkey":
+		return PromptGroupNameEnumMfaPasskey, nil
 	case "mfa-sms":
 		return PromptGroupNameEnumMfaSms, nil
 	case "mfa-email":
@@ -119689,6 +119692,7 @@ const (
 	ScreenGroupNameEnumResetPasswordMfaSmsChallenge              ScreenGroupNameEnum = "reset-password-mfa-sms-challenge"
 	ScreenGroupNameEnumResetPasswordMfaVoiceChallenge            ScreenGroupNameEnum = "reset-password-mfa-voice-challenge"
 	ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge ScreenGroupNameEnum = "reset-password-mfa-webauthn-platform-challenge"
+	ScreenGroupNameEnumResetPasswordMfaPasskeyChallenge          ScreenGroupNameEnum = "reset-password-mfa-passkey-challenge"
 	ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge  ScreenGroupNameEnum = "reset-password-mfa-webauthn-roaming-challenge"
 	ScreenGroupNameEnumCustomForm                                ScreenGroupNameEnum = "custom-form"
 	ScreenGroupNameEnumConsent                                   ScreenGroupNameEnum = "consent"
@@ -119719,6 +119723,9 @@ const (
 	ScreenGroupNameEnumMfaWebauthnEnrollmentSuccess              ScreenGroupNameEnum = "mfa-webauthn-enrollment-success"
 	ScreenGroupNameEnumMfaWebauthnError                          ScreenGroupNameEnum = "mfa-webauthn-error"
 	ScreenGroupNameEnumMfaWebauthnNotAvailableError              ScreenGroupNameEnum = "mfa-webauthn-not-available-error"
+	ScreenGroupNameEnumMfaPasskeyChallenge                       ScreenGroupNameEnum = "mfa-passkey-challenge"
+	ScreenGroupNameEnumMfaPasskeyError                           ScreenGroupNameEnum = "mfa-passkey-error"
+	ScreenGroupNameEnumMfaPasskeyNotAvailableError               ScreenGroupNameEnum = "mfa-passkey-not-available-error"
 	ScreenGroupNameEnumMfaCountryCodes                           ScreenGroupNameEnum = "mfa-country-codes"
 	ScreenGroupNameEnumMfaSmsEnrollment                          ScreenGroupNameEnum = "mfa-sms-enrollment"
 	ScreenGroupNameEnumMfaSmsChallenge                           ScreenGroupNameEnum = "mfa-sms-challenge"
@@ -119811,6 +119818,8 @@ func NewScreenGroupNameEnumFromString(s string) (ScreenGroupNameEnum, error) {
 		return ScreenGroupNameEnumResetPasswordMfaVoiceChallenge, nil
 	case "reset-password-mfa-webauthn-platform-challenge":
 		return ScreenGroupNameEnumResetPasswordMfaWebauthnPlatformChallenge, nil
+	case "reset-password-mfa-passkey-challenge":
+		return ScreenGroupNameEnumResetPasswordMfaPasskeyChallenge, nil
 	case "reset-password-mfa-webauthn-roaming-challenge":
 		return ScreenGroupNameEnumResetPasswordMfaWebauthnRoamingChallenge, nil
 	case "custom-form":
@@ -119871,6 +119880,12 @@ func NewScreenGroupNameEnumFromString(s string) (ScreenGroupNameEnum, error) {
 		return ScreenGroupNameEnumMfaWebauthnError, nil
 	case "mfa-webauthn-not-available-error":
 		return ScreenGroupNameEnumMfaWebauthnNotAvailableError, nil
+	case "mfa-passkey-challenge":
+		return ScreenGroupNameEnumMfaPasskeyChallenge, nil
+	case "mfa-passkey-error":
+		return ScreenGroupNameEnumMfaPasskeyError, nil
+	case "mfa-passkey-not-available-error":
+		return ScreenGroupNameEnumMfaPasskeyNotAvailableError, nil
 	case "mfa-country-codes":
 		return ScreenGroupNameEnumMfaCountryCodes, nil
 	case "mfa-sms-enrollment":

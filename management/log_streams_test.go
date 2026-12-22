@@ -15054,6 +15054,13 @@ func TestEnumLogStreamFilterGroupNameEnum(t *testing.T) {
 		assert.Equal(t, LogStreamFilterGroupNameEnum("agent_gateway.operation.success"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_experiment_notification", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewLogStreamFilterGroupNameEnumFromString("experiment.notification")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, LogStreamFilterGroupNameEnum("experiment.notification"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_other", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewLogStreamFilterGroupNameEnumFromString("other")
