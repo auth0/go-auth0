@@ -6,8 +6,8 @@ require (
 	github.com/PuerkitoBio/rehttp v1.4.0
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
-	github.com/lestrrat-go/httprc/v3 v3.0.6
-	github.com/lestrrat-go/jwx/v3 v3.5.1
+	github.com/lestrrat-go/httprc/v3 v3.0.7
+	github.com/lestrrat-go/jwx/v3 v3.6.1
 	github.com/stretchr/testify v1.12.1
 	go.devnw.com/structs v1.0.0
 	golang.org/x/oauth2 v0.38.0
@@ -21,7 +21,7 @@ require (
 	github.com/lestrrat-go/blackmagic v1.0.4 // indirect
 	github.com/lestrrat-go/dsig v1.4.0 // indirect
 	github.com/lestrrat-go/dsig-secp256k1 v1.0.0 // indirect
-	github.com/lestrrat-go/httpcc v1.0.1 // indirect
+	github.com/lestrrat-go/httpcc v1.0.2 // indirect
 	github.com/lestrrat-go/option/v2 v2.0.0 // indirect
 	github.com/rogpeppe/go-internal v1.13.1 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
